@@ -83,7 +83,10 @@ const AppointmentsDashboard = ({
 				onStatusChange={(s) => updateParams({ status: s })}
 				onSearchChange={(q) => updateParams({ q: q || null })}
 			/>
-			<div className="rounded-2xl border border-border bg-card shadow-sm">
+			<div
+				className="rounded-2xl border border-border bg-card shadow-sm"
+				data-testid="appointments-table"
+			>
 				<DataTable columns={columns} data={paginated} />
 			</div>
 			<CustomPagination

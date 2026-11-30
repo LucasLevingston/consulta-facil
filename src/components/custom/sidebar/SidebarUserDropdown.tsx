@@ -88,6 +88,7 @@ export function SidebarUserDropdown({
 			<DropdownMenuItem
 				onClick={onLogout}
 				className="text-destructive focus:text-destructive"
+				data-testid="logout-btn"
 			>
 				<LogOut className="mr-2 h-4 w-4" />
 				Sair da conta

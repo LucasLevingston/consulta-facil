@@ -30,6 +30,7 @@ export default function ForgotPasswordForm({
 				onSubmit={form.handleSubmit(handleSubmit)}
 				className="space-y-4"
 				noValidate
+				data-testid="forgot-form"
 			>
 				<CustomFormField
 					form={form}

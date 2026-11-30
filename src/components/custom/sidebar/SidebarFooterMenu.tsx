@@ -52,6 +52,7 @@ export function SidebarFooterMenu({
 							<SidebarMenuButton
 								size="lg"
 								className="data-[state=open]:bg-sidebar-accent data-[state=open]:text-sidebar-accent-foreground"
+								data-testid="user-menu"
 							>
 								<Avatar className="h-8 w-8 rounded-lg border border-primary/30">
 									<AvatarImage src={imageUrl ?? undefined} alt={displayName} />
