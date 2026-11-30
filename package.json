@@ -12,6 +12,10 @@
     "test:watch": "vitest",
     "api:export": "curl http://localhost:8080/v1/docs -o openapi.json",
     "api:generate": "orval --config orval.config.ts",
+    "test:e2e": "playwright test",
+    "test:e2e:ui": "playwright test --ui",
+    "test:e2e:debug": "playwright test --debug",
+    "test:e2e:report": "playwright show-report",
     "prepare": "husky"
   },
   "dependencies": {
@@ -78,6 +82,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
     "@faker-js/faker": "^10.4.0",
+    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.0",
     "@testing-library/jest-dom": "^6.9.1",
     "@testing-library/react": "^16.3.2",
@@ -86,6 +91,7 @@
     "@types/node": "^25",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/sockjs-client": "^1.5.4",
     "@vitest/coverage-v8": "^4.1.6",
     "husky": "^9.1.7",
     "jsdom": "^29.1.1",
@@ -93,7 +99,6 @@
     "orval": "^8.10.0",
     "tailwindcss": "^4.3.0",
     "typescript": "^6",
-    "vitest": "^4.1.6",
-    "@types/sockjs-client": "^1.5.4"
+    "vitest": "^4.1.6"
   }
 }
