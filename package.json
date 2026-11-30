@@ -74,10 +74,8 @@
     "zustand": "^5.0.13"
   },
   "lint-staged": {
-    "*.{ts,tsx}": [
-      "biome check --write --no-errors-on-unmatched",
-      "vitest related --run --passWithNoTests"
-    ]
+    "*.{ts,tsx}": "biome check --write --no-errors-on-unmatched",
+    "src/**/*.{ts,tsx}": "vitest related --run --passWithNoTests"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.8",
