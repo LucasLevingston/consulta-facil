@@ -19,7 +19,7 @@ export default defineConfig({
 		// the 5s default made them flaky.
 		testTimeout: 15_000,
 		passWithNoTests: true,
-		exclude: ["node_modules/**", ".claude/**", "dist/**"],
+		exclude: ["node_modules/**", ".claude/**", "dist/**", "e2e/**"],
 		coverage: {
 			provider: "v8",
 			reporter: ["text", "html", "lcov"],
