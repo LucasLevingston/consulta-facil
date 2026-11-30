@@ -42,7 +42,11 @@ export const AppointmentForm = ({
 
 	return (
 		<Form {...form}>
-			<form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
+			<form
+				onSubmit={form.handleSubmit(onSubmit)}
+				className="space-y-8"
+				data-testid="appointment-form"
+			>
 				<ProfessionalStep
 					hook={hook}
 					initialSpecialtyFilter={voicePreset?.specialty ?? undefined}
