@@ -32,10 +32,10 @@ export function DataTable<TData extends RowData>({
 	columns,
 	data,
 }: DataTableProps<TData>) {
-	const table = useTable({
+	const table = useTable<typeof _features, TData>({
 		features: _features,
 		data,
-		// biome-ignore lint/suspicious/noExplicitAny: v9 column definitions use any for feature types
+		// biome-ignore lint/suspicious/noExplicitAny: v9 ColumnDef<TFeatures,TData> — caller uses ColumnDef<any,TData>
 		columns: columns as any,
 	});
 
