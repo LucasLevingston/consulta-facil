@@ -101,6 +101,5 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 		clearUser();
 		setStoredToken(null);
 	},
-
 	clearError: () => set({ error: null }),
 }));
