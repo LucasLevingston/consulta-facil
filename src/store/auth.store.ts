@@ -46,10 +46,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 			setStoredToken(token);
 			if (token) await useUserStore.getState().loadUser();
 		} catch (e: unknown) {
-			set({
-				error: e instanceof Error ? e.message : "Erro inesperado",
-				isLoading: false,
-			});
+			set({ error: e instanceof Error ? e.message : "Erro inesperado" });
 			throw e;
 		} finally {
 			set({ isLoading: false });
@@ -70,10 +67,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 			setStoredToken(token);
 			if (token) await useUserStore.getState().loadUser();
 		} catch (e: unknown) {
-			set({
-				error: e instanceof Error ? e.message : "Erro inesperado",
-				isLoading: false,
-			});
+			set({ error: e instanceof Error ? e.message : "Erro inesperado" });
 			throw e;
 		} finally {
 			set({ isLoading: false });
@@ -85,10 +79,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 		try {
 			await api.post("/auth/forgot-password", { email });
 		} catch (e: unknown) {
-			set({
-				error: e instanceof Error ? e.message : "Erro inesperado",
-				isLoading: false,
-			});
+			set({ error: e instanceof Error ? e.message : "Erro inesperado" });
 			throw e;
 		} finally {
 			set({ isLoading: false });
