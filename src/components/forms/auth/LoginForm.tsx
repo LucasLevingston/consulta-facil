@@ -24,6 +24,7 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
 				onSubmit={form.handleSubmit(onSubmit)}
 				className="space-y-4"
 				noValidate
+				data-testid="login-form"
 			>
 				<CustomFormField
 					form={form}

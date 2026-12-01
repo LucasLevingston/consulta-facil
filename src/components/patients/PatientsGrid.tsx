@@ -21,7 +21,10 @@ export function PatientsGrid({ patients }: PatientsGridProps) {
 	}
 
 	return (
-		<div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+		<div
+			className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+			data-testid="patients-table"
+		>
 			{patients.map((p) => (
 				<Card
 					key={p.id}
