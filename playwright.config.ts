@@ -29,6 +29,10 @@ export default defineConfig({
 			name: "mobile-safari",
 			use: { ...devices["iPhone 12"] },
 		},
+		{
+			name: "tablet",
+			use: { viewport: { width: 768, height: 1024 } },
+		},
 	],
 	webServer: {
 		command: "npm run start",
