@@ -32,9 +32,9 @@ npx biome check src
 echo "✓ Lint passou"
 echo ""
 
-# 2. Testes + cobertura
-echo "▶ [2/3] Testes com cobertura..."
-npm run test:coverage
+# 2. Testes (sem cobertura — coverage roda no CI; .tmp race condition no Windows)
+echo "▶ [2/3] Testes..."
+npm test
 echo "✓ Testes passaram"
 echo ""
 
