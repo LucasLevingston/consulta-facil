@@ -81,10 +81,15 @@ test.describe("Login — error paths", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/auth/login");
 		await page.waitForLoadState("networkidle");
-		await page.getByTestId("login-form").waitFor();
-		// Wait for React hydration: React 19 no longer exposes __reactFiber$ on DOM
-		// nodes, so a fixed post-networkidle wait is the most reliable signal.
-		await page.waitForTimeout(2000);
+		// Wait for useEffect to set data-hydrated="true" — reliable signal that React
+		// has mounted and form.handleSubmit is attached. Avoids fixed-timeout races on
+		// cold CI runners where bundle parse + hydration can exceed 2s.
+		await page.waitForSelector(
+			'[data-testid="login-form"][data-hydrated="true"]',
+			{
+				timeout: 15000,
+			},
+		);
 	});
 
 	test("wrong password shows error toast", async ({ page }) => {
@@ -123,10 +128,13 @@ test.describe("Forgot password — paths", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/auth/forgot-password");
 		await page.waitForLoadState("networkidle");
-		await page.getByTestId("forgot-form").waitFor();
-		// Wait for React hydration: React 19 no longer exposes __reactFiber$ on DOM
-		// nodes, so a fixed post-networkidle wait is the most reliable signal.
-		await page.waitForTimeout(2000);
+		// Wait for useEffect to set data-hydrated="true" on the form element.
+		await page.waitForSelector(
+			'[data-testid="forgot-form"][data-hydrated="true"]',
+			{
+				timeout: 15000,
+			},
+		);
 	});
 
 	test("valid email shows email-sent confirmation screen", async ({ page }) => {

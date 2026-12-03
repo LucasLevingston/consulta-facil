@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import Link from "next/link";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 
 import CustomFormField, {
@@ -17,10 +18,18 @@ export default function LoginForm({ onSubmit, isPending }: LoginFormProps) {
 		resolver: zodResolver(loginSchema),
 		defaultValues: { email: "", password: "" },
 	});
+	const formRef = useRef<HTMLFormElement>(null);
+
+	// Signal that React has hydrated and event handlers are attached.
+	// Playwright tests wait for data-hydrated="true" instead of a fixed timeout.
+	useEffect(() => {
+		formRef.current?.setAttribute("data-hydrated", "true");
+	}, []);
 
 	return (
 		<Form {...form}>
 			<form
+				ref={formRef}
 				onSubmit={form.handleSubmit(onSubmit)}
 				className="space-y-4"
 				noValidate

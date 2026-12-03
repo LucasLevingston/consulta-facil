@@ -21,11 +21,14 @@ export async function loginAs(page: Page, role: UserRole): Promise<void> {
 	const { email, password } = credentials[role];
 	await page.goto("/auth/login");
 	await page.waitForLoadState("networkidle");
-	// Wait for React hydration: clicking submit before hydration triggers a native
-	// browser form GET instead of react-hook-form handling.
-	// React 19 no longer exposes __reactFiber$ on DOM nodes, so we use a fixed
-	// post-networkidle wait — 2s is enough even on the slowest CI runners.
-	await page.waitForTimeout(2000);
+	// Wait for useEffect to set data-hydrated="true" — reliable signal that React
+	// has mounted LoginForm and form.handleSubmit is attached.
+	await page.waitForSelector(
+		'[data-testid="login-form"][data-hydrated="true"]',
+		{
+			timeout: 15000,
+		},
+	);
 	await page.getByLabel(/e-?mail/i).fill(email);
 	await page.getByLabel(/senha|password/i).fill(password);
 	await page
