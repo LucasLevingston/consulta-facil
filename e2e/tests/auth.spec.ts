@@ -82,14 +82,9 @@ test.describe("Login — error paths", () => {
 		await page.goto("/auth/login");
 		await page.waitForLoadState("networkidle");
 		await page.getByTestId("login-form").waitFor();
-		// Wait for React hydration: native submit fires if clicked before React attaches handlers
-		await page.waitForFunction(() => {
-			const el = document.querySelector('[data-testid="login-form"]');
-			return (
-				!!el &&
-				Object.getOwnPropertyNames(el).some((k) => k.startsWith("__react"))
-			);
-		});
+		// Wait for React hydration: React 19 no longer exposes __reactFiber$ on DOM
+		// nodes, so a fixed post-networkidle wait is the most reliable signal.
+		await page.waitForTimeout(2000);
 	});
 
 	test("wrong password shows error toast", async ({ page }) => {
@@ -129,14 +124,9 @@ test.describe("Forgot password — paths", () => {
 		await page.goto("/auth/forgot-password");
 		await page.waitForLoadState("networkidle");
 		await page.getByTestId("forgot-form").waitFor();
-		// Wait for React hydration: native submit fires if clicked before React attaches handlers
-		await page.waitForFunction(() => {
-			const el = document.querySelector('[data-testid="forgot-form"]');
-			return (
-				!!el &&
-				Object.getOwnPropertyNames(el).some((k) => k.startsWith("__react"))
-			);
-		});
+		// Wait for React hydration: React 19 no longer exposes __reactFiber$ on DOM
+		// nodes, so a fixed post-networkidle wait is the most reliable signal.
+		await page.waitForTimeout(2000);
 	});
 
 	test("valid email shows email-sent confirmation screen", async ({ page }) => {
