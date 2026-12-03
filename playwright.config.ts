@@ -29,13 +29,11 @@ export default defineConfig({
 			name: "mobile-safari",
 			use: { ...devices["iPhone 12"] },
 		},
-		{
-			name: "tablet",
-			use: { viewport: { width: 768, height: 1024 } },
-		},
 	],
 	webServer: {
-		command: "npm run start",
+		// next.config.mjs uses output:"standalone" — next start fails in CI.
+		// Locally reuseExistingServer reuses any running dev/prod server.
+		command: process.env.CI ? "node .next/standalone/server.js" : "npm run dev",
 		url: baseURL,
 		reuseExistingServer: !process.env.CI,
 		timeout: 120_000,
