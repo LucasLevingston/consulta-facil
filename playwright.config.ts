@@ -35,7 +35,9 @@ export default defineConfig({
 		},
 	],
 	webServer: {
-		command: "npm run start",
+		// next.config.mjs uses output:"standalone" — next start fails in CI.
+		// Locally reuseExistingServer reuses any running dev/prod server.
+		command: process.env.CI ? "node .next/standalone/server.js" : "npm run dev",
 		url: baseURL,
 		reuseExistingServer: !process.env.CI,
 		timeout: 120_000,
