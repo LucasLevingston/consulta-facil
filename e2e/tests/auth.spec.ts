@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { loginAs } from "../helpers/login.helper";
 import { logout } from "../helpers/logout.helper";
 
@@ -77,6 +77,7 @@ test.describe("Register — happy path", () => {
 test.describe("Login — error paths", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/auth/login");
+		await page.waitForLoadState("networkidle");
 		await page.getByTestId("login-form").waitFor();
 	});
 
@@ -109,6 +110,7 @@ test.describe("Login — error paths", () => {
 test.describe("Forgot password — paths", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/auth/forgot-password");
+		await page.waitForLoadState("networkidle");
 		await page.getByTestId("forgot-form").waitFor();
 	});
 

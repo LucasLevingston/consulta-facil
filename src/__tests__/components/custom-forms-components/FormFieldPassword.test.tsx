@@ -71,18 +71,16 @@ describe("FormFieldPassword", () => {
 		expect(input).toHaveAttribute("type", "password");
 	});
 
-	it("NÃO associa o id do FormControl ao input — ele cai na div wrapper, não no input", () => {
-		// Detalhe conhecido do componente: FormControl usa Slot e clona o id no
-		// filho imediato (a <div className="relative">), mas o input real fica
-		// aninhado dentro do wrapper do CustomInput, dois níveis abaixo — não
-		// recebe o id diretamente.
+	it("associa o id do FormControl ao input via useFormField, permitindo getByLabelText", () => {
+		// useFormField() fornece formItemId que é passado diretamente para CustomInput.
+		// Assim o <input> recebe o id e o htmlFor do label aponta para ele.
 		render(<Harness />);
 		const input = screen.getByPlaceholderText("Sua senha");
 
-		expect(input).not.toHaveAttribute("id");
+		expect(input).toHaveAttribute("id");
 
-		// Por consequência, getByLabelText não encontra o input (o htmlFor do
-		// label aponta para um id que não está no input).
-		expect(screen.queryByLabelText("Senha")).not.toBe(input);
+		// getByLabelText encontra o input porque o htmlFor do label aponta
+		// para o id que agora está no input.
+		expect(screen.getByLabelText("Senha")).toBe(input);
 	});
 });
