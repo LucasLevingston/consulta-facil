@@ -1,4 +1,3 @@
-import os from "node:os";
 import path from "node:path";
 import { defineConfig } from "vitest/config";
 
@@ -25,9 +24,6 @@ export default defineConfig({
 			provider: "v8",
 			reporter: ["text", "html", "lcov"],
 			reportsDirectory: "coverage",
-			// Windows: Vitest's .tmp dir inside the project gets removed mid-run
-			// by antivirus/file watchers. Point temp files to OS temp dir instead.
-			tempDirectory: path.join(os.tmpdir(), "vitest-coverage-tmp"),
 			include: ["src/**/*.{ts,tsx}"],
 			exclude: [
 				"src/**/*.test.{ts,tsx}",
