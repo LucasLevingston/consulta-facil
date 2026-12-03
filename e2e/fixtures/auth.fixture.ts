@@ -8,8 +8,8 @@ type AuthFixtures = {
 };
 
 export const test = base.extend<AuthFixtures>({
-	authenticatedPage: async ({ page }, use) => {
-		base.skip(
+	authenticatedPage: async ({ page }, use, testInfo) => {
+		testInfo.skip(
 			!process.env.NEXT_PUBLIC_API_URL,
 			"Requires live backend (NEXT_PUBLIC_API_URL not configured)",
 		);
@@ -17,8 +17,8 @@ export const test = base.extend<AuthFixtures>({
 		await use(page);
 	},
 
-	professionalPage: async ({ page }, use) => {
-		base.skip(
+	professionalPage: async ({ page }, use, testInfo) => {
+		testInfo.skip(
 			!process.env.NEXT_PUBLIC_API_URL,
 			"Requires live backend (NEXT_PUBLIC_API_URL not configured)",
 		);
@@ -26,8 +26,8 @@ export const test = base.extend<AuthFixtures>({
 		await use(page);
 	},
 
-	adminPage: async ({ page }, use) => {
-		base.skip(
+	adminPage: async ({ page }, use, testInfo) => {
+		testInfo.skip(
 			!process.env.NEXT_PUBLIC_API_URL,
 			"Requires live backend (NEXT_PUBLIC_API_URL not configured)",
 		);

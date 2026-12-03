@@ -20,8 +20,21 @@ const credentials: Record<UserRole, { email: string; password: string }> = {
 export async function loginAs(page: Page, role: UserRole): Promise<void> {
 	const { email, password } = credentials[role];
 	await page.goto("/auth/login");
+	await page.waitForLoadState("networkidle");
+	// Wait for React hydration before interacting — without this, clicking submit
+	// triggers a native browser form GET instead of react-hook-form validation.
+	await page.waitForFunction(() => {
+		const el = document.querySelector('[data-testid="login-form"]');
+		return (
+			!!el &&
+			Object.getOwnPropertyNames(el).some((k) => k.startsWith("__react"))
+		);
+	});
 	await page.getByLabel(/e-?mail/i).fill(email);
 	await page.getByLabel(/senha|password/i).fill(password);
-	await page.getByRole("button", { name: /entrar|login/i }).click();
+	await page
+		.getByTestId("login-form")
+		.getByRole("button", { name: /entrar|login/i })
+		.click();
 	await page.waitForURL("**/dashboard**");
 }
