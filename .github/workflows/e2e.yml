@@ -21,9 +21,14 @@ jobs:
       CI: true
       E2E_PATIENT_EMAIL: ${{ secrets.E2E_PATIENT_EMAIL || '' }}
       E2E_PATIENT_PASSWORD: ${{ secrets.E2E_PATIENT_PASSWORD || '' }}
-      E2E_DOCTOR_EMAIL: ${{ secrets.E2E_DOCTOR_EMAIL || '' }}
-      E2E_DOCTOR_PASSWORD: ${{ secrets.E2E_DOCTOR_PASSWORD || '' }}
-      NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL || '' }}
+      E2E_PROFESSIONAL_EMAIL: ${{ secrets.E2E_PROFESSIONAL_EMAIL || '' }}
+      E2E_PROFESSIONAL_PASSWORD: ${{ secrets.E2E_PROFESSIONAL_PASSWORD || '' }}
+      E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL || '' }}
+      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD || '' }}
+      # Hardcoded placeholder — the secret value may not be a valid URL, which
+      # causes env.ts z.string().url() to throw and prevents React from hydrating.
+      # Backend-dependent tests guard on E2E_PATIENT_EMAIL, not on this URL.
+      NEXT_PUBLIC_API_URL: http://localhost:8080
 
     steps:
       - name: Checkout
@@ -45,7 +50,7 @@ jobs:
       - name: Build app
         run: npm run build
         env:
-          NEXT_PUBLIC_API_URL: ${{ secrets.NEXT_PUBLIC_API_URL || '' }}
+          NEXT_PUBLIC_API_URL: http://localhost:8080
 
       - name: Run E2E tests
         run: npm run test:e2e -- --project=chromium

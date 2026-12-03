@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect, useRef } from "react";
 import { useForm } from "react-hook-form";
 
 import CustomFormField, {
@@ -19,6 +20,13 @@ export default function ForgotPasswordForm({
 		resolver: zodResolver(emailSchema),
 		defaultValues: { email: "" },
 	});
+	const formRef = useRef<HTMLFormElement>(null);
+
+	// Signal that React has hydrated and event handlers are attached.
+	// Playwright tests wait for data-hydrated="true" instead of a fixed timeout.
+	useEffect(() => {
+		formRef.current?.setAttribute("data-hydrated", "true");
+	}, []);
 
 	async function handleSubmit(values: EmailInput) {
 		await onSubmit(values.email);
@@ -27,6 +35,7 @@ export default function ForgotPasswordForm({
 	return (
 		<Form {...form}>
 			<form
+				ref={formRef}
 				onSubmit={form.handleSubmit(handleSubmit)}
 				className="space-y-4"
 				noValidate
