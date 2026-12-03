@@ -10,8 +10,8 @@ type AuthFixtures = {
 export const test = base.extend<AuthFixtures>({
 	authenticatedPage: async ({ page }, use, testInfo) => {
 		testInfo.skip(
-			!process.env.NEXT_PUBLIC_API_URL,
-			"Requires live backend (NEXT_PUBLIC_API_URL not configured)",
+			!process.env.E2E_PATIENT_EMAIL,
+			"Requires live backend with seeded patient account (E2E_PATIENT_EMAIL not configured)",
 		);
 		await loginAs(page, "patient");
 		await use(page);
@@ -19,8 +19,8 @@ export const test = base.extend<AuthFixtures>({
 
 	professionalPage: async ({ page }, use, testInfo) => {
 		testInfo.skip(
-			!process.env.NEXT_PUBLIC_API_URL,
-			"Requires live backend (NEXT_PUBLIC_API_URL not configured)",
+			!process.env.E2E_PROFESSIONAL_EMAIL,
+			"Requires live backend with seeded professional account (E2E_PROFESSIONAL_EMAIL not configured)",
 		);
 		await loginAs(page, "professional");
 		await use(page);
@@ -28,8 +28,8 @@ export const test = base.extend<AuthFixtures>({
 
 	adminPage: async ({ page }, use, testInfo) => {
 		testInfo.skip(
-			!process.env.NEXT_PUBLIC_API_URL,
-			"Requires live backend (NEXT_PUBLIC_API_URL not configured)",
+			!process.env.E2E_ADMIN_EMAIL,
+			"Requires live backend with seeded admin account (E2E_ADMIN_EMAIL not configured)",
 		);
 		await loginAs(page, "admin");
 		await use(page);
