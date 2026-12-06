@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ClinicsMap } from "@/components/custom/map/ClinicsMap";
 import type { ClinicResponse } from "@/features/clinics";
+import { ClinicsMap } from "./ClinicsMap";
 
 vi.mock("next/dynamic", () => ({
 	default: () => (props: Record<string, unknown>) => (

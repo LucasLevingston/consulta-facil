@@ -1,7 +1,7 @@
 import { render } from "@testing-library/react";
 import { useMapEvents } from "react-leaflet";
 import { describe, expect, it, vi } from "vitest";
-import { ClickHandler } from "@/components/custom/map/ClickHandler";
+import { ClickHandler } from "./ClickHandler";
 
 vi.mock("react-leaflet", () => ({
 	useMapEvents: vi.fn(),

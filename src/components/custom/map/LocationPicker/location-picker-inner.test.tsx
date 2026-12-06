@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { useMapEvents } from "react-leaflet";
 import { describe, expect, it, vi } from "vitest";
-import LocationPickerInner from "@/components/custom/map/LocationPickerInner";
+import LocationPickerInner from "./LocationPickerInner";
 
 vi.mock("react-leaflet", () => ({
 	MapContainer: ({

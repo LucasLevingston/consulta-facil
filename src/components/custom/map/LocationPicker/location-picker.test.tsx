@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { LocationPicker } from "@/components/custom/map/LocationPicker";
+import { LocationPicker } from "./LocationPicker";
 
 vi.mock("next/dynamic", () => ({
 	default: () => (props: Record<string, unknown>) => (

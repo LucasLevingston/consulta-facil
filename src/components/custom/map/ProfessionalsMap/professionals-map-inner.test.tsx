@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import ProfessionalsMapInner from "@/components/custom/map/ProfessionalsMapInner";
 import type { ProfessionalResponse } from "@/features/professionals";
+import ProfessionalsMapInner from "./ProfessionalsMapInner";
 
 vi.mock("react-leaflet", () => ({
 	MapContainer: ({

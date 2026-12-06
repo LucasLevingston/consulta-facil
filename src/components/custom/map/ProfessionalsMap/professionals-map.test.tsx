@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ProfessionalsMap } from "@/components/custom/map/ProfessionalsMap";
 import type { ProfessionalResponse } from "@/features/professionals";
+import { ProfessionalsMap } from "./ProfessionalsMap";
 
 vi.mock("next/dynamic", () => ({
 	default: () => (props: Record<string, unknown>) => (
