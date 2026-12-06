@@ -108,9 +108,9 @@ vi.mock("next/link", () => ({
 	),
 }));
 
-import { SidebarFooterMenu } from "@/components/custom/sidebar/SidebarFooterMenu";
-import { SidebarNavContent } from "@/components/custom/sidebar/SidebarNavContent";
-import { SidebarUserDropdown } from "@/components/custom/sidebar/SidebarUserDropdown";
+import { SidebarFooterMenu } from "./SidebarFooterMenu";
+import { SidebarNavContent } from "./SidebarNavContent";
+import { SidebarUserDropdown } from "./SidebarUserDropdown";
 
 function FakeIcon(props: React.SVGProps<SVGSVGElement>) {
 	return <svg data-testid="icon" {...props} />;

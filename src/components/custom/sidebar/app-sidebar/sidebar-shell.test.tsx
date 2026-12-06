@@ -54,7 +54,7 @@ vi.mock("@/lib/nav/nav-registry", () => ({
 const capturedNavProps = vi.hoisted(() => ({
 	current: null as null | Record<string, unknown>,
 }));
-vi.mock("@/components/custom/sidebar/SidebarNavContent", () => ({
+vi.mock("./SidebarNavContent", () => ({
 	SidebarNavContent: (props: Record<string, unknown>) => {
 		capturedNavProps.current = props;
 		return <div data-testid="nav-content" />;
@@ -62,7 +62,7 @@ vi.mock("@/components/custom/sidebar/SidebarNavContent", () => ({
 }));
 
 const mockLogout = vi.hoisted(() => vi.fn());
-vi.mock("@/components/custom/sidebar/SidebarFooterMenu", () => ({
+vi.mock("./SidebarFooterMenu", () => ({
 	SidebarFooterMenu: (props: { displayName: string; onLogout: () => void }) => (
 		<div data-testid="footer-menu">
 			<span>{props.displayName}</span>
@@ -73,8 +73,8 @@ vi.mock("@/components/custom/sidebar/SidebarFooterMenu", () => ({
 	),
 }));
 
-import AppSidebar from "@/components/custom/sidebar/app-sidebar";
 import { SettingsSidebar } from "@/components/custom/sidebar/settings-sidebar";
+import AppSidebar from "./AppSidebar";
 
 function setupAppSidebar({
 	isAuthenticated = true,

@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { adminNav } from "@/components/custom/sidebar/admin-nav";
-import { defaultNav } from "@/components/custom/sidebar/default-nav";
-import { patientNav } from "@/components/custom/sidebar/patient-nav";
-import { receptionistNav } from "@/components/custom/sidebar/receptionist-nav";
+import { adminNav } from "./admin-nav";
+import { defaultNav } from "./default-nav";
+import { patientNav } from "./patient-nav";
+import { receptionistNav } from "./receptionist-nav";
 
 // Estrutura comum: um array de grupos, cada grupo com label + items,
 // cada item com title, url e icon (componente de ícone do lucide-react).

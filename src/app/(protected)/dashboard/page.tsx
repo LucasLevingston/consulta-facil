@@ -1,6 +1,6 @@
 "use client";
 
-import { Dashboard } from "@/components/custom/dashboard/Dashboard";
+import { Dashboard } from "@/components/custom/dashboard";
 import { useUserStore } from "@/features/auth";
 
 export default function DashboardPage() {
