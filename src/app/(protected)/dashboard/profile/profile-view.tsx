@@ -9,25 +9,14 @@ import { useMyProfessionalProfile } from "@/components/professionals/hooks";
 import { ProfileAppointmentStats } from "@/components/profile/profile-appointment-stats";
 import { ProfileHero } from "@/components/profile/profile-hero";
 import { ProfileNextAppointment } from "@/components/profile/profile-next-appointment";
-import { ProfilePatientMedicalInfo } from "@/components/profile/profile-patient-medical-info";
 import { ProfilePersonalInfo } from "@/components/profile/profile-personal-info";
 import { ProfileStatsBanner } from "@/components/profile/profile-stats-banner";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useUserStore } from "@/features/auth";
 import { QueryBoundary } from "@/providers/query-boundary";
-import { useMyProfile } from "./use-my-profile";
+import { PatientMedicalSection } from "./patient-medical-section";
 
-function PatientMedicalSection() {
-	const { data: patientProfile } = useMyProfile();
-	return (
-		<ProfilePatientMedicalInfo
-			patientProfile={patientProfile}
-			isLoading={false}
-		/>
-	);
-}
-
-function ProfileContent() {
+export function ProfileView() {
 	const { user } = useUserStore();
 
 	const isProfessional =
@@ -99,8 +88,4 @@ function ProfileContent() {
 			</div>
 		</QueryBoundary>
 	);
-}
-
-export function ProfileView() {
-	return <ProfileContent />;
 }
