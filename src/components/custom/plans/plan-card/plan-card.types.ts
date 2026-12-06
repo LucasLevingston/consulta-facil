@@ -1,5 +1,5 @@
 import type { SubscriptionResponse } from "@/features/subscriptions";
-import type { Plan } from "./types";
+import type { Plan } from "../types";
 
 export interface PlanCardProps {
 	plan: Plan;

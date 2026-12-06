@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ClinicPriceDisplay } from "@/components/custom/plans/ClinicPriceDisplay";
 import { FREE_CONSULTS_PER_PROFESSIONAL } from "@/utils/constants/free-consults-per-professional";
+import { ClinicPriceDisplay } from "./ClinicPriceDisplay";
 
 describe("ClinicPriceDisplay", () => {
 	it("exibe 'Grátis' quando isFree é true", () => {

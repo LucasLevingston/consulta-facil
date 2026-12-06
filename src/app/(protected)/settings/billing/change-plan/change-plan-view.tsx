@@ -3,7 +3,7 @@
 import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import PageHeader from "@/components/custom/page-header";
-import { ChangePlanContent } from "@/components/custom/plans/ChangePlanContent";
+import { ChangePlanContent } from "@/components/custom/plans/change-plan-content";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { Button } from "@/components/ui/button";
 

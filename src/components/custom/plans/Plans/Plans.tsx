@@ -8,10 +8,10 @@ import {
 } from "@/components/custom/plans/hooks";
 import type { PlanResponse } from "@/features/plans";
 import { usePlans } from "@/features/plans";
-import { PRO_PLAN_IDS } from "../../../utils/constants/pro-plan-ids";
+import { PRO_PLAN_IDS } from "@/utils/constants/pro-plan-ids";
+import { PlanCard } from "../plan-card";
+import { SubscriptionBanner } from "../subscription-banner";
 import { apiPlanToUiPlan } from "./Plans.utils";
-import { PlanCard } from "./plan-card";
-import { SubscriptionBanner } from "./subscription-banner";
 
 const TIER_ICONS: Record<string, React.ReactNode> = {
 	FREE: <BadgeCheck className="h-5 w-5" />,

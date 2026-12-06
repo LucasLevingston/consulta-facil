@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-import { ClinicPriceCalculator } from "@/components/custom/plans/ClinicPriceCalculator";
 import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
+import { ClinicPriceCalculator } from "./ClinicPriceCalculator";
 
 function getButtons() {
 	const buttons = screen.getAllByRole("button");

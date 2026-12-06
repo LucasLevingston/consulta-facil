@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ClinicPriceBreakdown } from "@/components/custom/plans/ClinicPriceBreakdown";
 import { BASE_PRICE } from "@/utils/constants/base-price";
 import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
+import { ClinicPriceBreakdown } from "./ClinicPriceBreakdown";
 
 describe("ClinicPriceBreakdown", () => {
 	it("exibe o preço base referente aos profissionais gratuitos", () => {

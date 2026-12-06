@@ -1,6 +1,6 @@
 import { BASE_PRICE } from "@/utils/constants/base-price";
 import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
-import type { Plan } from "./types";
+import type { Plan } from "../types";
 
 export function fmtBRL(value: number) {
 	return value.toLocaleString("pt-BR", {

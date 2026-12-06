@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import type { PlanResponse } from "@/features/plans";
-import type { Plan } from "./types";
+import type { Plan } from "../types";
 
 const HIGHLIGHT_TIERS = new Set(["PRO"]);
 

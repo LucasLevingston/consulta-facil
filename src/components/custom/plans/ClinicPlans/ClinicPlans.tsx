@@ -7,12 +7,12 @@ import {
 	useMySubscription,
 } from "@/components/custom/plans/hooks";
 import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
+import { PlanCard } from "../plan-card";
+import { SubscriptionBanner } from "../subscription-banner";
 import { ClinicFreemiumInfo } from "./ClinicFreemiumInfo";
 import { clinicPlans } from "./ClinicPlans.utils";
 import { ClinicPriceCalculator } from "./ClinicPriceCalculator";
 import { ClinicUsageCard } from "./ClinicUsageCard";
-import { PlanCard } from "./plan-card";
-import { SubscriptionBanner } from "./subscription-banner";
 
 export default function ClinicPlans() {
 	const { data: subscription } = useMySubscription();

@@ -1,9 +1,9 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ClinicUsageCard } from "@/components/custom/plans/ClinicUsageCard";
 import type { ClinicResponse } from "@/features/clinics";
 import { FREE_CONSULTS_PER_PROFESSIONAL } from "@/utils/constants/free-consults-per-professional";
 import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
+import { ClinicUsageCard } from "./ClinicUsageCard";
 
 function makeClinic(overrides: Partial<ClinicResponse> = {}): ClinicResponse {
 	return {

@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ClinicFreemiumInfo } from "@/components/custom/plans/ClinicFreemiumInfo";
 import { FREE_CONSULTS_PER_PROFESSIONAL } from "@/utils/constants/free-consults-per-professional";
 import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
+import { ClinicFreemiumInfo } from "./ClinicFreemiumInfo";
 
 describe("ClinicFreemiumInfo", () => {
 	it("exibe a quantidade de profissionais grátis", () => {

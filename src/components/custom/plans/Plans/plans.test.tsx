@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import Plans from "@/components/custom/plans/Plans";
 import type { PlanResponse } from "@/features/plans";
+import Plans from "./Plans";
 
 const mutate = vi.fn();
 
