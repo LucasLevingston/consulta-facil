@@ -2,12 +2,12 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/anamnesis/use-anamnesis-chat", () => ({
+vi.mock("./use-anamnesis-chat", () => ({
 	useAnamnesisChat: vi.fn(),
 }));
 
-import { AnamnesisAIChat } from "@/components/anamnesis/AnamnesisAIChat";
-import { useAnamnesisChat } from "@/components/anamnesis/use-anamnesis-chat";
+import { AnamnesisAIChat } from "./AnamnesisAIChat";
+import { useAnamnesisChat } from "./use-anamnesis-chat";
 
 const mockUseAnamnesisChat = vi.mocked(useAnamnesisChat);
 
