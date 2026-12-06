@@ -2,7 +2,7 @@
 
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { messagingRepository } from "@/features/messaging";
-import { conversationKeys } from "./hooks";
+import { conversationKeys } from "../hooks";
 
 export function useMarkAsRead() {
 	const queryClient = useQueryClient();

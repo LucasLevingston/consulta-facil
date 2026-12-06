@@ -2,8 +2,8 @@
 
 import { ArrowLeft } from "lucide-react";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
-import { ChatThread } from "@/components/messaging/ChatThread";
-import { ConversationList } from "@/components/messaging/ConversationList";
+import { ChatThread } from "@/components/messaging/chat-thread";
+import { ConversationList } from "@/components/messaging/conversation-list";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils/cn";
 import { useMessagesPage } from "./use-messages-page";
