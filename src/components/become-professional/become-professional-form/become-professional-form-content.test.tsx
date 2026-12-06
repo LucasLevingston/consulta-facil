@@ -37,8 +37,8 @@ vi.mock("@/components/ui/select", () => ({
 	}) => <div data-value={value}>{children}</div>,
 }));
 
-import type { BecomeProfessionalValues } from "@/components/become-professional/BecomeProfessionalForm.schema";
-import { BecomeProfessionalFormContent } from "@/components/become-professional/BecomeProfessionalFormContent";
+import type { BecomeProfessionalValues } from "./BecomeProfessionalForm.schema";
+import { BecomeProfessionalFormContent } from "./BecomeProfessionalFormContent";
 
 function Harness({
 	isPending = false,

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { becomeProfessionalSchema } from "@/components/become-professional/BecomeProfessionalForm.schema";
+import { becomeProfessionalSchema } from "./BecomeProfessionalForm.schema";
 
 const validData = {
 	profession: "MEDICO",

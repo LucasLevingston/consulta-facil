@@ -6,7 +6,7 @@ import { useApplicationStatus } from "@/components/professionals/hooks";
 import { Button } from "@/components/ui/button";
 import { SPECIALTY_LABELS } from "@/utils/constants/profession-specialties";
 import { PROFESSIONAL_TYPE_LABELS } from "@/utils/constants/professional-types";
-import { BecomeProfessionalForm } from "./BecomeProfessionalForm";
+import { BecomeProfessionalForm } from "../become-professional-form";
 
 export function ApplicationStatus() {
 	const { data: application, isLoading, error } = useApplicationStatus();

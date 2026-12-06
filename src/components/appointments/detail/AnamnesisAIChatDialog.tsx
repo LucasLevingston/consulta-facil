@@ -1,7 +1,7 @@
 "use client";
 
 import { Sparkles } from "lucide-react";
-import { AnamnesisAIChat } from "@/components/anamnesis/AnamnesisAIChat";
+import { AnamnesisAIChat } from "@/components/anamnesis/anamnesis-ai-chat";
 import {
 	Dialog,
 	DialogContent,

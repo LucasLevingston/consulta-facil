@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/anamnesis/AnamnesisAIChat", () => ({
+vi.mock("@/components/anamnesis/anamnesis-ai-chat", () => ({
 	AnamnesisAIChat: () => <div>mock-anamnesis-ai-chat</div>,
 }));
 vi.mock("@/components/ui/dialog", () => ({

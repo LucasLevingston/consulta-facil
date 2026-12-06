@@ -1,6 +1,6 @@
 import { Stethoscope } from "lucide-react";
 
-import { ApplicationStatus } from "@/components/become-professional/ApplicationStatus";
+import { ApplicationStatus } from "@/components/become-professional/application-status";
 import { PageLayout } from "@/components/custom/page-layout";
 
 export default function BecomeProfessionalPage() {
