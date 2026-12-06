@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ExamListItemHeader } from "@/components/exams/ExamListItemHeader";
+import { ExamListItemHeader } from "@/components/exams/ExamListItem/ExamListItemHeader";
 import type { ExamRequestResponse } from "@/features/exams";
 
 // Testes do cabeçalho do item de exame: exibição do nome do exame,

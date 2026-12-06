@@ -47,7 +47,7 @@ vi.mock("@/components/ui/select", () => ({
 	}) => <div data-value={value}>{children}</div>,
 }));
 
-import { DependentFormFields } from "@/components/dependents/DependentFormFields";
+import { DependentFormFields } from "@/components/dependents/DependentFormDialog/DependentFormFields";
 
 describe("DependentFormFields", () => {
 	it("renderiza o campo de nome obrigatório", () => {

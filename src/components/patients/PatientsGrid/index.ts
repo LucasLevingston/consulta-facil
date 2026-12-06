@@ -1,0 +1,1 @@
+export { PatientsGrid } from "./PatientsGrid";

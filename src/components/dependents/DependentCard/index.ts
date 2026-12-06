@@ -1,0 +1,1 @@
+export { DependentCard } from "./DependentCard";

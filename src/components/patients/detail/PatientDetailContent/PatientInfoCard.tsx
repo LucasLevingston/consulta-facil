@@ -1,4 +1,4 @@
-﻿import { format } from "date-fns";
+import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import {
 	Briefcase,
@@ -9,9 +9,9 @@ import {
 	User,
 } from "lucide-react";
 
-import { PatientDetailInfoRow } from "@/components/patients/detail/PatientDetailInfoRow";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { PatientDetailInfoRow } from "./PatientDetailInfoRow";
 import type { PatientInfoCardProps } from "./PatientInfoCard.types";
 
 export function PatientInfoCard({ patient }: PatientInfoCardProps) {

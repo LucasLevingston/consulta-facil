@@ -59,7 +59,7 @@ vi.mock("@/components/ui/select", () => ({
 	}) => <div data-value={value}>{children}</div>,
 }));
 
-import { RelationshipField } from "@/components/dependents/RelationshipField";
+import { RelationshipField } from "@/components/dependents/DependentFormDialog/RelationshipField";
 
 describe("RelationshipField", () => {
 	it("renderiza o label 'Relação *'", () => {

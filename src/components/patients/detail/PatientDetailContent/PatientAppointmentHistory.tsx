@@ -1,4 +1,4 @@
-﻿import { CalendarDays } from "lucide-react";
+import { CalendarDays } from "lucide-react";
 
 import { StatusBadge } from "@/components/StatusBadge";
 import { Badge } from "@/components/ui/badge";

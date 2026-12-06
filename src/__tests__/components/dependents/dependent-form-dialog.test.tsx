@@ -6,9 +6,12 @@ const { mockUseDependentForm } = vi.hoisted(() => ({
 	mockUseDependentForm: vi.fn(),
 }));
 
-vi.mock("@/components/dependents/use-dependent-form", () => ({
-	useDependentForm: mockUseDependentForm,
-}));
+vi.mock(
+	"@/components/dependents/DependentFormDialog/use-dependent-form",
+	() => ({
+		useDependentForm: mockUseDependentForm,
+	}),
+);
 vi.mock("@/components/ui/dialog", () => ({
 	Dialog: ({ children, open }: { children: React.ReactNode; open: boolean }) =>
 		open ? <div>{children}</div> : null,

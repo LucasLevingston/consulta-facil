@@ -43,12 +43,12 @@ vi.mock("@/components/ui/select", () => ({
 }));
 
 import { ClinicsFilters } from "@/components/clinics/ClinicsFilters";
-import { ClinicsFiltersActiveChips } from "@/components/clinics/ClinicsFiltersActiveChips";
-import { ClinicsFiltersAdvancedPanel } from "@/components/clinics/ClinicsFiltersAdvancedPanel";
-import { ClinicsFiltersDayPicker } from "@/components/clinics/ClinicsFiltersDayPicker";
-import { ClinicsFiltersSelectsRow } from "@/components/clinics/ClinicsFiltersSelectsRow";
-import { ClinicsFiltersTopRow } from "@/components/clinics/ClinicsFiltersTopRow";
-import { ClinicsLocationViewControls } from "@/components/clinics/ClinicsLocationViewControls";
+import { ClinicsFiltersActiveChips } from "@/components/clinics/ClinicsFilters/ClinicsFiltersActiveChips";
+import { ClinicsFiltersAdvancedPanel } from "@/components/clinics/ClinicsFilters/ClinicsFiltersAdvancedPanel";
+import { ClinicsFiltersDayPicker } from "@/components/clinics/ClinicsFilters/ClinicsFiltersDayPicker";
+import { ClinicsFiltersSelectsRow } from "@/components/clinics/ClinicsFilters/ClinicsFiltersSelectsRow";
+import { ClinicsFiltersTopRow } from "@/components/clinics/ClinicsFilters/ClinicsFiltersTopRow";
+import { ClinicsLocationViewControls } from "@/components/clinics/ClinicsFilters/ClinicsLocationViewControls";
 
 // Os componentes ClinicsFilters* recebem o retorno do hook useClinicsFilters
 // via prop `hook`, então basta montar um objeto mockado no mesmo formato de

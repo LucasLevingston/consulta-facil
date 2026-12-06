@@ -1,11 +1,11 @@
 "use client";
 
-import { PatientAppointmentHistory } from "@/components/patients/detail/PatientAppointmentHistory";
-import { PatientInfoCard } from "@/components/patients/detail/PatientInfoCard";
-import { PatientMedicalRecord } from "@/components/patients/detail/PatientMedicalRecord";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { AppointmentResponse } from "@/features/appointments";
 import type { MedicalRecord, PatientProfile } from "@/features/patients";
+import { PatientAppointmentHistory } from "./PatientAppointmentHistory";
+import { PatientInfoCard } from "./PatientInfoCard";
+import { PatientMedicalRecord } from "./PatientMedicalRecord";
 
 interface Props {
 	patient: PatientProfile;

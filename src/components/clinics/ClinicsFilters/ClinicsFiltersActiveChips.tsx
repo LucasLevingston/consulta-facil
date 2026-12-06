@@ -2,8 +2,8 @@
 
 import { MapPin, Search } from "lucide-react";
 import { DAYS } from "@/utils/constants/days-of-week";
+import { FilterChip } from "../FilterChip";
 import type { ClinicsFiltersProps } from "./ClinicsFilters.types";
-import { FilterChip } from "./FilterChip";
 
 export function ClinicsFiltersActiveChips({ hook }: ClinicsFiltersProps) {
 	const { filterState: fs, actions } = hook;

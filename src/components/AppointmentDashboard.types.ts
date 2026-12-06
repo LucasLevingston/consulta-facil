@@ -1,5 +1,1 @@
-﻿import type { AppointmentResponse } from "@/features/appointments";
-
-export interface AppointmentsDashboardProps {
-	appointments: AppointmentResponse[];
-}
+export type { AppointmentsDashboardProps } from "./AppointmentDashboard/AppointmentDashboard.types";

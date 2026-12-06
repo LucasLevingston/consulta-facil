@@ -12,16 +12,16 @@ vi.mock("sonner", () => ({
 vi.mock("@/features/clinics", () => ({
 	createClinicSchema: {},
 }));
-vi.mock("@/components/forms/use-create-clinic", () => ({
+vi.mock("@/components/forms/ClinicForm/use-create-clinic", () => ({
 	useCreateClinic: vi.fn(),
 }));
-vi.mock("@/components/forms/use-update-clinic", () => ({
+vi.mock("@/components/forms/ClinicForm/use-update-clinic", () => ({
 	useUpdateClinic: vi.fn(),
 }));
 
 import { toast } from "sonner";
-import { useCreateClinic } from "@/components/forms/use-create-clinic";
-import { useUpdateClinic } from "@/components/forms/use-update-clinic";
+import { useCreateClinic } from "@/components/forms/ClinicForm/use-create-clinic";
+import { useUpdateClinic } from "@/components/forms/ClinicForm/use-update-clinic";
 import { useClinicForm } from "./use-clinic-form";
 
 const mockCreateClinic = vi.mocked(useCreateClinic);

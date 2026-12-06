@@ -1,7 +1,1 @@
-import type { ReactNode } from "react";
-
-export interface SubmitButtonProps {
-	isLoading: boolean;
-	className?: string;
-	children: ReactNode;
-}
+export type { SubmitButtonProps } from "./SubmitButton/SubmitButton.types";

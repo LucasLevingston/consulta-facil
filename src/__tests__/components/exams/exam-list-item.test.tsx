@@ -6,12 +6,12 @@ import { describe, expect, it, vi } from "vitest";
 // observações do profissional, informações de agendamento, ações do paciente
 // e seção de revisão, de acordo com isPatient/isProfessional e status do exame.
 
-vi.mock("@/components/exams/useExamListItem", () => ({
+vi.mock("@/components/exams/ExamListItem/useExamListItem", () => ({
 	useExamListItem: vi.fn(),
 }));
 
 import { ExamListItem } from "@/components/exams/ExamListItem";
-import { useExamListItem } from "@/components/exams/useExamListItem";
+import { useExamListItem } from "@/components/exams/ExamListItem/useExamListItem";
 import type { ExamRequestResponse } from "@/features/exams";
 
 const mockUseExamListItem = vi.mocked(useExamListItem);
