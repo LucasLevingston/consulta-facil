@@ -3,8 +3,8 @@ import userEvent from "@testing-library/user-event";
 import type { Control, FieldValues } from "react-hook-form";
 import { FormProvider, useForm } from "react-hook-form";
 import { describe, expect, it } from "vitest";
-import { FormFieldDatePicker } from "@/components/custom/forms-components/FormFieldDatePicker";
 import { FormField, FormItem, FormLabel } from "@/components/ui/form";
+import { FormFieldDatePicker } from "./FormFieldDatePicker";
 
 type Values = { birthDate?: string };
 

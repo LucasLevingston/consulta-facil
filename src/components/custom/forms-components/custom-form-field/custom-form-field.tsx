@@ -8,15 +8,15 @@ import {
 } from "@/components/ui/form";
 import { getLabelByFormName } from "@/lib/utils/get-label-by-form-name";
 import { getPlaceholderByFormName } from "@/lib/utils/get-placeholder-by-form-name";
+import { FormFieldDatePicker } from "../FormFieldDatePicker";
+import { FormFieldInput } from "../FormFieldInput";
+import { FormFieldPassword } from "../FormFieldPassword";
+import { FormFieldSelect } from "../FormFieldSelect";
+import { FormFieldTextarea } from "../FormFieldTextarea";
+import { FormFieldType } from "../form-field-type";
 import type { CustomFormFieldProps } from "./custom-form-field.types";
-import { FormFieldDatePicker } from "./FormFieldDatePicker";
-import { FormFieldInput } from "./FormFieldInput";
-import { FormFieldPassword } from "./FormFieldPassword";
-import { FormFieldSelect } from "./FormFieldSelect";
-import { FormFieldTextarea } from "./FormFieldTextarea";
-import { FormFieldType } from "./form-field-type";
 
-export { FormFieldType } from "./form-field-type";
+export { FormFieldType } from "../form-field-type";
 
 export default function CustomFormField({
 	form,

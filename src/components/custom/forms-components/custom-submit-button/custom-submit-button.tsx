@@ -2,7 +2,7 @@
 
 import { Loading } from "@/components/custom/loading";
 import { cn } from "@/lib/utils/cn";
-import { CustomButton } from "../custom-button";
+import { CustomButton } from "../../custom-button";
 import type { CustomSubmitButtonProps } from "./custom-submit-button.types";
 
 export function CustomSubmitButton({

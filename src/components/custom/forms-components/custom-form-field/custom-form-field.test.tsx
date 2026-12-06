@@ -43,9 +43,7 @@ vi.mock("@/components/ui/select", () => ({
 	}) => <div data-value={value}>{children}</div>,
 }));
 
-import CustomFormField, {
-	FormFieldType,
-} from "@/components/custom/forms-components/custom-form-field";
+import CustomFormField, { FormFieldType } from "./custom-form-field";
 
 type Values = {
 	name?: string;

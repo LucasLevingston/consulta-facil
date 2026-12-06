@@ -3,7 +3,7 @@
 import type { ControllerRenderProps } from "react-hook-form";
 import { CustomInput } from "@/components/custom/custom-input";
 import { FormControl } from "@/components/ui/form";
-import { FormFieldType } from "./form-field-type";
+import { FormFieldType } from "../form-field-type";
 
 // biome-ignore lint/suspicious/noExplicitAny: shared field component works with any form schema
 type AnyField = ControllerRenderProps<any, string>;

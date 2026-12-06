@@ -3,8 +3,8 @@ import userEvent from "@testing-library/user-event";
 import type { Control, FieldValues } from "react-hook-form";
 import { FormProvider, useForm } from "react-hook-form";
 import { describe, expect, it } from "vitest";
-import { FormFieldPassword } from "@/components/custom/forms-components/FormFieldPassword";
 import { FormField, FormItem, FormLabel } from "@/components/ui/form";
+import { FormFieldPassword } from "./FormFieldPassword";
 
 type Values = { password?: string };
 
@@ -72,15 +72,11 @@ describe("FormFieldPassword", () => {
 	});
 
 	it("associa o id do FormControl ao input via useFormField, permitindo getByLabelText", () => {
-		// useFormField() fornece formItemId que é passado diretamente para CustomInput.
-		// Assim o <input> recebe o id e o htmlFor do label aponta para ele.
 		render(<Harness />);
 		const input = screen.getByPlaceholderText("Sua senha");
 
 		expect(input).toHaveAttribute("id");
 
-		// getByLabelText encontra o input porque o htmlFor do label aponta
-		// para o id que agora está no input.
 		expect(screen.getByLabelText("Senha")).toBe(input);
 	});
 });

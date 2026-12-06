@@ -3,9 +3,9 @@ import userEvent from "@testing-library/user-event";
 import type { Control, FieldValues, Path } from "react-hook-form";
 import { FormProvider, useForm } from "react-hook-form";
 import { describe, expect, it } from "vitest";
-import { FormFieldInput } from "@/components/custom/forms-components/FormFieldInput";
-import { FormFieldType } from "@/components/custom/forms-components/form-field-type";
 import { FormField, FormItem, FormLabel } from "@/components/ui/form";
+import { FormFieldType } from "../form-field-type";
+import { FormFieldInput } from "./FormFieldInput";
 
 type Values = {
 	name?: string;

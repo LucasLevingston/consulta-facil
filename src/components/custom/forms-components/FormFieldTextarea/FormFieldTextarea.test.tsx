@@ -3,8 +3,8 @@ import userEvent from "@testing-library/user-event";
 import type { Control, FieldValues } from "react-hook-form";
 import { FormProvider, useForm } from "react-hook-form";
 import { describe, expect, it } from "vitest";
-import { FormFieldTextarea } from "@/components/custom/forms-components/FormFieldTextarea";
 import { FormField, FormItem, FormLabel } from "@/components/ui/form";
+import { FormFieldTextarea } from "./FormFieldTextarea";
 
 type Values = { notes?: string };
 

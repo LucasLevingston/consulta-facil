@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { FormFieldType } from "@/components/custom/forms-components/form-field-type";
+import { FormFieldType } from "./form-field-type";
 
 describe("FormFieldType", () => {
 	it("expõe os valores do enum em runtime", () => {
