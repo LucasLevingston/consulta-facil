@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/components/professionals/hooks", () => ({
 	useApplicationStatus: vi.fn(),
 }));
-vi.mock("@/components/become-professional/BecomeProfessionalForm", () => ({
+vi.mock("../become-professional-form", () => ({
 	BecomeProfessionalForm: () => <div>BecomeProfessionalForm</div>,
 }));
 vi.mock("next/link", () => ({
@@ -17,8 +17,8 @@ vi.mock("next/link", () => ({
 	}) => <a href={href}>{children}</a>,
 }));
 
-import { ApplicationStatus } from "@/components/become-professional/ApplicationStatus";
 import { useApplicationStatus } from "@/components/professionals/hooks";
+import { ApplicationStatus } from "./ApplicationStatus";
 
 const mockUseApplicationStatus = vi.mocked(useApplicationStatus);
 

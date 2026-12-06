@@ -11,7 +11,7 @@ vi.mock("sonner", () => ({
 
 import { toast } from "sonner";
 import { useCheckInByQr } from "@/components/appointments/hooks";
-import { CheckInPanel } from "@/components/reception/CheckInPanel";
+import { CheckInPanel } from "./CheckInPanel";
 
 const mockUseCheckInByQr = vi.mocked(useCheckInByQr);
 

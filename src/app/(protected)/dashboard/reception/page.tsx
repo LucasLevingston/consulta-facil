@@ -1,7 +1,7 @@
 import { MonitorCheck } from "lucide-react";
 import PageHeader from "@/components/custom/page-header";
-import { CheckInPanel } from "@/components/reception/CheckInPanel";
-import { QueuePanel } from "@/components/reception/QueuePanel";
+import { CheckInPanel } from "@/components/reception/check-in-panel";
+import { QueuePanel } from "@/components/reception/queue-panel";
 
 export default function ReceptionPage() {
 	return (

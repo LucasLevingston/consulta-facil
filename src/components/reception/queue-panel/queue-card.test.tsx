@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/reception/use-call-patient", () => ({
+vi.mock("./use-call-patient", () => ({
 	useCallPatient: vi.fn(),
 }));
 vi.mock("sonner", () => ({
@@ -10,8 +10,8 @@ vi.mock("sonner", () => ({
 }));
 
 import { toast } from "sonner";
-import { QueueCard } from "@/components/reception/QueueCard";
-import { useCallPatient } from "@/components/reception/use-call-patient";
+import { QueueCard } from "./QueueCard";
+import { useCallPatient } from "./use-call-patient";
 
 const mockUseCallPatient = vi.mocked(useCallPatient);
 

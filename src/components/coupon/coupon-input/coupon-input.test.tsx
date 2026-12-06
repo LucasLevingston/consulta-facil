@@ -2,12 +2,12 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/coupon/use-validate-coupon", () => ({
+vi.mock("./use-validate-coupon", () => ({
 	useValidateCoupon: vi.fn(),
 }));
 
-import { CouponInput } from "@/components/coupon/CouponInput";
-import { useValidateCoupon } from "@/components/coupon/use-validate-coupon";
+import { CouponInput } from "./CouponInput";
+import { useValidateCoupon } from "./use-validate-coupon";
 
 const mockUseValidateCoupon = vi.mocked(useValidateCoupon);
 

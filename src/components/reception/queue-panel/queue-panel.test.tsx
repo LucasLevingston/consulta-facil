@@ -2,10 +2,10 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/reception/use-queue", () => ({
+vi.mock("./use-queue", () => ({
 	useQueue: vi.fn(),
 }));
-vi.mock("@/components/reception/use-call-patient", () => ({
+vi.mock("./use-call-patient", () => ({
 	useCallPatient: vi.fn(() => ({
 		mutateAsync: vi.fn().mockResolvedValue(undefined),
 		isPending: false,
@@ -15,8 +15,8 @@ vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), error: vi.fn() },
 }));
 
-import { QueuePanel } from "@/components/reception/QueuePanel";
-import { useQueue } from "@/components/reception/use-queue";
+import { QueuePanel } from "./QueuePanel";
+import { useQueue } from "./use-queue";
 
 const mockUseQueue = vi.mocked(useQueue);
 

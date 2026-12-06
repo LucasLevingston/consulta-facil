@@ -60,8 +60,8 @@ vi.mock("@/components/ui/select", () => ({
 }));
 
 import { toast } from "sonner";
-import { BecomeProfessionalForm } from "@/components/become-professional/BecomeProfessionalForm";
 import { useCreateProfessional } from "@/components/professionals/hooks";
+import { BecomeProfessionalForm } from "./BecomeProfessionalForm";
 
 const mockUseCreateProfessional = vi.mocked(useCreateProfessional);
 
