@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ProfessionalFiltersAdvanced } from "@/components/custom/professional/ProfessionalFiltersAdvanced";
-import type { useProfessionalFilters } from "@/components/custom/professional/useProfessionalFilters";
+import { ProfessionalFiltersAdvanced } from "./ProfessionalFiltersAdvanced";
+import type { useProfessionalFilters } from "./useProfessionalFilters";
 
 function makeFilters(
 	overrides: Partial<ReturnType<typeof useProfessionalFilters>> = {},

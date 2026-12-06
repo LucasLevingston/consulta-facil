@@ -9,7 +9,7 @@ vi.mock("next/navigation", () => ({
 	useSearchParams: () => mockSearchParams,
 }));
 
-import { useProfessionalFilters } from "@/components/custom/professional/useProfessionalFilters";
+import { useProfessionalFilters } from "./useProfessionalFilters";
 
 beforeEach(() => {
 	vi.clearAllMocks();

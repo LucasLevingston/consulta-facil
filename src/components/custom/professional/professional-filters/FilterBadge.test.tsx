@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { FilterBadge } from "@/components/custom/professional/FilterBadge";
+import { FilterBadge } from "./FilterBadge";
 
 describe("FilterBadge", () => {
 	it("renderiza o conteúdo do badge", () => {

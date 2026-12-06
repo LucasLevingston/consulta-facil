@@ -1,6 +1,6 @@
 "use client";
 
-import ProfessionalCard from "./ProfessionalCard";
+import ProfessionalCard from "../professional-card";
 import type { ProfessionalsListProps } from "./ProfessionalsList.types";
 
 export default function ProfessionalsList({

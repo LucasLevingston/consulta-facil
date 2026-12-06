@@ -7,7 +7,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { SPECIALTY_LABELS } from "@/utils/constants/profession-specialties";
-import { CustomButton } from "../custom-button";
+import { CustomButton } from "../../custom-button";
 import type { ProfessionalCardProps } from "./ProfessionalCard.types";
 import { ProfessionalCardInfo } from "./ProfessionalCardInfo";
 

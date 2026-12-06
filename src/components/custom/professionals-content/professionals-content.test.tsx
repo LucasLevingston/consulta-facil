@@ -12,10 +12,10 @@ vi.mock("@/components/professionals/hooks", () => ({
 vi.mock("./use-professionals-nearby", () => ({
 	useProfessionalsNearby: vi.fn(),
 }));
-vi.mock("@/components/custom/professional/ProfessionalFilters", () => ({
+vi.mock("@/components/custom/professional/professional-filters", () => ({
 	default: () => <div data-testid="professional-filters" />,
 }));
-vi.mock("@/components/custom/professional/ProfessionalsList", () => ({
+vi.mock("@/components/custom/professional/professionals-list", () => ({
 	default: ({ professionals }: { professionals: unknown[] }) => (
 		<div data-testid="professionals-list">
 			{professionals.length} profissionais

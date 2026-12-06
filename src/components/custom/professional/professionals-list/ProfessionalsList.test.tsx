@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/custom/professional/ProfessionalCard", () => ({
+vi.mock("../professional-card", () => ({
 	default: ({
 		professional,
 	}: {
@@ -13,7 +13,7 @@ vi.mock("@/components/custom/professional/ProfessionalCard", () => ({
 	),
 }));
 
-import ProfessionalsList from "@/components/custom/professional/ProfessionalsList";
+import ProfessionalsList from "./ProfessionalsList";
 
 describe("ProfessionalsList", () => {
 	it("mostra mensagem de lista vazia quando não há profissionais", () => {
