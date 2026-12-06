@@ -52,6 +52,11 @@ jobs:
         env:
           NEXT_PUBLIC_API_URL: http://localhost:8080
 
+      - name: Copy standalone static assets
+        run: |
+          cp -r .next/static .next/standalone/.next/static
+          cp -r public .next/standalone/public
+
       - name: Run E2E tests
         run: npm run test:e2e -- --project=chromium
 
