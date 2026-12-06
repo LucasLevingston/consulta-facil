@@ -2,31 +2,31 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/custom/notifications/use-notifications", () => ({
+vi.mock("./use-notifications", () => ({
 	useNotifications: vi.fn(),
 }));
-vi.mock("@/components/custom/notifications/use-unread-count", () => ({
+vi.mock("./use-unread-count", () => ({
 	useUnreadCount: vi.fn(),
 }));
-vi.mock("@/components/custom/notifications/use-mark-all-as-read", () => ({
+vi.mock("./use-mark-all-as-read", () => ({
 	useMarkAllAsRead: vi.fn(),
 }));
-vi.mock("@/components/custom/notifications/use-accept-invite", () => ({
+vi.mock("./use-accept-invite", () => ({
 	useAcceptInvite: vi.fn(),
 }));
-vi.mock("@/components/custom/notifications/use-decline-invite", () => ({
+vi.mock("./use-decline-invite", () => ({
 	useDeclineInvite: vi.fn(),
 }));
 vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), info: vi.fn(), error: vi.fn() },
 }));
 
-import { useAcceptInvite } from "@/components/custom/notifications/use-accept-invite";
-import { useDeclineInvite } from "@/components/custom/notifications/use-decline-invite";
-import { useMarkAllAsRead } from "@/components/custom/notifications/use-mark-all-as-read";
-import { useNotifications } from "@/components/custom/notifications/use-notifications";
-import { useUnreadCount } from "@/components/custom/notifications/use-unread-count";
 import { NotificationBell } from "./NotificationBell";
+import { useAcceptInvite } from "./use-accept-invite";
+import { useDeclineInvite } from "./use-decline-invite";
+import { useMarkAllAsRead } from "./use-mark-all-as-read";
+import { useNotifications } from "./use-notifications";
+import { useUnreadCount } from "./use-unread-count";
 
 function setup({ count = 0, notifications = [] } = {}) {
 	vi.mocked(useUnreadCount).mockReturnValue({ data: count } as never);

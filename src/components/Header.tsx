@@ -5,7 +5,7 @@ import { usePathname } from "next/navigation";
 import { useUserStore } from "@/features/auth";
 import { CustomButton } from "./custom/custom-button";
 import { HeaderDropdown } from "./custom/header-dropdown";
-import { NotificationBell } from "./custom/notifications/NotificationBell";
+import { NotificationBell } from "./custom/notifications/notification-bell";
 import { ThemeSwitcher } from "./custom/theme-switcher";
 import { navByRole } from "./Header.nav";
 import { HeaderNav } from "./HeaderNav";

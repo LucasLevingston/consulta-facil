@@ -2,19 +2,19 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/custom/notifications/use-accept-invite", () => ({
+vi.mock("./use-accept-invite", () => ({
 	useAcceptInvite: vi.fn(),
 }));
-vi.mock("@/components/custom/notifications/use-decline-invite", () => ({
+vi.mock("./use-decline-invite", () => ({
 	useDeclineInvite: vi.fn(),
 }));
 vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() },
 }));
 
-import { useAcceptInvite } from "@/components/custom/notifications/use-accept-invite";
-import { useDeclineInvite } from "@/components/custom/notifications/use-decline-invite";
 import { NotificationInviteActions } from "./NotificationInviteActions";
+import { useAcceptInvite } from "./use-accept-invite";
+import { useDeclineInvite } from "./use-decline-invite";
 
 const mockAccept = vi.mocked(useAcceptInvite);
 const mockDecline = vi.mocked(useDeclineInvite);

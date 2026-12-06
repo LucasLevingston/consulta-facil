@@ -1,17 +1,17 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/custom/notifications/use-accept-invite", () => ({
+vi.mock("./use-accept-invite", () => ({
 	useAcceptInvite: vi.fn(() => ({ mutate: vi.fn(), isPending: false })),
 }));
-vi.mock("@/components/custom/notifications/use-decline-invite", () => ({
+vi.mock("./use-decline-invite", () => ({
 	useDeclineInvite: vi.fn(() => ({ mutate: vi.fn(), isPending: false })),
 }));
 vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), error: vi.fn(), info: vi.fn() },
 }));
 
-import { NotificationItem } from "@/components/custom/notifications/NotificationItem";
+import { NotificationItem } from "./NotificationItem";
 
 function makeNotification(overrides: Record<string, unknown> = {}) {
 	return {
