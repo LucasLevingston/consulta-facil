@@ -5,11 +5,11 @@ vi.mock("next/navigation", () => ({
 	useRouter: vi.fn(() => ({ replace: vi.fn() })),
 	useSearchParams: vi.fn(() => ({ get: vi.fn(() => "test-token") })),
 }));
-vi.mock("@/components/auth/use-magic-link-verify", () => ({
+vi.mock("./use-magic-link-verify", () => ({
 	useMagicLinkVerify: vi.fn(),
 }));
 vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
-vi.mock("@/components/auth/VerifyStatusIcon", () => ({
+vi.mock("./VerifyStatusIcon", () => ({
 	VerifyStatusIcon: ({
 		isLoading,
 		isSuccess,
@@ -23,7 +23,7 @@ vi.mock("@/components/auth/VerifyStatusIcon", () => ({
 	),
 }));
 
-import { useMagicLinkVerify } from "@/components/auth/use-magic-link-verify";
+import { useMagicLinkVerify } from "./use-magic-link-verify";
 import VerifyContent from "./VerifyContent";
 
 const mockVerify = vi.mocked(useMagicLinkVerify);

@@ -2,13 +2,13 @@
 
 import Link from "next/link";
 
-import MagicLinkRequestForm from "@/components/forms/auth/MagicLinkRequestForm";
-import AuthEmailSentConfirmation from "./AuthEmailSentConfirmation";
-import AuthMobileLogo from "./AuthMobileLogo";
-import { useMagicLinkRequestForm } from "./use-magic-link-request-form";
+import ForgotPasswordForm from "@/components/forms/auth/ForgotPasswordForm";
+import AuthEmailSentConfirmation from "../AuthEmailSentConfirmation";
+import AuthMobileLogo from "../AuthMobileLogo";
+import { useForgotPasswordForm } from "./use-forgot-password-form";
 
-export default function MagicLinkRequestContent() {
-	const { sentTo, retry, handleSubmit, isPending } = useMagicLinkRequestForm();
+export default function ForgotPasswordContent() {
+	const { sentTo, retry, handleSubmit, isPending } = useForgotPasswordForm();
 
 	return (
 		<div className="flex flex-1 flex-col items-center justify-center px-6 py-12 lg:px-12">
@@ -18,9 +18,9 @@ export default function MagicLinkRequestContent() {
 					<AuthEmailSentConfirmation
 						description={
 							<>
-								Enviamos um link de acesso para{" "}
-								<strong className="text-foreground">{sentTo}</strong>.<br />O
-								link expira em 15 minutos.
+								Se existir uma conta com{" "}
+								<strong className="text-foreground">{sentTo}</strong>, você
+								receberá as instruções de redefinição em instantes.
 							</>
 						}
 						onRetry={retry}
@@ -29,16 +29,13 @@ export default function MagicLinkRequestContent() {
 					<>
 						<div className="space-y-2">
 							<h2 className="text-2xl font-bold tracking-tight text-foreground">
-								Link de acesso
+								Redefinir senha
 							</h2>
 							<p className="text-sm text-muted-foreground">
-								Digite seu e-mail e enviaremos um link para entrar sem senha.
+								Digite seu e-mail e enviaremos as instruções de redefinição.
 							</p>
 						</div>
-						<MagicLinkRequestForm
-							onSubmit={handleSubmit}
-							isPending={isPending}
-						/>
+						<ForgotPasswordForm onSubmit={handleSubmit} isPending={isPending} />
 					</>
 				)}
 
