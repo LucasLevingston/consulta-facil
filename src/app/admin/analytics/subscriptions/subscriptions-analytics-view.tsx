@@ -3,7 +3,7 @@
 import { CreditCard } from "lucide-react";
 import { AnalyticsBarChart } from "@/components/analytics/charts/AnalyticsBarChart";
 import { AnalyticsDonutChart } from "@/components/analytics/charts/AnalyticsDonutChart";
-import { KpiCard } from "@/components/analytics/KpiCard";
+import { KpiCard } from "@/components/analytics/kpi-card";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";

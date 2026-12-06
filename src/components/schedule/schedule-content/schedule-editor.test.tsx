@@ -25,13 +25,13 @@ vi.mock("@/features/schedule", () => ({
 		SUNDAY: "Domingo",
 	},
 }));
-vi.mock("@/components/schedule/use-save-my-schedule", () => ({
+vi.mock("./use-save-my-schedule", () => ({
 	useSaveMySchedule: vi.fn(),
 }));
 
 import { toast } from "sonner";
-import { ScheduleEditor } from "@/components/schedule/ScheduleEditor";
-import { useSaveMySchedule } from "@/components/schedule/use-save-my-schedule";
+import { ScheduleEditor } from "./ScheduleEditor";
+import { useSaveMySchedule } from "./use-save-my-schedule";
 
 const mockUseSaveMySchedule = vi.mocked(useSaveMySchedule);
 

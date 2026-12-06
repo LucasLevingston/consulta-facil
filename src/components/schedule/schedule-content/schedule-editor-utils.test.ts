@@ -1,8 +1,7 @@
 import { describe, expect, it } from "vitest";
-
-import { buildDefaultRow } from "@/components/schedule/ScheduleEditor.utils";
 import { DEFAULT_BREAK } from "@/utils/constants/default-break";
 import { DEFAULT_DURATION } from "@/utils/constants/default-duration";
+import { buildDefaultRow } from "./ScheduleEditor.utils";
 
 describe("buildDefaultRow", () => {
 	it("retorna os valores salvos quando existe um horário salvo para o dia", () => {

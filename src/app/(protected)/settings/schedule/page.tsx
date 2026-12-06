@@ -1,7 +1,7 @@
 import { Clock } from "lucide-react";
 
 import PageHeader from "@/components/custom/page-header";
-import { ScheduleContent } from "@/components/schedule/ScheduleContent";
+import { ScheduleContent } from "@/components/schedule/schedule-content";
 
 export default function SchedulePage() {
 	return (

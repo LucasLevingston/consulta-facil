@@ -3,7 +3,7 @@
 import { AnalyticsBarChart } from "@/components/analytics/charts/AnalyticsBarChart";
 import { AnalyticsDonutChart } from "@/components/analytics/charts/AnalyticsDonutChart";
 import { AnalyticsLineChart } from "@/components/analytics/charts/AnalyticsLineChart";
-import { KpiCard } from "@/components/analytics/KpiCard";
+import { KpiCard } from "@/components/analytics/kpi-card";
 import { formatBRL } from "@/utils/format-brl";
 import { ChartCard } from "./ChartCard";
 import type { ProfessionalAnalyticsContentProps } from "./ProfessionalAnalyticsContent.types";

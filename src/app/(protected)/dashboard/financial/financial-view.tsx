@@ -10,7 +10,7 @@ import {
 import { usePermission } from "@/components/auth/hooks";
 import { ErrorBoundary } from "@/components/custom/error-boundary/error-boundary";
 import PageHeader from "@/components/custom/page-header";
-import { FinancialContent } from "@/components/financial/FinancialContent";
+import { FinancialContent } from "@/components/financial/financial-content";
 import { useMyProfessionalProfile } from "@/components/professionals/hooks";
 import { Skeleton } from "@/components/ui/skeleton";
 import { QueryBoundary } from "@/providers/query-boundary";

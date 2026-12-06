@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-import { ScheduleDayRow } from "@/components/schedule/ScheduleDayRow";
+import { ScheduleDayRow } from "./ScheduleDayRow";
 
 const activeRow = {
 	dayOfWeek: "MONDAY" as const,

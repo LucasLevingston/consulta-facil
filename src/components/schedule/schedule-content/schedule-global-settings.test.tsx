@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { ScheduleGlobalSettings } from "@/components/schedule/ScheduleGlobalSettings";
+import { ScheduleGlobalSettings } from "./ScheduleGlobalSettings";
 
 describe("ScheduleGlobalSettings", () => {
 	it("renderiza os valores padrão de duração e intervalo", () => {

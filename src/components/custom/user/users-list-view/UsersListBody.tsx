@@ -1,7 +1,6 @@
 import { Search, Users } from "lucide-react";
 import { CustomPagination } from "@/components/custom/custom-pagination";
 import PageHeader from "@/components/custom/page-header";
-import { UserRoleCard } from "@/components/custom/user/UserRoleCard";
 import { Input } from "@/components/ui/input";
 import {
 	Select,
@@ -11,7 +10,8 @@ import {
 	SelectValue,
 } from "@/components/ui/select";
 import { ITEMS_PER_PAGE as PAGE_SIZE } from "@/utils/constants/pagination";
-import { useAllUsers } from "./hooks";
+import { useAllUsers } from "../hooks";
+import { UserRoleCard } from "./UserRoleCard";
 import type { UsersPageBodyProps } from "./users-list-view.types";
 
 export function UsersListBody({

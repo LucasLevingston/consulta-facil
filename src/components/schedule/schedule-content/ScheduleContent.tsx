@@ -1,8 +1,8 @@
 ﻿"use client";
 
 import { usePermission } from "@/components/auth/hooks";
-import { ScheduleEditor } from "@/components/schedule/ScheduleEditor";
 import { QueryBoundary } from "@/providers/query-boundary";
+import { ScheduleEditor } from "./ScheduleEditor";
 import { useMySchedule } from "./use-my-schedule";
 
 export function ScheduleContent() {

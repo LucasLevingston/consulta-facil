@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/components/auth/hooks", () => ({
 	usePermission: vi.fn(),
 }));
-vi.mock("@/components/schedule/use-my-schedule", () => ({
+vi.mock("./use-my-schedule", () => ({
 	useMySchedule: vi.fn(),
 }));
 vi.mock("@/providers/query-boundary", () => ({
@@ -25,15 +25,15 @@ vi.mock("@/providers/query-boundary", () => ({
 			<div>{children}</div>
 		),
 }));
-vi.mock("@/components/schedule/ScheduleEditor", () => ({
+vi.mock("./ScheduleEditor", () => ({
 	ScheduleEditor: ({ savedSchedule }: { savedSchedule: unknown[] }) => (
 		<div>ScheduleEditor:{savedSchedule.length}</div>
 	),
 }));
 
 import { usePermission } from "@/components/auth/hooks";
-import { ScheduleContent } from "@/components/schedule/ScheduleContent";
-import { useMySchedule } from "@/components/schedule/use-my-schedule";
+import { ScheduleContent } from "./ScheduleContent";
+import { useMySchedule } from "./use-my-schedule";
 
 const mockUsePermission = vi.mocked(usePermission);
 const mockUseMySchedule = vi.mocked(useMySchedule);

@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-import { ScheduleDaysList } from "@/components/schedule/ScheduleDaysList";
+import { ScheduleDaysList } from "./ScheduleDaysList";
 
 const rows = [
 	{

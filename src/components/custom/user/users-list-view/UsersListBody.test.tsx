@@ -2,8 +2,8 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("./hooks", () => ({ useAllUsers: vi.fn() }));
-vi.mock("@/components/custom/user/UserRoleCard", () => ({
+vi.mock("../hooks", () => ({ useAllUsers: vi.fn() }));
+vi.mock("./UserRoleCard", () => ({
 	UserRoleCard: ({ user }: { user: { name: string } }) => (
 		<p>card {user.name}</p>
 	),
@@ -51,7 +51,7 @@ vi.mock("@/components/ui/select", () => ({
 	}) => <option value={value}>{children}</option>,
 }));
 
-import { useAllUsers } from "./hooks";
+import { useAllUsers } from "../hooks";
 import { UsersListBody } from "./UsersListBody";
 
 const users = [
