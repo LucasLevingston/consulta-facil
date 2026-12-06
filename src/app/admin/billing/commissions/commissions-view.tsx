@@ -1,7 +1,7 @@
 "use client";
 
 import { BadgePercent } from "lucide-react";
-import { CommissionTable } from "@/components/billing/CommissionTable";
+import { CommissionTable } from "@/components/billing/commission-table";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { useAdminCommissions } from "./use-admin-commissions";

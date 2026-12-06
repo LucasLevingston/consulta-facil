@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-vi.mock("@/components/admin/PendingApplicationsContent", () => ({
+vi.mock("./PendingApplicationsContent", () => ({
 	PendingApplicationsContent: () => <div data-testid="content-stub" />,
 }));
 

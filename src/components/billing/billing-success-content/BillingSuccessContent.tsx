@@ -3,7 +3,7 @@
 import { CheckCircle2 } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 
-import { PaymentResult } from "@/components/billing/PaymentResult";
+import { PaymentResult } from "@/components/billing/payment-result";
 
 const planLabel: Record<string, string> = {
 	monthly: "Pro Mensal",

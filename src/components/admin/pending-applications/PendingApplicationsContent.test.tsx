@@ -8,18 +8,24 @@ vi.mock("sonner", () => ({
 vi.mock("@/components/professionals/hooks", () => ({
 	usePendingApplications: vi.fn(),
 }));
-vi.mock("@/components/admin/use-approve-application", () => ({
-	useApproveApplication: vi.fn(() => ({
-		mutateAsync: vi.fn(),
-		isPending: false,
-	})),
-}));
-vi.mock("@/components/admin/use-reject-application", () => ({
-	useRejectApplication: vi.fn(() => ({
-		mutateAsync: vi.fn(),
-		isPending: false,
-	})),
-}));
+vi.mock(
+	"@/components/admin/pending-application-card/use-approve-application",
+	() => ({
+		useApproveApplication: vi.fn(() => ({
+			mutateAsync: vi.fn(),
+			isPending: false,
+		})),
+	}),
+);
+vi.mock(
+	"@/components/admin/pending-application-card/use-reject-application",
+	() => ({
+		useRejectApplication: vi.fn(() => ({
+			mutateAsync: vi.fn(),
+			isPending: false,
+		})),
+	}),
+);
 
 import { usePendingApplications } from "@/components/professionals/hooks";
 import { PendingApplicationsContent } from "./PendingApplicationsContent";

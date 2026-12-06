@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { Suspense, useEffect } from "react";
 
 import AppointmentsDashboard from "@/components/AppointmentDashboard";
-import { PendingApplications } from "@/components/admin/PendingApplications";
+import { PendingApplications } from "@/components/admin/pending-applications";
 import { useProfessionalAppointments } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import PageHeader from "@/components/custom/page-header";

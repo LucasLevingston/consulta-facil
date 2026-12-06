@@ -6,17 +6,17 @@ import type { ProfessionalResponse } from "@/features/professionals";
 vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), error: vi.fn() },
 }));
-vi.mock("@/components/admin/use-approve-application", () => ({
+vi.mock("./use-approve-application", () => ({
 	useApproveApplication: vi.fn(),
 }));
-vi.mock("@/components/admin/use-reject-application", () => ({
+vi.mock("./use-reject-application", () => ({
 	useRejectApplication: vi.fn(),
 }));
 
 import { toast } from "sonner";
-import { useApproveApplication } from "@/components/admin/use-approve-application";
-import { useRejectApplication } from "@/components/admin/use-reject-application";
 import { PendingApplicationCard } from "./PendingApplicationCard";
+import { useApproveApplication } from "./use-approve-application";
+import { useRejectApplication } from "./use-reject-application";
 
 const mockUseApprove = vi.mocked(useApproveApplication);
 const mockUseReject = vi.mocked(useRejectApplication);

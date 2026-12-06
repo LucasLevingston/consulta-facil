@@ -3,7 +3,7 @@
 import { Stethoscope } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { PendingApplicationCard } from "@/components/admin/PendingApplicationCard";
+import { PendingApplicationCard } from "@/components/admin/pending-application-card";
 import { usePermission } from "@/components/auth/hooks";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";

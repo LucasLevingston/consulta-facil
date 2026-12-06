@@ -1,7 +1,7 @@
 "use client";
 
-import { PendingApplicationCard } from "@/components/admin/PendingApplicationCard";
 import { usePendingApplications } from "@/components/professionals/hooks";
+import { PendingApplicationCard } from "../pending-application-card";
 
 export function PendingApplicationsContent() {
 	const { data } = usePendingApplications(0, 50);

@@ -1,6 +1,6 @@
 import { XCircle } from "lucide-react";
 
-import { PaymentResult } from "@/components/billing/PaymentResult";
+import { PaymentResult } from "@/components/billing/payment-result";
 
 export default function BillingFailurePage() {
 	return (
