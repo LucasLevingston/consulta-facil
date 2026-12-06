@@ -7,7 +7,9 @@ test.describe("Responsive auth — mobile 375px", () => {
 	test("login page renders at 375px", async ({ page }) => {
 		await page.goto("/auth/login");
 		await expect(
-			page.getByRole("button", { name: /entrar|login/i }),
+			page
+				.getByTestId("login-form")
+				.getByRole("button", { name: /entrar|login/i }),
 		).toBeVisible();
 	});
 
@@ -24,7 +26,9 @@ test.describe("Responsive auth — desktop 1280px", () => {
 	test("login page renders at 1280px", async ({ page }) => {
 		await page.goto("/auth/login");
 		await expect(
-			page.getByRole("button", { name: /entrar|login/i }),
+			page
+				.getByTestId("login-form")
+				.getByRole("button", { name: /entrar|login/i }),
 		).toBeVisible();
 	});
 

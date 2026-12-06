@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { expect, test } from "@playwright/test";
 import { loginAs } from "../helpers/login.helper";
 import { logout } from "../helpers/logout.helper";
 
@@ -22,7 +22,10 @@ test.describe("Login — happy path", () => {
 		await page
 			.getByLabel(/senha|password/i)
 			.fill(process.env.E2E_PATIENT_PASSWORD ?? "Test@1234");
-		await page.getByRole("button", { name: /entrar/i }).click();
+		await page
+			.getByTestId("login-form")
+			.getByRole("button", { name: /entrar/i })
+			.click();
 
 		await expect(page).toHaveURL(/\/dashboard/);
 	});
@@ -77,7 +80,16 @@ test.describe("Register — happy path", () => {
 test.describe("Login — error paths", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/auth/login");
-		await page.getByTestId("login-form").waitFor();
+		await page.waitForLoadState("networkidle");
+		// Wait for useEffect to set data-hydrated="true" — reliable signal that React
+		// has mounted and form.handleSubmit is attached. Avoids fixed-timeout races on
+		// cold CI runners where bundle parse + hydration can exceed 2s.
+		await page.waitForSelector(
+			'[data-testid="login-form"][data-hydrated="true"]',
+			{
+				timeout: 15000,
+			},
+		);
 	});
 
 	test("wrong password shows error toast", async ({ page }) => {
@@ -90,7 +102,10 @@ test.describe("Login — error paths", () => {
 			.getByLabel(/e-?mail/i)
 			.fill(process.env.E2E_PATIENT_EMAIL ?? "patient@test.com");
 		await page.getByLabel(/senha|password/i).fill("wrong-password-123");
-		await page.getByRole("button", { name: /entrar/i }).click();
+		await page
+			.getByTestId("login-form")
+			.getByRole("button", { name: /entrar/i })
+			.click();
 
 		// LoginContent calls toast.error("E-mail ou senha incorretos.")
 		await expect(page.getByText(/e-mail ou senha incorretos/i)).toBeVisible();
@@ -99,7 +114,10 @@ test.describe("Login — error paths", () => {
 	test("empty email shows inline validation error", async ({ page }) => {
 		// Client-side Zod validation — no backend needed.
 		await page.getByLabel(/senha|password/i).fill("Test@1234");
-		await page.getByRole("button", { name: /entrar/i }).click();
+		await page
+			.getByTestId("login-form")
+			.getByRole("button", { name: /entrar/i })
+			.click();
 
 		// loginSchema: z.string().email("E-mail inválido")
 		await expect(page.getByText(/e-mail inválido/i)).toBeVisible();
@@ -109,7 +127,14 @@ test.describe("Login — error paths", () => {
 test.describe("Forgot password — paths", () => {
 	test.beforeEach(async ({ page }) => {
 		await page.goto("/auth/forgot-password");
-		await page.getByTestId("forgot-form").waitFor();
+		await page.waitForLoadState("networkidle");
+		// Wait for useEffect to set data-hydrated="true" on the form element.
+		await page.waitForSelector(
+			'[data-testid="forgot-form"][data-hydrated="true"]',
+			{
+				timeout: 15000,
+			},
+		);
 	});
 
 	test("valid email shows email-sent confirmation screen", async ({ page }) => {

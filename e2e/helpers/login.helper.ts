@@ -20,8 +20,20 @@ const credentials: Record<UserRole, { email: string; password: string }> = {
 export async function loginAs(page: Page, role: UserRole): Promise<void> {
 	const { email, password } = credentials[role];
 	await page.goto("/auth/login");
+	await page.waitForLoadState("networkidle");
+	// Wait for useEffect to set data-hydrated="true" — reliable signal that React
+	// has mounted LoginForm and form.handleSubmit is attached.
+	await page.waitForSelector(
+		'[data-testid="login-form"][data-hydrated="true"]',
+		{
+			timeout: 15000,
+		},
+	);
 	await page.getByLabel(/e-?mail/i).fill(email);
 	await page.getByLabel(/senha|password/i).fill(password);
-	await page.getByRole("button", { name: /entrar|login/i }).click();
+	await page
+		.getByTestId("login-form")
+		.getByRole("button", { name: /entrar|login/i })
+		.click();
 	await page.waitForURL("**/dashboard**");
 }
