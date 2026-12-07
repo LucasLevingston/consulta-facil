@@ -28,14 +28,14 @@ function UserAnalyticsContent() {
 					<CardContent>
 						<AnalyticsLineChart
 							data={data.growthSeries}
-							label="Novos usuarios"
+							label="Novos usuários"
 							color="hsl(var(--chart-2))"
 						/>
 					</CardContent>
 				</Card>
 				<Card>
 					<CardHeader>
-						<CardTitle className="text-base">Distribuicao por Perfil</CardTitle>
+						<CardTitle className="text-base">Distribuição por Perfil</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<AnalyticsDonutChart data={data.roleBreakdown} />
@@ -50,8 +50,8 @@ export function UserAnalyticsView() {
 	return (
 		<div className="space-y-6 p-6">
 			<PageHeader
-				title="Analytics de Usuarios"
-				description="Crescimento e distribuicao de usuarios."
+				title="Analytics de Usuários"
+				description="Crescimento e distribuição de usuários."
 				icon={<Users className="h-6 w-6" />}
 			/>
 

@@ -29,7 +29,7 @@ function FinancialAnalyticsContent() {
 			<Card>
 				<CardHeader>
 					<CardTitle className="text-base">
-						Receita por Mes (12 meses)
+						Receita por Mês (12 meses)
 					</CardTitle>
 				</CardHeader>
 				<CardContent>

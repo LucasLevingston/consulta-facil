@@ -24,13 +24,13 @@ function ReferralAnalyticsContent() {
 				<Card>
 					<CardHeader>
 						<CardTitle className="text-base">
-							Indicacoes por Mes (12 meses)
+							Indicações por Mês (12 meses)
 						</CardTitle>
 					</CardHeader>
 					<CardContent>
 						<AnalyticsLineChart
 							data={data.referralSeries}
-							label="Indicacoes"
+							label="Indicações"
 							color="hsl(var(--chart-4))"
 						/>
 					</CardContent>
@@ -52,8 +52,8 @@ export function ReferralAnalyticsView() {
 	return (
 		<div className="space-y-6 p-6">
 			<PageHeader
-				title="Analytics de Indicacoes"
-				description="Programa de indicacao e comissoes."
+				title="Analytics de Indicações"
+				description="Programa de indicação e comissões."
 				icon={<Users className="h-6 w-6" />}
 			/>
 

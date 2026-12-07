@@ -21,8 +21,8 @@ const SECTIONS = [
 	{
 		href: "/admin/analytics/users",
 		icon: Users,
-		title: "Usuarios",
-		description: "Crescimento e distribuicao de usuarios",
+		title: "Usuários",
+		description: "Crescimento e distribuição de usuários",
 	},
 	{
 		href: "/admin/analytics/appointments",
@@ -33,8 +33,8 @@ const SECTIONS = [
 	{
 		href: "/admin/analytics/referrals",
 		icon: Users,
-		title: "Indicacoes",
-		description: "Programa de indicacao e comissoes",
+		title: "Indicações",
+		description: "Programa de indicação e comissões",
 	},
 	{
 		href: "/admin/analytics/subscriptions",
@@ -48,7 +48,7 @@ export default function AnalyticsHubPage() {
 	return (
 		<div className="space-y-6 p-6">
 			<PageHeader
-				title="Analytics e Relatorios"
+				title="Analytics e Relatórios"
 				description="Dashboards de monitoramento da plataforma."
 				icon={<BarChart3 className="h-6 w-6" />}
 			/>

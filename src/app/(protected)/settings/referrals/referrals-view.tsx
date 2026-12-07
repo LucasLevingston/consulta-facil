@@ -22,7 +22,7 @@ function ReferralsSettingsContent() {
 				onClick={() => regenerate.mutate()}
 				disabled={regenerate.isPending}
 			>
-				{regenerate.isPending ? "Gerando..." : "Gerar novo codigo"}
+				{regenerate.isPending ? "Gerando..." : "Gerar novo código"}
 			</Button>
 		</>
 	) : null;
@@ -32,8 +32,8 @@ export function ReferralsSettingsView() {
 	return (
 		<div className="space-y-6">
 			<PageHeader
-				title="Programa de Indicacao"
-				description="Indique amigos e ganhe comissoes por cada pagamento."
+				title="Programa de Indicação"
+				description="Indique amigos e ganhe comissões por cada pagamento."
 				icon={<Users className="h-6 w-6" />}
 			/>
 

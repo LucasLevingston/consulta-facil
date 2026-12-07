@@ -51,7 +51,7 @@ function CouponsContent() {
 						{usages.map((u) => (
 							<TableRow key={u.id}>
 								<TableCell className="font-mono">
-									{u.couponCode ?? u.couponId}
+									{u.couponCode ?? u.couponId ?? "—"}
 								</TableCell>
 								<TableCell>{brl(u.discountAmount)}</TableCell>
 								<TableCell>
