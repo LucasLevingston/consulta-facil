@@ -1,8 +1,9 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import { usePermission } from "@/components/auth/hooks";
+import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { AdminPaymentsContent } from "./admin-payments-content";
 
 export function AdminPaymentsView() {
@@ -14,8 +15,8 @@ export function AdminPaymentsView() {
 	}, [can, router]);
 
 	return (
-		<Suspense>
+		<SuspenseBoundary>
 			<AdminPaymentsContent />
-		</Suspense>
+		</SuspenseBoundary>
 	);
 }

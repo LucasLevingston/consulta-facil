@@ -2,6 +2,9 @@ import { Stethoscope } from "lucide-react";
 
 import { ApplicationStatus } from "@/components/become-professional/application-status";
 import { PageLayout } from "@/components/custom/page-layout";
+import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
+
+export const dynamic = "force-dynamic";
 
 export default function BecomeProfessionalPage() {
 	return (
@@ -24,7 +27,9 @@ export default function BecomeProfessionalPage() {
 				</div>
 			</div>
 
-			<ApplicationStatus />
+			<SuspenseBoundary>
+				<ApplicationStatus />
+			</SuspenseBoundary>
 		</PageLayout>
 	);
 }

@@ -27,31 +27,9 @@ beforeEach(() => {
 });
 
 describe("ApplicationStatus", () => {
-	it("não renderiza nada enquanto isLoading é true", () => {
+	it("renderiza o formulário de candidatura quando não há dados", () => {
 		mockUseApplicationStatus.mockReturnValue({
 			data: undefined,
-			isLoading: true,
-			error: null,
-		} as never);
-		const { container } = render(<ApplicationStatus />);
-		expect(container.firstChild).toBeNull();
-	});
-
-	it("renderiza o formulário de candidatura quando há erro na consulta", () => {
-		mockUseApplicationStatus.mockReturnValue({
-			data: undefined,
-			isLoading: false,
-			error: new Error("falhou"),
-		} as never);
-		render(<ApplicationStatus />);
-		expect(screen.getByText("BecomeProfessionalForm")).toBeInTheDocument();
-	});
-
-	it("renderiza o formulário de candidatura quando não há candidatura", () => {
-		mockUseApplicationStatus.mockReturnValue({
-			data: undefined,
-			isLoading: false,
-			error: null,
 		} as never);
 		render(<ApplicationStatus />);
 		expect(screen.getByText("BecomeProfessionalForm")).toBeInTheDocument();
@@ -64,8 +42,6 @@ describe("ApplicationStatus", () => {
 				profession: "MEDICO",
 				specialty: "CARDIOLOGIA",
 			},
-			isLoading: false,
-			error: null,
 		} as never);
 		render(<ApplicationStatus />);
 		expect(screen.getByText("Cadastro em análise")).toBeInTheDocument();
@@ -77,8 +53,6 @@ describe("ApplicationStatus", () => {
 	it("não mostra o bloco de profissão quando profession não é informada em PENDING_REVIEW", () => {
 		mockUseApplicationStatus.mockReturnValue({
 			data: { status: "PENDING_REVIEW", specialty: "CARDIOLOGIA" },
-			isLoading: false,
-			error: null,
 		} as never);
 		render(<ApplicationStatus />);
 		expect(screen.queryByText("Profissão")).not.toBeInTheDocument();
@@ -92,8 +66,6 @@ describe("ApplicationStatus", () => {
 				profession: "DENTISTA",
 				specialty: "ORTODONTIA",
 			},
-			isLoading: false,
-			error: null,
 		} as never);
 		render(<ApplicationStatus />);
 		expect(screen.getByText("Cadastro não aprovado")).toBeInTheDocument();
@@ -107,8 +79,6 @@ describe("ApplicationStatus", () => {
 				profession: "MEDICO",
 				specialty: "CARDIOLOGIA",
 			},
-			isLoading: false,
-			error: null,
 		} as never);
 		render(<ApplicationStatus />);
 		expect(screen.getByText("BecomeProfessionalForm")).toBeInTheDocument();
