@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 
 import LoginForm from "@/components/forms/auth/LoginForm";
@@ -13,6 +13,7 @@ import { useLogin } from "../hooks";
 
 export default function LoginContent() {
 	const router = useRouter();
+	const searchParams = useSearchParams();
 	const login = useLogin();
 
 	function signInWithGoogle() {
@@ -23,7 +24,8 @@ export default function LoginContent() {
 		try {
 			await login.mutateAsync(values);
 			toast.success("Login feito com sucesso!");
-			router.push("/dashboard");
+			const redirect = searchParams.get("redirect");
+			router.push(redirect ?? "/dashboard");
 		} catch {
 			toast.error("E-mail ou senha incorretos.");
 		}
