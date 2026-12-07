@@ -3,6 +3,7 @@
 import { Briefcase } from "lucide-react";
 import { usePermission } from "@/components/auth/hooks";
 import PageHeader from "@/components/custom/page-header";
+import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { ServicesContent } from "@/components/services/services-content";
 
 export function ServicesView() {
@@ -30,7 +31,9 @@ export function ServicesView() {
 				description="Cadastre procedimentos com preço e duração. Pacientes poderão selecioná-los ao agendar."
 				icon={<Briefcase className="h-6 w-6" />}
 			/>
-			<ServicesContent />
+			<SuspenseBoundary>
+				<ServicesContent />
+			</SuspenseBoundary>
 		</div>
 	);
 }

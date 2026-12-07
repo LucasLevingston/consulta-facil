@@ -1,26 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const refetch = vi.fn();
-
 vi.mock("@/components/procedure-requests/hooks", () => ({
 	useGetMyProcedureRequests: vi.fn(),
 }));
 vi.mock("@/components/professionals/hooks", () => ({
 	useApplicationStatus: vi.fn(),
-}));
-vi.mock("@/components/custom/loading/loading-page", () => ({
-	LoadingPage: () => <div>carregando...</div>,
-}));
-vi.mock("@/components/custom/error-state/error-state", () => ({
-	ErrorState: ({ onRetry }: { onRetry: () => void }) => (
-		<div>
-			<span>erro ao carregar</span>
-			<button type="button" onClick={onRetry}>
-				Tentar novamente
-			</button>
-		</div>
-	),
 }));
 vi.mock("./ProfessionalRequestCard", () => ({
 	ProfessionalRequestCard: ({ request }: { request: { id: string } }) => (
@@ -70,36 +55,24 @@ describe("ProfessionalRequestsView", () => {
 		} as never);
 	});
 
-	it("mostra estado de carregamento quando perfil está carregando", () => {
+	it("renderiza ProfessionalView repassando o professionalId do perfil", () => {
 		vi.mocked(useApplicationStatus).mockReturnValue({
-			isLoading: true,
-			error: null,
-			data: null,
-			refetch,
-		} as never);
-		render(<ProfessionalRequestsView />);
-		expect(screen.getByText("carregando...")).toBeInTheDocument();
-	});
-
-	it("mostra estado de erro quando perfil falha ao carregar", () => {
-		vi.mocked(useApplicationStatus).mockReturnValue({
-			isLoading: false,
-			error: new Error("falha"),
-			data: null,
-			refetch,
-		} as never);
-		render(<ProfessionalRequestsView />);
-		expect(screen.getByText("erro ao carregar")).toBeInTheDocument();
-	});
-
-	it("renderiza ProfessionalView quando perfil carrega com sucesso", () => {
-		vi.mocked(useApplicationStatus).mockReturnValue({
-			isLoading: false,
-			error: null,
 			data: { id: "prof-1" },
-			refetch,
 		} as never);
 		render(<ProfessionalRequestsView />);
 		expect(screen.getByText("card-profissional-r-1")).toBeInTheDocument();
+	});
+
+	it("usa string vazia como professionalId quando perfil não tem dados", () => {
+		vi.mocked(useGetMyProcedureRequests).mockReturnValue({
+			data: [],
+		} as never);
+		vi.mocked(useApplicationStatus).mockReturnValue({
+			data: undefined,
+		} as never);
+		render(<ProfessionalRequestsView />);
+		expect(
+			screen.getByText("Nenhuma solicitação criada ainda."),
+		).toBeInTheDocument();
 	});
 });

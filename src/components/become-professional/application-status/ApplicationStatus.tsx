@@ -9,10 +9,9 @@ import { PROFESSIONAL_TYPE_LABELS } from "@/utils/constants/professional-types";
 import { BecomeProfessionalForm } from "../become-professional-form";
 
 export function ApplicationStatus() {
-	const { data: application, isLoading, error } = useApplicationStatus();
+	const { data: application } = useApplicationStatus();
 
-	if (isLoading) return null;
-	if (error || !application) return <BecomeProfessionalForm />;
+	if (!application) return <BecomeProfessionalForm />;
 
 	if (application.status === "PENDING_REVIEW") {
 		return (
