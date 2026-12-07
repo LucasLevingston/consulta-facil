@@ -1,6 +1,6 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
+import { useSuspenseQuery } from "@tanstack/react-query";
 import { professionalsListingRepository } from "@/features/professionals";
 import { professionalKeys } from "./professional-keys";
 
@@ -12,7 +12,7 @@ export function useProfessionals(
 	name?: string,
 	serviceTitle?: string,
 ) {
-	return useQuery({
+	return useSuspenseQuery({
 		queryKey: professionalKeys.list(
 			page,
 			size,

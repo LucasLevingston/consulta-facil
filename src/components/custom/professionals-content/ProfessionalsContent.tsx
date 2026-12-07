@@ -3,7 +3,6 @@
 import { Users } from "lucide-react";
 import { useSearchParams } from "next/navigation";
 import PageHeader from "@/components/custom/page-header";
-import { QueryBoundary } from "@/providers/query-boundary";
 import { ProfessionalsToolbar } from "./ProfessionalsToolbar";
 import { ProfessionalsViewContent } from "./ProfessionalsViewContent";
 import { useProfessionalsFilters } from "./use-professionals-filters";
@@ -23,12 +22,11 @@ export default function ProfessionalsContent() {
 		currentPage,
 		isNearbyMode,
 		isLoading,
-		error,
 		radiusOptions,
 	} = useProfessionalsFilters();
 
 	return (
-		<QueryBoundary isLoading={isLoading} error={error}>
+		<>
 			<PageHeader
 				title="Profissionais"
 				description="Encontre especialistas cadastrados na plataforma."
@@ -54,17 +52,23 @@ export default function ProfessionalsContent() {
 						modo &ldquo;Perto de mim&rdquo; para funcionar completamente.
 					</p>
 				)}
-				<ProfessionalsViewContent
-					viewMode={viewMode}
-					displayed={displayed}
-					professionalsWithLocation={professionalsWithLocation}
-					isNearbyMode={isNearbyMode}
-					currentPage={currentPage}
-					totalPages={totalPages}
-					userLocation={loc.userLocation}
-					onPageChange={actions.goToPage}
-				/>
+				{isNearbyMode && isLoading ? (
+					<div className="flex items-center justify-center py-8 text-muted-foreground text-sm">
+						Buscando profissionais próximos...
+					</div>
+				) : (
+					<ProfessionalsViewContent
+						viewMode={viewMode}
+						displayed={displayed}
+						professionalsWithLocation={professionalsWithLocation}
+						isNearbyMode={isNearbyMode}
+						currentPage={currentPage}
+						totalPages={totalPages}
+						userLocation={loc.userLocation}
+						onPageChange={actions.goToPage}
+					/>
+				)}
 			</div>
-		</QueryBoundary>
+		</>
 	);
 }

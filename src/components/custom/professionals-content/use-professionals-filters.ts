@@ -27,11 +27,7 @@ export function useProfessionalsFilters(): UseProfessionalsFiltersReturn {
 	const loc = useProfessionalsLocation();
 	const isNearbyMode = loc.userLocation !== null;
 
-	const {
-		data: pageData,
-		isLoading: listLoading,
-		error: listError,
-	} = useProfessionals(
+	const { data: pageData } = useProfessionals(
 		page,
 		ITEMS_PER_PAGE,
 		profession,
@@ -51,8 +47,8 @@ export function useProfessionalsFilters(): UseProfessionalsFiltersReturn {
 		profession || undefined,
 	);
 
-	const isLoading = isNearbyMode ? nearbyLoading : listLoading;
-	const error = isNearbyMode ? nearbyError : listError;
+	const isLoading = isNearbyMode ? nearbyLoading : false;
+	const error = isNearbyMode ? nearbyError : null;
 
 	const displayed = useMemo(() => {
 		let base = isNearbyMode ? nearbyRaw : (pageData?.content ?? []);
