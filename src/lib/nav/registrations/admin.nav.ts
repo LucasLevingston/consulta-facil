@@ -49,7 +49,7 @@ registerNavItem({
 	roles: ["ADMIN"],
 	label: "Procedimentos",
 	title: "Meus Serviços",
-	url: "/dashboard/services",
+	url: "/settings/services",
 	icon: Briefcase,
 });
 registerNavItem({

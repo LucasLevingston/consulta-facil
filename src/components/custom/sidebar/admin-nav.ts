@@ -45,7 +45,7 @@ export const adminNav = [
 		items: [
 			{
 				title: "Meus Serviços",
-				url: "/dashboard/services",
+				url: "/settings/services",
 				icon: Briefcase,
 			},
 			{

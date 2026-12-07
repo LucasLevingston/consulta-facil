@@ -6,20 +6,19 @@ import { Suspense, useEffect } from "react";
 
 import AppointmentsDashboard from "@/components/AppointmentDashboard";
 import { PendingApplications } from "@/components/admin/pending-applications";
-import { useProfessionalAppointments } from "@/components/appointments/hooks";
+import { useAllAdminAppointments } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import PageHeader from "@/components/custom/page-header";
-import { useAuthStore, useUserStore } from "@/features/auth";
+import { useAuthStore } from "@/features/auth";
 import { QueryBoundary } from "@/providers/query-boundary";
 
 export function AdminView() {
 	const { isAuthenticated } = useAuthStore();
-	const { user } = useUserStore();
 	const { can } = usePermission();
 	const router = useRouter();
 
-	const professionalQuery = useProfessionalAppointments(user?.id ?? "");
-	const appointments = professionalQuery.data?.content ?? [];
+	const adminQuery = useAllAdminAppointments(0, 1000);
+	const appointments = adminQuery.data?.content ?? [];
 
 	useEffect(() => {
 		if (!isAuthenticated || !can("admin:access")) router.push("/auth");
@@ -37,10 +36,7 @@ export function AdminView() {
 
 			<PendingApplications />
 
-			<QueryBoundary
-				isLoading={professionalQuery.isLoading}
-				error={professionalQuery.error}
-			>
+			<QueryBoundary isLoading={false} error={null}>
 				<Suspense>
 					<AppointmentsDashboard appointments={appointments} />
 				</Suspense>
