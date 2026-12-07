@@ -4,6 +4,8 @@ import { ApplicationStatus } from "@/components/become-professional/application-
 import { PageLayout } from "@/components/custom/page-layout";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 
+export const dynamic = "force-dynamic";
+
 export default function BecomeProfessionalPage() {
 	return (
 		<PageLayout>
