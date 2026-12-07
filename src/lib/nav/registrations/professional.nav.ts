@@ -43,7 +43,7 @@ registerNavItem({
 	roles: ["PROFESSIONAL"],
 	label: "Procedimentos",
 	title: "Meus Serviços",
-	url: "/dashboard/services",
+	url: "/settings/services",
 	icon: Briefcase,
 	tooltip: "Serviços e procedimentos que você oferece",
 });
@@ -67,13 +67,13 @@ registerNavItem({
 	roles: ["PROFESSIONAL"],
 	label: "Clínica",
 	title: "Minha Clínica",
-	url: "/dashboard/my-clinic",
+	url: "/settings/my-clinic",
 	icon: Building2,
 });
 registerNavItem({
 	roles: ["PROFESSIONAL"],
 	label: "Clínica",
 	title: "Horários",
-	url: "/dashboard/schedule",
+	url: "/settings/schedule",
 	icon: Clock,
 });
