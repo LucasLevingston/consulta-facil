@@ -23,7 +23,9 @@ export function middleware(request: NextRequest) {
 	}
 
 	if (!isLoggedIn && !isPublicRoute && !isAuthRoute) {
-		return NextResponse.redirect(new URL("/auth/login", nextUrl));
+		const loginUrl = new URL("/auth/login", nextUrl);
+		loginUrl.searchParams.set("redirect", pathname);
+		return NextResponse.redirect(loginUrl);
 	}
 
 	return NextResponse.next();
