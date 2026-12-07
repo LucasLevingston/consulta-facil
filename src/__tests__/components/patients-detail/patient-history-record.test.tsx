@@ -1,8 +1,8 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
-import { PatientAppointmentHistory } from "@/components/patients/detail/PatientAppointmentHistory";
-import { PatientMedicalRecord } from "@/components/patients/detail/PatientMedicalRecord";
+import { PatientAppointmentHistory } from "@/components/patients/detail/PatientDetailContent/PatientAppointmentHistory";
+import { PatientMedicalRecord } from "@/components/patients/detail/PatientDetailContent/PatientMedicalRecord";
 import type { AppointmentResponse } from "@/features/appointments";
 import type { MedicalRecord } from "@/features/patients";
 

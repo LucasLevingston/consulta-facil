@@ -2,7 +2,7 @@
 
 import { Users } from "lucide-react";
 import { toast } from "sonner";
-import { SubscriptionsTable } from "@/components/admin/SubscriptionsTable";
+import { SubscriptionsTable } from "@/components/admin/subscriptions-table";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import type { AdminSubscriptionResponse } from "@/features/subscriptions";

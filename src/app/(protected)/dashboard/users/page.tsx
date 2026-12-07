@@ -1,4 +1,4 @@
-import { UsersListView } from "@/components/custom/user/UsersListView";
+import { UsersListView } from "@/components/custom/user/users-list-view";
 
 export const dynamic = "force-dynamic";
 

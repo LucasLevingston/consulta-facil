@@ -31,44 +31,50 @@ vi.mock("@/components/auth/hooks", () => ({
 		isPending: false,
 	})),
 }));
-vi.mock("@/components/auth/use-forgot-password-form", () => ({
-	useForgotPasswordForm: () => {
-		const [sentTo, setSentTo] = useState<string | null>(null);
-		return {
-			sentTo,
-			retry: () => setSentTo(null),
-			isPending: false,
-			handleSubmit: async (email: string) => {
-				try {
-					await mockForgotPasswordMutateAsync(email);
-					setSentTo(email);
-				} catch {
-					const { toast } = await import("sonner");
-					toast.error("Erro ao enviar e-mail. Tente novamente.");
-				}
-			},
-		};
-	},
-}));
-vi.mock("@/components/auth/use-magic-link-request-form", () => ({
-	useMagicLinkRequestForm: () => {
-		const [sentTo, setSentTo] = useState<string | null>(null);
-		return {
-			sentTo,
-			retry: () => setSentTo(null),
-			isPending: false,
-			handleSubmit: async (email: string) => {
-				try {
-					await mockMagicLinkMutateAsync(email);
-					setSentTo(email);
-				} catch {
-					const { toast } = await import("sonner");
-					toast.error("Erro ao enviar o link. Tente novamente.");
-				}
-			},
-		};
-	},
-}));
+vi.mock(
+	"@/components/auth/ForgotPasswordContent/use-forgot-password-form",
+	() => ({
+		useForgotPasswordForm: () => {
+			const [sentTo, setSentTo] = useState<string | null>(null);
+			return {
+				sentTo,
+				retry: () => setSentTo(null),
+				isPending: false,
+				handleSubmit: async (email: string) => {
+					try {
+						await mockForgotPasswordMutateAsync(email);
+						setSentTo(email);
+					} catch {
+						const { toast } = await import("sonner");
+						toast.error("Erro ao enviar e-mail. Tente novamente.");
+					}
+				},
+			};
+		},
+	}),
+);
+vi.mock(
+	"@/components/auth/MagicLinkRequestContent/use-magic-link-request-form",
+	() => ({
+		useMagicLinkRequestForm: () => {
+			const [sentTo, setSentTo] = useState<string | null>(null);
+			return {
+				sentTo,
+				retry: () => setSentTo(null),
+				isPending: false,
+				handleSubmit: async (email: string) => {
+					try {
+						await mockMagicLinkMutateAsync(email);
+						setSentTo(email);
+					} catch {
+						const { toast } = await import("sonner");
+						toast.error("Erro ao enviar o link. Tente novamente.");
+					}
+				},
+			};
+		},
+	}),
+);
 
 import { toast } from "sonner";
 import ForgotPasswordContent from "@/components/auth/ForgotPasswordContent";

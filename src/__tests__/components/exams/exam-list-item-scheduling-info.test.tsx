@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import { ExamListItemSchedulingInfo } from "@/components/exams/ExamListItemSchedulingInfo";
+import { ExamListItemSchedulingInfo } from "@/components/exams/ExamListItem/ExamListItemSchedulingInfo";
 import type { ExamRequestResponse } from "@/features/exams";
 
 // Testes da caixa de informações de agendamento do exame: data/hora,

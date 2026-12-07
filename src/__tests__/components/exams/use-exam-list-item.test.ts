@@ -16,7 +16,7 @@ vi.mock("@/components/exams/hooks", () => ({
 	useUploadExamResult: () => ({ mutateAsync: uploadMutate }),
 	useReviewExam: () => ({ mutateAsync: reviewMutate }),
 }));
-vi.mock("@/components/exams/use-cancel-exam-scheduling", () => ({
+vi.mock("@/components/exams/ExamListItem/use-cancel-exam-scheduling", () => ({
 	useCancelExamScheduling: () => ({
 		mutateAsync: cancelMutate,
 		isPending: false,
@@ -24,7 +24,7 @@ vi.mock("@/components/exams/use-cancel-exam-scheduling", () => ({
 }));
 
 import { toast } from "sonner";
-import { useExamListItem } from "@/components/exams/useExamListItem";
+import { useExamListItem } from "@/components/exams/ExamListItem/useExamListItem";
 
 const baseExam = {
 	id: "e-1",

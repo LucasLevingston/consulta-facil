@@ -1,0 +1,1 @@
+export { ProntuarioSection } from "./ProntuarioSection";

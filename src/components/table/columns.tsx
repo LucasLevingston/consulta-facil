@@ -1,1 +1,1 @@
-export { makeColumns } from "@/utils/table/columns";
+export { makeColumns } from "./columns/columns";

@@ -1,7 +1,7 @@
 "use client";
 
 import { Receipt } from "lucide-react";
-import { PaymentTable } from "@/components/billing/PaymentTable";
+import { PaymentTable } from "@/components/billing/payment-table";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { useUserStore } from "@/features/auth";

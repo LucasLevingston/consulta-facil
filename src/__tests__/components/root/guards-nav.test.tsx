@@ -39,7 +39,7 @@ vi.mock("@/components/custom/header-dropdown", () => ({
 		<div data-testid="header-dropdown">{user.email}</div>
 	),
 }));
-vi.mock("@/components/custom/notifications/NotificationBell", () => ({
+vi.mock("@/components/custom/notifications/notification-bell", () => ({
 	NotificationBell: () => <div data-testid="notification-bell" />,
 }));
 vi.mock("@/components/custom/theme-switcher", () => ({

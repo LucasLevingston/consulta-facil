@@ -1,7 +1,7 @@
 "use client";
 
 import { LayoutList, MapIcon } from "lucide-react";
-import ProfessionalFilters from "@/components/custom/professional/ProfessionalFilters";
+import ProfessionalFilters from "@/components/custom/professional/professional-filters";
 import { Button } from "@/components/ui/button";
 import { ProfessionalsNearbyControl } from "./ProfessionalsNearbyControl";
 

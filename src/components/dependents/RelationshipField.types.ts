@@ -1,6 +1,1 @@
-import type { Control } from "react-hook-form";
-import type { CreateDependentInput } from "@/features/dependents";
-
-export interface RelationshipFieldProps {
-	control: Control<CreateDependentInput>;
-}
+export type { RelationshipFieldProps } from "./DependentFormDialog/RelationshipField.types";

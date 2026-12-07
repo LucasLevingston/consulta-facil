@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import { ExamListItemReviewSection } from "@/components/exams/ExamListItemReviewSection";
+import { ExamListItemReviewSection } from "@/components/exams/ExamListItem/ExamListItemReviewSection";
 
 // Testes da seção de revisão do exame pelo profissional: exibição do botão
 // para abrir o formulário, do textarea de observações e do submit/cancelamento.

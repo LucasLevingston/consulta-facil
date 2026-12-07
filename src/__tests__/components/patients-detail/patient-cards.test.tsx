@@ -2,11 +2,11 @@ import { render, screen } from "@testing-library/react";
 import { User } from "lucide-react";
 import { describe, expect, it } from "vitest";
 
-import { PatientDetailInfoRow } from "@/components/patients/detail/PatientDetailInfoRow";
-import { PatientInfoCard } from "@/components/patients/detail/PatientInfoCard";
-import { PatientProfileCard } from "@/components/patients/detail/PatientProfileCard";
-import { PatientScoreCard } from "@/components/patients/detail/PatientScoreCard";
-import { PatientScoreStatItem } from "@/components/patients/detail/PatientScoreStatItem";
+import { PatientDetailInfoRow } from "@/components/patients/detail/PatientDetailContent/PatientDetailInfoRow";
+import { PatientInfoCard } from "@/components/patients/detail/PatientDetailContent/PatientInfoCard";
+import { PatientProfileCard } from "@/components/patients/detail/PatientDetailContent/PatientProfileCard";
+import { PatientScoreCard } from "@/components/patients/detail/PatientDetailContent/PatientScoreCard";
+import { PatientScoreStatItem } from "@/components/patients/detail/PatientDetailContent/PatientScoreStatItem";
 import type { AppointmentResponse } from "@/features/appointments";
 import type { PatientProfile } from "@/features/patients";
 

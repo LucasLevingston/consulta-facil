@@ -30,17 +30,26 @@ vi.mock("@/components/ui/tabs", () => ({
 	}) => <div data-tabcontent={value}>{children}</div>,
 }));
 
-vi.mock("@/components/patients/detail/PatientInfoCard", () => ({
-	PatientInfoCard: () => <div>info-card</div>,
-}));
-vi.mock("@/components/patients/detail/PatientMedicalRecord", () => ({
-	PatientMedicalRecord: () => <div>medical-record-card</div>,
-}));
-vi.mock("@/components/patients/detail/PatientAppointmentHistory", () => ({
-	PatientAppointmentHistory: () => <div>appointment-history-card</div>,
-}));
+vi.mock(
+	"@/components/patients/detail/PatientDetailContent/PatientInfoCard",
+	() => ({
+		PatientInfoCard: () => <div>info-card</div>,
+	}),
+);
+vi.mock(
+	"@/components/patients/detail/PatientDetailContent/PatientMedicalRecord",
+	() => ({
+		PatientMedicalRecord: () => <div>medical-record-card</div>,
+	}),
+);
+vi.mock(
+	"@/components/patients/detail/PatientDetailContent/PatientAppointmentHistory",
+	() => ({
+		PatientAppointmentHistory: () => <div>appointment-history-card</div>,
+	}),
+);
 
-import { PatientDetailTabs } from "@/components/patients/detail/PatientDetailTabs";
+import { PatientDetailTabs } from "@/components/patients/detail/PatientDetailContent/PatientDetailTabs";
 import type { PatientProfile } from "@/features/patients";
 
 const patient: PatientProfile = { id: "p-1", name: "Maria Silva" };

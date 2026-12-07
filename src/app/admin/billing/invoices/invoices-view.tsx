@@ -1,7 +1,7 @@
 "use client";
 
 import { FileText } from "lucide-react";
-import { InvoiceTable } from "@/components/billing/InvoiceTable";
+import { InvoiceTable } from "@/components/billing/invoice-table";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { useAdminInvoices } from "./use-admin-invoices";

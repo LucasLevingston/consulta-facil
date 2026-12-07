@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/custom/professional/ProfessionalFilters", () => ({
+vi.mock("@/components/custom/professional/professional-filters", () => ({
 	default: () => <div>professional-filters</div>,
 }));
 vi.mock("./ProfessionalsNearbyControl", () => ({

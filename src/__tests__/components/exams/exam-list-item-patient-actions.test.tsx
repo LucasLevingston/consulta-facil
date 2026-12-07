@@ -2,7 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
-import { ExamListItemPatientActions } from "@/components/exams/ExamListItemPatientActions";
+import { ExamListItemPatientActions } from "@/components/exams/ExamListItem/ExamListItemPatientActions";
 import type { ExamRequestResponse } from "@/features/exams";
 
 // Testes das ações do paciente no item de exame: escolher laboratório

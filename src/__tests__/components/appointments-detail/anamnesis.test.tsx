@@ -24,21 +24,27 @@ vi.mock("@/components/ui/dialog", () => ({
 vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), error: vi.fn() },
 }));
-vi.mock("@/components/appointments/detail/use-anamnesis", () => ({
-	useAnamnesis: vi.fn(),
-}));
-vi.mock("@/components/appointments/detail/use-save-anamnesis", () => ({
-	useSaveAnamnesis: vi.fn(),
-}));
+vi.mock(
+	"@/components/appointments/detail/AnamnesisSection/use-anamnesis",
+	() => ({
+		useAnamnesis: vi.fn(),
+	}),
+);
+vi.mock(
+	"@/components/appointments/detail/AnamnesisSection/use-save-anamnesis",
+	() => ({
+		useSaveAnamnesis: vi.fn(),
+	}),
+);
 
 import { toast } from "sonner";
-import { AnamnesisAIChatDialog } from "@/components/appointments/detail/AnamnesisAIChatDialog";
-import { AnamnesisEditForm } from "@/components/appointments/detail/AnamnesisEditForm";
-import { AnamnesisReadView } from "@/components/appointments/detail/AnamnesisReadView";
 import { AnamnesisSection } from "@/components/appointments/detail/AnamnesisSection";
-import { AnamnesisSectionHeader } from "@/components/appointments/detail/AnamnesisSectionHeader";
-import { useAnamnesis } from "@/components/appointments/detail/use-anamnesis";
-import { useSaveAnamnesis } from "@/components/appointments/detail/use-save-anamnesis";
+import { AnamnesisAIChatDialog } from "@/components/appointments/detail/AnamnesisSection/AnamnesisAIChatDialog";
+import { AnamnesisEditForm } from "@/components/appointments/detail/AnamnesisSection/AnamnesisEditForm";
+import { AnamnesisReadView } from "@/components/appointments/detail/AnamnesisSection/AnamnesisReadView";
+import { AnamnesisSectionHeader } from "@/components/appointments/detail/AnamnesisSection/AnamnesisSectionHeader";
+import { useAnamnesis } from "@/components/appointments/detail/AnamnesisSection/use-anamnesis";
+import { useSaveAnamnesis } from "@/components/appointments/detail/AnamnesisSection/use-save-anamnesis";
 
 describe("AnamnesisAIChatDialog", () => {
 	it("renderiza o título e a descrição quando aberto", () => {

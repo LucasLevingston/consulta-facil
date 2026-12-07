@@ -14,9 +14,12 @@ vi.mock("next/link", () => ({
 		children: React.ReactNode;
 	}) => <a href={href}>{children}</a>,
 }));
-vi.mock("@/components/appointments/detail/use-create-payment", () => ({
-	useCreatePayment: vi.fn(),
-}));
+vi.mock(
+	"@/components/appointments/detail/AppointmentPaymentSection/use-create-payment",
+	() => ({
+		useCreatePayment: vi.fn(),
+	}),
+);
 vi.mock("@/components/appointments/hooks", () => ({
 	useCheckInToken: vi.fn(),
 }));
@@ -40,13 +43,13 @@ vi.mock("@/components/ui/dialog", () => ({
 	),
 }));
 
-import { AppointmentHeader } from "@/components/appointments/detail/AppointmentHeader";
+import { AppointmentHeader } from "@/components/appointments/detail/AppointmentDetail/AppointmentHeader";
+import { AppointmentProfessionalCard } from "@/components/appointments/detail/AppointmentDetail/AppointmentProfessionalCard";
 import { AppointmentPaymentSection } from "@/components/appointments/detail/AppointmentPaymentSection";
-import { AppointmentProfessionalCard } from "@/components/appointments/detail/AppointmentProfessionalCard";
+import { useCreatePayment } from "@/components/appointments/detail/AppointmentPaymentSection/use-create-payment";
 import { AppointmentRatingSection } from "@/components/appointments/detail/AppointmentRatingSection";
-import { QrCodeDialog } from "@/components/appointments/detail/QrCodeDialog";
-import { StarDisplay } from "@/components/appointments/detail/StarDisplay";
-import { useCreatePayment } from "@/components/appointments/detail/use-create-payment";
+import { StarDisplay } from "@/components/appointments/detail/AppointmentRatingSection/StarDisplay";
+import { QrCodeDialog } from "@/components/appointments/detail/AppointmentScheduleCard/QrCodeDialog";
 import { useCheckInToken } from "@/components/appointments/hooks";
 
 const baseAppointment = {

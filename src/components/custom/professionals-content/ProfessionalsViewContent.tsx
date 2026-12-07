@@ -2,7 +2,7 @@
 
 import { CustomPagination } from "@/components/custom/custom-pagination";
 import { ProfessionalsMap } from "@/components/custom/map/ProfessionalsMap";
-import ProfessionalsList from "@/components/custom/professional/ProfessionalsList";
+import ProfessionalsList from "@/components/custom/professional/professionals-list";
 import type { ProfessionalResponse } from "@/features/professionals";
 
 interface Props {

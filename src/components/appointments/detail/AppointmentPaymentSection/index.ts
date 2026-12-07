@@ -1,0 +1,1 @@
+export { AppointmentPaymentSection } from "./AppointmentPaymentSection";

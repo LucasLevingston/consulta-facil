@@ -9,7 +9,7 @@ vi.mock("@/components/custom/map/ProfessionalsMap", () => ({
 		return <div>mapa</div>;
 	},
 }));
-vi.mock("@/components/custom/professional/ProfessionalsList", () => ({
+vi.mock("@/components/custom/professional/professionals-list", () => ({
 	default: ({ professionals }: { professionals: unknown[] }) => (
 		<div>{professionals.length} profissionais na lista</div>
 	),

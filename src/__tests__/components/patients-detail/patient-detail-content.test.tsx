@@ -10,9 +10,12 @@ vi.mock("next/navigation", () => ({
 
 const mockUsePatientProfile = vi.fn();
 const mockUseMedicalRecords = vi.fn();
-vi.mock("@/components/patients/detail/use-patient-profile", () => ({
-	usePatientProfile: (...args: unknown[]) => mockUsePatientProfile(...args),
-}));
+vi.mock(
+	"@/components/patients/detail/PatientDetailContent/use-patient-profile",
+	() => ({
+		usePatientProfile: (...args: unknown[]) => mockUsePatientProfile(...args),
+	}),
+);
 vi.mock("@/components/patients/hooks", () => ({
 	useMedicalRecords: (...args: unknown[]) => mockUseMedicalRecords(...args),
 }));
@@ -23,29 +26,38 @@ vi.mock("@/components/appointments/hooks", () => ({
 		mockUsePatientAppointments(...args),
 }));
 
-vi.mock("@/components/patients/detail/PatientProfileCard", () => ({
-	PatientProfileCard: ({
-		patient,
-		appointmentsCount,
-	}: {
-		patient: { name: string };
-		appointmentsCount: number;
-	}) => (
-		<div>
-			profile-card:{patient.name}:{appointmentsCount}
-		</div>
-	),
-}));
-vi.mock("@/components/patients/detail/PatientScoreCard", () => ({
-	PatientScoreCard: () => <div>score-card</div>,
-}));
-vi.mock("@/components/patients/detail/PatientDetailTabs", () => ({
-	PatientDetailTabs: ({ activeTab }: { activeTab: string }) => (
-		<div>tabs:{activeTab}</div>
-	),
-}));
+vi.mock(
+	"@/components/patients/detail/PatientDetailContent/PatientProfileCard",
+	() => ({
+		PatientProfileCard: ({
+			patient,
+			appointmentsCount,
+		}: {
+			patient: { name: string };
+			appointmentsCount: number;
+		}) => (
+			<div>
+				profile-card:{patient.name}:{appointmentsCount}
+			</div>
+		),
+	}),
+);
+vi.mock(
+	"@/components/patients/detail/PatientDetailContent/PatientScoreCard",
+	() => ({
+		PatientScoreCard: () => <div>score-card</div>,
+	}),
+);
+vi.mock(
+	"@/components/patients/detail/PatientDetailContent/PatientDetailTabs",
+	() => ({
+		PatientDetailTabs: ({ activeTab }: { activeTab: string }) => (
+			<div>tabs:{activeTab}</div>
+		),
+	}),
+);
 
-import { PatientDetailContent } from "@/components/patients/detail/PatientDetailContent";
+import { PatientDetailContent } from "@/components/patients/detail/PatientDetailContent/PatientDetailContent";
 
 describe("PatientDetailContent", () => {
 	beforeEach(() => {
