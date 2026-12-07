@@ -27,7 +27,7 @@ function AdminWalletsContent() {
 		<div className="space-y-6 p-6">
 			<PageHeader
 				title="Carteiras"
-				description="Carteiras financeiras dos usuarios."
+				description="Carteiras financeiras dos usuários."
 				count={wallets.length}
 				countLabel="carteira"
 				icon={<Wallet className="h-6 w-6" />}

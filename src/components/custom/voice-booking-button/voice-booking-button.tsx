@@ -57,7 +57,9 @@ export function VoiceBookingButton({
 					? "Processando..."
 					: status === "listening"
 						? "Parar gravação"
-						: "Agendar por voz"}
+						: status === "error"
+							? "Tentar novamente"
+							: "Agendar por voz"}
 			</Button>
 		</div>
 	);

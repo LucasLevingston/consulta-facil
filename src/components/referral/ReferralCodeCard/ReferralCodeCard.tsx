@@ -20,7 +20,7 @@ export function ReferralCodeCard({ code, isLoading }: ReferralCodeCardProps) {
 	return (
 		<Card>
 			<CardHeader>
-				<CardTitle className="text-base">Seu codigo de indicacao</CardTitle>
+				<CardTitle className="text-base">Seu código de indicação</CardTitle>
 			</CardHeader>
 			<CardContent className="flex items-center gap-4">
 				<span className="font-mono text-xl font-bold tracking-wider">

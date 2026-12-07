@@ -50,7 +50,7 @@ export function SubscriptionAnalyticsView() {
 		<div className="space-y-6 p-6">
 			<PageHeader
 				title="Analytics de Assinaturas"
-				description="Status e distribuicao dos planos de assinatura."
+				description="Status e distribuição dos planos de assinatura."
 				icon={<CreditCard className="h-6 w-6" />}
 			/>
 
