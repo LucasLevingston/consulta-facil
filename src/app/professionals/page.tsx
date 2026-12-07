@@ -1,13 +1,12 @@
-import { Suspense } from "react";
-
 import ProfessionalsContent from "@/components/custom/professionals-content";
+import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 
 export const dynamic = "force-dynamic";
 
 export default function ProfissionaisPage() {
 	return (
-		<Suspense>
+		<SuspenseBoundary>
 			<ProfessionalsContent />
-		</Suspense>
+		</SuspenseBoundary>
 	);
 }
