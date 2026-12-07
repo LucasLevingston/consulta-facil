@@ -2,7 +2,7 @@
 
 import { useQuery } from "@tanstack/react-query";
 import { anamnesisRepository } from "@/features/appointments";
-import { anamnesisKeys } from "./anamnesis-keys";
+import { anamnesisKeys } from "../AnamnesisSection/anamnesis-keys";
 
 export function useProntuario(appointmentId: string) {
 	return useQuery({

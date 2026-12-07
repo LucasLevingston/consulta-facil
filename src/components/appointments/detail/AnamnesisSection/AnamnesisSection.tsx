@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { AnamnesisReadView } from "@/components/appointments/detail/AnamnesisReadView";
 import { Card, CardContent } from "@/components/ui/card";
 import type { AnamnesisInput } from "@/features/appointments";
 import { AnamnesisAIChatDialog } from "./AnamnesisAIChatDialog";
 import { AnamnesisEditForm } from "./AnamnesisEditForm";
+import { AnamnesisReadView } from "./AnamnesisReadView";
 import type { AnamnesisSectionProps } from "./AnamnesisSection.types";
 import { AnamnesisSectionHeader } from "./AnamnesisSectionHeader";
 import { useAnamnesis } from "./use-anamnesis";

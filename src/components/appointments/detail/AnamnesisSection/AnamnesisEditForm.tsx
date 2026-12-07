@@ -1,8 +1,8 @@
 "use client";
 
-import { MedicalRecordField } from "@/components/appointments/detail/MedicalRecordField";
 import { CustomButton } from "@/components/custom/custom-button";
 import type { AnamnesisInput } from "@/features/appointments";
+import { MedicalRecordField } from "../ProntuarioSection/MedicalRecordField";
 
 interface Props {
 	form: AnamnesisInput;

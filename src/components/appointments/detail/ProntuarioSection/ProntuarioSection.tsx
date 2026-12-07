@@ -3,11 +3,11 @@
 import { FileText } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
-import { ProntuarioReadView } from "@/components/appointments/detail/ProntuarioReadView";
 import { CustomButton } from "@/components/custom/custom-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ProntuarioInput } from "@/features/appointments";
 import { ProntuarioEditForm } from "./ProntuarioEditForm";
+import { ProntuarioReadView } from "./ProntuarioReadView";
 import type { ProntuarioSectionProps } from "./ProntuarioSection.types";
 import { useProntuario } from "./use-prontuario";
 import { useSaveProntuario } from "./use-save-prontuario";

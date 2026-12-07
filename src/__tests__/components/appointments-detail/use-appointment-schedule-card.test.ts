@@ -4,17 +4,23 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), error: vi.fn() },
 }));
-vi.mock("@/components/appointments/detail/use-generate-meet-link", () => ({
-	useGenerateMeetLink: vi.fn(),
-}));
-vi.mock("@/components/appointments/detail/use-create-room", () => ({
-	useCreateRoom: vi.fn(),
-}));
+vi.mock(
+	"@/components/appointments/detail/AppointmentScheduleCard/use-generate-meet-link",
+	() => ({
+		useGenerateMeetLink: vi.fn(),
+	}),
+);
+vi.mock(
+	"@/components/appointments/detail/AppointmentScheduleCard/use-create-room",
+	() => ({
+		useCreateRoom: vi.fn(),
+	}),
+);
 
 import { toast } from "sonner";
-import { useCreateRoom } from "@/components/appointments/detail/use-create-room";
-import { useGenerateMeetLink } from "@/components/appointments/detail/use-generate-meet-link";
-import { useAppointmentScheduleCard } from "@/components/appointments/detail/useAppointmentScheduleCard";
+import { useCreateRoom } from "@/components/appointments/detail/AppointmentScheduleCard/use-create-room";
+import { useGenerateMeetLink } from "@/components/appointments/detail/AppointmentScheduleCard/use-generate-meet-link";
+import { useAppointmentScheduleCard } from "@/components/appointments/detail/AppointmentScheduleCard/useAppointmentScheduleCard";
 
 describe("useAppointmentScheduleCard", () => {
 	function setup(opts?: {

@@ -24,18 +24,24 @@ vi.mock("@/components/ui/dialog", () => ({
 vi.mock("@/components/forms/Appointments/RescheduleAppointmentForm", () => ({
 	RescheduleAppointmentForm: () => <div>mock-reschedule-form</div>,
 }));
-vi.mock("@/components/appointments/detail/QrCodeDialog", () => ({
-	QrCodeDialog: () => <div>mock-qr-code-dialog</div>,
-}));
-vi.mock("@/components/appointments/detail/useAppointmentScheduleCard", () => ({
-	useAppointmentScheduleCard: vi.fn(),
-}));
+vi.mock(
+	"@/components/appointments/detail/AppointmentScheduleCard/QrCodeDialog",
+	() => ({
+		QrCodeDialog: () => <div>mock-qr-code-dialog</div>,
+	}),
+);
+vi.mock(
+	"@/components/appointments/detail/AppointmentScheduleCard/useAppointmentScheduleCard",
+	() => ({
+		useAppointmentScheduleCard: vi.fn(),
+	}),
+);
 
 import { AppointmentScheduleCard } from "@/components/appointments/detail/AppointmentScheduleCard";
-import { AppointmentScheduleCardBookingActions } from "@/components/appointments/detail/AppointmentScheduleCardBookingActions";
-import { AppointmentScheduleCardInfo } from "@/components/appointments/detail/AppointmentScheduleCardInfo";
-import { AppointmentScheduleCardVideoActions } from "@/components/appointments/detail/AppointmentScheduleCardVideoActions";
-import { useAppointmentScheduleCard } from "@/components/appointments/detail/useAppointmentScheduleCard";
+import { AppointmentScheduleCardBookingActions } from "@/components/appointments/detail/AppointmentScheduleCard/AppointmentScheduleCardBookingActions";
+import { AppointmentScheduleCardInfo } from "@/components/appointments/detail/AppointmentScheduleCard/AppointmentScheduleCardInfo";
+import { AppointmentScheduleCardVideoActions } from "@/components/appointments/detail/AppointmentScheduleCard/AppointmentScheduleCardVideoActions";
+import { useAppointmentScheduleCard } from "@/components/appointments/detail/AppointmentScheduleCard/useAppointmentScheduleCard";
 import { usePermission } from "@/components/auth/hooks";
 
 const baseAppointment = {

@@ -5,15 +5,15 @@ import { usePermission } from "@/components/auth/hooks";
 import { VideoRoom } from "@/components/custom/video-room";
 import { ExamsSection } from "@/components/forms/Appointments/ExamsSection";
 import { useUserStore } from "@/features/auth";
-import { AnamnesisSection } from "./AnamnesisSection";
+import { AnamnesisSection } from "../AnamnesisSection";
+import { AppointmentPaymentSection } from "../AppointmentPaymentSection";
+import { AppointmentRatingSection } from "../AppointmentRatingSection";
+import { AppointmentScheduleCard } from "../AppointmentScheduleCard";
+import { ProntuarioSection } from "../ProntuarioSection";
 import { AppointmentCancellationCard } from "./AppointmentCancellationCard";
 import type { AppointmentDetailProps } from "./AppointmentDetail.types";
 import { AppointmentHeader } from "./AppointmentHeader";
-import { AppointmentPaymentSection } from "./AppointmentPaymentSection";
 import { AppointmentProfessionalCard } from "./AppointmentProfessionalCard";
-import { AppointmentRatingSection } from "./AppointmentRatingSection";
-import { AppointmentScheduleCard } from "./AppointmentScheduleCard";
-import { ProntuarioSection } from "./ProntuarioSection";
 import { useRoomToken } from "./use-room-token";
 
 export function AppointmentDetail({ appointment }: AppointmentDetailProps) {

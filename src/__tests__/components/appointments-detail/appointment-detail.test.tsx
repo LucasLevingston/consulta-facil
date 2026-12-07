@@ -8,9 +8,12 @@ vi.mock("@/components/auth/hooks", () => ({
 vi.mock("@/features/auth", () => ({
 	useUserStore: vi.fn(),
 }));
-vi.mock("@/components/appointments/detail/use-room-token", () => ({
-	useRoomToken: vi.fn(),
-}));
+vi.mock(
+	"@/components/appointments/detail/AppointmentDetail/use-room-token",
+	() => ({
+		useRoomToken: vi.fn(),
+	}),
+);
 vi.mock("@/components/custom/video-room", () => ({
 	VideoRoom: () => <div>mock-video-room</div>,
 }));
@@ -23,11 +26,14 @@ vi.mock("@/components/appointments/detail/AnamnesisSection", () => ({
 vi.mock("@/components/appointments/detail/ProntuarioSection", () => ({
 	ProntuarioSection: () => <div>mock-prontuario-section</div>,
 }));
-vi.mock("@/components/appointments/detail/AppointmentCancellationCard", () => ({
-	AppointmentCancellationCard: ({ reason }: { reason: string }) => (
-		<div>mock-cancellation-card:{reason}</div>
-	),
-}));
+vi.mock(
+	"@/components/appointments/detail/AppointmentDetail/AppointmentCancellationCard",
+	() => ({
+		AppointmentCancellationCard: ({ reason }: { reason: string }) => (
+			<div>mock-cancellation-card:{reason}</div>
+		),
+	}),
+);
 vi.mock("@/components/appointments/detail/AppointmentPaymentSection", () => ({
 	AppointmentPaymentSection: () => <div>mock-payment-section</div>,
 }));
@@ -52,7 +58,7 @@ vi.mock("@/components/appointments/detail/AppointmentScheduleCard", () => ({
 }));
 
 import { AppointmentDetail } from "@/components/appointments/detail/AppointmentDetail";
-import { useRoomToken } from "@/components/appointments/detail/use-room-token";
+import { useRoomToken } from "@/components/appointments/detail/AppointmentDetail/use-room-token";
 import { usePermission } from "@/components/auth/hooks";
 import { useUserStore } from "@/features/auth";
 
