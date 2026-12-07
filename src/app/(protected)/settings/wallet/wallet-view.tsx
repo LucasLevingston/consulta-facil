@@ -17,7 +17,7 @@ function WalletSettingsContent() {
 			<WalletCard wallet={wallet} isLoading={false} />
 
 			<div>
-				<h2 className="text-lg font-semibold mb-4">Historico</h2>
+				<h2 className="text-lg font-semibold mb-4">Histórico</h2>
 				<WalletHistoryTable transactions={transactions} />
 			</div>
 		</>
@@ -29,7 +29,7 @@ export function WalletSettingsView() {
 		<div className="space-y-6">
 			<PageHeader
 				title="Minha Carteira"
-				description="Saldo e historico de transacoes da sua carteira."
+				description="Saldo e histórico de transações da sua carteira."
 				icon={<Wallet className="h-6 w-6" />}
 			/>
 

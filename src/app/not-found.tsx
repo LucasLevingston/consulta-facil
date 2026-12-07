@@ -29,9 +29,15 @@ export default function NotFound() {
 					<CustomButton asChild size="lg">
 						<Link href="/" className="flex items-center gap-2">
 							<Home className="w-4 h-4 transition-transform group-hover:scale-110" />
-							Go Home
+							Voltar ao início
 						</Link>
 					</CustomButton>
+					<Link
+						href="/professionals"
+						className="text-sm text-muted-foreground hover:underline mt-2 block"
+					>
+						Ver profissionais
+					</Link>
 				</div>
 
 				<div className="absolute inset-0 pointer-events-none">
