@@ -1,18 +1,22 @@
 import { type NextRequest, NextResponse } from "next/server";
-import { authRoutes, DEFAULT_LOGIN_REDIRECT, publicRoutes } from "../routes";
+import {
+	authRoutes,
+	DEFAULT_LOGIN_REDIRECT,
+	publicRoutePrefixes,
+	publicRoutes,
+} from "./constants/routes";
 
-function proxy(request: NextRequest) {
+export function middleware(request: NextRequest) {
 	const { nextUrl, cookies } = request;
-
 	const pathname = nextUrl.pathname;
 
 	const token = cookies.get("token")?.value;
-
 	const isLoggedIn = !!token;
 
-	const isPublicRoute = publicRoutes.includes(pathname);
-
 	const isAuthRoute = pathname.startsWith(authRoutes);
+	const isPublicRoute =
+		publicRoutes.includes(pathname) ||
+		publicRoutePrefixes.some((prefix) => pathname.startsWith(prefix));
 
 	if (isAuthRoute && isLoggedIn) {
 		return NextResponse.redirect(new URL(DEFAULT_LOGIN_REDIRECT, nextUrl));
@@ -24,8 +28,6 @@ function proxy(request: NextRequest) {
 
 	return NextResponse.next();
 }
-
-export default proxy;
 
 export const config = {
 	matcher: ["/((?!_next|favicon.ico|.*\\..*).*)"],
