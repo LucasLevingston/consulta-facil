@@ -10,7 +10,7 @@ export const LogoContent = (props: React.ComponentProps<"p">) => {
 				props.className,
 			)}
 		>
-			Consulta Fácil
+			Saúde Fácil
 		</p>
 	);
 };

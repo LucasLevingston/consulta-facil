@@ -9,6 +9,17 @@
 }
 
 :root {
+	/* Saúde Fácil brand palette */
+	--brand-sky: #74d4ff;
+	--brand-blue: #00a6f4;
+	--brand-mid: #0069a8;
+	--brand-navy: #052f4a;
+	--brand-teal: #59a7be;
+	--brand-mark: var(--brand-navy);
+	--brand-gradient-from: var(--brand-blue);
+	--brand-gradient-via: var(--brand-mid);
+	--brand-gradient-to: var(--brand-navy);
+
 	--card: oklch(1 0 0);
 	--card-foreground: oklch(0.145 0 0);
 	--popover: oklch(1 0 0);
@@ -44,6 +55,12 @@
 }
 
 .dark {
+	/* brand tokens adapt for dark-background legibility */
+	--brand-mark: #fafafa;
+	--brand-gradient-from: var(--brand-sky);
+	--brand-gradient-via: var(--brand-blue);
+	--brand-gradient-to: var(--brand-mid);
+
 	--background: oklch(0.145 0 0);
 	--foreground: oklch(0.985 0 0);
 	--card: oklch(0.205 0 0);

@@ -6,7 +6,7 @@ import { ResetPasswordMobileLogo } from "./ResetPasswordMobileLogo";
 describe("ResetPasswordMobileLogo", () => {
 	it("renders brand name", () => {
 		render(<ResetPasswordMobileLogo />);
-		expect(screen.getByText("Consulta Fácil")).toBeInTheDocument();
+		expect(screen.getByText("Saúde Fácil")).toBeInTheDocument();
 	});
 
 	it("has lg:hidden class on container", () => {

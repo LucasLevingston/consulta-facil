@@ -9,6 +9,7 @@ import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { usePendingApplications } from "@/components/professionals/hooks";
 import { Badge } from "@/components/ui/badge";
+import { useUserStore } from "@/store/useUserStore";
 
 function PendingApplicationsList() {
 	const { data } = usePendingApplications(0, 100);
@@ -54,11 +55,13 @@ function PendingApplicationsList() {
 
 export function AdminRequestsView() {
 	const { can } = usePermission();
+	const { isLoading } = useUserStore();
 	const router = useRouter();
 
 	useEffect(() => {
+		if (isLoading) return;
 		if (!can("admin:access")) router.push("/dashboard");
-	}, [can, router]);
+	}, [can, router, isLoading]);
 
 	return (
 		<SuspenseBoundary>
