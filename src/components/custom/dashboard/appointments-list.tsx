@@ -12,11 +12,18 @@ export function AppointmentsList({
 	onComplete,
 }: AppointmentsListProps) {
 	return (
-		<Card className="border-border bg-card">
-			<CardHeader className="flex flex-row items-center justify-between pb-4">
-				<CardTitle className="text-base font-semibold">
-					{isProfessional ? "Próximas consultas" : "Consultas recentes"}
-				</CardTitle>
+		<Card className="border-border bg-card shadow-sm">
+			<CardHeader className="flex flex-row items-center justify-between border-b border-border/60 pb-4">
+				<div>
+					<CardTitle className="text-base font-semibold">
+						{isProfessional ? "Próximas consultas" : "Consultas recentes"}
+					</CardTitle>
+					<p className="mt-0.5 text-xs text-muted-foreground">
+						{appointments.length > 0
+							? `${appointments.length} consulta${appointments.length !== 1 ? "s" : ""}`
+							: "Nenhuma consulta"}
+					</p>
+				</div>
 				<Link href="/dashboard/appointments">
 					<CustomButton variant="secondary">
 						Ver todas
@@ -24,17 +31,19 @@ export function AppointmentsList({
 					</CustomButton>
 				</Link>
 			</CardHeader>
-			<CardContent className="space-y-3">
+			<CardContent className="space-y-2 p-4">
 				{appointments.length === 0 ? (
-					<div className="flex flex-col items-center justify-center py-10 text-center">
-						<CalendarDays className="mb-3 h-10 w-10 text-muted-foreground/40" />
-						<p className="text-sm text-muted-foreground">
+					<div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/60 bg-muted/20 py-12 text-center">
+						<div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-muted">
+							<CalendarDays className="h-7 w-7 text-muted-foreground/50" />
+						</div>
+						<p className="text-sm font-medium text-muted-foreground">
 							{isProfessional
 								? "Nenhuma consulta agendada."
 								: "Nenhuma consulta encontrada."}
 						</p>
 						{!isProfessional && (
-							<Link href="/dashboard/appointments/create" className="mt-3">
+							<Link href="/dashboard/appointments/create" className="mt-4">
 								<CustomButton variant="outline" size="sm">
 									Agendar agora
 								</CustomButton>
