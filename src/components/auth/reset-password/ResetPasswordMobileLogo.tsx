@@ -17,7 +17,7 @@ export function ResetPasswordMobileLogo() {
 					/>
 				</svg>
 			</div>
-			<span className="font-bold text-lg text-foreground">Consulta Fácil</span>
+			<span className="font-bold text-lg text-foreground">Saúde Fácil</span>
 		</div>
 	);
 }

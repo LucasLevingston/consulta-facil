@@ -21,7 +21,7 @@ export function SettingsPageView() {
 	const { user } = useUserStore();
 	const { can } = usePermission();
 	const isProfessional = can("professional:manage");
-	const { data: myProfile } = useApplicationStatus();
+	const { data: myProfile } = useApplicationStatus(isProfessional);
 
 	return (
 		<div className="space-y-6">
@@ -30,14 +30,21 @@ export function SettingsPageView() {
 				description="Gerencie suas informações pessoais e preferências."
 				icon={<Settings className="h-6 w-6" />}
 			/>
-			<Card>
-				<CardHeader>
-					<CardTitle>Foto de perfil</CardTitle>
-					<CardDescription>
-						Clique na câmera para alterar sua foto.
-					</CardDescription>
+			<Card className="shadow-sm">
+				<CardHeader className="border-b border-border/60 pb-4">
+					<div className="flex items-center gap-3">
+						<div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary/10 text-primary">
+							<Settings className="h-4 w-4" />
+						</div>
+						<div>
+							<CardTitle className="text-base">Foto de perfil</CardTitle>
+							<CardDescription className="text-xs">
+								Clique na câmera para alterar sua foto.
+							</CardDescription>
+						</div>
+					</div>
 				</CardHeader>
-				<CardContent>
+				<CardContent className="pt-5">
 					<AvatarUpload size="lg" />
 				</CardContent>
 			</Card>

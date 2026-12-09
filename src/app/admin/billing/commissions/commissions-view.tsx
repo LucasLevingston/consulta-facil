@@ -12,10 +12,10 @@ function AdminCommissionsContent() {
 	return (
 		<div className="space-y-6 p-6">
 			<PageHeader
-				title="Comissoes"
-				description="Comissoes do programa de indicacao."
+				title="Comissões"
+				description="Comissões do programa de indicação."
 				count={commissions.length}
-				countLabel="comissao"
+				countLabel="comissão"
 				icon={<BadgePercent className="h-6 w-6" />}
 			/>
 			<CommissionTable commissions={commissions} />

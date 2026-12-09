@@ -35,7 +35,7 @@ export function AppointmentsView() {
 		0,
 		100,
 	);
-	const adminQuery = useAllAdminAppointments(0, 100);
+	const adminQuery = useAllAdminAppointments(0, 100, isAdmin);
 
 	const query = isAdmin
 		? adminQuery

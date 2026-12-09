@@ -21,7 +21,7 @@ describe("DashboardHero", () => {
 
 		expect(screen.getByText("Bom dia")).toBeInTheDocument();
 		expect(
-			screen.getByRole("heading", { level: 1, name: "Olá, Ana!" }),
+			screen.getByRole("heading", { level: 1, name: "Olá, Ana! 👋" }),
 		).toBeInTheDocument();
 	});
 

@@ -19,7 +19,7 @@ import AuthMobileLogo from "@/components/auth/AuthMobileLogo";
 describe("AuthLeftPanel", () => {
 	it("renderiza o nome da marca via Logo", () => {
 		render(<AuthLeftPanel />);
-		expect(screen.getByText("Consulta Fácil")).toBeInTheDocument();
+		expect(screen.getByText("Saúde Fácil")).toBeInTheDocument();
 	});
 
 	it("renderiza o título de destaque do painel", () => {
@@ -48,7 +48,7 @@ describe("AuthLeftPanel", () => {
 describe("AuthMobileLogo", () => {
 	it("renderiza o nome da marca", () => {
 		render(<AuthMobileLogo />);
-		expect(screen.getByText("Consulta Fácil")).toBeInTheDocument();
+		expect(screen.getByText("Saúde Fácil")).toBeInTheDocument();
 	});
 
 	it("tem a classe lg:hidden no container raiz", () => {

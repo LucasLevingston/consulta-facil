@@ -30,7 +30,7 @@ const AppointmentsDashboard = ({
 				onSearchChange={(q) => updateParams({ q: q || null })}
 			/>
 			<div
-				className="rounded-2xl border border-border bg-card shadow-sm"
+				className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm ring-1 ring-border/30"
 				data-testid="appointments-table"
 			>
 				<DataTable columns={columns} data={paginated} />

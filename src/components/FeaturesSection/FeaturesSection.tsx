@@ -16,10 +16,10 @@ export function FeaturesSection() {
 		<section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-background to-background/80">
 			<div className="container px-4 md:px-6">
 				<h2 className="mb-4 text-center text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl">
-					Recursos do ConsultaFácil
+					Recursos do Saúde Fácil
 				</h2>
 				<p className="mx-auto max-w-[700px] text-center text-muted-foreground mb-8">
-					Descubra como o ConsultaFácil simplifica o agendamento de consultas
+					Descubra como o Saúde Fácil simplifica o agendamento de consultas
 					médicas em diversas especialidades.
 				</p>
 				<div className="mx-auto max-w-5xl">
