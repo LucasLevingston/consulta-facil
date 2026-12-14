@@ -73,7 +73,7 @@ describe("ServiceRow", () => {
 	it("renderiza nome, preço formatado e duração", () => {
 		render(<ServiceRow service={baseService} onEdit={vi.fn()} />);
 		expect(screen.getByText("Ultrassom")).toBeInTheDocument();
-		expect(screen.getByText("R$ 200.00")).toBeInTheDocument();
+		expect(screen.getByText("R$ 200,00")).toBeInTheDocument();
 		expect(screen.getByText("45 min")).toBeInTheDocument();
 	});
 
