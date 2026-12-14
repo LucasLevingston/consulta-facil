@@ -1,5 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import type { ControllerProps, FieldValues } from "react-hook-form";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 
 // jsdom não implementa ResizeObserver, mas o RadioGroup do radix-ui depende
@@ -21,8 +22,9 @@ vi.mock("@/components/ui/form", async () => {
 		Form: ({ children }: { children: React.ReactNode }) => (
 			<div>{children}</div>
 		),
-		// biome-ignore lint/suspicious/noExplicitAny: mock repassa direto para o Controller real do react-hook-form
-		FormField: (props: any) => <Controller {...props} />,
+		FormField: (props: ControllerProps<FieldValues>) => (
+			<Controller {...props} />
+		),
 		FormItem: ({ children }: { children: React.ReactNode }) => (
 			<div>{children}</div>
 		),

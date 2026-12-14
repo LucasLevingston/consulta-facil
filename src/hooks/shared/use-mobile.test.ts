@@ -17,8 +17,7 @@ describe("useIsMobile", () => {
 				listeners.push(cb);
 			},
 			removeEventListener: vi.fn(),
-			// biome-ignore lint/suspicious/noExplicitAny: mock simplificado de MediaQueryList
-		})) as any;
+		})) as unknown as typeof window.matchMedia;
 		return listeners;
 	}
 
