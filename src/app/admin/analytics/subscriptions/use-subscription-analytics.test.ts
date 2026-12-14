@@ -13,6 +13,7 @@ vi.mock("@/features/analytics/repositories/analytics.repository", () => ({
 	},
 }));
 
+import { analyticsRepository } from "@/features/analytics/repositories/analytics.repository";
 import { useSubscriptionAnalytics } from "./use-subscription-analytics";
 
 function makeWrapper() {
@@ -28,11 +29,12 @@ function makeWrapper() {
 describe("useSubscriptionAnalytics", () => {
 	beforeEach(() => vi.clearAllMocks());
 
-	it("resolves with data", async () => {
-		const { result } = renderHook(() => useSubscriptionAnalytics(), {
+	it("resolves with data for the given period", async () => {
+		const { result } = renderHook(() => useSubscriptionAnalytics("30d"), {
 			wrapper: makeWrapper(),
 		});
 		await waitFor(() => expect(result.current).not.toBeNull());
 		expect(result.current.data).toEqual({});
+		expect(analyticsRepository.getSubscriptions).toHaveBeenCalledWith("30d");
 	});
 });

@@ -1,10 +1,14 @@
 export const analyticsKeys = {
 	all: ["analytics"] as const,
-	financial: () => [...analyticsKeys.all, "financial"] as const,
-	users: () => [...analyticsKeys.all, "users"] as const,
-	appointments: () => [...analyticsKeys.all, "appointments"] as const,
-	referrals: () => [...analyticsKeys.all, "referrals"] as const,
-	subscriptions: () => [...analyticsKeys.all, "subscriptions"] as const,
+	financial: (period: string) =>
+		[...analyticsKeys.all, "financial", period] as const,
+	users: (period: string) => [...analyticsKeys.all, "users", period] as const,
+	appointments: (period: string) =>
+		[...analyticsKeys.all, "appointments", period] as const,
+	referrals: (period: string) =>
+		[...analyticsKeys.all, "referrals", period] as const,
+	subscriptions: (period: string) =>
+		[...analyticsKeys.all, "subscriptions", period] as const,
 	professional: (period: string) =>
 		[...analyticsKeys.all, "professional", period] as const,
 };
