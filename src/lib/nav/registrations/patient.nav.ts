@@ -1,4 +1,5 @@
 import {
+	BadgeCheck,
 	CalendarClock,
 	CalendarDays,
 	CalendarPlus,
@@ -51,4 +52,12 @@ registerNavItem({
 	title: "Mensagens",
 	url: "/dashboard/messages",
 	icon: MessageCircle,
+});
+registerNavItem({
+	roles: ["PATIENT"],
+	label: "Conta",
+	title: "Tornar-se profissional",
+	url: "/dashboard/become-professional",
+	icon: BadgeCheck,
+	tooltip: "Cadastre-se como profissional de saúde",
 });

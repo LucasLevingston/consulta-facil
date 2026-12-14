@@ -27,7 +27,15 @@ beforeEach(() => {
 });
 
 describe("ApplicationStatus", () => {
-	it("renderiza o formulário de candidatura quando não há dados", () => {
+	it("renderiza o formulário de candidatura quando não há dados (404)", () => {
+		mockUseApplicationStatus.mockReturnValue({
+			data: null,
+		} as never);
+		render(<ApplicationStatus />);
+		expect(screen.getByText("BecomeProfessionalForm")).toBeInTheDocument();
+	});
+
+	it("renderiza o formulário de candidatura quando data é undefined", () => {
 		mockUseApplicationStatus.mockReturnValue({
 			data: undefined,
 		} as never);
@@ -72,10 +80,23 @@ describe("ApplicationStatus", () => {
 		expect(screen.getByText("Voltar ao início")).toBeInTheDocument();
 	});
 
-	it("renderiza o formulário de candidatura para status desconhecido (ex.: APPROVED)", () => {
+	it("mostra o estado 'Cadastro aprovado' quando o status é ACTIVE", () => {
 		mockUseApplicationStatus.mockReturnValue({
 			data: {
-				status: "APPROVED",
+				status: "ACTIVE",
+				profession: "MEDICO",
+				specialty: "CARDIOLOGIA",
+			},
+		} as never);
+		render(<ApplicationStatus />);
+		expect(screen.getByText("Cadastro aprovado")).toBeInTheDocument();
+		expect(screen.getByText("Ir ao painel")).toBeInTheDocument();
+	});
+
+	it("renderiza o formulário de candidatura para status desconhecido", () => {
+		mockUseApplicationStatus.mockReturnValue({
+			data: {
+				status: "UNKNOWN_STATUS",
 				profession: "MEDICO",
 				specialty: "CARDIOLOGIA",
 			},

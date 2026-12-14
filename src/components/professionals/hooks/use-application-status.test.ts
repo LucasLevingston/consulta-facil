@@ -18,13 +18,26 @@ vi.mock("@/lib/api/professionals/professional-applications.api", () => ({
 		getApplicationStatus: vi.fn(),
 	},
 }));
+vi.mock("axios", async (importOriginal) => {
+	const actual = await importOriginal<typeof import("axios")>();
+	return {
+		...actual,
+		default: {
+			...actual.default,
+			isAxiosError: vi.fn((err) => err?.__isAxiosError === true),
+		},
+		isAxiosError: vi.fn((err) => err?.__isAxiosError === true),
+	};
+});
 
+import axios from "axios";
 import { professionalApplicationsApi } from "@/lib/api/professionals/professional-applications.api";
 import { useApplicationStatus } from "./use-application-status";
 
 const mockAppStatus = vi.mocked(
 	professionalApplicationsApi.getApplicationStatus,
 );
+const mockIsAxiosError = vi.mocked(axios.isAxiosError);
 
 function wrapper() {
 	const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
@@ -62,5 +75,19 @@ describe("useApplicationStatus", () => {
 		await waitFor(() =>
 			expect(result.current.data).toEqual({ id: "p-1", status: "PENDING" }),
 		);
+	});
+
+	it("retorna null quando a API responde com 404", async () => {
+		const err = Object.assign(new Error("Not Found"), {
+			__isAxiosError: true,
+			response: { status: 404 },
+		});
+		mockAppStatus.mockRejectedValueOnce(err);
+		mockIsAxiosError.mockReturnValue(true);
+
+		const { result } = renderHook(() => useApplicationStatus(), {
+			wrapper: wrapper(),
+		});
+		await waitFor(() => expect(result.current.data).toBeNull());
 	});
 });
