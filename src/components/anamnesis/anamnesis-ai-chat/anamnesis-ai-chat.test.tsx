@@ -39,13 +39,14 @@ describe("AnamnesisAIChat", () => {
 	});
 
 	it("envia a mensagem digitada ao clicar no botão de enviar", async () => {
+		const user = userEvent.setup({ delay: null });
 		const state = setup();
 		render(<AnamnesisAIChat onSave={vi.fn()} onClose={vi.fn()} />);
 
 		const textarea = screen.getByPlaceholderText("Digite sua resposta...");
-		await userEvent.type(textarea, "Estou com dor de cabeça");
+		await user.type(textarea, "Estou com dor de cabeça");
 		const sendButton = textarea.parentElement?.querySelector("button");
-		await userEvent.click(sendButton as HTMLButtonElement);
+		await user.click(sendButton as HTMLButtonElement);
 
 		expect(state.sendMessage).toHaveBeenCalledWith("Estou com dor de cabeça");
 	});
