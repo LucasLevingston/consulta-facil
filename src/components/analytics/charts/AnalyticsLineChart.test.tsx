@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { TimeSeries } from "@/features/analytics";
 import { AnalyticsLineChart } from "./AnalyticsLineChart";
@@ -25,12 +25,10 @@ describe("AnalyticsLineChart", () => {
 		).toBeTruthy();
 	});
 
-	it("renderiza sem quebrar quando a lista de dados esta vazia", () => {
-		const { container } = render(<AnalyticsLineChart data={[]} />);
+	it("exibe mensagem quando a lista de dados esta vazia", () => {
+		render(<AnalyticsLineChart data={[]} />);
 
-		expect(
-			container.querySelector(".recharts-responsive-container"),
-		).toBeTruthy();
+		expect(screen.getByText("Sem dados para o período.")).toBeInTheDocument();
 	});
 
 	it("aceita um valueFormatter customizado sem lancar erros", () => {
