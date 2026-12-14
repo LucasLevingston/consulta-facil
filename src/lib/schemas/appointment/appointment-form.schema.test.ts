@@ -2,9 +2,12 @@ import { describe, expect, it } from "vitest";
 import { appointmentFormSchema } from "./appointment-form.schema";
 
 describe("appointmentFormSchema", () => {
+	const futureDate = new Date();
+	futureDate.setDate(futureDate.getDate() + 7);
+
 	const valid = {
 		professionalId: "doctor-uuid-456",
-		scheduledAt: new Date("2026-06-01T10:00:00"),
+		scheduledAt: futureDate,
 	};
 
 	it("aceita dados mínimos válidos", () => {
@@ -34,7 +37,18 @@ describe("appointmentFormSchema", () => {
 	it("rejeita scheduledAt que não é Date", () => {
 		const result = appointmentFormSchema.safeParse({
 			...valid,
-			scheduledAt: "2026-06-01T10:00:00",
+			scheduledAt: "2027-06-01T10:00:00",
+		});
+		expect(result.success).toBe(false);
+		expect(result.error?.flatten().fieldErrors.scheduledAt).toBeDefined();
+	});
+
+	it("rejeita scheduledAt no passado", () => {
+		const pastDate = new Date();
+		pastDate.setDate(pastDate.getDate() - 1);
+		const result = appointmentFormSchema.safeParse({
+			...valid,
+			scheduledAt: pastDate,
 		});
 		expect(result.success).toBe(false);
 		expect(result.error?.flatten().fieldErrors.scheduledAt).toBeDefined();

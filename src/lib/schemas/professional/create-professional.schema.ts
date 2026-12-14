@@ -11,8 +11,11 @@ const specialtyValues = Object.keys(SPECIALTY_LABELS) as [string, ...string[]];
 
 export const createProfessionalSchema = z.object({
 	name: z.string().optional(),
-	email: z.string().email().optional(),
-	phone: z.string().optional(),
+	email: z.string().email("E-mail inválido").optional(),
+	phone: z
+		.string()
+		.regex(/^\+?[\d\s\-().]{10,20}$/, "Telefone inválido")
+		.optional(),
 	profession: z.enum(professionValues, {
 		error: "Selecione uma profissão",
 	}),

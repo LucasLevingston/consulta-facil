@@ -17,13 +17,23 @@ describe("createDependentSchema", () => {
 		});
 		expect(result.success).toBe(true);
 	});
-	it("accepts valid formatted cpf", () => {
+	it("aceita CPF válido com dígitos verificadores corretos", () => {
+		// 529.982.247-25 é um CPF válido para testes
 		const result = createDependentSchema.safeParse({
 			name: "Child Name",
 			relationship: "PARENT",
-			cpf: "123.456.789-00",
+			cpf: "529.982.247-25",
 		});
 		expect(result.success).toBe(true);
+	});
+	it("rejeita CPF com dígitos verificadores incorretos", () => {
+		expect(
+			createDependentSchema.safeParse({
+				name: "Child Name",
+				relationship: "CHILD",
+				cpf: "123.456.789-00",
+			}).success,
+		).toBe(false);
 	});
 	it("rejects name too short (min 2)", () => {
 		expect(

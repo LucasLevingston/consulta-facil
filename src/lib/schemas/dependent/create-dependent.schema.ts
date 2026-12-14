@@ -1,10 +1,14 @@
 import { z } from "zod";
+import { validateCPF } from "../validate-cpf";
 
 export const createDependentSchema = z.object({
 	name: z.string().min(2, "Nome obrigatório"),
 	cpf: z
 		.string()
-		.regex(/^\d{3}\.\d{3}\.\d{3}-\d{2}$/, "CPF inválido")
+		.refine(
+			(val) => val === "" || validateCPF(val.replace(/\D/g, "")),
+			"CPF inválido",
+		)
 		.optional()
 		.or(z.literal("")),
 	birthDate: z.string().optional(),
