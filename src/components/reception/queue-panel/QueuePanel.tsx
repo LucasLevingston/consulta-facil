@@ -8,7 +8,13 @@ import { QueueCard } from "./QueueCard";
 import { useQueue } from "./use-queue";
 
 export function QueuePanel() {
-	const { data: queue = [], isLoading, refetch, isFetching } = useQueue();
+	const {
+		data: queue = [],
+		isLoading,
+		isError,
+		refetch,
+		isFetching,
+	} = useQueue();
 
 	const checkedIn = queue.filter((a) => a.status === "CHECKED_IN");
 	const inProgress = queue.filter((a) => a.status === "IN_PROGRESS");
@@ -37,6 +43,10 @@ export function QueuePanel() {
 			<CardContent className="-mt-2 space-y-4">
 				{isLoading ? (
 					<p className="text-sm text-muted-foreground">Carregando...</p>
+				) : isError ? (
+					<p className="text-sm text-destructive">
+						Erro ao carregar a fila. Tente atualizar.
+					</p>
 				) : queue.length === 0 ? (
 					<p className="text-sm text-muted-foreground">
 						Nenhum paciente na fila.

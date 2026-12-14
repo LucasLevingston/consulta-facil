@@ -41,6 +41,7 @@ export function ClinicsLocationViewControls({ hook }: ClinicsFiltersProps) {
 						Perto de você ({loc.radiusKm}km)
 						<button
 							type="button"
+							aria-label="Remover localização"
 							onClick={actions.clearLocation}
 							className="ml-0.5 hover:opacity-70 transition-opacity"
 						>

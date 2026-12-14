@@ -14,7 +14,11 @@ export function CheckInView() {
 	const { id } = useParams<{ id: string }>();
 	const { user } = useUserStore();
 
-	const { data, isLoading } = usePatientAppointments(user?.id ?? "", 0, 50);
+	const { data, isLoading, isError } = usePatientAppointments(
+		user?.id ?? "",
+		0,
+		50,
+	);
 
 	const todayAppointments = (data?.content ?? []).filter(
 		(a) =>
@@ -57,6 +61,15 @@ export function CheckInView() {
 					<div className="flex h-32 items-center justify-center">
 						<Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
 					</div>
+				) : isError ? (
+					<Card>
+						<CardContent className="flex flex-col items-center gap-3 py-10 text-center">
+							<Clock className="h-10 w-10 text-destructive/40" />
+							<p className="text-muted-foreground">
+								Erro ao carregar consultas. Tente novamente.
+							</p>
+						</CardContent>
+					</Card>
 				) : todayAppointments.length === 0 ? (
 					<Card>
 						<CardHeader>

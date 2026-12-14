@@ -50,10 +50,10 @@ export function QueueCard({
 							<p className="font-semibold text-foreground">
 								{inProgress.patientName}
 							</p>
-							{inProgress.checkedInAt && (
+							{inProgress.calledAt && (
 								<p className="text-xs text-muted-foreground">
 									Chamado às{" "}
-									{format(new Date(inProgress.checkedInAt), "HH:mm", {
+									{format(new Date(inProgress.calledAt), "HH:mm", {
 										locale: ptBR,
 									})}
 								</p>
