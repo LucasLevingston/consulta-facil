@@ -4,6 +4,7 @@ import { FileText } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { CustomButton } from "@/components/custom/custom-button";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { ProntuarioInput } from "@/features/appointments";
 import { ProntuarioEditForm } from "./ProntuarioEditForm";
@@ -16,7 +17,7 @@ export function ProntuarioSection({
 	appointmentId,
 	canEdit,
 }: ProntuarioSectionProps) {
-	const { data: prontuario, isLoading } = useProntuario(appointmentId);
+	const { data: prontuario, isLoading, isError, refetch } = useProntuario(appointmentId);
 	const { mutateAsync: save, isPending } = useSaveProntuario(appointmentId);
 
 	const [editing, setEditing] = useState(false);
@@ -54,6 +55,7 @@ export function ProntuarioSection({
 	}
 
 	if (isLoading) return null;
+	if (isError) return <ErrorState message="Erro ao carregar prontuário." onRetry={() => refetch()} />;
 
 	return (
 		<Card>

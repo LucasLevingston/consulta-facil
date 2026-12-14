@@ -2,6 +2,7 @@
 
 import { Briefcase } from "lucide-react";
 import { useState } from "react";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import {
 	Card,
 	CardContent,
@@ -17,8 +18,12 @@ import { ServicesEditDialog } from "./ServicesEditDialog";
 import { useGetProfessionalServices } from "./use-get-professional-services";
 
 export function ServicesCard({ professionalId }: ServicesCardProps) {
-	const { data: services = [], isLoading } =
-		useGetProfessionalServices(professionalId);
+	const {
+		data: services = [],
+		isLoading,
+		isError,
+		refetch,
+	} = useGetProfessionalServices(professionalId);
 	const [editing, setEditing] = useState<ProfessionalService | null>(null);
 
 	return (
@@ -39,7 +44,13 @@ export function ServicesCard({ professionalId }: ServicesCardProps) {
 				{isLoading && (
 					<p className="text-sm text-muted-foreground">Carregando...</p>
 				)}
-				{!isLoading && services.length === 0 && (
+				{isError && (
+					<ErrorState
+						message="Erro ao carregar serviços."
+						onRetry={() => refetch()}
+					/>
+				)}
+				{!isLoading && !isError && services.length === 0 && (
 					<p className="py-4 text-center text-sm text-muted-foreground">
 						Nenhum serviço cadastrado ainda.
 					</p>

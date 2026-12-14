@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import { Card, CardContent } from "@/components/ui/card";
 import type { AnamnesisInput } from "@/features/appointments";
 import { AnamnesisAIChatDialog } from "./AnamnesisAIChatDialog";
@@ -17,7 +18,7 @@ export function AnamnesisSection({
 	canEdit,
 	showAiHelper,
 }: AnamnesisSectionProps) {
-	const { data: anamnesis, isLoading } = useAnamnesis(appointmentId);
+	const { data: anamnesis, isLoading, isError, refetch } = useAnamnesis(appointmentId);
 	const { mutateAsync: save, isPending } = useSaveAnamnesis(appointmentId);
 
 	const [editing, setEditing] = useState(false);
@@ -42,7 +43,6 @@ export function AnamnesisSection({
 		});
 		setEditing(true);
 	}
-
 	async function handleSave() {
 		try {
 			await save(form);
@@ -54,6 +54,7 @@ export function AnamnesisSection({
 	}
 
 	if (isLoading) return null;
+	if (isError) return <ErrorState message="Erro ao carregar anamnese." onRetry={() => refetch()} />;
 
 	return (
 		<Card>

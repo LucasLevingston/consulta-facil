@@ -25,6 +25,7 @@ export function useClinicFinancialStats(members: ClinicMember[]) {
 	});
 
 	const isLoading = results.some((r) => r.isLoading);
+	const isError = results.some((r) => r.isError);
 
 	const memberStats = useMemo(
 		() =>
@@ -49,6 +50,7 @@ export function useClinicFinancialStats(members: ClinicMember[]) {
 
 	return {
 		isLoading,
+		isError,
 		memberStats,
 		totalCompleted,
 		totalFreeUsed,

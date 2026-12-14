@@ -24,12 +24,13 @@ api.interceptors.response.use(
 	(response) => response,
 	(error) => {
 		if (typeof window !== "undefined" && error.response?.status === 401) {
-			// Clear all stored credentials so the middleware redirects on the next navigation.
-			// Do NOT use window.location.href here — it aborts in-flight RSC fetches
-			// and causes "Failed to fetch RSC payload" errors in Next.js App Router.
 			localStorage.removeItem("authToken");
 			Cookies.remove("auth_token");
 			Cookies.remove("token");
+			// Hard redirect: credentials are gone, the session is invalid.
+			// A full page load is acceptable here because all in-flight
+			// requests have already failed with 401.
+			window.location.href = "/auth/login";
 		}
 		return Promise.reject(error);
 	},
