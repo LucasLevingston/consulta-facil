@@ -89,19 +89,20 @@ describe("CreateCouponDialog", () => {
 	});
 
 	it("preenche os campos e chama create.mutate com os dados corretos ao enviar", async () => {
+		const user = userEvent.setup({ delay: null });
 		const mockMutate = vi.fn();
 		mockUseAdminCreateCoupon.mockReturnValue({
 			mutate: mockMutate,
 			isPending: false,
 		} as never);
 		render(<CreateCouponDialog />);
-		await userEvent.click(screen.getByRole("button", { name: /Novo Cupom/ }));
+		await user.click(screen.getByRole("button", { name: /Novo Cupom/ }));
 
-		await userEvent.type(screen.getByLabelText("Código"), "promo5");
-		await userEvent.type(screen.getByLabelText("Descrição"), "Cupom de teste");
-		await userEvent.type(screen.getByLabelText("Valor"), "50");
+		await user.type(screen.getByLabelText("Código"), "promo5");
+		await user.type(screen.getByLabelText("Descrição"), "Cupom de teste");
+		await user.type(screen.getByLabelText("Valor"), "50");
 
-		await userEvent.click(screen.getByRole("button", { name: "Criar Cupom" }));
+		await user.click(screen.getByRole("button", { name: "Criar Cupom" }));
 
 		expect(mockMutate).toHaveBeenCalledWith(
 			expect.objectContaining({
