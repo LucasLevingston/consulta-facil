@@ -50,7 +50,7 @@ function ProfessionalProfileContent({ id }: { id: string }) {
 				}
 			/>
 			<ProfessionalDetailCards professional={professional} />
-			{ratings && <RatingDistributionCard ratings={ratings} />}
+			{ratings !== undefined && <RatingDistributionCard ratings={ratings} />}
 		</>
 	);
 }

@@ -62,11 +62,15 @@ export function ProfessionalHeroCard({
 				</div>
 				<div className="mt-4 space-y-2">
 					<div className="flex flex-wrap items-center gap-2">
-						<h1 className="text-2xl font-bold">{professional.name}</h1>
-						<Badge className="gap-1">
-							<Star className="h-3 w-3 fill-current" />
-							Verificado
-						</Badge>
+						<h1 className="text-2xl font-bold">
+							{professional.name ?? "Nome não informado"}
+						</h1>
+						{professional.status === "ACTIVE" && (
+							<Badge className="gap-1">
+								<Star className="h-3 w-3 fill-current" />
+								Verificado
+							</Badge>
+						)}
 					</div>
 					{professional.specialty && (
 						<Badge variant="secondary" className="text-sm px-3 py-1">
