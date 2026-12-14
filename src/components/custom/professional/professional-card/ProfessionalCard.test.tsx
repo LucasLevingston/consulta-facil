@@ -45,7 +45,7 @@ describe("ProfessionalCard", () => {
 
 	it("renders rating when provided", () => {
 		render(<ProfessionalCard professional={professional} />);
-		expect(screen.getByText("4.8")).toBeInTheDocument();
+		expect(screen.getByText("4,8")).toBeInTheDocument();
 	});
 
 	it("renders CRM license number", () => {

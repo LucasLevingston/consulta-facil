@@ -18,7 +18,7 @@ export function BottomNav() {
 		url === "/dashboard" ? pathname === url : pathname.startsWith(url);
 
 	return (
-		<nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 pb-safe backdrop-blur-xl md:hidden">
+		<nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border bg-background/95 pb-safe backdrop-blur-xl lg:hidden">
 			<div className="flex items-center justify-around px-1 py-2">
 				{items.map((item) => {
 					const active = isActive(item.url);

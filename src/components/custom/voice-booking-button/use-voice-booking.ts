@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { api } from "@/config/api";
 import type { VoiceBookingResult } from "@/lib/types/ai";
 
@@ -13,9 +13,12 @@ export function useVoiceBooking() {
 	const [error, setError] = useState<string | null>(null);
 	const recognitionRef = useRef<SpeechRecognition | null>(null);
 
-	const isSupported =
-		typeof window !== "undefined" &&
-		("SpeechRecognition" in window || "webkitSpeechRecognition" in window);
+	const [isSupported, setIsSupported] = useState(false);
+	useEffect(() => {
+		setIsSupported(
+			"SpeechRecognition" in window || "webkitSpeechRecognition" in window,
+		);
+	}, []);
 
 	const start = useCallback(async () => {
 		if (!isSupported) {

@@ -42,6 +42,7 @@ function AdminReferralsContent() {
 				description="Programa de indicação dos usuários."
 				count={referrals.length}
 				countLabel="indicação"
+				countLabelPlural="indicações"
 				icon={<Users className="h-6 w-6" />}
 			/>
 

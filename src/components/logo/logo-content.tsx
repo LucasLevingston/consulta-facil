@@ -6,7 +6,7 @@ export const LogoContent = (props: React.ComponentProps<"p">) => {
 		<p
 			{...props}
 			className={cn(
-				"bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent font-bold text-2xl",
+				"bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent font-bold text-2xl whitespace-nowrap",
 				props.className,
 			)}
 		>

@@ -7,7 +7,7 @@ export const Logo = (props: LogoProps) => {
 	return (
 		<Link href="/" className="flex items-center gap-2">
 			<LogoIcon {...props} />
-			<LogoContent {...props} />
+			<LogoContent {...props} className="hidden xl:block" />
 		</Link>
 	);
 };

@@ -20,7 +20,7 @@ describe("CommissionTable", () => {
 	it("exibe mensagem de lista vazia quando nao ha comissoes", () => {
 		render(<CommissionTable commissions={[]} />);
 		expect(
-			screen.getByText("Nenhuma comissao encontrada."),
+			screen.getByText("Nenhuma comissão encontrada."),
 		).toBeInTheDocument();
 	});
 

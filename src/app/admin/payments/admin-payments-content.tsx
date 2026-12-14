@@ -50,7 +50,7 @@ export function AdminPaymentsContent() {
 				description="Histórico de pagamentos de toda a plataforma."
 				icon={<CreditCard className="h-6 w-6" />}
 				count={totalElements}
-				countLabel="consulta"
+				countLabel="pagamento"
 			/>
 
 			{totalPaid > 0 && (

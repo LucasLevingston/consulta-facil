@@ -21,7 +21,7 @@ describe("WalletHistoryTable", () => {
 	it("exibe mensagem de lista vazia quando não há transações", () => {
 		render(<WalletHistoryTable transactions={[]} />);
 		expect(
-			screen.getByText("Nenhuma transacao encontrada."),
+			screen.getByText("Nenhuma transação encontrada."),
 		).toBeInTheDocument();
 		expect(screen.queryByRole("table")).not.toBeInTheDocument();
 	});
@@ -46,9 +46,9 @@ describe("WalletHistoryTable", () => {
 				]}
 			/>,
 		);
-		expect(screen.getByText("Comissao de Indicacao")).toBeInTheDocument();
+		expect(screen.getByText("Comissão de Indicação")).toBeInTheDocument();
 		expect(screen.getByText("Saque")).toBeInTheDocument();
-		expect(screen.getByText("Deposito")).toBeInTheDocument();
+		expect(screen.getByText("Depósito")).toBeInTheDocument();
 		expect(screen.getByText("Ajuste")).toBeInTheDocument();
 	});
 

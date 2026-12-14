@@ -62,7 +62,7 @@ export const FileUploader = ({
 							ou arraste o arquivo
 						</p>
 						<p className="text-12-regular">
-							SVG, PNG, JPG or GIF (max. 800x400px)
+							SVG, PNG, JPG ou GIF (máx. 800x400px)
 						</p>
 					</div>
 				</>

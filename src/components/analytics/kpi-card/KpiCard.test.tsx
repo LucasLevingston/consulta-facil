@@ -17,7 +17,7 @@ describe("KpiCard", () => {
 
 	it("% unit → formats as percentage", () => {
 		render(<KpiCard kpi={{ label: "Taxa", value: 12.5, unit: "%" }} />);
-		expect(screen.getByText("12.5%")).toBeInTheDocument();
+		expect(screen.getByText("12,5%")).toBeInTheDocument();
 	});
 
 	it("count unit → formats as locale number", () => {

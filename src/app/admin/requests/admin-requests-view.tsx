@@ -23,6 +23,7 @@ function PendingApplicationsList() {
 				icon={<Stethoscope className="h-6 w-6" />}
 				count={applications.length}
 				countLabel="solicitação"
+				countLabelPlural="solicitações"
 			/>
 
 			{applications.length === 0 ? (

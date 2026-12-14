@@ -36,7 +36,7 @@ function AdminWalletsContent() {
 			<Table>
 				<TableHeader>
 					<TableRow>
-						<TableHead>Usuario</TableHead>
+						<TableHead>Usuário</TableHead>
 						<TableHead>Saldo</TableHead>
 						<TableHead>Pendente</TableHead>
 						<TableHead>Atualizado</TableHead>

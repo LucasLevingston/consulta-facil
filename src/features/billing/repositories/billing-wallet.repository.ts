@@ -10,7 +10,7 @@ export const billingWalletRepository = {
 	regenerateReferralCode: async () => referralApi.regenerate(),
 	adminListReferrals: async () => referralApi.adminListAll(),
 
-	getMyWallet: async (): Promise<WalletResponse> => walletApi.myWallet(),
+	getMyWallet: async (): Promise<WalletResponse | null> => walletApi.myWallet(),
 	getMyWalletTransactions: async (): Promise<WalletTransactionResponse[]> =>
 		walletApi.myTransactions(),
 	adminListWallets: async (): Promise<WalletResponse[]> =>

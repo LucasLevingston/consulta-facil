@@ -16,6 +16,7 @@ function AdminCommissionsContent() {
 				description="Comissões do programa de indicação."
 				count={commissions.length}
 				countLabel="comissão"
+				countLabelPlural="comissões"
 				icon={<BadgePercent className="h-6 w-6" />}
 			/>
 			<CommissionTable commissions={commissions} />

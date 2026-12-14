@@ -28,9 +28,10 @@ function CouponsContent() {
 		<div className="space-y-6">
 			<PageHeader
 				title="Meus Cupons"
-				description="Historico de cupons utilizados."
+				description="Histórico de cupons utilizados."
 				count={usages.length}
 				countLabel="cupom"
+				countLabelPlural="cupons"
 				icon={<Tag className="h-6 w-6" />}
 			/>
 

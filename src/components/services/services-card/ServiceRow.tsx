@@ -4,6 +4,7 @@ import { Clock, DollarSign, Edit2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { formatBRL } from "@/utils/format-brl";
 import type { ServiceRowProps } from "./ServiceRow.types";
 import { useDeactivateService } from "./use-deactivate-service";
 
@@ -38,7 +39,7 @@ export function ServiceRow({ service, onEdit }: ServiceRowProps) {
 				<div className="flex items-center gap-4 text-xs text-muted-foreground">
 					<span className="flex items-center gap-1">
 						<DollarSign className="h-3 w-3" />
-						R$ {service.price.toFixed(2)}
+						{formatBRL(service.price)}
 					</span>
 					<span className="flex items-center gap-1">
 						<Clock className="h-3 w-3" />

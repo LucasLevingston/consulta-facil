@@ -8,7 +8,8 @@ import type { KpiCardProps } from "./KpiCard.types";
 export function KpiCard({ kpi }: KpiCardProps) {
 	function formatValue(k: Kpi): string {
 		if (k.unit === "BRL") return formatBRL(k.value);
-		if (k.unit === "%") return `${k.value.toFixed(1)}%`;
+		if (k.unit === "%")
+			return `${new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(k.value)}%`;
 		return k.value.toLocaleString("pt-BR");
 	}
 

@@ -28,7 +28,13 @@ export function apiPlanToUiPlan(p: PlanResponse, icon: ReactNode): Plan {
 					}),
 		period: "/mês",
 		description: p.description ?? "",
-		features: [...p.features, limitLabel],
+		features: (() => {
+			const flat = p.features
+				.flatMap((f) => f.split(";").map((s) => s.trim()))
+				.filter(Boolean);
+			const hasLimit = flat.some((f) => /consultas/i.test(f));
+			return [...new Set(hasLimit ? flat : [...flat, limitLabel])];
+		})(),
 		highlight: HIGHLIGHT_TIERS.has(p.tier),
 		icon,
 		maxAppointments: p.maxAppointments,

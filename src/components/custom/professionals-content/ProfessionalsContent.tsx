@@ -33,6 +33,7 @@ export default function ProfessionalsContent() {
 				icon={<Users className="h-6 w-6" />}
 				count={totalElements}
 				countLabel="profissional"
+				countLabelPlural="profissionais"
 			/>
 			<div className="space-y-4">
 				<ProfessionalsToolbar

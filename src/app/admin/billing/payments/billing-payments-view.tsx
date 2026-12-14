@@ -16,6 +16,7 @@ function AdminBillingPaymentsContent() {
 				description="Todos os pagamentos processados na plataforma."
 				count={payments.length}
 				countLabel="transação"
+				countLabelPlural="transações"
 				icon={<CreditCard className="h-6 w-6" />}
 			/>
 			<PaymentTable payments={payments} />

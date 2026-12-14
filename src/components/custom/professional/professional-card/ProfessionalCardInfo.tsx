@@ -15,7 +15,10 @@ export function ProfessionalCardInfo({ professional }: Props) {
 				<div className="flex items-center gap-2 text-sm">
 					<Star className="size-3.5 shrink-0 fill-amber-400 text-amber-400" />
 					<span className="font-medium text-foreground">
-						{rating.toFixed(1)}
+						{new Intl.NumberFormat("pt-BR", {
+							minimumFractionDigits: 1,
+							maximumFractionDigits: 1,
+						}).format(rating)}
 					</span>
 					<span className="text-muted-foreground">
 						· {consultationCount} consulta{consultationCount !== 1 ? "s" : ""}

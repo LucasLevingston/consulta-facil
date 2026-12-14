@@ -1,6 +1,11 @@
 "use client";
 
 import { Calendar } from "lucide-react";
+import {
+	APPOINTMENT_MODALITY_LABELS,
+	APPOINTMENT_STATUS_LABELS,
+	translateBreakdown,
+} from "@/components/analytics/breakdown-labels.constants";
 import { AnalyticsBarChart } from "@/components/analytics/charts/AnalyticsBarChart";
 import { AnalyticsDonutChart } from "@/components/analytics/charts/AnalyticsDonutChart";
 import { AnalyticsLineChart } from "@/components/analytics/charts/AnalyticsLineChart";
@@ -24,14 +29,14 @@ function AppointmentAnalyticsContent() {
 			<Card>
 				<CardHeader>
 					<CardTitle className="text-base">
-						Consultas por Mes (12 meses)
+						Consultas por Mês (12 meses)
 					</CardTitle>
 				</CardHeader>
 				<CardContent>
 					<AnalyticsLineChart
 						data={data.appointmentSeries}
 						label="Consultas"
-						color="hsl(var(--chart-3))"
+						color="var(--chart-3)"
 					/>
 				</CardContent>
 			</Card>
@@ -43,8 +48,11 @@ function AppointmentAnalyticsContent() {
 					</CardHeader>
 					<CardContent>
 						<AnalyticsBarChart
-							data={data.statusBreakdown}
-							color="hsl(var(--chart-3))"
+							data={translateBreakdown(
+								data.statusBreakdown,
+								APPOINTMENT_STATUS_LABELS,
+							)}
+							color="var(--chart-3)"
 						/>
 					</CardContent>
 				</Card>
@@ -53,7 +61,12 @@ function AppointmentAnalyticsContent() {
 						<CardTitle className="text-base">Por Modalidade</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<AnalyticsDonutChart data={data.modalityBreakdown} />
+						<AnalyticsDonutChart
+							data={translateBreakdown(
+								data.modalityBreakdown,
+								APPOINTMENT_MODALITY_LABELS,
+							)}
+						/>
 					</CardContent>
 				</Card>
 			</div>

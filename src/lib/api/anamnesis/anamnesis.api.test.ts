@@ -171,7 +171,7 @@ describe("anamnesisApi — getProntuario filtro por consulta", () => {
 
 		await anamnesisApi.getProntuario("apt-1");
 
-		expect(mockGet).toHaveBeenCalledWith("/appointments/apt-1/prontuario");
+		expect(mockGet).toHaveBeenCalledWith("/appointments/apt-1/clinicalNote");
 	});
 
 	it("retorna prontuário com campos clínicos", async () => {
@@ -200,8 +200,8 @@ describe("anamnesisApi — getProntuario filtro por consulta", () => {
 		await anamnesisApi.getProntuario("apt-1");
 		await anamnesisApi.getProntuario("apt-2");
 
-		expect(mockGet.mock.calls[0][0]).toBe("/appointments/apt-1/prontuario");
-		expect(mockGet.mock.calls[1][0]).toBe("/appointments/apt-2/prontuario");
+		expect(mockGet.mock.calls[0][0]).toBe("/appointments/apt-1/clinicalNote");
+		expect(mockGet.mock.calls[1][0]).toBe("/appointments/apt-2/clinicalNote");
 	});
 });
 
@@ -222,7 +222,7 @@ describe("anamnesisApi — saveProntuario mutação por consulta", () => {
 		await anamnesisApi.saveProntuario("apt-1", input);
 
 		expect(mockPut).toHaveBeenCalledWith(
-			"/appointments/apt-1/prontuario",
+			"/appointments/apt-1/clinicalNote",
 			input,
 		);
 	});
@@ -246,7 +246,7 @@ describe("anamnesisApi — saveProntuario mutação por consulta", () => {
 		await anamnesisApi.saveProntuario("apt-1", { diagnosis: "Angina" });
 		await anamnesisApi.saveProntuario("apt-2", { diagnosis: "HAS" });
 
-		expect(mockPut.mock.calls[0][0]).toBe("/appointments/apt-1/prontuario");
-		expect(mockPut.mock.calls[1][0]).toBe("/appointments/apt-2/prontuario");
+		expect(mockPut.mock.calls[0][0]).toBe("/appointments/apt-1/clinicalNote");
+		expect(mockPut.mock.calls[1][0]).toBe("/appointments/apt-2/clinicalNote");
 	});
 });

@@ -1,6 +1,10 @@
 "use client";
 
 import { Users } from "lucide-react";
+import {
+	REFERRAL_STATUS_LABELS,
+	translateBreakdown,
+} from "@/components/analytics/breakdown-labels.constants";
 import { AnalyticsDonutChart } from "@/components/analytics/charts/AnalyticsDonutChart";
 import { AnalyticsLineChart } from "@/components/analytics/charts/AnalyticsLineChart";
 import { KpiCard } from "@/components/analytics/kpi-card";
@@ -31,7 +35,7 @@ function ReferralAnalyticsContent() {
 						<AnalyticsLineChart
 							data={data.referralSeries}
 							label="Indicações"
-							color="hsl(var(--chart-4))"
+							color="var(--chart-4)"
 						/>
 					</CardContent>
 				</Card>
@@ -40,7 +44,12 @@ function ReferralAnalyticsContent() {
 						<CardTitle className="text-base">Por Status</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<AnalyticsDonutChart data={data.statusBreakdown} />
+						<AnalyticsDonutChart
+							data={translateBreakdown(
+								data.statusBreakdown,
+								REFERRAL_STATUS_LABELS,
+							)}
+						/>
 					</CardContent>
 				</Card>
 			</div>

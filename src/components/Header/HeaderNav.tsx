@@ -11,7 +11,7 @@ interface Props {
 
 export function HeaderNav({ items, isActive }: Props) {
 	return (
-		<nav className="hidden items-center gap-0.5 md:flex">
+		<nav className="hidden items-center gap-0.5 lg:flex">
 			{items.map((item) => {
 				const active = isActive(item.url);
 				return (

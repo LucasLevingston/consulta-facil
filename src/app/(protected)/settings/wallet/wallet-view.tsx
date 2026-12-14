@@ -12,13 +12,21 @@ function WalletSettingsContent() {
 	const { data: wallet } = useMyWallet();
 	const { data: transactions } = useMyWalletTransactions();
 
+	if (!wallet) {
+		return (
+			<div className="rounded-xl border border-border bg-card p-8 text-center text-muted-foreground">
+				Carteira ainda não disponível para este perfil.
+			</div>
+		);
+	}
+
 	return (
 		<>
 			<WalletCard wallet={wallet} isLoading={false} />
 
 			<div>
 				<h2 className="text-lg font-semibold mb-4">Histórico</h2>
-				<WalletHistoryTable transactions={transactions} />
+				<WalletHistoryTable transactions={transactions ?? []} />
 			</div>
 		</>
 	);

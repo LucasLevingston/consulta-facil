@@ -11,7 +11,7 @@ describe("RatingDistributionCard", () => {
 				}
 			/>,
 		);
-		expect(screen.getByText("Nenhuma avaliacao ainda.")).toBeInTheDocument();
+		expect(screen.getByText("Nenhuma avaliação ainda.")).toBeInTheDocument();
 	});
 
 	it("renderiza a média e o total de avaliações", () => {
@@ -26,7 +26,7 @@ describe("RatingDistributionCard", () => {
 				}
 			/>,
 		);
-		expect(screen.getByText("4.2")).toBeInTheDocument();
-		expect(screen.getByText(/15 avaliacoes/)).toBeInTheDocument();
+		expect(screen.getByText("4,2")).toBeInTheDocument();
+		expect(screen.getByText(/15 avalia/)).toBeInTheDocument();
 	});
 });

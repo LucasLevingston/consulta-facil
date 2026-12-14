@@ -28,6 +28,7 @@ export function ClinicForm({ clinic }: ClinicFormProps) {
 					<CustomFormField
 						form={form}
 						name="description"
+						label="Descrição"
 						fieldType={FormFieldType.TEXTAREA}
 					/>
 					<CustomFormField

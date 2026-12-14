@@ -61,7 +61,11 @@ export function MedicalVitalsSection({
 			{bmi !== null && (
 				<div className="flex flex-col justify-end pb-1">
 					<p className="text-sm font-medium">
-						IMC: {bmi.toFixed(1)}{" "}
+						IMC:{" "}
+						{new Intl.NumberFormat("pt-BR", {
+							minimumFractionDigits: 1,
+							maximumFractionDigits: 1,
+						}).format(bmi)}{" "}
 						<span className="text-muted-foreground font-normal">
 							({getBmiLabel(bmi)})
 						</span>

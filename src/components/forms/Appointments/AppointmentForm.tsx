@@ -40,6 +40,9 @@ export const AppointmentForm = ({
 		return <AppointmentCancelStep hook={hook} />;
 	}
 
+	const hasService = !!selectedProfessional;
+	const stepOffset = hasService ? 0 : -1;
+
 	return (
 		<Form {...form}>
 			<form
@@ -71,11 +74,11 @@ export const AppointmentForm = ({
 					</div>
 				)}
 
-				<DateTimeStep hook={hook} />
+				<DateTimeStep hook={hook} step={3 + stepOffset} />
 
-				<ModalityStep control={form.control} />
+				<ModalityStep control={form.control} step={4 + stepOffset} />
 
-				<DetailsStep control={form.control} />
+				<DetailsStep control={form.control} step={5 + stepOffset} />
 
 				<Button
 					type="submit"

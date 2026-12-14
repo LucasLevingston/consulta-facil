@@ -153,7 +153,7 @@ describe("PatientPersonalSection", () => {
 		const user = userEvent.setup();
 		render(<Harness />);
 		await user.type(
-			screen.getByPlaceholderText("14 rua, Nova Iorque, NY - 5101"),
+			screen.getByPlaceholderText("Rua das Flores, 123, São Paulo, SP"),
 			"Rua das Flores, 123",
 		);
 		expect(screen.getByTestId("address-value")).toHaveTextContent(

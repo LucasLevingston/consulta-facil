@@ -11,6 +11,7 @@ import {
 	CardHeader,
 	CardTitle,
 } from "@/components/ui/card";
+import { formatBRL } from "@/utils/format-brl";
 import { PatientRequestActions } from "./PatientRequestActions";
 import type { PatientRequestCardProps } from "./PatientRequestCard.types";
 
@@ -50,7 +51,7 @@ export function PatientRequestCard({ request }: PatientRequestCardProps) {
 				<div className="flex items-center gap-4 text-xs text-muted-foreground">
 					<span className="flex items-center gap-1">
 						<DollarSign className="h-3 w-3" />
-						R$ {request.servicePrice.toFixed(2)}
+						{formatBRL(request.servicePrice)}
 					</span>
 					<span className="flex items-center gap-1">
 						<Clock className="h-3 w-3" />

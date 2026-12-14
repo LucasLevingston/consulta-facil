@@ -1,6 +1,11 @@
 "use client";
 
 import { CreditCard } from "lucide-react";
+import {
+	SUBSCRIPTION_PLAN_LABELS,
+	SUBSCRIPTION_STATUS_LABELS,
+	translateBreakdown,
+} from "@/components/analytics/breakdown-labels.constants";
 import { AnalyticsBarChart } from "@/components/analytics/charts/AnalyticsBarChart";
 import { AnalyticsDonutChart } from "@/components/analytics/charts/AnalyticsDonutChart";
 import { KpiCard } from "@/components/analytics/kpi-card";
@@ -26,7 +31,12 @@ function SubscriptionAnalyticsContent() {
 						<CardTitle className="text-base">Por Status</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<AnalyticsDonutChart data={data.statusBreakdown} />
+						<AnalyticsDonutChart
+							data={translateBreakdown(
+								data.statusBreakdown,
+								SUBSCRIPTION_STATUS_LABELS,
+							)}
+						/>
 					</CardContent>
 				</Card>
 				<Card>
@@ -35,8 +45,11 @@ function SubscriptionAnalyticsContent() {
 					</CardHeader>
 					<CardContent>
 						<AnalyticsBarChart
-							data={data.planBreakdown}
-							color="hsl(var(--chart-5))"
+							data={translateBreakdown(
+								data.planBreakdown,
+								SUBSCRIPTION_PLAN_LABELS,
+							)}
+							color="var(--chart-5)"
 						/>
 					</CardContent>
 				</Card>
