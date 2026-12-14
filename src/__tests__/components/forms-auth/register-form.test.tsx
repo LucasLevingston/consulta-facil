@@ -35,7 +35,7 @@ describe("RegisterForm", () => {
 	});
 
 	it("chama onSubmit com os dados informados quando o formulário é válido", async () => {
-		const user = userEvent.setup();
+		const user = userEvent.setup({ delay: null });
 		const onSubmit = vi.fn();
 		render(<RegisterForm onSubmit={onSubmit} isPending={false} />);
 
@@ -60,7 +60,7 @@ describe("RegisterForm", () => {
 	}, 20000);
 
 	it("não chama onSubmit e exibe erro de validação quando o e-mail é inválido", async () => {
-		const user = userEvent.setup();
+		const user = userEvent.setup({ delay: null });
 		const onSubmit = vi.fn();
 		render(<RegisterForm onSubmit={onSubmit} isPending={false} />);
 
