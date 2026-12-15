@@ -80,7 +80,9 @@ describe("ContactSection", () => {
 describe("FeaturesSection", () => {
 	it("renderiza o título e a descrição da seção", () => {
 		render(<FeaturesSection />);
-		expect(screen.getByText("Recursos do Saúde Fácil")).toBeInTheDocument();
+		expect(
+			screen.getByText("Encontre o profissional certo"),
+		).toBeInTheDocument();
 		expect(
 			screen.getByText(/simplifica o agendamento de consultas/),
 		).toBeInTheDocument();

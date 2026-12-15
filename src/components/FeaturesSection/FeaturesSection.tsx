@@ -13,58 +13,53 @@ import { areasData } from "@/utils/constants/area";
 
 export function FeaturesSection() {
 	return (
-		<section className="w-full py-12 md:py-24 lg:py-32 bg-gradient-to-b from-background to-background/80">
+		<section className="border-b border-border py-20">
 			<div className="container px-4 md:px-6">
-				<h2 className="mb-4 text-center text-3xl font-bold tracking-tighter sm:text-4xl md:text-5xl lg:text-6xl">
-					Recursos do Saúde Fácil
-				</h2>
-				<p className="mx-auto max-w-[700px] text-center text-muted-foreground mb-8">
-					Descubra como o Saúde Fácil simplifica o agendamento de consultas
-					médicas em diversas especialidades.
-				</p>
+			<div className="mb-10 text-center">
+					<span className="mb-3 inline-block text-xs font-medium uppercase tracking-widest text-primary">
+						Especialidades
+					</span>
+					<h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
+						Encontre o profissional certo
+					</h2>
+					<p className="mx-auto mt-3 max-w-xl text-sm text-muted-foreground">
+						Descubra como o ConsultaFácil simplifica o agendamento de consultas
+						médicas em diversas especialidades.
+					</p>
+				</div>
 				<div className="mx-auto max-w-5xl">
-					<Carousel
-						opts={{
-							align: "start",
-							loop: true,
-						}}
-					>
+					<Carousel opts={{ align: "start", loop: true }}>
 						<CarouselContent className="-ml-2 md:-ml-4">
 							{areasData
 								.sort((a, b) => a.name.localeCompare(b.name))
 								.map((area) => (
 									<CarouselItem
 										key={area.name}
-										className="md:basis-1/2 lg:basis-1/3 pl-4"
+										className="pl-4 md:basis-1/2 lg:basis-1/3"
 									>
-										<Card className="hover:shadow-lg transition-all duration-300 overflow-hidden group relative">
-											<CardHeader className="flex flex-col items-center justify-center pt-8 pb-4">
-												<div className="w-16 h-16 rounded-2xl bg-primary/10 flex items-center justify-center mb-4 group-hover:bg-primary/20 transition-colors duration-300">
-													<area.icon className="w-8 h-8 text-primary" />
+										<Card className="border-border transition-colors hover:bg-muted/30">
+											<CardHeader className="flex flex-col items-center justify-center pb-4 pt-8">
+												<div className="mb-4 flex h-10 w-10 items-center justify-center rounded-lg border border-border bg-muted text-muted-foreground">
+													<area.icon className="h-5 w-5" />
 												</div>
-												<CardTitle className="text-xl text-center group-hover:text-primary transition-colors duration-300">
+												<CardTitle className="text-base text-center text-foreground">
 													{area.name}
 												</CardTitle>
 											</CardHeader>
 											<CardContent className="text-center">
-												<p className="text-sm text-muted-foreground mb-4">
+												<p className="mb-4 text-sm text-muted-foreground">
 													Encontre o melhor profissional da área de{" "}
 													{area.name.toLowerCase()} para você
 												</p>
 												<Link
 													href={`/professionals?specialty=${encodeURIComponent(area.name)}`}
 												>
-													<Button
-														variant="outline"
-														size="sm"
-														className="group-hover:bg-primary group-hover:text-primary-foreground transition-colors duration-300"
-													>
+													<Button variant="outline" size="sm" className="gap-1">
 														Ver profissionais
-														<ChevronRight className="ml-2 h-4 w-4" />
+														<ChevronRight className="h-3.5 w-3.5" />
 													</Button>
 												</Link>
 											</CardContent>
-											<div className="absolute inset-0 bg-gradient-to-t from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
 										</Card>
 									</CarouselItem>
 								))}

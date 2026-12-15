@@ -20,10 +20,9 @@ describe("HeroSection", () => {
 	it("links to sign up and sign in", () => {
 		render(<HeroSection />);
 
-		expect(screen.getByRole("link", { name: "Criar conta" })).toHaveAttribute(
-			"href",
-			"/auth/register",
-		);
+		expect(
+			screen.getByRole("link", { name: "Criar conta grátis" }),
+		).toHaveAttribute("href", "/auth/register");
 		expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute(
 			"href",
 			"/auth/login",
