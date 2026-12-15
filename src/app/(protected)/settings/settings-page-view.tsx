@@ -53,7 +53,7 @@ export function SettingsPageView() {
 				<ProfessionalSettingsFields
 					userId={user?.id ?? ""}
 					userEmail={user?.email ?? ""}
-					profile={myProfile}
+					profile={myProfile ?? undefined}
 				/>
 			) : (
 				<PatientSettingsFields

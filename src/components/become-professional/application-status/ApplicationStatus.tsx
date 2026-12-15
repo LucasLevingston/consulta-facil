@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { Clock, XCircle } from "lucide-react";
+import { Clock, ShieldCheck, XCircle } from "lucide-react";
 import Link from "next/link";
 import { useApplicationStatus } from "@/components/professionals/hooks";
 import { Button } from "@/components/ui/button";
@@ -10,8 +10,27 @@ import { BecomeProfessionalForm } from "../become-professional-form";
 
 export function ApplicationStatus() {
 	const { data: application } = useApplicationStatus();
-
 	if (!application) return <BecomeProfessionalForm />;
+	if (application.status === "ACTIVE") {
+		return (
+			<div className="flex flex-col items-center gap-4 rounded-3xl border border-border bg-green-50 dark:bg-green-950/20 p-8 text-center">
+				<div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-green-100 dark:bg-green-900/30 text-green-600">
+					<ShieldCheck className="h-7 w-7" />
+				</div>
+				<div>
+					<h2 className="text-lg font-semibold text-foreground">
+						Cadastro aprovado
+					</h2>
+					<p className="mt-1 text-sm text-muted-foreground">
+						Seu cadastro como profissional de saúde já está ativo.
+					</p>
+				</div>
+				<Button variant="outline" asChild className="mt-2">
+					<Link href="/dashboard">Ir ao painel</Link>
+				</Button>
+			</div>
+		);
+	}
 
 	if (application.status === "PENDING_REVIEW") {
 		return (
@@ -77,6 +96,5 @@ export function ApplicationStatus() {
 			</div>
 		);
 	}
-
 	return <BecomeProfessionalForm />;
 }

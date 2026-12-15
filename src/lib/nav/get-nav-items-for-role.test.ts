@@ -29,9 +29,9 @@ describe("registrations/default.nav.ts", () => {
 });
 
 describe("registrations por role", () => {
-	it("PATIENT tem 9 itens (3 default + 6 específicos), todos com role correta e url não vazia", () => {
+	it("PATIENT tem 10 itens (3 default + 7 específicos), todos com role correta e url não vazia", () => {
 		const items = getNavItemsForRole("PATIENT");
-		expect(items).toHaveLength(9);
+		expect(items).toHaveLength(10);
 		for (const item of items) {
 			expect(item.roles).toContain("PATIENT");
 			expect(item.url.length).toBeGreaterThan(0);

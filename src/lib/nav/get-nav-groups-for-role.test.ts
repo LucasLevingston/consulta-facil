@@ -13,10 +13,10 @@ describe("getNavGroupsForRole", () => {
 	it("agrupa os itens do PATIENT em grupos por label, sem o campo roles", () => {
 		const groups = getNavGroupsForRole("PATIENT");
 		const labels = groups.map((g) => g.label).sort();
-		expect(labels).toEqual(["Consultas", "Home"].sort());
+		expect(labels).toEqual(["Consultas", "Conta", "Home"].sort());
 
 		const totalItems = groups.reduce((acc, g) => acc + g.items.length, 0);
-		expect(totalItems).toBe(9);
+		expect(totalItems).toBe(10);
 
 		for (const group of groups) {
 			for (const item of group.items) {

@@ -58,18 +58,26 @@ describe("becomeProfessionalSchema", () => {
 		expect(result.success).toBe(false);
 	});
 
-	it("aceita licenseNumber no limite de 5 caracteres", () => {
+	it("rejeita licenseNumber em formato inválido (sem barra e UF)", () => {
 		const result = becomeProfessionalSchema.safeParse({
 			...validData,
 			licenseNumber: "ABCDE",
 		});
+		expect(result.success).toBe(false);
+	});
+
+	it("aceita licenseNumber com formato válido curto", () => {
+		const result = becomeProfessionalSchema.safeParse({
+			...validData,
+			licenseNumber: "CRM/SP 1",
+		});
 		expect(result.success).toBe(true);
 	});
 
-	it("aceita licenseNumber no limite de 50 caracteres", () => {
+	it("aceita licenseNumber com formato válido longo", () => {
 		const result = becomeProfessionalSchema.safeParse({
 			...validData,
-			licenseNumber: "A".repeat(50),
+			licenseNumber: "CREFITO/SP 123456789",
 		});
 		expect(result.success).toBe(true);
 	});

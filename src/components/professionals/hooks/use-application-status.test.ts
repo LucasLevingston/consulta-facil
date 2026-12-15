@@ -63,4 +63,16 @@ describe("useApplicationStatus", () => {
 			expect(result.current.data).toEqual({ id: "p-1", status: "PENDING" }),
 		);
 	});
+
+	it("retorna null quando a API responde com 404", async () => {
+		const err = Object.assign(new Error("Not Found"), {
+			response: { status: 404 },
+		});
+		mockAppStatus.mockRejectedValueOnce(err);
+
+		const { result } = renderHook(() => useApplicationStatus(true), {
+			wrapper: wrapper(),
+		});
+		await waitFor(() => expect(result.current.data).toBeNull());
+	});
 });
