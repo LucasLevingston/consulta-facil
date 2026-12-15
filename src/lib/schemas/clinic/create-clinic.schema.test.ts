@@ -39,4 +39,28 @@ describe("createClinicSchema — validação de clínica", () => {
 			expect(result.data.description).toBeUndefined();
 		}
 	});
+
+	it("rejeita telefone com formato inválido", () => {
+		const result = createClinicSchema.safeParse({
+			name: "Clínica",
+			phone: "abc",
+		});
+		expect(result.success).toBe(false);
+	});
+
+	it("rejeita CEP com formato inválido", () => {
+		const result = createClinicSchema.safeParse({
+			name: "Clínica",
+			zipCode: "0131-10",
+		});
+		expect(result.success).toBe(false);
+	});
+
+	it("aceita CEP sem hífen", () => {
+		const result = createClinicSchema.safeParse({
+			name: "Clínica",
+			zipCode: "01310100",
+		});
+		expect(result.success).toBe(true);
+	});
 });

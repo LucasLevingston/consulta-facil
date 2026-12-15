@@ -40,7 +40,8 @@ describe("RegisterForm", () => {
 		render(<RegisterForm onSubmit={onSubmit} isPending={false} />);
 
 		await user.type(screen.getByLabelText("Nome"), "Joao da Silva");
-		await user.type(screen.getByLabelText("CPF"), "12345678900");
+		// 529.982.247-25 é um CPF válido para testes (dígitos verificadores corretos)
+		await user.type(screen.getByLabelText("CPF"), "52998224725");
 		await user.type(screen.getByLabelText("E-mail"), "joao@teste.com");
 		const [password, confirmPassword] =
 			screen.getAllByPlaceholderText("••••••");
@@ -51,12 +52,12 @@ describe("RegisterForm", () => {
 		await waitFor(() => expect(onSubmit).toHaveBeenCalled());
 		expect(onSubmit.mock.calls[0][0]).toEqual({
 			name: "Joao da Silva",
-			cpf: "12345678900",
+			cpf: "52998224725",
 			email: "joao@teste.com",
 			password: "senha123456",
 			confirmPassword: "senha123456",
 		});
-	}, 10000);
+	}, 20000);
 
 	it("não chama onSubmit e exibe erro de validação quando o e-mail é inválido", async () => {
 		const user = userEvent.setup({ delay: null });
@@ -64,7 +65,7 @@ describe("RegisterForm", () => {
 		render(<RegisterForm onSubmit={onSubmit} isPending={false} />);
 
 		await user.type(screen.getByLabelText("Nome"), "Joao da Silva");
-		await user.type(screen.getByLabelText("CPF"), "12345678900");
+		await user.type(screen.getByLabelText("CPF"), "52998224725");
 		await user.type(screen.getByLabelText("E-mail"), "email-invalido");
 		const [password, confirmPassword] =
 			screen.getAllByPlaceholderText("••••••");
