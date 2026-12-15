@@ -58,7 +58,7 @@ export default function ProfessionalCard({
 						onClick={() => router.push(`/professionals/${professional.id}`)}
 					>
 						<Stethoscope className="size-4" />
-						Ver profissonal{" "}
+						Ver profissional
 					</CustomButton>
 				</CardFooter>
 			)}

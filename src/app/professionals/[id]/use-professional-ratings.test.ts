@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
-import { createElement, Suspense } from "react";
+import { createElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/config/api", () => ({
@@ -26,11 +26,7 @@ const mockGetRatings = vi.mocked(professionalsListingApi.getRatings);
 function wrapper() {
 	const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 	return ({ children }: { children: React.ReactNode }) =>
-		createElement(
-			QueryClientProvider,
-			{ client: qc },
-			createElement(Suspense, { fallback: null }, children),
-		);
+		createElement(QueryClientProvider, { client: qc }, children);
 }
 
 describe("useProfessionalRatings", () => {
@@ -42,8 +38,16 @@ describe("useProfessionalRatings", () => {
 		const { result } = renderHook(() => useProfessionalRatings("prof-1"), {
 			wrapper: wrapper(),
 		});
-		await waitFor(() => expect(result.current).not.toBeNull());
-		expect(result.current.data).toEqual(rating);
+		await waitFor(() => expect(result.current.data).toEqual(rating));
 		expect(mockGetRatings).toHaveBeenCalledWith("prof-1");
+	});
+
+	it("não derruba a página quando a API retorna erro", async () => {
+		mockGetRatings.mockRejectedValueOnce(new Error("Not Found"));
+		const { result } = renderHook(() => useProfessionalRatings("prof-2"), {
+			wrapper: wrapper(),
+		});
+		await waitFor(() => expect(result.current.isError).toBe(true));
+		expect(result.current.data).toBeUndefined();
 	});
 });

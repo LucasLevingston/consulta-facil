@@ -10,6 +10,7 @@ describe("ProfessionalHeroCard", () => {
 		imageUrl: null,
 		rating: 4.5,
 		consultationCount: 10,
+		status: "ACTIVE",
 	} as never;
 
 	it("renderiza o nome do profissional", () => {
@@ -74,5 +75,41 @@ describe("ProfessionalHeroCard", () => {
 		);
 		await userEvent.click(screen.getByText("Enviar mensagem"));
 		expect(onSend).toHaveBeenCalledTimes(1);
+	});
+
+	it("mostra badge 'Verificado' apenas quando status é ACTIVE", () => {
+		render(
+			<ProfessionalHeroCard
+				professional={professional}
+				initials="AS"
+				messaging={{ available: false, pending: false, onSend: vi.fn() }}
+				onSchedule={vi.fn()}
+			/>,
+		);
+		expect(screen.getByText("Verificado")).toBeInTheDocument();
+	});
+
+	it("não mostra badge 'Verificado' quando status não é ACTIVE", () => {
+		render(
+			<ProfessionalHeroCard
+				professional={{ ...professional, status: "PENDING_REVIEW" } as never}
+				initials="AS"
+				messaging={{ available: false, pending: false, onSend: vi.fn() }}
+				onSchedule={vi.fn()}
+			/>,
+		);
+		expect(screen.queryByText("Verificado")).not.toBeInTheDocument();
+	});
+
+	it("mostra 'Nome não informado' quando name é null", () => {
+		render(
+			<ProfessionalHeroCard
+				professional={{ ...professional, name: null } as never}
+				initials="?"
+				messaging={{ available: false, pending: false, onSend: vi.fn() }}
+				onSchedule={vi.fn()}
+			/>,
+		);
+		expect(screen.getByText("Nome não informado")).toBeInTheDocument();
 	});
 });
