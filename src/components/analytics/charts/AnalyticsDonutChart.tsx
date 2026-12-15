@@ -18,6 +18,16 @@ const COLORS = [
 ];
 
 export function AnalyticsDonutChart({ data }: AnalyticsDonutChartProps) {
+	if (data.length === 0 || data.every((d) => d.count === 0)) {
+		return (
+			<div className="flex h-48 items-center justify-center">
+				<p className="text-sm text-muted-foreground">
+					Sem dados para o período.
+				</p>
+			</div>
+		);
+	}
+
 	const config: ChartConfig = Object.fromEntries(
 		data.map((d, i) => [
 			d.label,

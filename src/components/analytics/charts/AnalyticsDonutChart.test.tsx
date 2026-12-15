@@ -1,4 +1,4 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { beforeAll, describe, expect, it, vi } from "vitest";
 import type { Breakdown } from "@/features/analytics";
 import { AnalyticsDonutChart } from "./AnalyticsDonutChart";
@@ -25,11 +25,19 @@ describe("AnalyticsDonutChart", () => {
 		).toBeTruthy();
 	});
 
-	it("renderiza sem quebrar quando a lista de dados esta vazia", () => {
-		const { container } = render(<AnalyticsDonutChart data={[]} />);
+	it("exibe mensagem quando a lista de dados esta vazia", () => {
+		render(<AnalyticsDonutChart data={[]} />);
 
-		expect(
-			container.querySelector(".recharts-responsive-container"),
-		).toBeTruthy();
+		expect(screen.getByText("Sem dados para o período.")).toBeInTheDocument();
+	});
+
+	it("exibe mensagem quando todos os valores sao zero", () => {
+		const zeroData: Breakdown[] = [
+			{ label: "A", count: 0, percentage: 0 },
+			{ label: "B", count: 0, percentage: 0 },
+		];
+		render(<AnalyticsDonutChart data={zeroData} />);
+
+		expect(screen.getByText("Sem dados para o período.")).toBeInTheDocument();
 	});
 });

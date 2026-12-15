@@ -16,6 +16,16 @@ export function AnalyticsLineChart({
 	color = "var(--chart-1)",
 	valueFormatter,
 }: AnalyticsLineChartProps) {
+	if (data.length === 0) {
+		return (
+			<div className="flex h-64 items-center justify-center">
+				<p className="text-sm text-muted-foreground">
+					Sem dados para o período.
+				</p>
+			</div>
+		);
+	}
+
 	const config: ChartConfig = {
 		[dataKey]: { label, color },
 	};
