@@ -29,7 +29,7 @@ export const anamnesisApi = {
 		appointmentId: string,
 	): Promise<ProntuarioResponse | null> => {
 		const response = await api.get<ProntuarioResponse>(
-			`/appointments/${appointmentId}/prontuario`,
+			`/appointments/${appointmentId}/clinicalNote`,
 		);
 		return response.status === 204 ? null : response.data;
 	},
@@ -39,7 +39,7 @@ export const anamnesisApi = {
 		data: ProntuarioInput,
 	): Promise<ProntuarioResponse> => {
 		const response = await api.put<ProntuarioResponse>(
-			`/appointments/${appointmentId}/prontuario`,
+			`/appointments/${appointmentId}/clinicalNote`,
 			data,
 		);
 		return response.data;

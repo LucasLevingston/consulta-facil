@@ -51,7 +51,7 @@ describe("Footer", () => {
 	it("renderiza o texto de direitos reservados", () => {
 		render(<Footer />);
 		expect(
-			screen.getByText(/ConsultaFácil. Todos os direitos reservados/),
+			screen.getByText(/Saúde Fácil. Todos os direitos reservados/),
 		).toBeInTheDocument();
 	});
 
@@ -80,7 +80,7 @@ describe("ContactSection", () => {
 describe("FeaturesSection", () => {
 	it("renderiza o título e a descrição da seção", () => {
 		render(<FeaturesSection />);
-		expect(screen.getByText("Recursos do ConsultaFácil")).toBeInTheDocument();
+		expect(screen.getByText("Recursos do Saúde Fácil")).toBeInTheDocument();
 		expect(
 			screen.getByText(/simplifica o agendamento de consultas/),
 		).toBeInTheDocument();

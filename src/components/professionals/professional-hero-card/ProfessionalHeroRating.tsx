@@ -17,7 +17,12 @@ export function ProfessionalHeroRating({
 					/>
 				))}
 			</div>
-			<span className="font-semibold text-foreground">{rating.toFixed(1)}</span>
+			<span className="font-semibold text-foreground">
+				{new Intl.NumberFormat("pt-BR", {
+					minimumFractionDigits: 1,
+					maximumFractionDigits: 1,
+				}).format(rating)}
+			</span>
 			{consultationCount != null && consultationCount > 0 && (
 				<span className="text-muted-foreground">
 					· {consultationCount} consulta

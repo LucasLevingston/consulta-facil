@@ -1,6 +1,11 @@
 "use client";
 
 import { DollarSign } from "lucide-react";
+import {
+	BILLING_STATUS_LABELS,
+	PAYMENT_METHOD_LABELS,
+	translateBreakdown,
+} from "@/components/analytics/breakdown-labels.constants";
 import { AnalyticsBarChart } from "@/components/analytics/charts/AnalyticsBarChart";
 import { AnalyticsDonutChart } from "@/components/analytics/charts/AnalyticsDonutChart";
 import { AnalyticsLineChart } from "@/components/analytics/charts/AnalyticsLineChart";
@@ -48,8 +53,11 @@ function FinancialAnalyticsContent() {
 					</CardHeader>
 					<CardContent>
 						<AnalyticsBarChart
-							data={data.statusBreakdown}
-							color="hsl(var(--chart-2))"
+							data={translateBreakdown(
+								data.statusBreakdown,
+								BILLING_STATUS_LABELS,
+							)}
+							color="var(--chart-2)"
 						/>
 					</CardContent>
 				</Card>
@@ -58,7 +66,12 @@ function FinancialAnalyticsContent() {
 						<CardTitle className="text-base">Por Tipo de Pagamento</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<AnalyticsDonutChart data={data.paymentTypeBreakdown} />
+						<AnalyticsDonutChart
+							data={translateBreakdown(
+								data.paymentTypeBreakdown,
+								PAYMENT_METHOD_LABELS,
+							)}
+						/>
 					</CardContent>
 				</Card>
 			</div>

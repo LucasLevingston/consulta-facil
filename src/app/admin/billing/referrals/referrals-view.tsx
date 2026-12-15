@@ -38,10 +38,11 @@ function AdminReferralsContent() {
 	return (
 		<div className="space-y-6 p-6">
 			<PageHeader
-				title="Indicacoes"
-				description="Programa de indicacao dos usuarios."
+				title="Indicações"
+				description="Programa de indicação dos usuários."
 				count={referrals.length}
-				countLabel="indicacao"
+				countLabel="indicação"
+				countLabelPlural="indicações"
 				icon={<Users className="h-6 w-6" />}
 			/>
 

@@ -97,7 +97,7 @@ describe("PatientRequestCard", () => {
 
 	it("renderiza preço formatado", () => {
 		render(<PatientRequestCard request={patientCardRequest as never} />);
-		expect(screen.getByText(/150\.00/)).toBeInTheDocument();
+		expect(screen.getByText(/150,00/)).toBeInTheDocument();
 	});
 
 	it("renderiza duração em minutos", () => {

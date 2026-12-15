@@ -11,7 +11,7 @@ import type { AnalyticsBarChartProps } from "./AnalyticsBarChart.types";
 
 export function AnalyticsBarChart({
 	data,
-	color = "hsl(var(--chart-1))",
+	color = "var(--chart-1)",
 }: AnalyticsBarChartProps) {
 	const config: ChartConfig = {
 		count: { label: "Quantidade", color },

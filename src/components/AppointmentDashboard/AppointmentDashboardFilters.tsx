@@ -70,12 +70,12 @@ export function AppointmentDashboardFilters({
 				/>
 			</div>
 			<div className="relative">
-				<Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+				<Search className="absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground/70" />
 				<Input
 					placeholder="Buscar por paciente, profissional, especialidade ou motivo..."
 					value={search}
 					onChange={(e) => onSearchChange(e.target.value || "")}
-					className="pl-9 rounded-xl"
+					className="rounded-xl border-border/60 pl-10 shadow-sm focus-visible:ring-primary/40"
 				/>
 			</div>
 		</>

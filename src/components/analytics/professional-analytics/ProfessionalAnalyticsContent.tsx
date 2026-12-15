@@ -66,7 +66,7 @@ export function ProfessionalAnalyticsContent({
 
 			<div className="grid gap-4 md:grid-cols-2">
 				<ChartCard title="Distribuição das avaliações">
-					<AnalyticsBarChart data={ratings} color="hsl(var(--chart-4))" />
+					<AnalyticsBarChart data={ratings} color="var(--chart-4)" />
 				</ChartCard>
 				<ChartCard title="Serviços mais procurados">
 					<TopServicesTable services={data.topServices} />

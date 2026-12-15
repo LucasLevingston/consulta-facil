@@ -17,9 +17,9 @@ describe("ReferralStatsCard", () => {
 		render(<ReferralStatsCard stats={stats} />);
 
 		expect(screen.getByText("Total Indicados")).toBeInTheDocument();
-		expect(screen.getByText("Comissoes Pendentes")).toBeInTheDocument();
-		expect(screen.getByText("Comissoes Disponiveis")).toBeInTheDocument();
-		expect(screen.getByText("Saldo Disponivel")).toBeInTheDocument();
+		expect(screen.getByText("Comissões Pendentes")).toBeInTheDocument();
+		expect(screen.getByText("Comissões Disponíveis")).toBeInTheDocument();
+		expect(screen.getByText("Saldo Disponível")).toBeInTheDocument();
 	});
 
 	it("renderiza os valores numericos corretamente", () => {

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-	title: "Painel Admin — Consulta Fácil",
+	title: "Painel Admin — Saúde Fácil",
 	description: "Painel administrativo",
 };
 

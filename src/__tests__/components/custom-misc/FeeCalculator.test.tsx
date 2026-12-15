@@ -45,7 +45,7 @@ describe("FeeCalculator", () => {
 		render(<FeeCalculator />);
 		expect(screen.getByText("Calculadora de Taxas")).toBeInTheDocument();
 		expect(screen.getByText("Profissional")).toBeInTheDocument();
-		expect(screen.getByText("5.00%")).toBeInTheDocument();
+		expect(screen.getByText("5,00%")).toBeInTheDocument();
 	});
 
 	it("calcula e exibe a tabela de comparação para o valor padrão informado", () => {

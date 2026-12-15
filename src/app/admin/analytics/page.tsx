@@ -40,7 +40,7 @@ const SECTIONS = [
 		href: "/admin/analytics/subscriptions",
 		icon: CreditCard,
 		title: "Assinaturas",
-		description: "Status e distribuicao dos planos",
+		description: "Status e distribuição dos planos",
 	},
 ];
 

@@ -8,7 +8,7 @@ describe("ProfessionalHeroRating", () => {
 			<ProfessionalHeroRating rating={4.6} consultationCount={12} />,
 		);
 
-		expect(screen.getByText("4.6")).toBeInTheDocument();
+		expect(screen.getByText("4,6")).toBeInTheDocument();
 		expect(container.querySelectorAll("svg.fill-amber-400")).toHaveLength(5);
 	});
 

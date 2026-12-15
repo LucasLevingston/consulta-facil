@@ -6,7 +6,7 @@ describe("ReferralCodeCard", () => {
 	it("renderiza o codigo de indicacao quando nao esta carregando", () => {
 		render(<ReferralCodeCard code="ABC123" isLoading={false} />);
 
-		expect(screen.getByText("Seu codigo de indicacao")).toBeInTheDocument();
+		expect(screen.getByText("Seu código de indicação")).toBeInTheDocument();
 		expect(screen.getByText("ABC123")).toBeInTheDocument();
 	});
 
@@ -20,7 +20,7 @@ describe("ReferralCodeCard", () => {
 		render(<ReferralCodeCard code="" isLoading />);
 
 		expect(
-			screen.queryByText("Seu codigo de indicacao"),
+			screen.queryByText("Seu código de indicação"),
 		).not.toBeInTheDocument();
 	});
 });

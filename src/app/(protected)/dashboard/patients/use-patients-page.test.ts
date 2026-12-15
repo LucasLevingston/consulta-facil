@@ -61,12 +61,10 @@ describe("usePatientsPage", () => {
 		mockUsePermission.mockReturnValue({ role: "ADMIN" } as never);
 		mockUseUserStore.mockReturnValue({ user: { id: "u-1" } } as never);
 		renderHook(() => usePatientsPage());
-		expect(mockUseAllAdminPatients).toHaveBeenCalledWith({
-			page: 0,
-			size: 10,
-			search: "",
-			sort: "recent",
-		});
+		expect(mockUseAllAdminPatients).toHaveBeenCalledWith(
+			{ page: 0, size: 10, search: "", sort: "recent" },
+			true,
+		);
 	});
 
 	it("usa useProfessionalPatients com o id do profissional quando o papel é PROFESSIONAL", () => {

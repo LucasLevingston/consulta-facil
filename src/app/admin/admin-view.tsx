@@ -9,20 +9,22 @@ import { PendingApplications } from "@/components/admin/pending-applications";
 import { useAllAdminAppointments } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import PageHeader from "@/components/custom/page-header";
-import { useAuthStore } from "@/features/auth";
+import { useAuthStore, useUserStore } from "@/features/auth";
 import { QueryBoundary } from "@/providers/query-boundary";
 
 export function AdminView() {
 	const { isAuthenticated } = useAuthStore();
 	const { can } = usePermission();
+	const { isLoading } = useUserStore();
 	const router = useRouter();
 
-	const adminQuery = useAllAdminAppointments(0, 1000);
+	const adminQuery = useAllAdminAppointments(0, 1000, can("admin:access"));
 	const appointments = adminQuery.data?.content ?? [];
 
 	useEffect(() => {
+		if (isLoading) return;
 		if (!isAuthenticated || !can("admin:access")) router.push("/auth");
-	}, [isAuthenticated, can, router]);
+	}, [isAuthenticated, can, router, isLoading]);
 
 	return (
 		<div className="space-y-6">

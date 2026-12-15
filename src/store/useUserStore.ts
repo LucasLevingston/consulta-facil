@@ -25,7 +25,7 @@ interface UserStore {
 
 export const useUserStore = create<UserStore>((set, get) => ({
 	user: null,
-	isLoading: false,
+	isLoading: !!getStoredToken(),
 	error: null,
 	token: getStoredToken(),
 	getToken: () => get().token,

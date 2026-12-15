@@ -17,7 +17,7 @@ function WalletDetailContent() {
 	return (
 		<div className="space-y-6 p-6">
 			<PageHeader
-				title="Carteira do Usuario"
+				title="Carteira do Usuário"
 				description={`ID: ${userId}`}
 				icon={<Wallet className="h-6 w-6" />}
 			/>
@@ -25,7 +25,7 @@ function WalletDetailContent() {
 			<WalletCard wallet={wallet} isLoading={false} />
 
 			<div>
-				<h2 className="text-lg font-semibold mb-4">Historico</h2>
+				<h2 className="text-lg font-semibold mb-4">Histórico</h2>
 				<WalletHistoryTable transactions={transactions} />
 			</div>
 		</div>

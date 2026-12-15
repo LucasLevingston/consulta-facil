@@ -32,7 +32,7 @@ export function CommissionTable({ commissions }: CommissionTableProps) {
 	if (commissions.length === 0) {
 		return (
 			<p className="text-sm text-muted-foreground py-4">
-				Nenhuma comissao encontrada.
+				Nenhuma comissão encontrada.
 			</p>
 		);
 	}

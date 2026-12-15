@@ -4,4 +4,5 @@ export type { TimeSlot } from "@/lib/types/time-slot";
 
 export interface DateTimeStepProps {
 	hook: UseAppointmentFormSetupReturn;
+	step?: number;
 }

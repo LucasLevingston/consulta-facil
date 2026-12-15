@@ -40,7 +40,7 @@ export function DataTable<TData extends RowData>({
 	});
 
 	return (
-		<div className="data-table">
+		<div className="data-table overflow-x-auto">
 			<Table className="shad-table">
 				<TableHeader className="bg-dark-200">
 					{table.getHeaderGroups().map((headerGroup) => (

@@ -53,7 +53,7 @@ describe("ProfessionalAnalyticsContent", () => {
 		expect(screen.getByText("Receita no período")).toBeInTheDocument();
 		expect(screen.getByText(/4\.800,00/)).toBeInTheDocument();
 		expect(screen.getByText("Taxa de cancelamento")).toBeInTheDocument();
-		expect(screen.getByText("15.0%")).toBeInTheDocument();
+		expect(screen.getByText("15,0%")).toBeInTheDocument();
 		expect(screen.getByText("Nota média")).toBeInTheDocument();
 	});
 

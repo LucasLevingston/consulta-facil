@@ -11,9 +11,9 @@ import { formatBRL } from "@/utils/format-brl";
 import type { WalletHistoryTableProps } from "./WalletHistoryTable.types";
 
 const TYPE_LABELS: Record<WalletTransactionType, string> = {
-	REFERRAL_COMMISSION: "Comissao de Indicacao",
+	REFERRAL_COMMISSION: "Comissão de Indicação",
 	WITHDRAW: "Saque",
-	DEPOSIT: "Deposito",
+	DEPOSIT: "Depósito",
 	ADJUSTMENT: "Ajuste",
 };
 
@@ -21,7 +21,7 @@ export function WalletHistoryTable({ transactions }: WalletHistoryTableProps) {
 	if (transactions.length === 0) {
 		return (
 			<p className="text-sm text-muted-foreground py-4">
-				Nenhuma transacao encontrada.
+				Nenhuma transação encontrada.
 			</p>
 		);
 	}
@@ -32,7 +32,7 @@ export function WalletHistoryTable({ transactions }: WalletHistoryTableProps) {
 				<TableRow>
 					<TableHead>Tipo</TableHead>
 					<TableHead>Valor</TableHead>
-					<TableHead>Descricao</TableHead>
+					<TableHead>Descrição</TableHead>
 					<TableHead>Data</TableHead>
 				</TableRow>
 			</TableHeader>

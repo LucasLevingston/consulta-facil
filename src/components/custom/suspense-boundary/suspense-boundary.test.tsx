@@ -41,7 +41,7 @@ describe("SuspenseBoundary", () => {
 			</SuspenseBoundary>,
 		);
 
-		expect(screen.getByText("Consulta Fácil")).toBeInTheDocument();
+		expect(screen.getByText("Saúde Fácil")).toBeInTheDocument();
 
 		deferred.resolve("loaded content");
 

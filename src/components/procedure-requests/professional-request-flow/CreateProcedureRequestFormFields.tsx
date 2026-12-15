@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import type { CreateProcedureRequestInput } from "@/features/procedure-requests";
+import { formatBRL } from "@/utils/format-brl";
 import { CreateProcedureRequestPatientField } from "./CreateProcedureRequestPatientField";
 
 type Service = { id: string; name: string; price: number };
@@ -54,7 +55,7 @@ export function CreateProcedureRequestFormFields({
 						)}
 						{services.map((s) => (
 							<SelectItem key={s.id} value={s.id}>
-								{s.name} — R$ {s.price.toFixed(2)}
+								{s.name} — {formatBRL(s.price)}
 							</SelectItem>
 						))}
 					</SelectContent>

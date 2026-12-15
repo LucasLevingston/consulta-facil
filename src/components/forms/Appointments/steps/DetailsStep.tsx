@@ -12,12 +12,12 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import type { DetailsStepProps } from "./DetailsStep.types";
 
-export function DetailsStep({ control }: DetailsStepProps) {
+export function DetailsStep({ control, step = 5 }: DetailsStepProps) {
 	return (
 		<div className="space-y-3">
 			<div className="flex items-center gap-2">
 				<div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-					5
+					{step}
 				</div>
 				<h3 className="font-semibold text-foreground">Detalhes</h3>
 				<Badge variant="secondary" className="text-xs">

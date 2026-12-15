@@ -19,21 +19,47 @@ vi.mock("next/image", () => ({
 import { LogoIcon } from "./logo-icon";
 
 describe("LogoIcon", () => {
-	it("renders the favicon at 40x40 by default", () => {
+	it("renders two images for theme switching", () => {
 		render(<LogoIcon />);
 
-		const img = screen.getByAltText("Consulta Facil Logo");
-		expect(img).toHaveAttribute("src", "/favicon.ico");
-		expect(img).toHaveAttribute("width", "40");
-		expect(img).toHaveAttribute("height", "40");
+		const imgs = screen.getAllByAltText("Saúde Fácil");
+		expect(imgs).toHaveLength(2);
+	});
+
+	it("light image has dark:hidden class", () => {
+		render(<LogoIcon />);
+
+		const imgs = screen.getAllByAltText("Saúde Fácil");
+		const light = imgs.find((img) =>
+			(img as HTMLImageElement).src.includes("logo-icon.svg"),
+		);
+		expect(light).toHaveClass("dark:hidden");
+	});
+
+	it("dark image has hidden dark:block classes", () => {
+		render(<LogoIcon />);
+
+		const imgs = screen.getAllByAltText("Saúde Fácil");
+		const dark = imgs.find((img) =>
+			(img as HTMLImageElement).src.includes("logo-icon-dark.svg"),
+		);
+		expect(dark).toHaveClass("hidden", "dark:block");
+	});
+
+	it("renders both images at 40x40 by default", () => {
+		render(<LogoIcon />);
+
+		for (const img of screen.getAllByAltText("Saúde Fácil")) {
+			expect(img).toHaveAttribute("width", "40");
+			expect(img).toHaveAttribute("height", "40");
+		}
 	});
 
 	it("lets callers override the size", () => {
 		render(<LogoIcon width={24} height={24} />);
 
-		expect(screen.getByAltText("Consulta Facil Logo")).toHaveAttribute(
-			"width",
-			"24",
-		);
+		for (const img of screen.getAllByAltText("Saúde Fácil")) {
+			expect(img).toHaveAttribute("width", "24");
+		}
 	});
 });

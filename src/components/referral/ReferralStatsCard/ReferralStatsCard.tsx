@@ -5,12 +5,12 @@ import type { ReferralStatsCardProps } from "./ReferralStatsCard.types";
 export function ReferralStatsCard({ stats }: ReferralStatsCardProps) {
 	const items = [
 		{ label: "Total Indicados", value: String(stats.totalReferred) },
-		{ label: "Comissoes Pendentes", value: String(stats.pendingCommissions) },
+		{ label: "Comissões Pendentes", value: String(stats.pendingCommissions) },
 		{
-			label: "Comissoes Disponiveis",
+			label: "Comissões Disponíveis",
 			value: String(stats.availableCommissions),
 		},
-		{ label: "Saldo Disponivel", value: formatBRL(stats.availableBalance) },
+		{ label: "Saldo Disponível", value: formatBRL(stats.availableBalance) },
 	];
 
 	return (

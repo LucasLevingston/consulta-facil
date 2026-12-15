@@ -47,7 +47,7 @@ describe("SystemFeeRow", () => {
 	it("renderiza os valores formatados quando não está em edição", () => {
 		renderRow({ fee: { ...baseFee, fixedFee: 2.5, percentageFee: 0.05 } });
 		expect(screen.getByText("R$ 2,50")).toBeInTheDocument();
-		expect(screen.getByText("5.00%")).toBeInTheDocument();
+		expect(screen.getByText("5,00%")).toBeInTheDocument();
 	});
 
 	it("mostra o badge Ativo quando a taxa está ativa", () => {

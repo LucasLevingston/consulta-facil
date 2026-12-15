@@ -41,7 +41,7 @@ export function usePatientsPage() {
 
 	const queryParams = { page, size: PAGE_SIZE, search: debouncedSearch, sort };
 
-	const adminQuery = useAllAdminPatients(queryParams);
+	const adminQuery = useAllAdminPatients(queryParams, isAdmin);
 	const professionalQuery = useProfessionalPatients(
 		professionalId,
 		queryParams,

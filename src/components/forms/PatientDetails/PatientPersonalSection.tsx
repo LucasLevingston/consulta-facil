@@ -24,7 +24,7 @@ export function PatientPersonalSection({ form }: PatientPersonalSectionProps) {
 					fieldType={FormFieldType.INPUT}
 					name="address"
 					label="Endereço"
-					placeholder="14 rua, Nova Iorque, NY - 5101"
+					placeholder="Rua das Flores, 123, São Paulo, SP"
 				/>
 				<CustomFormField
 					form={form}

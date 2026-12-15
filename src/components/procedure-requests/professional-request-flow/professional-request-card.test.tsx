@@ -53,7 +53,7 @@ describe("ProfessionalRequestCard", () => {
 		render(
 			<ProfessionalRequestCard request={professionalCardRequest as never} />,
 		);
-		expect(screen.getByText(/90\.00/)).toBeInTheDocument();
+		expect(screen.getByText(/90,00/)).toBeInTheDocument();
 		expect(screen.getByText(/20 min/)).toBeInTheDocument();
 	});
 

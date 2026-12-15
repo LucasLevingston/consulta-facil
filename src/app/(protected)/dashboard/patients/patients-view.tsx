@@ -57,7 +57,7 @@ function PatientsContent() {
 						<SelectValue placeholder="Ordenar por" />
 					</SelectTrigger>
 					<SelectContent>
-						<SelectItem value="recent">Consulta mais recente</SelectItem>
+						<SelectItem value="recent">Mais recente</SelectItem>
 						<SelectItem value="name">Nome (A–Z)</SelectItem>
 					</SelectContent>
 				</Select>

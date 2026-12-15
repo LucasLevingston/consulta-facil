@@ -13,7 +13,7 @@ export function AnalyticsLineChart({
 	data,
 	dataKey = "value",
 	label = "Valor",
-	color = "hsl(var(--chart-1))",
+	color = "var(--chart-1)",
 	valueFormatter,
 }: AnalyticsLineChartProps) {
 	const config: ChartConfig = {

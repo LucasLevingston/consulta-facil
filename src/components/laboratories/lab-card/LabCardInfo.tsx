@@ -3,6 +3,7 @@
 import { MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import type { ExamLabResponse } from "@/features/exams";
+import { EXAM_TYPE_LABELS } from "@/utils/constants/exam-types";
 
 interface Props {
 	lab: ExamLabResponse;
@@ -37,7 +38,7 @@ export function LabCardInfo({ lab }: Props) {
 				<div className="flex flex-wrap gap-1.5">
 					{lab.acceptedExams.slice(0, 4).map((e) => (
 						<Badge key={e} variant="secondary" className="text-xs">
-							{e}
+							{EXAM_TYPE_LABELS[e] ?? e}
 						</Badge>
 					))}
 					{lab.acceptedExams.length > 4 && (

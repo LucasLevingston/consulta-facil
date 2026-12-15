@@ -29,7 +29,7 @@ function UserAnalyticsContent() {
 						<AnalyticsLineChart
 							data={data.growthSeries}
 							label="Novos usuários"
-							color="hsl(var(--chart-2))"
+							color="var(--chart-2)"
 						/>
 					</CardContent>
 				</Card>

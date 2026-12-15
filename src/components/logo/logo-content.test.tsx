@@ -6,7 +6,7 @@ describe("LogoContent", () => {
 	it("renders the brand name with the gradient style", () => {
 		render(<LogoContent />);
 
-		expect(screen.getByText("Consulta Fácil")).toHaveClass("bg-clip-text");
+		expect(screen.getByText("Saúde Fácil")).toHaveClass("bg-clip-text");
 	});
 
 	it("forwards paragraph props and merges classes", () => {

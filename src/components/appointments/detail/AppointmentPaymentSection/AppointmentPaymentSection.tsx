@@ -20,7 +20,10 @@ export function AppointmentPaymentSection({
 					Pagamento confirmado
 					{appointment.paymentAmount && (
 						<span className="ml-auto font-medium">
-							R$ {appointment.paymentAmount.toFixed(2)}
+							{new Intl.NumberFormat("pt-BR", {
+								style: "currency",
+								currency: "BRL",
+							}).format(appointment.paymentAmount)}
 						</span>
 					)}
 				</CardContent>

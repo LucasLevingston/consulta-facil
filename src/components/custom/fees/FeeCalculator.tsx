@@ -77,7 +77,11 @@ export function FeeCalculator() {
 					Plano <span className="font-medium">{config.planName}</span> · Taxa
 					plataforma:{" "}
 					<span className="font-medium">
-						{(config.platformFeeRate * 100).toFixed(2)}%
+						{new Intl.NumberFormat("pt-BR", {
+							minimumFractionDigits: 2,
+							maximumFractionDigits: 2,
+						}).format(config.platformFeeRate * 100)}
+						%
 					</span>
 				</p>
 			</CardContent>

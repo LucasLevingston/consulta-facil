@@ -10,7 +10,7 @@ import { TimeSlotPicker } from "./TimeSlotPicker";
 
 export type { TimeSlot } from "./DateTimeStep.types";
 
-export function DateTimeStep({ hook }: DateTimeStepProps) {
+export function DateTimeStep({ hook, step = 3 }: DateTimeStepProps) {
 	const {
 		form,
 		selectedProfessional,
@@ -29,7 +29,7 @@ export function DateTimeStep({ hook }: DateTimeStepProps) {
 		<div className="space-y-3">
 			<div className="flex items-center gap-2">
 				<div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-					3
+					{step}
 				</div>
 				<h3 className="font-semibold text-foreground">Data e horário</h3>
 			</div>

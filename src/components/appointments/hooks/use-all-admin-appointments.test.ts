@@ -1,6 +1,6 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { renderHook, waitFor } from "@testing-library/react";
-import { createElement, Suspense } from "react";
+import { createElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/config/api", () => ({
@@ -39,20 +39,33 @@ const page = { content: [appt], totalElements: 1, totalPages: 1, number: 0 };
 function wrapper() {
 	const qc = new QueryClient({ defaultOptions: { queries: { retry: false } } });
 	return ({ children }: { children: React.ReactNode }) =>
-		createElement(
-			QueryClientProvider,
-			{ client: qc },
-			createElement(Suspense, { fallback: null }, children),
-		);
+		createElement(QueryClientProvider, { client: qc }, children);
 }
 
 describe("useAllAdminAppointments", () => {
 	beforeEach(() => vi.clearAllMocks());
 
-	it("busca com valores padrão page=0 size=100", async () => {
+	it("não dispara quando enabled=false (padrão)", () => {
+		const { result } = renderHook(() => useAllAdminAppointments(), {
+			wrapper: wrapper(),
+		});
+		expect(result.current.fetchStatus).toBe("idle");
+		expect(mockGetAll).not.toHaveBeenCalled();
+	});
+
+	it("não dispara quando enabled=false explícito", () => {
+		const { result } = renderHook(
+			() => useAllAdminAppointments(0, 100, false),
+			{ wrapper: wrapper() },
+		);
+		expect(result.current.fetchStatus).toBe("idle");
+		expect(mockGetAll).not.toHaveBeenCalled();
+	});
+
+	it("busca com valores padrão page=0 size=100 quando enabled=true", async () => {
 		mockGetAll.mockResolvedValueOnce(page as never);
 
-		const { result } = renderHook(() => useAllAdminAppointments(), {
+		const { result } = renderHook(() => useAllAdminAppointments(0, 100, true), {
 			wrapper: wrapper(),
 		});
 
@@ -60,10 +73,10 @@ describe("useAllAdminAppointments", () => {
 		expect(mockGetAll).toHaveBeenCalledWith(0, 100);
 	});
 
-	it("busca com page e size customizados", async () => {
+	it("busca com page e size customizados quando enabled=true", async () => {
 		mockGetAll.mockResolvedValueOnce(page as never);
 
-		const { result } = renderHook(() => useAllAdminAppointments(2, 50), {
+		const { result } = renderHook(() => useAllAdminAppointments(2, 50, true), {
 			wrapper: wrapper(),
 		});
 
@@ -75,7 +88,7 @@ describe("useAllAdminAppointments", () => {
 		const bigPage = { ...page, totalElements: 42 };
 		mockGetAll.mockResolvedValueOnce(bigPage as never);
 
-		const { result } = renderHook(() => useAllAdminAppointments(0, 50), {
+		const { result } = renderHook(() => useAllAdminAppointments(0, 50, true), {
 			wrapper: wrapper(),
 		});
 

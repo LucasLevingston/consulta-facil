@@ -12,11 +12,11 @@ export function RatingDistributionCard({
 		return (
 			<Card>
 				<CardHeader>
-					<CardTitle className="text-base">Avaliacoes</CardTitle>
+					<CardTitle className="text-base">Avaliações</CardTitle>
 				</CardHeader>
 				<CardContent>
 					<p className="text-sm text-muted-foreground">
-						Nenhuma avaliacao ainda.
+						Nenhuma avaliação ainda.
 					</p>
 				</CardContent>
 			</Card>
@@ -28,13 +28,18 @@ export function RatingDistributionCard({
 	return (
 		<Card>
 			<CardHeader>
-				<CardTitle className="text-base">Avaliacoes</CardTitle>
+				<CardTitle className="text-base">Avaliações</CardTitle>
 			</CardHeader>
 			<CardContent className="space-y-4">
 				<div className="flex items-center gap-4">
 					<div className="text-center">
 						<p className="text-4xl font-bold">
-							{ratings.averageRating?.toFixed(1) ?? "–"}
+							{ratings.averageRating != null
+								? new Intl.NumberFormat("pt-BR", {
+										minimumFractionDigits: 1,
+										maximumFractionDigits: 1,
+									}).format(ratings.averageRating)
+								: "–"}
 						</p>
 						<div className="flex gap-0.5 mt-1 justify-center">
 							{[1, 2, 3, 4, 5].map((n) => (
@@ -49,8 +54,8 @@ export function RatingDistributionCard({
 							))}
 						</div>
 						<p className="text-xs text-muted-foreground mt-1">
-							{ratings.totalRatings} avalia
-							{ratings.totalRatings !== 1 ? "coes" : "cao"}
+							{ratings.totalRatings}{" "}
+							{ratings.totalRatings !== 1 ? "avaliações" : "avaliação"}
 						</p>
 					</div>
 

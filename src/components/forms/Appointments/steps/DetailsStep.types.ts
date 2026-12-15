@@ -3,4 +3,5 @@ import type { AppointmentFormValues } from "@/features/appointments";
 
 export interface DetailsStepProps {
 	control: Control<AppointmentFormValues>;
+	step?: number;
 }

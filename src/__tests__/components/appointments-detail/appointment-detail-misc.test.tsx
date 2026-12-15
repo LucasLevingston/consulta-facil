@@ -133,7 +133,7 @@ describe("AppointmentPaymentSection", () => {
 			/>,
 		);
 		expect(screen.getByText("Pagamento confirmado")).toBeInTheDocument();
-		expect(screen.getByText("R$ 150.00")).toBeInTheDocument();
+		expect(screen.getByText("R$ 150,00")).toBeInTheDocument();
 	});
 
 	it("não renderiza nada quando status=CANCELED e não pago", () => {

@@ -1,3 +1,3 @@
 export function formatPercent(value: number): string {
-	return `${(value * 100).toFixed(2)}%`;
+	return `${new Intl.NumberFormat("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value * 100)}%`;
 }

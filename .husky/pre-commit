@@ -31,6 +31,7 @@ echo ""
 
 # 2. Lint + testes relacionados (só nos arquivos staged)
 echo "▶ [2/2] Lint + testes relacionados aos arquivos staged..."
+export NODE_OPTIONS="--max-old-space-size=4096"
 npx lint-staged
 echo "✓ Lint e testes relacionados passaram"
 echo ""

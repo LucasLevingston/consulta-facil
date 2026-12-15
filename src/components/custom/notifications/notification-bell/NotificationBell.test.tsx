@@ -59,7 +59,7 @@ describe("NotificationBell display", () => {
 		setup({ count: 3 });
 		render(<NotificationBell />);
 		await userEvent.click(screen.getByRole("button"));
-		expect(screen.getByText("3")).toBeInTheDocument();
+		expect(screen.getAllByText("3").length).toBeGreaterThan(0);
 	});
 
 	it("shows 9+ when unreadCount > 9", async () => {
@@ -82,7 +82,7 @@ describe("NotificationBell interaction", () => {
 		setup({ count: 0, notifications: [] });
 		render(<NotificationBell />);
 		await userEvent.click(screen.getByRole("button"));
-		expect(screen.getByText("Nenhuma notificação")).toBeInTheDocument();
+		expect(screen.getByText("Tudo em dia!")).toBeInTheDocument();
 	});
 
 	it("shows 'Marcar todas como lidas' when unreadCount > 0", async () => {

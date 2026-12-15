@@ -4,12 +4,12 @@ import { FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { MODALITY_OPTIONS } from "@/lib/constants/modality-options";
 import type { ModalityStepProps } from "./ModalityStep.types";
 
-export function ModalityStep({ control }: ModalityStepProps) {
+export function ModalityStep({ control, step = 4 }: ModalityStepProps) {
 	return (
 		<div className="space-y-3">
 			<div className="flex items-center gap-2">
 				<div className="flex h-6 w-6 items-center justify-center rounded-full bg-primary text-xs font-bold text-primary-foreground">
-					4
+					{step}
 				</div>
 				<h3 className="font-semibold text-foreground">Modalidade</h3>
 			</div>

@@ -18,7 +18,7 @@ const baseProfessional = {
 describe("ProfessionalCardInfo", () => {
 	it("renders rating when provided", () => {
 		render(<ProfessionalCardInfo professional={baseProfessional as never} />);
-		expect(screen.getByText("4.5")).toBeInTheDocument();
+		expect(screen.getByText("4,5")).toBeInTheDocument();
 	});
 
 	it("renders consultation count", () => {

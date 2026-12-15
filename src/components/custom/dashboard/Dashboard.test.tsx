@@ -104,7 +104,7 @@ describe("Dashboard role headings", () => {
 	it("renders greeting for PATIENT", () => {
 		setup("PATIENT");
 		render(<Dashboard firstName="João" userRole="PATIENT" />);
-		expect(screen.getByText("Olá, João!")).toBeInTheDocument();
+		expect(screen.getByText("Olá, João! 👋")).toBeInTheDocument();
 	});
 
 	it("renders hero label for patient", () => {

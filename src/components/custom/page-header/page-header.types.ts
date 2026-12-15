@@ -5,5 +5,6 @@ export interface PageHeaderProps {
 	description: string;
 	count?: number;
 	countLabel?: string;
+	countLabelPlural?: string;
 	icon?: ReactNode;
 }
