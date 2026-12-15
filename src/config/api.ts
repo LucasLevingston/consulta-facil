@@ -24,12 +24,11 @@ api.interceptors.response.use(
 	(response) => response,
 	(error) => {
 		if (typeof window !== "undefined" && error.response?.status === 401) {
-			// Clear all stored credentials so the middleware redirects on the next navigation.
-			// Do NOT use window.location.href here — it aborts in-flight RSC fetches
-			// and causes "Failed to fetch RSC payload" errors in Next.js App Router.
 			localStorage.removeItem("authToken");
 			Cookies.remove("auth_token");
 			Cookies.remove("token");
+			// Do NOT use window.location.href here — it aborts in-flight RSC fetches
+			// and causes "Failed to fetch RSC payload" errors in Next.js App Router.
 		}
 		return Promise.reject(error);
 	},

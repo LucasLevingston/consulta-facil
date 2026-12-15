@@ -2,6 +2,7 @@
 
 import { CalendarDays, Loader2 } from "lucide-react";
 import { useMemo, useState } from "react";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import { ALL } from "@/utils/constants/filter-sentinels";
 import { ClinicAppointmentCard } from "./ClinicAppointmentCard";
 import { ClinicAppointmentsFilterBar } from "./ClinicAppointmentsFilterBar";
@@ -22,7 +23,7 @@ export function ClinicAppointmentsTab({
 			? [myProfessionalProfileId]
 			: [];
 
-	const { appointments, isLoading } = useClinicAppointments(targetIds);
+	const { appointments, isLoading, isError } = useClinicAppointments(targetIds);
 
 	const filtered = useMemo(() => {
 		let list = appointments;
@@ -42,6 +43,10 @@ export function ClinicAppointmentsTab({
 				<Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
 			</div>
 		);
+	}
+
+	if (isError) {
+		return <ErrorState message="Erro ao carregar consultas da clínica." />;
 	}
 
 	return (

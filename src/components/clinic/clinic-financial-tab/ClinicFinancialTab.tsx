@@ -1,6 +1,7 @@
 "use client";
 
 import { Loader2 } from "lucide-react";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import { ClinicFinancialSummaryCards } from "./ClinicFinancialSummaryCards";
 import type { ClinicFinancialTabProps } from "./ClinicFinancialTab.types";
 import { ClinicMemberUsageCard } from "./ClinicMemberUsageCard";
@@ -10,6 +11,7 @@ export function ClinicFinancialTab({ clinic }: ClinicFinancialTabProps) {
 	const members = clinic.members ?? [];
 	const {
 		isLoading,
+		isError,
 		memberStats,
 		totalCompleted,
 		totalFreeUsed,
@@ -23,6 +25,12 @@ export function ClinicFinancialTab({ clinic }: ClinicFinancialTabProps) {
 			<div className="flex items-center justify-center py-16">
 				<Loader2 className="h-6 w-6 animate-spin text-muted-foreground" />
 			</div>
+		);
+	}
+
+	if (isError) {
+		return (
+			<ErrorState message="Erro ao carregar dados financeiros da clínica." />
 		);
 	}
 

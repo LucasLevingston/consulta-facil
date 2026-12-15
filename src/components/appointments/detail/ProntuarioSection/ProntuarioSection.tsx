@@ -1,59 +1,40 @@
 "use client";
 
 import { FileText } from "lucide-react";
-import { useState } from "react";
-import { toast } from "sonner";
 import { CustomButton } from "@/components/custom/custom-button";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import type { ProntuarioInput } from "@/features/appointments";
 import { ProntuarioEditForm } from "./ProntuarioEditForm";
 import { ProntuarioReadView } from "./ProntuarioReadView";
 import type { ProntuarioSectionProps } from "./ProntuarioSection.types";
-import { useProntuario } from "./use-prontuario";
-import { useSaveProntuario } from "./use-save-prontuario";
+import { useProntuarioSection } from "./use-prontuario-section";
 
 export function ProntuarioSection({
 	appointmentId,
 	canEdit,
 }: ProntuarioSectionProps) {
-	const { data: prontuario, isLoading } = useProntuario(appointmentId);
-	const { mutateAsync: save, isPending } = useSaveProntuario(appointmentId);
-
-	const [editing, setEditing] = useState(false);
-	const [form, setForm] = useState<ProntuarioInput>({
-		clinicalNotes: "",
-		diagnosis: "",
-		diagnosisCid: "",
-		prescription: "",
-		examRequests: "",
-		treatmentPlan: "",
-		followUpInstructions: "",
-	});
-
-	function startEdit() {
-		setForm({
-			clinicalNotes: prontuario?.clinicalNotes ?? "",
-			diagnosis: prontuario?.diagnosis ?? "",
-			diagnosisCid: prontuario?.diagnosisCid ?? "",
-			prescription: prontuario?.prescription ?? "",
-			examRequests: prontuario?.examRequests ?? "",
-			treatmentPlan: prontuario?.treatmentPlan ?? "",
-			followUpInstructions: prontuario?.followUpInstructions ?? "",
-		});
-		setEditing(true);
-	}
-
-	async function handleSave() {
-		try {
-			await save(form);
-			toast.success("Prontuário salvo com sucesso!");
-			setEditing(false);
-		} catch {
-			toast.error("Erro ao salvar prontuário.");
-		}
-	}
+	const {
+		prontuario,
+		isLoading,
+		isError,
+		refetch,
+		editing,
+		form,
+		isPending,
+		startEdit,
+		handleSave,
+		setEditing,
+		setForm,
+	} = useProntuarioSection(appointmentId);
 
 	if (isLoading) return null;
+	if (isError)
+		return (
+			<ErrorState
+				message="Erro ao carregar prontuário."
+				onRetry={() => refetch()}
+			/>
+		);
 
 	return (
 		<Card>

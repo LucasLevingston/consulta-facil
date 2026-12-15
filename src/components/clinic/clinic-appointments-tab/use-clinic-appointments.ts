@@ -15,11 +15,12 @@ export function useClinicAppointments(targetIds: string[]) {
 	});
 
 	const isLoading = results.some((r) => r.isLoading);
+	const isError = results.some((r) => r.isError);
 
 	const appointments: AppointmentResponse[] = useMemo(
 		() => results.flatMap((r) => r.data?.content ?? []),
 		[results],
 	);
 
-	return { appointments, isLoading };
+	return { appointments, isLoading, isError };
 }
