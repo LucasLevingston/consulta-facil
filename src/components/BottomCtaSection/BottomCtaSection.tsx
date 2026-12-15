@@ -4,8 +4,11 @@ import { CustomButton } from "@/components/custom/custom-button";
 
 export function BottomCtaSection() {
 	return (
-		<section className="border-t border-border/50 bg-gradient-to-br from-primary/10 via-background to-secondary/10 py-20">
+		<section className="py-24">
 			<div className="container mx-auto flex flex-col items-center gap-6 px-4 text-center">
+				<span className="inline-block text-xs font-medium uppercase tracking-widest text-primary">
+					Comece agora
+				</span>
 				<h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">
 					Pronto para começar?
 				</h2>

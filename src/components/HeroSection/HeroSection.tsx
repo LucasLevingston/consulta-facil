@@ -1,4 +1,4 @@
-import { CheckCircle2, Sparkles } from "lucide-react";
+import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
 import { CustomButton } from "@/components/custom/custom-button";
 
@@ -10,61 +10,57 @@ const stats = [
 
 export function HeroSection() {
 	return (
-		<section className="relative z-10">
-			<div className="container mx-auto flex min-h-[90vh] flex-col items-center justify-center px-4 py-20 text-center">
-				<div className="mb-8 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/10 px-5 py-2 text-sm font-medium text-primary shadow-sm backdrop-blur-sm">
-					<Sparkles className="h-4 w-4" />
-					Plataforma moderna para consultas online
-				</div>
+		<section className="border-b border-border">
+			<div className="container mx-auto flex min-h-[88vh] flex-col items-center justify-center px-4 py-20 text-center">
+				<span className="mb-6 inline-flex items-center rounded-full border border-border bg-muted px-4 py-1.5 text-xs font-medium uppercase tracking-widest text-muted-foreground">
+					Plataforma de saúde digital
+				</span>
 
-				<h1 className="mx-auto max-w-5xl text-4xl font-black leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
+				<h1 className="mx-auto max-w-4xl text-4xl font-bold leading-tight tracking-tight text-foreground sm:text-5xl md:text-6xl lg:text-7xl">
 					Agende consultas médicas{" "}
-					<span className="bg-gradient-to-r from-primary via-sky-400 to-secondary bg-clip-text text-transparent">
-						em poucos segundos
-					</span>
+					<span className="text-primary">em poucos segundos</span>
 				</h1>
 
-				<p className="mx-auto mt-8 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg md:text-xl">
+				<p className="mx-auto mt-6 max-w-2xl text-base leading-relaxed text-muted-foreground sm:text-lg">
 					Conectamos você aos melhores profissionais da saúde com uma
 					experiência rápida, moderna e segura.
 				</p>
 
-				<div className="mt-10 flex flex-col items-center gap-4 sm:flex-row">
+				<div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
 					<Link href="/auth/register">
-						<CustomButton>Criar conta</CustomButton>
+						<CustomButton className="gap-2">
+							Criar conta grátis
+							<ArrowRight className="h-4 w-4" />
+						</CustomButton>
 					</Link>
-
 					<Link href="/auth/login">
 						<CustomButton variant="outline">Entrar</CustomButton>
 					</Link>
 				</div>
 
-				<div className="mt-8 flex flex-wrap items-center justify-center gap-4 text-sm text-muted-foreground">
-					<div className="flex items-center gap-2">
-						<CheckCircle2 className="h-4 w-4 text-primary" />
-						Sem filas
-					</div>
-
-					<div className="flex items-center gap-2">
-						<CheckCircle2 className="h-4 w-4 text-primary" />
-						Agendamento online
-					</div>
-
-					<div className="flex items-center gap-2">
-						<CheckCircle2 className="h-4 w-4 text-primary" />
-						Profissionais verificados
-					</div>
+				<div className="mt-6 flex flex-wrap items-center justify-center gap-5 text-sm text-muted-foreground">
+					{["Sem filas", "Agendamento online", "Profissionais verificados"].map(
+						(item) => (
+							<span key={item} className="flex items-center gap-1.5">
+								<CheckCircle2 className="h-4 w-4 text-primary" />
+								{item}
+							</span>
+						),
+					)}
 				</div>
 
-				<div className="mx-auto mt-20 grid w-full max-w-4xl grid-cols-1 gap-5 sm:grid-cols-3">
+				<div className="mx-auto mt-20 grid w-full max-w-3xl grid-cols-1 gap-px border border-border bg-border sm:grid-cols-3">
 					{stats.map((stat) => (
 						<div
 							key={stat.label}
-							className="group rounded-3xl border border-border/60 bg-card/70 p-6 shadow-sm backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-xl"
+							className="flex flex-col items-center bg-background px-6 py-8"
 						>
-							<h3 className="text-3xl font-black text-primary">{stat.value}</h3>
-
-							<p className="mt-2 text-sm text-muted-foreground">{stat.label}</p>
+							<h3 className="text-3xl font-bold text-foreground">
+								{stat.value}
+							</h3>
+							<span className="mt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
+								{stat.label}
+							</span>
 						</div>
 					))}
 				</div>

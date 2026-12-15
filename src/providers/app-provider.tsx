@@ -3,6 +3,7 @@
 import { useEffect } from "react";
 
 import { BottomNav } from "@/components/custom/bottom-nav";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { useUserStore } from "@/store/useUserStore";
 
@@ -21,6 +22,7 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
 					{children}
 				</div>
 			</main>
+			<Footer />
 			<BottomNav />
 		</div>
 	);
