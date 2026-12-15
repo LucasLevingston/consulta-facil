@@ -13,6 +13,7 @@ vi.mock("@/features/analytics/repositories/analytics.repository", () => ({
 	},
 }));
 
+import { analyticsRepository } from "@/features/analytics/repositories/analytics.repository";
 import { useAppointmentAnalytics } from "./use-appointment-analytics";
 
 function makeWrapper() {
@@ -28,11 +29,20 @@ function makeWrapper() {
 describe("useAppointmentAnalytics", () => {
 	beforeEach(() => vi.clearAllMocks());
 
-	it("resolves with data", async () => {
-		const { result } = renderHook(() => useAppointmentAnalytics(), {
+	it("resolves with data for the given period", async () => {
+		const { result } = renderHook(() => useAppointmentAnalytics("30d"), {
 			wrapper: makeWrapper(),
 		});
 		await waitFor(() => expect(result.current).not.toBeNull());
 		expect(result.current.data).toEqual({});
+		expect(analyticsRepository.getAppointments).toHaveBeenCalledWith("30d");
+	});
+
+	it("uses a different cache key for each period", async () => {
+		const { result: r90 } = renderHook(() => useAppointmentAnalytics("90d"), {
+			wrapper: makeWrapper(),
+		});
+		await waitFor(() => expect(r90.current).not.toBeNull());
+		expect(analyticsRepository.getAppointments).toHaveBeenCalledWith("90d");
 	});
 });

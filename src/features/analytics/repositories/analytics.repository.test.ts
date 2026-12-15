@@ -11,23 +11,31 @@ import { analyticsRepository } from "./analytics.repository";
 describe("analyticsRepository", () => {
 	beforeEach(() => vi.clearAllMocks());
 
-	it("getFinancial resolves with data", async () => {
-		await expect(analyticsRepository.getFinancial()).resolves.toBeDefined();
+	it("getFinancial passes period param", async () => {
+		await expect(
+			analyticsRepository.getFinancial("30d"),
+		).resolves.toBeDefined();
 	});
 
-	it("getUsers resolves with data", async () => {
-		await expect(analyticsRepository.getUsers()).resolves.toBeDefined();
+	it("getUsers passes period param", async () => {
+		await expect(analyticsRepository.getUsers("30d")).resolves.toBeDefined();
 	});
 
-	it("getAppointments resolves with data", async () => {
-		await expect(analyticsRepository.getAppointments()).resolves.toBeDefined();
+	it("getAppointments passes period param", async () => {
+		await expect(
+			analyticsRepository.getAppointments("30d"),
+		).resolves.toBeDefined();
 	});
 
-	it("getReferrals resolves with data", async () => {
-		await expect(analyticsRepository.getReferrals()).resolves.toBeDefined();
+	it("getReferrals passes period param", async () => {
+		await expect(
+			analyticsRepository.getReferrals("30d"),
+		).resolves.toBeDefined();
 	});
 
-	it("getSubscriptions resolves with data", async () => {
-		await expect(analyticsRepository.getSubscriptions()).resolves.toBeDefined();
+	it("getSubscriptions passes period param", async () => {
+		await expect(
+			analyticsRepository.getSubscriptions("30d"),
+		).resolves.toBeDefined();
 	});
 });

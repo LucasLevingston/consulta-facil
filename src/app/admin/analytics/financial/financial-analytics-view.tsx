@@ -1,6 +1,7 @@
 "use client";
 
 import { DollarSign } from "lucide-react";
+import { useState } from "react";
 import {
 	BILLING_STATUS_LABELS,
 	PAYMENT_METHOD_LABELS,
@@ -9,19 +10,22 @@ import {
 import { AnalyticsBarChart } from "@/components/analytics/charts/AnalyticsBarChart";
 import { AnalyticsDonutChart } from "@/components/analytics/charts/AnalyticsDonutChart";
 import { AnalyticsLineChart } from "@/components/analytics/charts/AnalyticsLineChart";
+import { analyticsKeys } from "@/components/analytics/hooks";
 import { KpiCard } from "@/components/analytics/kpi-card";
+import { AnalyticsPeriodSelect } from "@/components/analytics/professional-analytics/AnalyticsPeriodSelect";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import type { AnalyticsPeriod } from "@/features/analytics";
+import { formatBRL } from "@/utils/format-brl";
 import { useFinancialAnalytics } from "./use-financial-analytics";
 
-const brl = (n: number) =>
-	new Intl.NumberFormat("pt-BR", { style: "currency", currency: "BRL" }).format(
-		n,
-	);
+interface Props {
+	period: AnalyticsPeriod;
+}
 
-function FinancialAnalyticsContent() {
-	const { data } = useFinancialAnalytics();
+function FinancialAnalyticsContent({ period }: Props) {
+	const { data } = useFinancialAnalytics(period);
 
 	return (
 		<>
@@ -33,16 +37,20 @@ function FinancialAnalyticsContent() {
 
 			<Card>
 				<CardHeader>
-					<CardTitle className="text-base">
-						Receita por Mês (12 meses)
-					</CardTitle>
+					<CardTitle className="text-base">Receita por Período</CardTitle>
 				</CardHeader>
 				<CardContent>
-					<AnalyticsLineChart
-						data={data.revenueSeries}
-						label="Receita"
-						valueFormatter={brl}
-					/>
+					{data.revenueSeries.length === 0 ? (
+						<p className="py-8 text-center text-sm text-muted-foreground">
+							Sem dados de receita no período.
+						</p>
+					) : (
+						<AnalyticsLineChart
+							data={data.revenueSeries}
+							label="Receita"
+							valueFormatter={formatBRL}
+						/>
+					)}
 				</CardContent>
 			</Card>
 
@@ -52,13 +60,19 @@ function FinancialAnalyticsContent() {
 						<CardTitle className="text-base">Por Status</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<AnalyticsBarChart
-							data={translateBreakdown(
-								data.statusBreakdown,
-								BILLING_STATUS_LABELS,
-							)}
-							color="var(--chart-2)"
-						/>
+						{data.statusBreakdown.length === 0 ? (
+							<p className="py-8 text-center text-sm text-muted-foreground">
+								Sem dados de status.
+							</p>
+						) : (
+							<AnalyticsBarChart
+								data={translateBreakdown(
+									data.statusBreakdown,
+									BILLING_STATUS_LABELS,
+								)}
+								color="hsl(var(--chart-2))"
+							/>
+						)}
 					</CardContent>
 				</Card>
 				<Card>
@@ -66,12 +80,18 @@ function FinancialAnalyticsContent() {
 						<CardTitle className="text-base">Por Tipo de Pagamento</CardTitle>
 					</CardHeader>
 					<CardContent>
-						<AnalyticsDonutChart
-							data={translateBreakdown(
-								data.paymentTypeBreakdown,
-								PAYMENT_METHOD_LABELS,
-							)}
-						/>
+						{data.paymentTypeBreakdown.length === 0 ? (
+							<p className="py-8 text-center text-sm text-muted-foreground">
+								Sem dados de pagamento.
+							</p>
+						) : (
+							<AnalyticsDonutChart
+								data={translateBreakdown(
+									data.paymentTypeBreakdown,
+									PAYMENT_METHOD_LABELS,
+								)}
+							/>
+						)}
 					</CardContent>
 				</Card>
 			</div>
@@ -80,16 +100,22 @@ function FinancialAnalyticsContent() {
 }
 
 export function FinancialAnalyticsView() {
+	const [period, setPeriod] = useState<AnalyticsPeriod>("30d");
+	const suspenseKey = analyticsKeys.financial(period).join("-");
+
 	return (
 		<div className="space-y-6 p-6">
-			<PageHeader
-				title="Analytics Financeiro"
-				description="Receita, pagamentos e taxas do sistema."
-				icon={<DollarSign className="h-6 w-6" />}
-			/>
+			<div className="flex flex-wrap items-start justify-between gap-4">
+				<PageHeader
+					title="Analytics Financeiro"
+					description="Receita, pagamentos e taxas do sistema."
+					icon={<DollarSign className="h-6 w-6" />}
+				/>
+				<AnalyticsPeriodSelect value={period} onChange={setPeriod} />
+			</div>
 
-			<SuspenseBoundary>
-				<FinancialAnalyticsContent />
+			<SuspenseBoundary key={suspenseKey}>
+				<FinancialAnalyticsContent period={period} />
 			</SuspenseBoundary>
 		</div>
 	);
