@@ -1,6 +1,6 @@
 ﻿"use client";
 
-import { Clock, X } from "lucide-react";
+import { Clock, DollarSign, X } from "lucide-react";
 import { toast } from "sonner";
 import { useCancelProcedureRequest } from "@/components/procedure-requests/hooks";
 import { StatusBadge } from "@/components/procedure-requests/status-badge";
@@ -49,7 +49,8 @@ export function ProfessionalRequestCard({
 			</CardHeader>
 			<CardContent className="space-y-3">
 				<div className="flex items-center gap-4 text-xs text-muted-foreground">
-					<span className="tabular-nums">
+					<span className="flex items-center gap-1">
+						<DollarSign className="h-3 w-3" />
 						{formatBRL(request.servicePrice)}
 					</span>
 					<span className="flex items-center gap-1">
