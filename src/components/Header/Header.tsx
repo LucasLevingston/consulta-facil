@@ -37,6 +37,12 @@ export function Header() {
 					</>
 				) : (
 					<div className="flex items-center gap-2">
+						<Link
+							href="/planos"
+							className="hidden items-center rounded-xl px-3 py-2 text-sm font-medium text-muted-foreground transition-colors hover:bg-muted hover:text-foreground sm:flex"
+						>
+							Planos
+						</Link>
 						<Link href="/auth/register" className="hidden sm:block">
 							<CustomButton variant="outline">Criar conta</CustomButton>
 						</Link>

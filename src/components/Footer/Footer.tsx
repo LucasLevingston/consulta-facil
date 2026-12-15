@@ -7,10 +7,16 @@ export function Footer() {
 				© 2024 Saúde Fácil. Todos os direitos reservados.
 			</p>
 			<nav className="flex gap-4 sm:ml-auto sm:gap-6">
-				<Link className="text-xs underline-offset-4 hover:underline" href="#">
+				<Link
+					className="text-xs underline-offset-4 hover:underline"
+					href="/termos-de-uso"
+				>
 					Termos de Serviço
 				</Link>
-				<Link className="text-xs underline-offset-4 hover:underline" href="#">
+				<Link
+					className="text-xs underline-offset-4 hover:underline"
+					href="/politica-de-privacidade"
+				>
 					Privacidade
 				</Link>
 			</nav>
