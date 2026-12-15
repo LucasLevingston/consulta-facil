@@ -12,7 +12,9 @@ export function RatingDistributionCard({
 		return (
 			<Card>
 				<CardHeader>
-					<CardTitle className="text-base">Avaliações</CardTitle>
+					<CardTitle className="text-sm font-medium text-muted-foreground">
+						Avaliações
+					</CardTitle>
 				</CardHeader>
 				<CardContent>
 					<p className="text-sm text-muted-foreground">
@@ -28,12 +30,14 @@ export function RatingDistributionCard({
 	return (
 		<Card>
 			<CardHeader>
-				<CardTitle className="text-base">Avaliações</CardTitle>
+				<CardTitle className="text-sm font-medium text-muted-foreground">
+					Avaliações
+				</CardTitle>
 			</CardHeader>
 			<CardContent className="space-y-4">
 				<div className="flex items-center gap-4">
 					<div className="text-center">
-						<p className="text-4xl font-bold">
+						<p className="text-4xl font-bold tracking-tight text-foreground">
 							{ratings.averageRating != null
 								? new Intl.NumberFormat("pt-BR", {
 										minimumFractionDigits: 1,
@@ -41,7 +45,7 @@ export function RatingDistributionCard({
 									}).format(ratings.averageRating)
 								: "–"}
 						</p>
-						<div className="flex gap-0.5 mt-1 justify-center">
+						<div className="mt-1 flex justify-center gap-0.5">
 							{[1, 2, 3, 4, 5].map((n) => (
 								<Star
 									key={n}
@@ -53,7 +57,7 @@ export function RatingDistributionCard({
 								/>
 							))}
 						</div>
-						<p className="text-xs text-muted-foreground mt-1">
+						<p className="mt-1 text-xs text-muted-foreground">
 							{ratings.totalRatings}{" "}
 							{ratings.totalRatings !== 1 ? "avaliações" : "avaliação"}
 						</p>
@@ -71,8 +75,8 @@ export function RatingDistributionCard({
 									<span className="w-3 text-right text-muted-foreground">
 										{star}
 									</span>
-									<Star className="h-3 w-3 fill-amber-400 text-amber-400 shrink-0" />
-									<Progress value={pct} className="h-2 flex-1" />
+									<Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-400" />
+									<Progress value={pct} className="h-1.5 flex-1" />
 									<span className="w-6 text-right text-muted-foreground">
 										{count}
 									</span>

@@ -1,6 +1,6 @@
-﻿"use client";
+"use client";
 
-import { Clock, DollarSign, Edit2, Trash2 } from "lucide-react";
+import { Clock, Edit2, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -21,49 +21,48 @@ export function ServiceRow({ service, onEdit }: ServiceRowProps) {
 	}
 
 	return (
-		<div className="flex items-center justify-between rounded-xl border border-border p-4">
-			<div className="flex-1 min-w-0 space-y-1">
-				<div className="flex items-center gap-2 flex-wrap">
-					<span className="font-medium text-sm">{service.name}</span>
+		<div className="flex items-center justify-between border-b border-border py-3 last:border-0">
+			<div className="min-w-0 flex-1 space-y-0.5">
+				<div className="flex flex-wrap items-center gap-2">
+					<span className="text-sm font-medium text-foreground">
+						{service.name}
+					</span>
 					{service.requiresConsultation && (
-						<Badge variant="outline" className="text-xs">
+						<Badge variant="secondary" className="text-xs">
 							Requer consulta
 						</Badge>
 					)}
 				</div>
 				{service.description && (
-					<p className="text-xs text-muted-foreground truncate">
+					<p className="truncate text-xs text-muted-foreground">
 						{service.description}
 					</p>
 				)}
-				<div className="flex items-center gap-4 text-xs text-muted-foreground">
-					<span className="flex items-center gap-1">
-						<DollarSign className="h-3 w-3" />
-						{formatBRL(service.price)}
-					</span>
+				<div className="flex items-center gap-3 text-xs text-muted-foreground">
+					<span className="tabular-nums">{formatBRL(service.price)}</span>
 					<span className="flex items-center gap-1">
 						<Clock className="h-3 w-3" />
 						{service.durationMinutes} min
 					</span>
 				</div>
 			</div>
-			<div className="flex items-center gap-2 ml-3 shrink-0">
+			<div className="ml-4 flex shrink-0 items-center gap-1">
 				<Button
 					variant="ghost"
 					size="icon"
-					className="h-8 w-8"
+					className="h-8 w-8 text-muted-foreground hover:text-foreground"
 					onClick={onEdit}
 				>
-					<Edit2 className="h-4 w-4" />
+					<Edit2 className="h-3.5 w-3.5" />
 				</Button>
 				<Button
 					variant="ghost"
 					size="icon"
-					className="h-8 w-8 text-destructive"
+					className="h-8 w-8 text-muted-foreground hover:text-destructive"
 					onClick={handleDeactivate}
 					disabled={isPending}
 				>
-					<Trash2 className="h-4 w-4" />
+					<Trash2 className="h-3.5 w-3.5" />
 				</Button>
 			</div>
 		</div>

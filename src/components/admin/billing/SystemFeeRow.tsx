@@ -1,6 +1,5 @@
 "use client";
 
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { TableCell, TableRow } from "@/components/ui/table";
@@ -23,10 +22,10 @@ export function SystemFeeRow({
 }: SystemFeeRowProps) {
 	return (
 		<TableRow>
-			<TableCell>
+			<TableCell className="font-medium">
 				{PAYMENT_TYPE_LABELS[fee.paymentType] ?? fee.paymentType}
 			</TableCell>
-			<TableCell>
+			<TableCell className="tabular-nums">
 				{isEditing ? (
 					<Input
 						type="number"
@@ -38,7 +37,7 @@ export function SystemFeeRow({
 					formatCurrency(fee.fixedFee)
 				)}
 			</TableCell>
-			<TableCell>
+			<TableCell className="tabular-nums">
 				{isEditing ? (
 					<Input
 						type="number"
@@ -51,9 +50,14 @@ export function SystemFeeRow({
 				)}
 			</TableCell>
 			<TableCell>
-				<Badge variant={fee.active ? "default" : "secondary"}>
+				<span
+					className={`inline-flex items-center gap-1.5 text-xs font-medium ${fee.active ? "text-emerald-600 dark:text-emerald-400" : "text-muted-foreground"}`}
+				>
+					<span
+						className={`h-1.5 w-1.5 rounded-full ${fee.active ? "bg-emerald-500" : "bg-muted-foreground/50"}`}
+					/>
 					{fee.active ? "Ativo" : "Inativo"}
-				</Badge>
+				</span>
 			</TableCell>
 			<TableCell>
 				{isEditing ? (
@@ -66,7 +70,7 @@ export function SystemFeeRow({
 						</Button>
 					</div>
 				) : (
-					<Button size="sm" variant="outline" onClick={onEdit}>
+					<Button size="sm" variant="ghost" onClick={onEdit}>
 						Editar
 					</Button>
 				)}
