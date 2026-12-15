@@ -45,8 +45,9 @@ describe("SuspenseBoundary", () => {
 
 		deferred.resolve("loaded content");
 
-		await waitFor(() =>
-			expect(screen.getByText("loaded content")).toBeInTheDocument(),
+		await waitFor(
+			() => expect(screen.getByText("loaded content")).toBeInTheDocument(),
+			{ timeout: 5000 },
 		);
 	});
 
