@@ -31,7 +31,7 @@ export function Dashboard({ firstName, userRole }: DashboardProps) {
 			: "Bem-vindo de volta";
 
 	return (
-		<div className="space-y-6">
+		<div className="space-y-8">
 			<DashboardHero
 				firstName={firstName}
 				heroLabel={heroLabel}

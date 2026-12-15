@@ -32,28 +32,28 @@ export function DashboardStatsSection({
 		<>
 			<div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
 				<StatCard
-					icon={<CalendarDays className="h-5 w-5" />}
+					icon={<CalendarDays className="h-4 w-4" />}
 					count={stats.total}
 					label="Total"
-					colorClass="bg-primary/10 text-primary"
+					colorClass="bg-muted text-muted-foreground"
 				/>
 				<StatCard
-					icon={<CheckCircle2 className="h-5 w-5" />}
+					icon={<CheckCircle2 className="h-4 w-4" />}
 					count={stats.confirmed}
 					label="Confirmadas"
-					colorClass="bg-green-500/10 text-green-500"
+					colorClass="bg-green-500/10 text-green-600 dark:text-green-400"
 				/>
 				<StatCard
-					icon={<Clock className="h-5 w-5" />}
+					icon={<Clock className="h-4 w-4" />}
 					count={stats.pending}
 					label="Pendentes"
-					colorClass="bg-yellow-500/10 text-yellow-600"
+					colorClass="bg-yellow-500/10 text-yellow-600 dark:text-yellow-400"
 				/>
 				<StatCard
-					icon={<XCircle className="h-5 w-5" />}
+					icon={<XCircle className="h-4 w-4" />}
 					count={stats.canceled}
 					label="Canceladas"
-					colorClass="bg-red-500/10 text-red-500"
+					colorClass="bg-red-500/10 text-red-600 dark:text-red-400"
 				/>
 			</div>
 			<AppointmentsList

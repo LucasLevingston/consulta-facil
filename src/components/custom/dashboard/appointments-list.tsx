@@ -12,32 +12,23 @@ export function AppointmentsList({
 	onComplete,
 }: AppointmentsListProps) {
 	return (
-		<Card className="border-border bg-card shadow-sm">
-			<CardHeader className="flex flex-row items-center justify-between border-b border-border/60 pb-4">
-				<div>
-					<CardTitle className="text-base font-semibold">
-						{isProfessional ? "Próximas consultas" : "Consultas recentes"}
-					</CardTitle>
-					<p className="mt-0.5 text-xs text-muted-foreground">
-						{appointments.length > 0
-							? `${appointments.length} consulta${appointments.length !== 1 ? "s" : ""}`
-							: "Nenhuma consulta"}
-					</p>
-				</div>
+		<Card className="border-border bg-card">
+			<CardHeader className="flex flex-row items-center justify-between border-b border-border pb-4">
+				<CardTitle className="text-sm font-semibold tracking-tight">
+					{isProfessional ? "Próximas consultas" : "Consultas recentes"}
+				</CardTitle>
 				<Link href="/dashboard/appointments">
-					<CustomButton variant="secondary">
+					<CustomButton variant="ghost" size="sm">
 						Ver todas
-						<ArrowRight className="h-3.5 w-3.5" />
+						<ArrowRight className="h-3 w-3" />
 					</CustomButton>
 				</Link>
 			</CardHeader>
-			<CardContent className="space-y-2 p-4">
+			<CardContent className="divide-y divide-border p-0">
 				{appointments.length === 0 ? (
-					<div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-border/60 bg-muted/20 py-12 text-center">
-						<div className="mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-muted">
-							<CalendarDays className="h-7 w-7 text-muted-foreground/50" />
-						</div>
-						<p className="text-sm font-medium text-muted-foreground">
+					<div className="flex flex-col items-center justify-center px-6 py-12 text-center">
+						<CalendarDays className="mb-3 h-8 w-8 text-muted-foreground/30" />
+						<p className="text-sm text-muted-foreground">
 							{isProfessional
 								? "Nenhuma consulta agendada."
 								: "Nenhuma consulta encontrada."}
