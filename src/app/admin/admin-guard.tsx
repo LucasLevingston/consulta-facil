@@ -19,7 +19,7 @@ export function AdminGuard({ children }: PropsWithChildren) {
 	}, [user, isLoading, router]);
 
 	if (isLoading) return null;
-	if (!user || user.role !== "ADMIN") return null;
+	if (user?.role !== "ADMIN") return null;
 
 	return <>{children}</>;
 }
