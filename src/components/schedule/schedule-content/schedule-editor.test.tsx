@@ -135,4 +135,18 @@ describe("ScheduleEditor", () => {
 		expect(screen.getByText("Salvando...")).toBeInTheDocument();
 		expect(screen.getByText("Salvando...").closest("button")).toBeDisabled();
 	});
+
+	it("mostra erro de validação quando todos os dias estão inativos", async () => {
+		const user = userEvent.setup();
+		render(<ScheduleEditor savedSchedule={[]} />);
+		// desativa todos os dias ativos (segunda a sexta)
+		const switches = screen.getAllByRole("switch");
+		for (const sw of switches.slice(0, 5)) {
+			fireEvent.click(sw);
+		}
+		await user.click(screen.getByText("Salvar horários"));
+		expect(toast.error).toHaveBeenCalledWith(
+			"Ative ao menos um dia de atendimento.",
+		);
+	});
 });

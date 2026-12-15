@@ -1,14 +1,16 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { act, renderHook } from "@testing-library/react";
+import { act, renderHook, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("sonner", () => ({ toast: { success: vi.fn(), error: vi.fn() } }));
 vi.mock("@/features/billing/repositories/billing-wallet.repository", () => ({
 	billingWalletRepository: {
 		regenerateReferralCode: vi.fn(),
 	},
 }));
 
+import { toast } from "sonner";
 import { billingWalletRepository } from "@/features/billing/repositories/billing-wallet.repository";
 import { useRegenerateCode } from "./use-regenerate-code";
 
@@ -42,5 +44,33 @@ describe("useRegenerateCode", () => {
 		expect(invalidateSpy).toHaveBeenCalledWith({
 			queryKey: ["referral-stats-me"],
 		});
+	});
+
+	it("mostra toast de sucesso ao regenerar código", async () => {
+		const { wrapper: w } = wrapper();
+		mockRegenerateReferralCode.mockResolvedValueOnce({
+			code: "NEWCODE",
+		} as never);
+		const { result } = renderHook(() => useRegenerateCode(), { wrapper: w });
+		await act(async () => {
+			await result.current.mutateAsync();
+		});
+		await waitFor(() =>
+			expect(toast.success).toHaveBeenCalledWith(
+				"Novo código de indicação gerado!",
+			),
+		);
+	});
+
+	it("mostra toast de erro quando a regeneração falha", async () => {
+		const { wrapper: w } = wrapper();
+		mockRegenerateReferralCode.mockRejectedValueOnce(new Error("fail"));
+		const { result } = renderHook(() => useRegenerateCode(), { wrapper: w });
+		await act(async () => {
+			result.current.mutate();
+		});
+		await waitFor(() =>
+			expect(toast.error).toHaveBeenCalledWith("Erro ao gerar novo código."),
+		);
 	});
 });
