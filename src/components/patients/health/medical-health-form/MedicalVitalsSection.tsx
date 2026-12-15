@@ -18,7 +18,7 @@ export function MedicalVitalsSection({
 	bmi,
 }: MedicalVitalsSectionProps) {
 	return (
-		<div className="flex gap-4 flex-wrap">
+		<div className="flex flex-wrap items-end gap-4">
 			<BloodTypeSelect control={control} />
 			<FormField
 				control={control}

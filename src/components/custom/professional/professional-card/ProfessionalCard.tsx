@@ -25,14 +25,14 @@ export default function ProfessionalCard({
 				.toUpperCase()
 		: "?";
 	return (
-		<Card className="flex w-full flex-col transition-shadow duration-200 hover:shadow-md">
+		<Card className="flex w-full flex-col transition-colors hover:bg-muted/30">
 			<CardHeader className="flex flex-row items-center gap-4 pb-3">
-				<Avatar className="size-14 rounded-xl border border-border">
+				<Avatar className="size-12 rounded-xl ring-2 ring-border">
 					<AvatarImage
 						src={professional.imageUrl ?? undefined}
 						alt={professional.name ?? "Profissional"}
 					/>
-					<AvatarFallback className="rounded-xl bg-primary/10 text-sm font-bold text-primary">
+					<AvatarFallback className="rounded-xl bg-muted text-sm font-semibold text-foreground">
 						{initials}
 					</AvatarFallback>
 				</Avatar>

@@ -40,11 +40,11 @@ export function DataTable<TData extends RowData>({
 	});
 
 	return (
-		<div className="data-table overflow-x-auto">
-			<Table className="shad-table">
-				<TableHeader className="bg-dark-200">
+		<div className="overflow-x-auto">
+			<Table>
+				<TableHeader>
 					{table.getHeaderGroups().map((headerGroup) => (
-						<TableRow key={headerGroup.id} className="shad-table-row-header">
+						<TableRow key={headerGroup.id}>
 							{headerGroup.headers.map((header) => (
 								<TableHead key={header.id}>
 									{header.isPlaceholder
@@ -64,7 +64,6 @@ export function DataTable<TData extends RowData>({
 							<TableRow
 								key={row.id}
 								data-state={row.getIsSelected() && "selected"}
-								className="shad-table-row"
 							>
 								{row.getVisibleCells().map((cell) => (
 									<TableCell key={cell.id}>
@@ -75,7 +74,10 @@ export function DataTable<TData extends RowData>({
 						))
 					) : (
 						<TableRow>
-							<TableCell colSpan={columns.length} className="h-24 text-center">
+							<TableCell
+								colSpan={columns.length}
+								className="h-24 text-center text-sm text-muted-foreground"
+							>
 								Sem resultados.
 							</TableCell>
 						</TableRow>

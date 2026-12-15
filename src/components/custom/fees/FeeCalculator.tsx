@@ -29,7 +29,7 @@ export function FeeCalculator() {
 	return (
 		<Card>
 			<CardHeader className="pb-3">
-				<CardTitle className="text-base flex items-center gap-2">
+				<CardTitle className="flex items-center gap-2 text-sm font-medium text-muted-foreground">
 					<Calculator className="h-4 w-4" />
 					Calculadora de Taxas
 				</CardTitle>

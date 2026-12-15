@@ -14,12 +14,16 @@ export function ReferralStatsCard({ stats }: ReferralStatsCardProps) {
 	];
 
 	return (
-		<div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+		<div className="grid grid-cols-2 gap-4 md:grid-cols-4">
 			{items.map((item) => (
 				<Card key={item.label}>
-					<CardContent className="pt-4">
-						<p className="text-sm text-muted-foreground">{item.label}</p>
-						<p className="text-2xl font-bold mt-1">{item.value}</p>
+					<CardContent className="pt-5">
+						<p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+							{item.label}
+						</p>
+						<p className="mt-2 text-3xl font-bold tracking-tight text-foreground">
+							{item.value}
+						</p>
 					</CardContent>
 				</Card>
 			))}

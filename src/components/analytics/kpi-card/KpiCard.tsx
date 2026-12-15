@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { Kpi } from "@/features/analytics";
@@ -16,12 +16,14 @@ export function KpiCard({ kpi }: KpiCardProps) {
 	return (
 		<Card>
 			<CardHeader className="pb-2">
-				<CardTitle className="text-sm font-medium text-muted-foreground">
+				<CardTitle className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
 					{kpi.label}
 				</CardTitle>
 			</CardHeader>
 			<CardContent>
-				<p className="text-2xl font-bold">{formatValue(kpi)}</p>
+				<p className="text-3xl font-bold tracking-tight text-foreground">
+					{formatValue(kpi)}
+				</p>
 			</CardContent>
 		</Card>
 	);
