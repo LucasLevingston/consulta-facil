@@ -85,7 +85,7 @@ describe("useApplicationStatus", () => {
 		mockAppStatus.mockRejectedValueOnce(err);
 		mockIsAxiosError.mockReturnValue(true);
 
-		const { result } = renderHook(() => useApplicationStatus(), {
+		const { result } = renderHook(() => useApplicationStatus(true), {
 			wrapper: wrapper(),
 		});
 		await waitFor(() => expect(result.current.data).toBeNull());
