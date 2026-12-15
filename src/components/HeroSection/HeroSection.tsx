@@ -26,15 +26,17 @@ export function HeroSection() {
 					experiência rápida, moderna e segura.
 				</p>
 
-				<div className="mt-10 flex flex-col items-center gap-3 sm:flex-row">
-					<Link href="/auth/register">
-						<CustomButton className="gap-2">
+				<div className="mt-10 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+					<Link href="/auth/register" className="w-full sm:w-auto">
+						<CustomButton className="w-full gap-2 sm:w-auto">
 							Criar conta grátis
 							<ArrowRight className="h-4 w-4" />
 						</CustomButton>
 					</Link>
-					<Link href="/auth/login">
-						<CustomButton variant="outline">Entrar</CustomButton>
+					<Link href="/auth/login" className="w-full sm:w-auto">
+						<CustomButton variant="outline" className="w-full sm:w-auto">
+							Entrar
+						</CustomButton>
 					</Link>
 				</div>
 

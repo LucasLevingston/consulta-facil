@@ -5,53 +5,23 @@ import { Button } from "../../ui/button";
 import type { CustomButtonProps } from "./custom-button.types";
 
 const baseStyles =
-	"h-14 w-full min-w-32 max-w-[366px] rounded-full cursor-pointer font-semibold tracking-wide transition-all duration-300 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50";
+	"inline-flex h-10 cursor-pointer items-center justify-center rounded-md px-5 text-sm font-medium tracking-tight transition-colors disabled:pointer-events-none disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:h-11 sm:px-6";
 
 const variants = {
-	default: cn(
-		"bg-gradient-to-r from-primary via-primary to-secondary",
-		"text-white",
-		"shadow-lg shadow-primary/25",
-		"hover:scale-[1.02]",
-		"hover:brightness-110",
-		"hover:shadow-xl hover:shadow-primary/40",
-		"dark:hover:shadow-primary/30",
-	),
+	default: cn("bg-primary text-primary-foreground hover:bg-primary/90"),
 
 	outline: cn(
-		"border border-primary/40 bg-background/70 backdrop-blur-md",
-		"text-primary",
-		"hover:border-primary",
-		"hover:bg-primary/10",
-		"hover:text-primary",
-		"hover:shadow-lg hover:shadow-primary/20",
-		"dark:bg-muted/20",
+		"border border-border bg-background text-foreground",
+		"hover:bg-muted hover:text-foreground",
 	),
 
 	destructive: cn(
-		"bg-gradient-to-r from-red-500 via-red-600 to-red-700",
-		"text-white",
-		"shadow-lg shadow-red-500/20",
-		"hover:brightness-110",
-		"hover:shadow-xl hover:shadow-red-500/40",
-		"hover:scale-[1.02]",
+		"bg-destructive text-destructive-foreground hover:bg-destructive/90",
 	),
 
-	secondary: cn(
-		"bg-gradient-to-r from-secondary to-secondary/80",
-		"text-secondary-foreground",
-		"shadow-lg shadow-secondary/20",
-		"hover:brightness-110",
-		"hover:shadow-xl hover:shadow-secondary/40",
-		"hover:scale-[1.02]",
-	),
+	secondary: cn("bg-secondary text-secondary-foreground hover:bg-secondary/80"),
 
-	ghost: cn(
-		"bg-transparent",
-		"text-foreground",
-		"hover:bg-accent hover:text-accent-foreground",
-		"shadow-none",
-	),
+	ghost: cn("text-foreground hover:bg-accent hover:text-accent-foreground"),
 };
 
 export const CustomButton = ({

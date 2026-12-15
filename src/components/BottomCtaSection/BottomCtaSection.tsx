@@ -16,15 +16,15 @@ export function BottomCtaSection() {
 					Junte-se a milhares de pacientes que já cuidam da saúde com mais
 					praticidade.
 				</p>
-				<div className="flex flex-col items-center gap-3 sm:flex-row">
-					<Link href="/auth/register">
-						<CustomButton className="gap-2">
+				<div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
+					<Link href="/auth/register" className="w-full sm:w-auto">
+						<CustomButton className="w-full gap-2 sm:w-auto">
 							Criar conta grátis
 							<ArrowRight className="h-4 w-4" />
 						</CustomButton>
 					</Link>
-					<Link href="/professionals">
-						<CustomButton variant="outline">
+					<Link href="/professionals" className="w-full sm:w-auto">
+						<CustomButton variant="outline" className="w-full sm:w-auto">
 							Explorar profissionais
 						</CustomButton>
 					</Link>
