@@ -6,7 +6,7 @@ export const metadata: Metadata = {
 		"Como coletamos, usamos e protegemos seus dados conforme a LGPD.",
 };
 
-export default function PoliticaPrivacidadePage() {
+export default function PrivacyPolicyPage() {
 	return (
 		<main className="mx-auto max-w-3xl px-4 py-16">
 			<h1 className="text-3xl font-black tracking-tight">

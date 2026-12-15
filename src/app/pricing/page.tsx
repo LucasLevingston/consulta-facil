@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 		"Escolha o plano ideal para o seu consultório. 14 dias de teste grátis sem cartão de crédito.",
 };
 
-export default function PlanosPage() {
+export default function PricingPage() {
 	return (
 		<main>
 			<div className="pointer-events-none absolute inset-0 overflow-hidden">

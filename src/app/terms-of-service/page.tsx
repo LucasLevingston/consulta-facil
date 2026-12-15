@@ -5,7 +5,7 @@ export const metadata: Metadata = {
 	description: "Termos e condições de uso da plataforma ConsultaFácil.",
 };
 
-export default function TermosUsoPage() {
+export default function TermsOfServicePage() {
 	return (
 		<main className="mx-auto max-w-3xl px-4 py-16">
 			<h1 className="text-3xl font-black tracking-tight">Termos de Uso</h1>

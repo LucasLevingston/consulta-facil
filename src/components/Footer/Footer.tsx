@@ -9,13 +9,13 @@ export function Footer() {
 			<nav className="flex gap-4 sm:ml-auto sm:gap-6">
 				<Link
 					className="text-xs underline-offset-4 hover:underline"
-					href="/termos-de-uso"
+					href="/terms-of-service"
 				>
 					Termos de Serviço
 				</Link>
 				<Link
 					className="text-xs underline-offset-4 hover:underline"
-					href="/politica-de-privacidade"
+					href="/privacy-policy"
 				>
 					Privacidade
 				</Link>
