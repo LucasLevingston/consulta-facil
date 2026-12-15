@@ -1,7 +1,6 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import axios from "axios";
 import { professionalApplicationsRepository } from "@/features/professionals";
 import type { ProfessionalResponse } from "@/lib/schemas/professional/professional-response.schema";
 import { applicationKeys } from "./application-keys";
@@ -13,7 +12,9 @@ export function useApplicationStatus(enabled = false) {
 			try {
 				return await professionalApplicationsRepository.getApplicationStatus();
 			} catch (err: unknown) {
-				if (axios.isAxiosError(err) && err.response?.status === 404)
+				if (
+					(err as { response?: { status?: number } })?.response?.status === 404
+				)
 					return null;
 				throw err;
 			}
