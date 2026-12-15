@@ -14,20 +14,20 @@ export function QuickAccessCard({
 }: QuickCard) {
 	return (
 		<Link href={href} className="group block">
-			<Card className="h-full border-border bg-card shadow-sm transition-all hover:border-primary/40 hover:shadow-md hover:-translate-y-0.5">
-				<CardContent className="flex items-start gap-4 p-5">
+			<Card className="h-full border-border transition-colors hover:bg-muted/30">
+				<CardContent className="flex items-center gap-4 p-5">
 					<div
-						className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ring-1 ring-inset ring-black/5 ${accent}`}
+						className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${accent}`}
 					>
-						<Icon className="h-5 w-5" />
+						<Icon className="h-4 w-4" />
 					</div>
 					<div className="min-w-0 flex-1">
-						<p className="font-semibold text-foreground">{title}</p>
+						<p className="text-sm font-medium text-foreground">{title}</p>
 						<p className="mt-0.5 text-xs text-muted-foreground">
 							{description}
 						</p>
 					</div>
-					<ArrowRight className="mt-1 h-4 w-4 shrink-0 text-muted-foreground/40 transition-all group-hover:translate-x-1 group-hover:text-primary" />
+					<ArrowRight className="h-3.5 w-3.5 shrink-0 text-muted-foreground/30 transition-transform group-hover:translate-x-0.5 group-hover:text-foreground" />
 				</CardContent>
 			</Card>
 		</Link>

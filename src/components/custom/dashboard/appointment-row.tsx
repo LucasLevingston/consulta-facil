@@ -26,13 +26,13 @@ export function AppointmentRow({
 	);
 
 	return (
-		<div className="group flex flex-col gap-3 rounded-xl border border-border/50 bg-card/40 p-3.5 transition-all hover:border-primary/20 hover:bg-card hover:shadow-sm sm:flex-row sm:items-center sm:justify-between">
+		<div className="flex flex-col gap-3 px-6 py-4 transition-colors hover:bg-muted/20 sm:flex-row sm:items-center sm:justify-between">
 			<div className="flex items-center gap-3">
-				<div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/10">
+				<div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-md bg-muted text-muted-foreground">
 					{icon}
 				</div>
 				<div>
-					<p className="text-sm font-semibold text-foreground">{label}</p>
+					<p className="text-sm font-medium text-foreground">{label}</p>
 					<p className="mt-0.5 text-xs text-muted-foreground">
 						{formatDateTime(new Date(appointment.scheduledAt)).dateTime}
 					</p>
