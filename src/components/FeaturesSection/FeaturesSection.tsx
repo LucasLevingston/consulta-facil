@@ -15,7 +15,7 @@ export function FeaturesSection() {
 	return (
 		<section className="border-b border-border py-20">
 			<div className="container px-4 md:px-6">
-			<div className="mb-10 text-center">
+				<div className="mb-10 text-center">
 					<span className="mb-3 inline-block text-xs font-medium uppercase tracking-widest text-primary">
 						Especialidades
 					</span>
