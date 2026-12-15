@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getNavItemsForRole } from "./get-nav-items-for-role";
+import type { UserRole } from "./nav-registry.types";
 // Importar os módulos de registration executa os side-effects de registerNavItem
 // uma única vez (cache de módulos ESM), populando o registry global compartilhado.
 import "./registrations/default.nav";
@@ -66,8 +67,7 @@ describe("registrations por role", () => {
 	});
 
 	it("uma role inexistente no sistema de tipos não filtra nenhum item cadastrado", () => {
-		// biome-ignore lint/suspicious/noExplicitAny: testando robustez do filtro
-		const items = getNavItemsForRole("INEXISTENTE" as any);
+		const items = getNavItemsForRole("INEXISTENTE" as unknown as UserRole);
 		expect(items).toEqual([]);
 	});
 });

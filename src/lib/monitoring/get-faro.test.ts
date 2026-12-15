@@ -1,3 +1,4 @@
+import type { Faro } from "@grafana/faro-web-sdk";
 import { afterEach, describe, expect, it } from "vitest";
 
 describe("getFaro", () => {
@@ -14,8 +15,7 @@ describe("getFaro", () => {
 	it("retorna a instância atual armazenada em faroState", async () => {
 		const { faroState } = await import("./faro-instance");
 		const { getFaro } = await import("./get-faro");
-		// biome-ignore lint/suspicious/noExplicitAny: mock simples de instância Faro
-		const fakeInstance = { name: "fake-faro" } as any;
+		const fakeInstance = { name: "fake-faro" } as unknown as Faro;
 		faroState.instance = fakeInstance;
 		expect(getFaro()).toBe(fakeInstance);
 	});

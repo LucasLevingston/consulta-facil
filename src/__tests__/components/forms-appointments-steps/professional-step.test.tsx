@@ -25,8 +25,7 @@ class ResizeObserverMock {
 	unobserve() {}
 	disconnect() {}
 }
-// biome-ignore lint/suspicious/noExplicitAny: test polyfill — jsdom não tem ResizeObserver
-const _g = global as any;
+const _g = global as unknown as { ResizeObserver?: unknown };
 _g.ResizeObserver = _g.ResizeObserver ?? ResizeObserverMock;
 if (!Element.prototype.scrollIntoView) {
 	Element.prototype.scrollIntoView = () => {};

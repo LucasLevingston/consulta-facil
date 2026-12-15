@@ -1,3 +1,4 @@
+import type { Faro } from "@grafana/faro-web-sdk";
 import { afterEach, describe, expect, it } from "vitest";
 
 describe("faroState (faro-instance)", () => {
@@ -10,8 +11,7 @@ describe("faroState (faro-instance)", () => {
 		const { faroState } = await import("./faro-instance");
 		expect(faroState).toEqual({ instance: null });
 
-		// biome-ignore lint/suspicious/noExplicitAny: mutação proposital em teste
-		faroState.instance = { fake: true } as any;
+		faroState.instance = { fake: true } as unknown as Faro;
 		expect(faroState.instance).toEqual({ fake: true });
 	});
 });

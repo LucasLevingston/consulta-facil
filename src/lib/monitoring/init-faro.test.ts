@@ -1,3 +1,4 @@
+import type { Faro } from "@grafana/faro-web-sdk";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 describe("initFaro", () => {
@@ -53,8 +54,7 @@ describe("initFaro", () => {
 
 		const { initFaro } = await import("./init-faro");
 		const { faroState } = await import("./faro-instance");
-		// biome-ignore lint/suspicious/noExplicitAny: mock simples de instância Faro já existente
-		const existing = { already: true } as any;
+		const existing = { already: true } as unknown as Faro;
 		faroState.instance = existing;
 
 		initFaro();
