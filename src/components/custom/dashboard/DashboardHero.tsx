@@ -22,8 +22,8 @@ export function DashboardHero({
 			<p className="mb-1 text-xs font-medium uppercase tracking-widest text-muted-foreground">
 				{heroLabel}
 			</p>
-			<h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-				Olá, {firstName}! 👋
+			<h1 className="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+				Olá, {firstName}!
 			</h1>
 			{isProfessional && <ProfessionalHeroSubtitle />}
 			{isPatient && (

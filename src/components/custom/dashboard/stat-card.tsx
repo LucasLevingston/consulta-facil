@@ -3,10 +3,10 @@ import type { StatCardProps } from "./stat-card.types";
 
 export function StatCard({ icon, count, label, colorClass }: StatCardProps) {
 	return (
-		<Card className="border-border bg-card">
-			<CardContent className="flex items-center gap-3 p-5">
+		<Card className="border border-border bg-card">
+			<CardContent className="flex items-center gap-3 p-6">
 				<div
-					className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg ${colorClass}`}
+					className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-muted ${colorClass}`}
 				>
 					{icon}
 				</div>

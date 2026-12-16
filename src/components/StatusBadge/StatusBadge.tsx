@@ -8,28 +8,27 @@ const statusConfig: Record<
 > = {
 	CONFIRMED: {
 		label: "Confirmada",
-		classes: "bg-green-500/15 text-green-400 border-green-500/30",
+		classes: "border-emerald-500/30 text-emerald-600 dark:text-emerald-400",
 	},
 	CHECKED_IN: {
 		label: "Check-in feito",
-		classes: "bg-blue-100 text-blue-700 dark:bg-blue-900/30 dark:text-blue-400",
+		classes: "border-blue-500/30 text-blue-600 dark:text-blue-400",
 	},
 	IN_PROGRESS: {
 		label: "Em atendimento",
-		classes:
-			"bg-purple-100 text-purple-700 dark:bg-purple-900/30 dark:text-purple-400",
+		classes: "border-purple-500/30 text-purple-600 dark:text-purple-400",
 	},
 	PENDING: {
 		label: "Pendente",
-		classes: "bg-yellow-500/15 text-yellow-400 border-yellow-500/30",
+		classes: "border-amber-500/30 text-amber-600 dark:text-amber-400",
 	},
 	CANCELED: {
 		label: "Cancelada",
-		classes: "bg-red-500/15 text-red-400 border-red-500/30",
+		classes: "border-red-500/30 text-red-600 dark:text-red-400",
 	},
 	COMPLETED: {
 		label: "Concluída",
-		classes: "bg-blue-500/15 text-blue-400 border-blue-500/30",
+		classes: "border-blue-500/30 text-blue-600 dark:text-blue-400",
 	},
 };
 
@@ -39,7 +38,7 @@ export const StatusBadge = ({ status }: StatusBadgeProps) => {
 	return (
 		<span
 			className={cn(
-				"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-semibold",
+				"inline-flex items-center gap-1.5 rounded-full border px-2.5 py-1 text-xs font-medium",
 				config.classes,
 			)}
 		>
