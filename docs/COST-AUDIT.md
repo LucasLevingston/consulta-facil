@@ -13,7 +13,7 @@ ConsultaFácil opera com arquitetura monorepo distribuída entre:
 - **Frontend:** Next.js 14 + TypeScript no Vercel (gratuito)
 - **Serviços externos:** 9+ integrações de terceiros para pagamentos, e-mail, telemedicina, IA e observabilidade
 
-**Custo mensal estimado:** R$ 110–190 para ~100 usuários ativos (antes do volume de transações MercadoPago).
+**Custo mensal estimado:** R$ 95–193 para ~100 usuários ativos (antes do volume de transações MercadoPago).
 
 ---
 
@@ -44,13 +44,12 @@ ConsultaFácil opera com arquitetura monorepo distribuída entre:
 | **Google OAuth** | Login social via Google Cloud | Gratuito (dentro de limites) | R$ 0 (10k req/dia) | Autenticação social | ✅ Ativo |
 | **Twilio WhatsApp** | Notificações de lembrança + agente IA de triagem | Pay-per-use ($0.0075–$0.015/msg) | ~R$ 15–50 | Notificações críticas via WhatsApp | ⚠️ Credenciais não setadas no Railway |
 | **Anthropic Claude API** | Agente de triagem/atendimento via WhatsApp (modelo `claude-haiku-4-5-20251001`) | Pay-per-use (~$0.80–$2.40/M tokens) | ~R$ 10–50 | Respostas de IA no WhatsApp | ⚠️ ANTHROPIC_API_KEY não setada no Railway |
-| **CloudAMQP (RabbitMQ)** | Fila de mensagens assíncrona para e-mails e WhatsApp | Free Lemur (1M msg/mês, 1 conexão) | R$ 0 | E-mail assíncrono, enfileiramento | ✅ Ativo (limite de 1 conexão — verificar suficiência) |
+| **CloudAMQP (RabbitMQ)** | Fila de mensagens assíncrona para e-mails e WhatsApp | Free Lemur (1M msg/mês, 1 conexão) | R$ 0 | E-mail assíncrono, enfileiramento | ✅ Ativo; ⚠️ **limite de 1 conexão** |
 | **Grafana Cloud** | Observabilidade — tracing OTLP, métricas Prometheus/Mimir | Free tier (50 GB logs, 10k métricas active) | R$ 0 | Logs e tracing de performance | ⚠️ Faro Web SDK presente no frontend, endpoint não confirmado |
 | **Daily.co** | SDK de videochamada para telemedicina (`@daily-co/daily-js`, `@daily-co/daily-react`) | Free / Premium (por minuto) | A confirmar | Consultas online (telemedicina) | ⚠️ SDK presente no `package.json`, plano não confirmado |
 
 **Observação crítica — AWS SES:**
-- Free tier de 62k e-mails/mês só se chamado de **instâncias EC2 da AWS**
-- Railway **não é EC2** → todos os e-mails são cobrados desde o 1º
+- **Free tier:** 62.000 e-mails/mês grátis (não restrito a EC2 — vale para qualquer origem). Após isso: ~$0.10/1.000 e-mails.
 - Status: desabilitado em produção no Railway (`aws.enabled=false`)
 - **Alternativas a considerar:** Resend (R$ 20–50/mês), SendGrid free tier (100/dia)
 
@@ -138,7 +137,7 @@ Estas env vars estão configuradas no código mas **não setadas no perfil Railw
 | Serviço | Limite free tier | Volume atual | Risco | Ação se estourar |
 |---------|---|---|---|---|
 | Vercel Hobby | 100 GB bandwidth/mês | ~5–10 GB/mês | Baixo | Atualizar para Pro ($20/mês) |
-| CloudAMQP Lemur | 1.000.000 mensagens/mês, 1 conexão | ~100k msg/mês | Médio (conexão única é gargalo) | Little Lemur ($19/mês) |
+| CloudAMQP Lemur | 1.000.000 mensagens/mês, 1 conexão | ~100k msg/mês | Médio (conexão única é gargalo) | Little Lemur ($19/mês); configurar Spring AMQP com `spring.rabbitmq.cache.channel.size=1` e `spring.rabbitmq.listener.simple.concurrency=1` para evitar erros de conexão |
 | Grafana Cloud Free | 50 GB logs, 10k active series, 50 GB traces | ~2–5 GB/mês | Baixo | Upgrade ou arquivo de logs antigos |
 | AWS SES | 62k e-mails/mês (apenas de EC2 AWS) | ~2–5k/mês | Muito baixo, mas cobrado desde 1º | Usar SES ou alternativa (Resend) |
 | Google OAuth | 10.000 req/dia | ~100 req/dia | Muito baixo | — |
