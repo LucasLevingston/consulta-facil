@@ -5,7 +5,7 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useUserStore } from "@/features/auth";
-import type { MessageResponse } from "@/features/messaging";
+import type { MessageResponse } from "@/lib/schemas/messaging/message.schema";
 import { ChatMessageBubble } from "./ChatMessageBubble";
 import type { ChatThreadProps } from "./ChatThread.types";
 import { useChat } from "./use-chat";
