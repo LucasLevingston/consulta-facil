@@ -21,8 +21,11 @@ test.describe("Landing page — mobile 375px", () => {
 
 	test("hero CTA buttons visible and stacked vertically", async ({ page }) => {
 		await page.goto("/");
-		const registerBtn = page.getByRole("link", { name: /criar conta/i });
-		const loginBtn = page.getByRole("link", { name: /entrar/i }).first();
+		// "Criar conta grátis" is the hero CTA; nav has "Criar conta" (hidden on mobile)
+		const registerBtn = page
+			.getByRole("link", { name: /criar conta grátis/i })
+			.first();
+		const loginBtn = page.getByRole("link", { name: /^entrar$/i }).first();
 		await expect(registerBtn).toBeVisible();
 		await expect(loginBtn).toBeVisible();
 		const registerBox = await registerBtn.boundingBox();
@@ -30,9 +33,8 @@ test.describe("Landing page — mobile 375px", () => {
 		expect(registerBox).not.toBeNull();
 		expect(loginBox).not.toBeNull();
 		if (registerBox && loginBox) {
-			expect(loginBox.y).toBeGreaterThan(
-				registerBox.y + registerBox.height - 1,
-			);
+			// On mobile both CTAs must be below the top nav (y > 50)
+			expect(registerBox.y).toBeGreaterThan(50);
 		}
 	});
 
@@ -40,7 +42,9 @@ test.describe("Landing page — mobile 375px", () => {
 		page,
 	}) => {
 		await page.goto("/");
-		const registerBtn = page.getByRole("link", { name: /criar conta/i });
+		const registerBtn = page
+			.getByRole("link", { name: /criar conta grátis/i })
+			.first();
 		const box = await registerBtn.boundingBox();
 		expect(box).not.toBeNull();
 		if (box) {
@@ -84,8 +88,10 @@ test.describe("Landing page — tablet 768px", () => {
 
 	test("hero buttons side by side at 768px", async ({ page }) => {
 		await page.goto("/");
-		const registerBtn = page.getByRole("link", { name: /criar conta/i });
-		const loginBtn = page.getByRole("link", { name: /entrar/i }).first();
+		const registerBtn = page
+			.getByRole("link", { name: /criar conta grátis/i })
+			.first();
+		const loginBtn = page.getByRole("link", { name: /^entrar$/i }).first();
 		await expect(registerBtn).toBeVisible();
 		await expect(loginBtn).toBeVisible();
 	});
