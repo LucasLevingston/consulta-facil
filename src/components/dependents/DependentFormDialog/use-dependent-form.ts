@@ -3,11 +3,11 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import type { DependentResponse } from "@/features/dependents";
 import {
 	type CreateDependentInput,
 	createDependentSchema,
-} from "@/features/dependents";
+} from "@/lib/schemas/dependent/create-dependent.schema";
+import type { DependentResponse } from "@/lib/schemas/dependent/dependent-response.schema";
 import { useCreateDependent } from "./use-create-dependent";
 import { useUpdateDependent } from "./use-update-dependent";
 

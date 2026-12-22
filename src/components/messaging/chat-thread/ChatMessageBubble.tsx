@@ -1,4 +1,4 @@
-import type { MessageResponse } from "@/features/messaging";
+import type { MessageResponse } from "@/lib/schemas/messaging/message.schema";
 import { cn } from "@/lib/utils/cn";
 
 interface Props {
