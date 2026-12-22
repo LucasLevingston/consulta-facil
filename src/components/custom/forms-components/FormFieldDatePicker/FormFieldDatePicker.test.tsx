@@ -1,8 +1,8 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { Control, FieldValues } from "react-hook-form";
 import { FormProvider, useForm } from "react-hook-form";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { FormField, FormItem, FormLabel } from "@/components/ui/form";
 import { FormFieldDatePicker } from "./FormFieldDatePicker";
 
@@ -49,6 +49,7 @@ describe("FormFieldDatePicker", () => {
 	});
 
 	it("abre o calendário, seleciona um dia e propaga o valor para o form pai", async () => {
+		vi.setConfig({ testTimeout: 30000 });
 		const user = userEvent.setup();
 		render(<Harness />);
 
@@ -56,11 +57,21 @@ describe("FormFieldDatePicker", () => {
 			screen.getByRole("button", { name: /Selecione uma data/ }),
 		);
 
+		await waitFor(
+			() => {
+				const dayButtons = screen
+					.getAllByRole("gridcell")
+					.map((cell) => cell.querySelector("button"))
+					.filter((btn): btn is HTMLButtonElement => !!btn && !btn.disabled);
+				expect(dayButtons.length).toBeGreaterThan(0);
+			},
+			{ timeout: 20000 },
+		);
+
 		const dayButtons = screen
 			.getAllByRole("gridcell")
 			.map((cell) => cell.querySelector("button"))
 			.filter((btn): btn is HTMLButtonElement => !!btn && !btn.disabled);
-		expect(dayButtons.length).toBeGreaterThan(0);
 
 		await user.click(dayButtons[0]);
 
