@@ -91,7 +91,7 @@ test.describe("Wallet — balance & history", () => {
 	});
 
 	test("wallet page has no horizontal overflow on mobile", async ({ page }) => {
-		test.use({ viewport: { width: 375, height: 667 } });
+		await page.setViewportSize({ width: 375, height: 667 });
 		test.skip(
 			!process.env.E2E_PROFESSIONAL_EMAIL,
 			"Requires live backend with seeded professional account",

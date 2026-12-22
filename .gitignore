@@ -37,6 +37,7 @@ yarn-error.log*
 next-env.d.ts
 
 # claude code agent worktrees (ephemeral, never commit)
+.clone/
 .claude/worktrees/
 
 # playwright e2e
@@ -44,3 +45,6 @@ test-results/
 playwright-report/
 .auth/
 e2e/.env.test.local
+
+# Claude Code Graph
+.graph/
