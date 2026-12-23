@@ -3,7 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { SelectedProfessionalCard } from "./SelectedProfessionalCard";
 
-const professional = { name: "Dr. Carlos", specialty: "CARDIOLOGY" } as never;
+const professional = { name: "Dr. Carlos", specialty: "CARDIOLOGIA" } as never;
 
 describe("SelectedProfessionalCard", () => {
 	it("renders professional name", () => {
@@ -25,7 +25,7 @@ describe("SelectedProfessionalCard", () => {
 				onClear={vi.fn()}
 			/>,
 		);
-		expect(screen.getByText(/Cardiolog/i)).toBeInTheDocument();
+		expect(screen.getByText("Cardiologia")).toBeInTheDocument();
 	});
 
 	it("hides clear button when showClear is false", () => {
