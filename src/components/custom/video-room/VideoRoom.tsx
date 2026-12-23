@@ -18,7 +18,8 @@ export function VideoRoom({ room, onEnd }: VideoRoomProps) {
 		return (
 			<div className="flex items-center justify-center rounded-xl border border-border bg-muted p-8">
 				<p className="text-center text-sm text-muted-foreground">
-					Videochamada indisponível no momento. Configure NEXT_PUBLIC_DAILY_API_KEY para habilitar.
+					Videochamada indisponível no momento. Configure
+					NEXT_PUBLIC_DAILY_API_KEY para habilitar.
 				</p>
 			</div>
 		);
