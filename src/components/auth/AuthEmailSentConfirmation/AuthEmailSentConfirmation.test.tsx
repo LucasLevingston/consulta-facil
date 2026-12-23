@@ -25,12 +25,7 @@ describe("AuthEmailSentConfirmation", () => {
 	});
 
 	it("renders retry button", () => {
-		render(
-			<AuthEmailSentConfirmation
-				description="desc"
-				onRetry={vi.fn()}
-			/>,
-		);
+		render(<AuthEmailSentConfirmation description="desc" onRetry={vi.fn()} />);
 		expect(
 			screen.getByRole("button", { name: "Tentar novamente" }),
 		).toBeInTheDocument();
@@ -38,9 +33,7 @@ describe("AuthEmailSentConfirmation", () => {
 
 	it("calls onRetry when retry button is clicked", async () => {
 		const onRetry = vi.fn();
-		render(
-			<AuthEmailSentConfirmation description="desc" onRetry={onRetry} />,
-		);
+		render(<AuthEmailSentConfirmation description="desc" onRetry={onRetry} />);
 		await userEvent.click(
 			screen.getByRole("button", { name: "Tentar novamente" }),
 		);

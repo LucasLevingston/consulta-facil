@@ -22,9 +22,7 @@ describe("AppointmentHeader", () => {
 
 	it("renders formatted date", () => {
 		render(<AppointmentHeader appointment={base} />);
-		expect(
-			screen.getByText(/15 de junho de 2025/i),
-		).toBeInTheDocument();
+		expect(screen.getByText(/15 de junho de 2025/i)).toBeInTheDocument();
 	});
 
 	it("renders status badge for PENDING", () => {

@@ -44,9 +44,7 @@ describe("AnamnesisSectionHeader", () => {
 				hasAnamnesis={true}
 			/>,
 		);
-		expect(
-			screen.getByRole("button", { name: "Editar" }),
-		).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "Editar" })).toBeInTheDocument();
 	});
 
 	it("hides edit buttons when editing is true", () => {

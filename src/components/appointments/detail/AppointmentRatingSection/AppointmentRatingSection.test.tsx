@@ -21,7 +21,9 @@ describe("AppointmentRatingSection", () => {
 	it("renders nothing when status is not COMPLETED", () => {
 		const { container } = render(
 			<AppointmentRatingSection
-				appointment={{ ...base, status: "SCHEDULED" } as unknown as AppointmentResponse}
+				appointment={
+					{ ...base, status: "SCHEDULED" } as unknown as AppointmentResponse
+				}
 				canRate={true}
 			/>,
 		);
@@ -29,16 +31,12 @@ describe("AppointmentRatingSection", () => {
 	});
 
 	it("shows no-rating message when cannot rate and no rating", () => {
-		render(
-			<AppointmentRatingSection appointment={base} canRate={false} />,
-		);
+		render(<AppointmentRatingSection appointment={base} canRate={false} />);
 		expect(screen.getByText("Sem avaliação.")).toBeInTheDocument();
 	});
 
 	it("shows rate button when canRate and no rating", () => {
-		render(
-			<AppointmentRatingSection appointment={base} canRate={true} />,
-		);
+		render(<AppointmentRatingSection appointment={base} canRate={true} />);
 		expect(
 			screen.getByRole("button", { name: /Avaliar consulta/i }),
 		).toBeInTheDocument();
@@ -71,9 +69,7 @@ describe("AppointmentRatingSection", () => {
 	});
 
 	it("opens rate dialog when rate button is clicked", async () => {
-		render(
-			<AppointmentRatingSection appointment={base} canRate={true} />,
-		);
+		render(<AppointmentRatingSection appointment={base} canRate={true} />);
 		await userEvent.click(
 			screen.getByRole("button", { name: /Avaliar consulta/i }),
 		);
