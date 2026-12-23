@@ -1,7 +1,19 @@
+import type { Metadata } from "next";
 import ProfessionalsContent from "@/components/custom/professionals-content";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = {
+	title: "Encontre Profissionais de Saúde",
+	description:
+		"Busque médicos, dentistas, psicólogos e outros profissionais de saúde próximos a você. Agende consultas online com facilidade.",
+	openGraph: {
+		title: "Encontre Profissionais de Saúde | ConsultaFácil",
+		description:
+			"Busque profissionais de saúde próximos e agende consultas online.",
+	},
+};
 
 export default function ProfissionaisPage() {
 	return (
