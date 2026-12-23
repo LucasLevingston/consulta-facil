@@ -16,6 +16,13 @@ vi.mock("@daily-co/daily-react", () => ({
 	useParticipantIds: mockUseParticipantIds,
 }));
 
+vi.mock("@/env", () => ({
+	env: {
+		NEXT_PUBLIC_DAILY_API_KEY: "test-daily-key",
+		NEXT_PUBLIC_API_URL: "http://localhost:8080/v1",
+	},
+}));
+
 import { VideoControls } from "./VideoControls";
 import { VideoRoom } from "./VideoRoom";
 import { VideoRoomInner } from "./VideoRoomInner";
