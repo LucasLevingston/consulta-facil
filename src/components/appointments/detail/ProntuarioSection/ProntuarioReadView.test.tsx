@@ -32,9 +32,7 @@ describe("ProntuarioReadView", () => {
 
 	it("hides labels for empty fields", () => {
 		render(
-			<ProntuarioReadView
-				prontuario={{ ...empty, diagnosis: "X" } as never}
-			/>,
+			<ProntuarioReadView prontuario={{ ...empty, diagnosis: "X" } as never} />,
 		);
 		expect(screen.queryByText("CID-10")).not.toBeInTheDocument();
 	});

@@ -37,9 +37,7 @@ describe("AnamnesisEditForm", () => {
 				onChange={vi.fn()}
 			/>,
 		);
-		expect(
-			screen.getByRole("button", { name: /Salvar/i }),
-		).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: /Salvar/i })).toBeInTheDocument();
 		expect(
 			screen.getByRole("button", { name: /Cancelar/i }),
 		).toBeInTheDocument();
@@ -85,6 +83,8 @@ describe("AnamnesisEditForm", () => {
 				onChange={vi.fn()}
 			/>,
 		);
-		expect(screen.getByRole("button", { name: /Salvar|Salvando/i })).toBeDisabled();
+		expect(
+			screen.getByRole("button", { name: /Salvar|Salvando/i }),
+		).toBeDisabled();
 	});
 });

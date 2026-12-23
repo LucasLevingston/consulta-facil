@@ -108,9 +108,7 @@ describe("AdminPlanRow", () => {
 				</tbody>
 			</table>,
 		);
-		await userEvent.click(
-			screen.getByRole("button", { name: /Desativar/i }),
-		);
+		await userEvent.click(screen.getByRole("button", { name: /Desativar/i }));
 		expect(onDeactivate).toHaveBeenCalledWith(basePlan);
 	});
 

@@ -34,9 +34,7 @@ describe("AnamnesisReadView", () => {
 	it("hides labels for empty fields", () => {
 		render(
 			<AnamnesisReadView
-				anamnesis={
-					{ ...emptyAnamnesis, chiefComplaint: "Dor" } as never
-				}
+				anamnesis={{ ...emptyAnamnesis, chiefComplaint: "Dor" } as never}
 			/>,
 		);
 		expect(screen.queryByText("Alergias")).not.toBeInTheDocument();
