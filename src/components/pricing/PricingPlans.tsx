@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { cn } from "@/lib/utils/cn";
 import { PricingCard } from "./PricingCard";
-import { plans } from "./pricing.data";
+import { professionalPlans } from "./pricing.data";
 
 export function PricingPlans() {
 	const [isAnnual, setIsAnnual] = useState(false);
@@ -19,7 +19,7 @@ export function PricingPlans() {
 						</span>
 					</h1>
 					<p className="mt-4 text-lg text-muted-foreground">
-						14 dias de teste grátis em qualquer plano. Sem cartão de crédito.
+						7 dias de teste grátis em qualquer plano. Sem cartão de crédito.
 					</p>
 					<div className="mt-8 inline-flex items-center gap-1 rounded-full border border-border bg-muted p-1">
 						<button
@@ -52,7 +52,7 @@ export function PricingPlans() {
 					</div>
 				</div>
 				<div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-					{plans.map((plan) => (
+					{professionalPlans.map((plan) => (
 						<PricingCard key={plan.tier} {...plan} isAnnual={isAnnual} />
 					))}
 				</div>

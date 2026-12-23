@@ -4,7 +4,7 @@ import { PricingPlans } from "@/components/pricing/PricingPlans";
 export const metadata: Metadata = {
 	title: "Planos | ConsultaFácil",
 	description:
-		"Escolha o plano ideal para o seu consultório. 14 dias de teste grátis sem cartão de crédito.",
+		"Escolha o plano ideal para o seu consultório. 7 dias de teste grátis sem cartão de crédito.",
 };
 
 export default function PricingPage() {
