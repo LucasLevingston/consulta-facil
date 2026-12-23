@@ -66,12 +66,15 @@ export function PricingCard({
 					</li>
 				))}
 			</ul>
-			<Link href="/auth/register" className="mt-6">
+			<Link
+				href={isFree ? "/auth/register" : "/auth/register?trial=true"}
+				className="mt-6"
+			>
 				<CustomButton
 					className="w-full"
 					variant={isPopular ? "default" : "outline"}
 				>
-					{isFree ? "Começar grátis" : "14 dias grátis"}
+					{isFree ? "Começar grátis" : "7 dias grátis"}
 				</CustomButton>
 			</Link>
 		</div>
