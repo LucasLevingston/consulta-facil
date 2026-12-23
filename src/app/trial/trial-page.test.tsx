@@ -1,0 +1,86 @@
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("next/link", () => ({
+	default: ({
+		href,
+		children,
+	}: {
+		href: string;
+		children: React.ReactNode;
+	}) => <a href={href}>{children}</a>,
+}));
+
+vi.mock("@/components/custom/custom-button", () => ({
+	CustomButton: ({
+		children,
+		className,
+		variant,
+	}: {
+		children: React.ReactNode;
+		className?: string;
+		variant?: string;
+	}) => (
+		<button type="button" className={className} data-variant={variant}>
+			{children}
+		</button>
+	),
+}));
+
+vi.mock("@/components/pricing/PricingCard", () => ({
+	PricingCard: ({ name, tier }: { name: string; tier: string }) => (
+		<div data-testid={`pricing-card-${tier}`}>{name}</div>
+	),
+}));
+
+vi.mock("@/components/pricing/pricing.data", () => ({
+	professionalPlans: [
+		{ tier: "ESSENTIAL", name: "Essencial" },
+		{ tier: "PRO", name: "Pro" },
+		{ tier: "PREMIUM", name: "Premium" },
+	],
+}));
+
+import { TrialPage } from "./trial-page";
+
+describe("TrialPage", () => {
+	it("renders '7 dias grátis' headline", () => {
+		render(<TrialPage />);
+		expect(screen.getByText(/7 dias grátis/)).toBeInTheDocument();
+	});
+
+	it("renders trust badges (Sem cartão de crédito)", () => {
+		render(<TrialPage />);
+		expect(screen.getAllByText(/Sem cartão de crédito/)).toHaveLength(3);
+	});
+
+	it("renders metrics section (1.200+)", () => {
+		render(<TrialPage />);
+		expect(screen.getByText("1.200+")).toBeInTheDocument();
+	});
+
+	it("renders 'Seu perfil aparece aqui' patient search mock", () => {
+		render(<TrialPage />);
+		expect(screen.getByText("Seu perfil aparece aqui")).toBeInTheDocument();
+	});
+
+	it("renders features section (Agenda inteligente)", () => {
+		render(<TrialPage />);
+		expect(screen.getByText("Agenda inteligente")).toBeInTheDocument();
+	});
+
+	it("renders trial offer (7 dias para testar tudo)", () => {
+		render(<TrialPage />);
+		expect(screen.getByText(/7 dias para testar tudo/)).toBeInTheDocument();
+	});
+
+	it("renders pricing section (after trial)", () => {
+		render(<TrialPage />);
+		expect(screen.getByText(/Escolha o plano ideal/)).toBeInTheDocument();
+	});
+
+	it("renders final CTA", () => {
+		render(<TrialPage />);
+		expect(screen.getByText("Pronto para começar?")).toBeInTheDocument();
+	});
+});

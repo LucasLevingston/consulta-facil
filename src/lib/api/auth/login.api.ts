@@ -8,7 +8,6 @@ export async function loginApi(data: LoginInput): Promise<LoginResponse> {
 
 		return response.data;
 	} catch (error) {
-		console.error("Login failed:", error);
 		throw error;
 	}
 }
