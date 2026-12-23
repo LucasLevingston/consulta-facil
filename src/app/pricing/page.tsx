@@ -2,9 +2,15 @@ import type { Metadata } from "next";
 import { PricingPlans } from "@/components/pricing/PricingPlans";
 
 export const metadata: Metadata = {
-	title: "Planos | ConsultaFácil",
+	title: "Planos e Preços",
 	description:
-		"Escolha o plano ideal para o seu consultório. 7 dias de teste grátis sem cartão de crédito.",
+		"Planos para profissionais de saúde autônomos e clínicas. A partir de R$ 0. Teste grátis por 7 dias.",
+	openGraph: {
+		title: "Planos e Preços | ConsultaFácil",
+		description:
+			"Planos Gratuito, Essencial, Pro, Premium e Clínica. 7 dias grátis sem cartão.",
+		url: "https://consulta-facil-next.vercel.app/pricing",
+	},
 };
 
 export default function PricingPage() {
