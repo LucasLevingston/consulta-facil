@@ -9,9 +9,27 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-	title: "Saúde Fácil",
+	metadataBase: new URL("https://consulta-facil-next.vercel.app"),
+	title: {
+		default: "ConsultaFácil — Plataforma para Profissionais de Saúde",
+		template: "%s | ConsultaFácil",
+	},
 	description:
-		"Um sistema de gerenciamento de pacientes em saúde projetado para simplificar o registro de pacientes, agendamento de consultas e gerenciamento de prontuários médicos para prestadores de serviços de saúde.",
+		"Agenda online, prontuário eletrônico, telemedicina e gestão completa para profissionais e clínicas de saúde. Experimente grátis por 7 dias.",
+	openGraph: {
+		type: "website",
+		locale: "pt_BR",
+		siteName: "ConsultaFácil",
+		title: "ConsultaFácil — Plataforma para Profissionais de Saúde",
+		description:
+			"Agenda online, prontuário eletrônico, telemedicina e gestão completa para profissionais e clínicas de saúde. Experimente grátis por 7 dias.",
+	},
+	twitter: {
+		card: "summary_large_image",
+		title: "ConsultaFácil — Plataforma para Profissionais de Saúde",
+		description:
+			"Agenda online, prontuário eletrônico, telemedicina e gestão completa para profissionais e clínicas de saúde. Experimente grátis por 7 dias.",
+	},
 };
 
 export default function RootLayout({
