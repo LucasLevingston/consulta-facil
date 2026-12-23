@@ -8,13 +8,17 @@ function MockIcon() {
 
 describe("PatientDetailInfoRow", () => {
 	it("renders label and value", () => {
-		render(<PatientDetailInfoRow icon={MockIcon} label="Email" value="a@b.com" />);
+		render(
+			<PatientDetailInfoRow icon={MockIcon} label="Email" value="a@b.com" />,
+		);
 		expect(screen.getByText("Email")).toBeInTheDocument();
 		expect(screen.getByText("a@b.com")).toBeInTheDocument();
 	});
 
 	it("renders icon", () => {
-		render(<PatientDetailInfoRow icon={MockIcon} label="Email" value="a@b.com" />);
+		render(
+			<PatientDetailInfoRow icon={MockIcon} label="Email" value="a@b.com" />,
+		);
 		expect(screen.getByTestId("icon")).toBeInTheDocument();
 	});
 

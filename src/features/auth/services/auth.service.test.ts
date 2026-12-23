@@ -1,5 +1,4 @@
 import { describe, expect, it } from "vitest";
-import { PERMISSIONS } from "@/lib/constants/permissions";
 import { hasPermission } from "./auth.service";
 
 describe("auth.service", () => {
