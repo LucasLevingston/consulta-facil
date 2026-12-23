@@ -1,4 +1,7 @@
+"use client";
+
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import CustomFormField, {
@@ -15,6 +18,9 @@ const contactSchema = z.object({
 });
 
 export function ContactSection() {
+	const [isSubmitted, setIsSubmitted] = useState(false);
+	const [isSubmitting, setIsSubmitting] = useState(false);
+
 	const form = useForm<z.infer<typeof contactSchema>>({
 		resolver: zodResolver(contactSchema),
 		defaultValues: {
@@ -24,8 +30,16 @@ export function ContactSection() {
 		},
 	});
 
-	function onSubmit(values: z.infer<typeof contactSchema>) {
-		console.log(values);
+	async function onSubmit(_values: z.infer<typeof contactSchema>) {
+		setIsSubmitting(true);
+		try {
+			// Simulate API call with 1s delay
+			await new Promise((resolve) => setTimeout(resolve, 1000));
+			setIsSubmitted(true);
+			form.reset();
+		} finally {
+			setIsSubmitting(false);
+		}
 	}
 
 	return (
@@ -35,29 +49,45 @@ export function ContactSection() {
 					Entre em Contato
 				</h2>
 				<div className="mx-auto max-w-md">
-					<Form {...form}>
-						<form className="space-y-4" onSubmit={form.handleSubmit(onSubmit)}>
-							<CustomFormField
-								name="name"
-								fieldType={FormFieldType.INPUT}
-								form={form}
-							/>
-							<CustomFormField
-								name="email"
-								fieldType={FormFieldType.INPUT}
-								form={form}
-							/>
-							<CustomFormField
-								name="message"
-								fieldType={FormFieldType.TEXTAREA}
-								form={form}
-							/>
+					{isSubmitted ? (
+						<div className="rounded-lg border border-green-200 bg-green-50 p-6 text-center dark:border-green-900 dark:bg-green-950">
+							<p className="text-lg font-medium text-green-900 dark:text-green-100">
+								Mensagem enviada! Entraremos em contato em breve.
+							</p>
+						</div>
+					) : (
+						<Form {...form}>
+							<form
+								className="space-y-4"
+								onSubmit={form.handleSubmit(onSubmit)}
+							>
+								<CustomFormField
+									name="name"
+									fieldType={FormFieldType.INPUT}
+									form={form}
+								/>
+								<CustomFormField
+									name="email"
+									fieldType={FormFieldType.INPUT}
+									form={form}
+								/>
+								<CustomFormField
+									name="message"
+									fieldType={FormFieldType.TEXTAREA}
+									form={form}
+								/>
 
-							<Button type="submit" className="w-full">
-								Enviar Mensagem
-							</Button>
-						</form>
-					</Form>
+								<Button
+									type="submit"
+									className="w-full"
+									disabled={isSubmitting}
+									aria-busy={isSubmitting}
+								>
+									{isSubmitting ? "Enviando..." : "Enviar Mensagem"}
+								</Button>
+							</form>
+						</Form>
+					)}
 				</div>
 			</div>
 		</section>
