@@ -5,9 +5,13 @@ vi.mock("@/components/ui/form", () => ({
 	FormItem: ({ children }: { children: React.ReactNode }) => (
 		<div>{children}</div>
 	),
-	FormLabel: ({ children, className }: { children: React.ReactNode; className?: string }) => (
-		<label className={className}>{children}</label>
-	),
+	FormLabel: ({
+		children,
+		className,
+	}: {
+		children: React.ReactNode;
+		className?: string;
+	}) => <div className={className}>{children}</div>,
 	FormControl: ({ children }: { children: React.ReactNode }) => (
 		<div>{children}</div>
 	),

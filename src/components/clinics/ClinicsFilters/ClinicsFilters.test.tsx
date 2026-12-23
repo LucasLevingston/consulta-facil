@@ -13,7 +13,9 @@ vi.mock("./ClinicsFiltersActiveChips", () => ({
 
 import { ClinicsFilters } from "./ClinicsFilters";
 
-function makeHook(overrides: { expanded?: boolean; totalActive?: number } = {}) {
+function makeHook(
+	overrides: { expanded?: boolean; totalActive?: number } = {},
+) {
 	return {
 		filterState: { expanded: overrides.expanded ?? false },
 		derived: { totalActive: overrides.totalActive ?? 0 },

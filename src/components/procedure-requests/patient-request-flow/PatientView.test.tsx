@@ -18,10 +18,7 @@ describe("PatientView", () => {
 	});
 
 	it("renders a card for each request", () => {
-		const requests = [
-			{ id: "1" } as any,
-			{ id: "2" } as any,
-		];
+		const requests = [{ id: "1" } as any, { id: "2" } as any];
 		render(<PatientView requests={requests} />);
 		expect(screen.getByText("PatientRequestCard-1")).toBeInTheDocument();
 		expect(screen.getByText("PatientRequestCard-2")).toBeInTheDocument();

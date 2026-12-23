@@ -19,7 +19,9 @@ describe("ExamListItemSchedulingInfo", () => {
 	});
 
 	it("renders lab name", () => {
-		render(<ExamListItemSchedulingInfo exam={makeExam({ labName: "LaboClin" })} />);
+		render(
+			<ExamListItemSchedulingInfo exam={makeExam({ labName: "LaboClin" })} />,
+		);
 		expect(screen.getByText("LaboClin")).toBeInTheDocument();
 	});
 
@@ -33,7 +35,9 @@ describe("ExamListItemSchedulingInfo", () => {
 	});
 
 	it("hides lab address when absent", () => {
-		render(<ExamListItemSchedulingInfo exam={makeExam({ labAddress: null })} />);
+		render(
+			<ExamListItemSchedulingInfo exam={makeExam({ labAddress: null })} />,
+		);
 		expect(screen.queryByText("Rua A, 123")).not.toBeInTheDocument();
 	});
 

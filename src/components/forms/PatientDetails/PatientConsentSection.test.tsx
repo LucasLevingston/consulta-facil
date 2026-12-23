@@ -11,9 +11,7 @@ import { PatientConsentSection } from "./PatientConsentSection";
 describe("PatientConsentSection", () => {
 	it("renders heading", () => {
 		render(<PatientConsentSection form={{} as any} />);
-		expect(
-			screen.getByText("Consentimento e Privacidade"),
-		).toBeInTheDocument();
+		expect(screen.getByText("Consentimento e Privacidade")).toBeInTheDocument();
 	});
 
 	it("renders treatment consent label", () => {
@@ -28,16 +26,12 @@ describe("PatientConsentSection", () => {
 	it("renders disclosure consent label", () => {
 		render(<PatientConsentSection form={{} as any} />);
 		expect(
-			screen.getByText(
-				/Eu consinto com o uso e divulgação/i,
-			),
+			screen.getByText(/Eu consinto com o uso e divulgação/i),
 		).toBeInTheDocument();
 	});
 
 	it("renders privacy consent label", () => {
 		render(<PatientConsentSection form={{} as any} />);
-		expect(
-			screen.getByText(/Eu reconheço que revisei/i),
-		).toBeInTheDocument();
+		expect(screen.getByText(/Eu reconheço que revisei/i)).toBeInTheDocument();
 	});
 });

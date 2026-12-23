@@ -10,9 +10,7 @@ import { ClinicWorkingHoursSection } from "./ClinicWorkingHoursSection";
 describe("ClinicWorkingHoursSection", () => {
 	it("renders section heading", () => {
 		render(<ClinicWorkingHoursSection clinicId="1" />);
-		expect(
-			screen.getByText("Horários de funcionamento"),
-		).toBeInTheDocument();
+		expect(screen.getByText("Horários de funcionamento")).toBeInTheDocument();
 	});
 
 	it("renders section description", () => {

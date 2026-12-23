@@ -9,12 +9,9 @@ vi.mock("@/components/custom/suspense-boundary/suspense-boundary", () => ({
 vi.mock("@/components/procedure-requests/patient-request-flow", () => ({
 	PatientRequestsView: () => <div>PatientRequestsView</div>,
 }));
-vi.mock(
-	"@/components/procedure-requests/professional-request-flow",
-	() => ({
-		ProfessionalRequestsView: () => <div>ProfessionalRequestsView</div>,
-	}),
-);
+vi.mock("@/components/procedure-requests/professional-request-flow", () => ({
+	ProfessionalRequestsView: () => <div>ProfessionalRequestsView</div>,
+}));
 
 import { ProcedureRequestsContent } from "./ProcedureRequestsContent";
 
@@ -30,8 +27,6 @@ describe("ProcedureRequestsContent", () => {
 	it("renders ProfessionalRequestsView when professional", () => {
 		render(<ProcedureRequestsContent isProfessional={true} />);
 		expect(screen.getByText("ProfessionalRequestsView")).toBeInTheDocument();
-		expect(
-			screen.queryByText("PatientRequestsView"),
-		).not.toBeInTheDocument();
+		expect(screen.queryByText("PatientRequestsView")).not.toBeInTheDocument();
 	});
 });

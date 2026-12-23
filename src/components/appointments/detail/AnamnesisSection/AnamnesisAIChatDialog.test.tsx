@@ -9,7 +9,7 @@ import { AnamnesisAIChatDialog } from "./AnamnesisAIChatDialog";
 
 describe("AnamnesisAIChatDialog", () => {
 	it("renders nothing when closed", () => {
-		const { container } = render(
+		render(
 			<AnamnesisAIChatDialog
 				open={false}
 				onOpenChange={vi.fn()}
