@@ -3,123 +3,100 @@ import { describe, expect, it } from "vitest";
 import { HowItWorksSection } from "./HowItWorksSection";
 
 describe("HowItWorksSection", () => {
-	it("renders section title", () => {
-		render(<HowItWorksSection />);
-		expect(
-			screen.getByRole("heading", { name: "Agende em 3 passos simples" }),
-		).toBeInTheDocument();
-	});
-
-	it("renders section label", () => {
+	it("should render the section badge label", () => {
 		render(<HowItWorksSection />);
 		expect(screen.getByText("Como funciona")).toBeInTheDocument();
 	});
 
-	it("renders section description", () => {
+	it("should render the main heading", () => {
+		render(<HowItWorksSection />);
+		expect(screen.getByText(/Agende em/i)).toBeInTheDocument();
+	});
+
+	it("should render the highlighted heading text", () => {
+		render(<HowItWorksSection />);
+		expect(screen.getByText(/3 passos simples/i)).toBeInTheDocument();
+	});
+
+	it("should render the section description", () => {
 		render(<HowItWorksSection />);
 		expect(
-			screen.getByText("Do cadastro à consulta em menos de 2 minutos."),
+			screen.getByText(/Do cadastro à consulta em menos de 2 minutos/i),
 		).toBeInTheDocument();
 	});
 
-	it("renders all three steps in order", () => {
-		render(<HowItWorksSection />);
-		const stepLabels = screen.getAllByText(/^Passo/);
-		expect(stepLabels).toHaveLength(3);
-		expect(stepLabels[0]).toHaveTextContent("Passo 01");
-		expect(stepLabels[1]).toHaveTextContent("Passo 02");
-		expect(stepLabels[2]).toHaveTextContent("Passo 03");
-	});
-
-	it("renders step one title and description", () => {
+	it("should render all three step titles", () => {
 		render(<HowItWorksSection />);
 		expect(screen.getByText("Encontre um profissional")).toBeInTheDocument();
-		expect(
-			screen.getByText(
-				"Busque por especialidade, localização ou clínica. Veja perfis, avaliações e disponibilidade.",
-			),
-		).toBeInTheDocument();
-	});
-
-	it("renders step two title and description", () => {
-		render(<HowItWorksSection />);
 		expect(screen.getByText("Escolha data e horário")).toBeInTheDocument();
-		expect(
-			screen.getByText(
-				"Selecione o melhor horário disponível ou entre na fila de espera da clínica.",
-			),
-		).toBeInTheDocument();
-	});
-
-	it("renders step three title and description", () => {
-		render(<HowItWorksSection />);
 		expect(screen.getByText("Compareça e seja atendido")).toBeInTheDocument();
+	});
+
+	it("should render all three step descriptions", () => {
+		render(<HowItWorksSection />);
 		expect(
-			screen.getByText(
-				"Chegue na clínica, faça check-in e acompanhe sua posição na fila em tempo real.",
-			),
+			screen.getByText(/Busque por especialidade, localização ou clínica/i),
+		).toBeInTheDocument();
+		expect(
+			screen.getByText(/Selecione o melhor horário disponível/i),
+		).toBeInTheDocument();
+		expect(
+			screen.getByText(/Chegue na clínica, faça check-in digital/i),
 		).toBeInTheDocument();
 	});
 
-	it("renders exactly three step cards", () => {
+	it("should render all three step numbers", () => {
 		render(<HowItWorksSection />);
-		const h3Headings = screen.getAllByRole("heading", { level: 3 });
-		expect(h3Headings).toHaveLength(3);
+		expect(screen.getByText("01")).toBeInTheDocument();
+		expect(screen.getByText("02")).toBeInTheDocument();
+		expect(screen.getByText("03")).toBeInTheDocument();
 	});
 
-	it("renders steps with correct sequence", () => {
+	it("should render h2 heading for the main title", () => {
 		render(<HowItWorksSection />);
-		const h3Headings = screen
-			.getAllByRole("heading", { level: 3 })
-			.map((h) => h.textContent);
-		expect(h3Headings).toEqual([
-			"Encontre um profissional",
-			"Escolha data e horário",
-			"Compareça e seja atendido",
-		]);
+		const headings = screen.getAllByRole("heading", { level: 2 });
+		expect(headings.length).toBeGreaterThan(0);
 	});
 
-	it("applies section styling with border", () => {
+	it("should render h3 headings for step titles", () => {
+		render(<HowItWorksSection />);
+		const headings = screen.getAllByRole("heading", { level: 3 });
+		expect(headings.length).toBe(3);
+	});
+
+	it("should render section with correct styling", () => {
 		const { container } = render(<HowItWorksSection />);
 		const section = container.querySelector("section");
-		expect(section).toHaveClass("border-b", "border-border", "py-24");
+		expect(section).toHaveClass("border-b", "border-border", "bg-muted/20");
 	});
 
-	it("applies heading styling classes", () => {
-		render(<HowItWorksSection />);
-		const heading = screen.getByRole("heading", {
-			name: "Agende em 3 passos simples",
-		});
-		expect(heading).toHaveClass("text-3xl", "font-bold", "tracking-tight");
-	});
-
-	it("applies container layout styling", () => {
+	it("should render all step cards with group class", () => {
 		const { container } = render(<HowItWorksSection />);
-		const section = container.querySelector("section");
-		expect(section).toBeInTheDocument();
-		expect(section?.querySelector(".container")).toHaveClass("mx-auto", "px-4");
+		const cards = container.querySelectorAll(".group");
+		expect(cards.length).toBeGreaterThanOrEqual(3);
 	});
 
-	it("renders icon containers for each step", () => {
+	it("should render grid with responsive layout", () => {
 		const { container } = render(<HowItWorksSection />);
-		const iconContainers = container.querySelectorAll(
-			".rounded-lg.border.border-border.bg-muted",
-		);
-		expect(iconContainers.length).toBe(3);
+		const grid = container.querySelector(".grid");
+		expect(grid).toHaveClass("gap-8", "md:grid-cols-3");
 	});
 
-	it("renders step descriptions with text styling", () => {
+	it("should render all step descriptions for each step", () => {
 		render(<HowItWorksSection />);
-		const descriptions = screen.getAllByText(/Busque|Selecione|Chegue/);
-		expect(descriptions.length).toBe(3);
-		descriptions.forEach((desc) => {
-			expect(desc).toHaveClass("text-sm", "leading-relaxed");
+		const descriptions = [
+			/Veja perfis, avaliações e disponibilidade em tempo real/i,
+			/entre na fila de espera da clínica com um clique/i,
+			/acompanhe sua posição na fila em tempo real/i,
+		];
+		descriptions.forEach((description) => {
+			expect(screen.getByText(description)).toBeInTheDocument();
 		});
 	});
 
-	it("displays responsive grid layout for steps", () => {
+	it("should render container with correct styling", () => {
 		const { container } = render(<HowItWorksSection />);
-		const gridDiv = container.querySelector(".grid");
-		expect(gridDiv).toHaveClass("gap-8", "md:grid-cols-3");
+		const containerDiv = container.querySelector(".container");
+		expect(containerDiv).toHaveClass("mx-auto", "px-4");
 	});
 });

@@ -29,73 +29,71 @@ vi.mock("@/components/custom/custom-button", () => ({
 }));
 
 describe("BottomCtaSection", () => {
-	it("invites the visitor to start", () => {
-		render(<BottomCtaSection />);
-
-		expect(
-			screen.getByRole("heading", { name: "Pronto para começar?" }),
-		).toBeInTheDocument();
-	});
-
-	it("links to free sign up and to the professionals list", () => {
-		render(<BottomCtaSection />);
-
-		expect(
-			screen.getByRole("link", { name: /Criar conta grátis/ }),
-		).toHaveAttribute("href", "/auth/register");
-		expect(
-			screen.getByRole("link", { name: "Explorar profissionais" }),
-		).toHaveAttribute("href", "/professionals");
-	});
-
-	it("renders section label", () => {
+	it("should render the section label", () => {
 		render(<BottomCtaSection />);
 		expect(screen.getByText("Comece agora")).toBeInTheDocument();
 	});
 
-	it("renders section description", () => {
+	it("should render the main heading", () => {
+		render(<BottomCtaSection />);
+		expect(screen.getByText(/Sua saúde merece/i)).toBeInTheDocument();
+	});
+
+	it("should render the section description", () => {
 		render(<BottomCtaSection />);
 		expect(
-			screen.getByText(
-				"Junte-se a milhares de pacientes que já cuidam da saúde com mais praticidade.",
-			),
+			screen.getByText(/Junte-se a milhares de pacientes/i),
 		).toBeInTheDocument();
 	});
 
-	it("renders two action buttons", () => {
+	it("should render call-to-action buttons with correct text", () => {
 		render(<BottomCtaSection />);
-		const buttons = screen.getAllByRole("button");
-		expect(buttons.length).toBeGreaterThanOrEqual(2);
+		expect(
+			screen.getByRole("link", { name: /Criar conta grátis/i }),
+		).toBeInTheDocument();
+		expect(
+			screen.getByRole("link", { name: /Explorar profissionais/i }),
+		).toBeInTheDocument();
 	});
 
-	it("renders free account creation button", () => {
+	it("should link to registration page", () => {
 		render(<BottomCtaSection />);
-		const createButton = screen.getByRole("link", {
-			name: /Criar conta grátis/,
+		const registerLink = screen.getByRole("link", {
+			name: /Criar conta grátis/i,
 		});
-		expect(createButton).toBeInTheDocument();
+		expect(registerLink).toHaveAttribute("href", "/auth/register");
 	});
 
-	it("renders explore professionals button", () => {
+	it("should link to professionals page", () => {
 		render(<BottomCtaSection />);
-		const exploreButton = screen.getByRole("link", {
-			name: "Explorar profissionais",
+		const profLink = screen.getByRole("link", {
+			name: /Explorar profissionais/i,
 		});
-		expect(exploreButton).toBeInTheDocument();
+		expect(profLink).toHaveAttribute("href", "/professionals");
 	});
 
-	it("applies correct styling to section", () => {
-		const { container } = render(<BottomCtaSection />);
-		const section = container.querySelector("section");
-		expect(section).toHaveClass("py-24");
-	});
-
-	it("renders both links with correct target attributes", () => {
+	it("should render both action buttons", () => {
 		render(<BottomCtaSection />);
 		const links = screen.getAllByRole("link");
 		expect(links.length).toBeGreaterThanOrEqual(2);
-		links.forEach((link) => {
-			expect(link).toHaveAttribute("href");
-		});
+	});
+
+	it("should render footer text about free trial", () => {
+		render(<BottomCtaSection />);
+		expect(screen.getByText(/7 dias grátis/i)).toBeInTheDocument();
+		expect(screen.getByText(/Sem cartão de crédito/i)).toBeInTheDocument();
+		expect(screen.getByText(/Cancele quando quiser/i)).toBeInTheDocument();
+	});
+
+	it("should render section with overflow-hidden styling", () => {
+		const { container } = render(<BottomCtaSection />);
+		const section = container.querySelector("section");
+		expect(section).toHaveClass("relative", "overflow-hidden", "py-32");
+	});
+
+	it("should have h2 heading for main title", () => {
+		render(<BottomCtaSection />);
+		const headings = screen.getAllByRole("heading", { level: 2 });
+		expect(headings.length).toBeGreaterThan(0);
 	});
 });
