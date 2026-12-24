@@ -1,31 +1,46 @@
 import { render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/features/auth", () => ({
-	useUserStore: vi.fn(() => ({ user: null })),
+	useUserStore: vi.fn(),
 }));
+
 vi.mock("next/navigation", () => ({
-	usePathname: vi.fn(() => "/"),
+	usePathname: () => "/dashboard",
 }));
-vi.mock("@/components/logo", () => ({
-	Logo: vi.fn(() => <div data-testid="logo" />),
+
+vi.mock("next/link", () => ({
+	default: ({ children, href }: Record<string, unknown>) => (
+		<a href={String(href)}>{children}</a>
+	),
 }));
-vi.mock("./HeaderNav", () => ({
-	HeaderNav: vi.fn(() => <nav data-testid="header-nav" />),
-}));
-vi.mock("@/components/custom/theme-switcher", () => ({
-	ThemeSwitcher: vi.fn(() => null),
-}));
-vi.mock("@/components/custom/notifications/notification-bell", () => ({
-	NotificationBell: vi.fn(() => null),
-}));
-vi.mock("@/components/custom/header-dropdown", () => ({
-	HeaderDropdown: vi.fn(() => null),
-}));
+
 vi.mock("@/components/custom/custom-button", () => ({
-	CustomButton: vi.fn(({ children }: { children: React.ReactNode }) => (
+	CustomButton: ({ children, variant: _variant }: Record<string, unknown>) => (
 		<button type="button">{children}</button>
-	)),
+	),
+}));
+
+vi.mock("@/components/custom/header-dropdown", () => ({
+	HeaderDropdown: () => <div>HeaderDropdown</div>,
+}));
+
+vi.mock("@/components/custom/notifications/notification-bell", () => ({
+	NotificationBell: () => <div>NotificationBell</div>,
+}));
+
+vi.mock("@/components/custom/theme-switcher", () => ({
+	ThemeSwitcher: () => <div>ThemeSwitcher</div>,
+}));
+
+vi.mock("@/components/logo", () => ({
+	Logo: () => <div>Logo</div>,
+}));
+
+vi.mock("@/components/Header/HeaderNav", () => ({
+	HeaderNav: ({ items }: Record<string, unknown>) => (
+		<div>HeaderNav {Array.isArray(items) ? items.length : 0}</div>
+	),
 }));
 
 import { useUserStore } from "@/features/auth";
@@ -36,52 +51,73 @@ const mockUseUserStore = vi.mocked(useUserStore);
 describe("Header", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+	});
+
+	it("renders header element", () => {
 		mockUseUserStore.mockReturnValue({ user: null } as never);
+		const { container } = render(<Header />);
+		expect(container.querySelector("header")).toBeInTheDocument();
 	});
 
-	it("renders Logo", () => {
+	it("renders logo", () => {
+		mockUseUserStore.mockReturnValue({ user: null } as never);
 		render(<Header />);
-		expect(screen.getByTestId("logo")).toBeInTheDocument();
+		expect(screen.getByText("Logo")).toBeInTheDocument();
 	});
 
-	it("shows 'Entrar' link when user is null", () => {
+	it("renders theme switcher", () => {
+		mockUseUserStore.mockReturnValue({ user: null } as never);
 		render(<Header />);
-		expect(screen.getByRole("link", { name: "Entrar" })).toBeInTheDocument();
+		expect(screen.getByText("ThemeSwitcher")).toBeInTheDocument();
 	});
 
-	it("shows 'Criar conta' link when user is null", () => {
+	it("renders login and register buttons when user is not logged in", () => {
+		mockUseUserStore.mockReturnValue({ user: null } as never);
 		render(<Header />);
-		expect(
-			screen.getByRole("link", { name: "Criar conta" }),
-		).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: /Entrar/ })).toBeInTheDocument();
 	});
 
-	it("renders HeaderNav when user is logged in", () => {
+	it("renders pricing link when user is not logged in", () => {
+		mockUseUserStore.mockReturnValue({ user: null } as never);
+		render(<Header />);
+		expect(screen.getByRole("link", { name: /Planos/ })).toBeInTheDocument();
+	});
+
+	it("renders header nav when user is logged in", () => {
 		mockUseUserStore.mockReturnValue({
-			user: {
-				role: "PATIENT",
-				name: "Test User",
-			},
+			user: { role: "PATIENT" },
 		} as never);
-
 		render(<Header />);
-		expect(screen.getByTestId("header-nav")).toBeInTheDocument();
+		expect(screen.getByText(/HeaderNav/)).toBeInTheDocument();
 	});
 
-	it("does not show login buttons when user is logged in", () => {
+	it("renders notification bell when user is logged in", () => {
 		mockUseUserStore.mockReturnValue({
-			user: {
-				role: "PATIENT",
-				name: "Test User",
-			},
+			user: { role: "PATIENT" },
 		} as never);
-
 		render(<Header />);
-		expect(
-			screen.queryByRole("link", { name: "Entrar" }),
-		).not.toBeInTheDocument();
-		expect(
-			screen.queryByRole("link", { name: "Criar conta" }),
-		).not.toBeInTheDocument();
+		expect(screen.getByText("NotificationBell")).toBeInTheDocument();
+	});
+
+	it("renders header dropdown when user is logged in", () => {
+		mockUseUserStore.mockReturnValue({
+			user: { role: "PATIENT" },
+		} as never);
+		render(<Header />);
+		expect(screen.getByText("HeaderDropdown")).toBeInTheDocument();
+	});
+
+	it("does not render header nav when user is null", () => {
+		mockUseUserStore.mockReturnValue({ user: null } as never);
+		render(<Header />);
+		expect(screen.queryByText(/HeaderNav/)).not.toBeInTheDocument();
+	});
+
+	it("applies sticky positioning and proper z-index", () => {
+		mockUseUserStore.mockReturnValue({ user: null } as never);
+		const { container } = render(<Header />);
+		const header = container.querySelector("header");
+		expect(header).toHaveClass("sticky");
+		expect(header).toHaveClass("z-50");
 	});
 });

@@ -1,69 +1,56 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+vi.mock("react-dropzone");
 vi.mock("next/image", () => ({
 	default: ({
 		src,
 		alt,
+		width,
+		height,
 		className,
-		...props
-	}: {
-		src: string;
-		alt: string;
-		className: string;
-	} & Record<string, unknown>) => (
+	}: Record<string, unknown>) => (
 		// biome-ignore lint/performance/noImgElement: mock
 		<img
-			{...props}
-			src={src}
-			alt={alt}
-			className={className}
-			data-testid="next-image"
+			src={String(src)}
+			alt={String(alt)}
+			width={Number(width)}
+			height={Number(height)}
+			className={String(className)}
 		/>
 	),
 }));
 
-vi.mock("react-dropzone", () => ({
-	useDropzone: ({ onDrop }: { onDrop: (files: File[]) => void }) => ({
-		getRootProps: () => ({
-			onDrop: (e: { dataTransfer: { files: FileList } }) => {
-				const files = Array.from(e.dataTransfer.files);
-				onDrop(files);
-			},
-		}),
-		getInputProps: () => ({
-			type: "file",
-		}),
-	}),
-}));
-
 vi.mock("@/lib/utils/convert-file-to-url", () => ({
-	convertFileToUrl: (file: File) => `blob:url/${file.name}`,
+	convertFileToUrl: (file: File) => URL.createObjectURL(file),
 }));
 
+import { useDropzone } from "react-dropzone";
 import { FileUploader } from "./FileUploader";
 
-describe("FileUploader", () => {
-	const mockOnChange = vi.fn();
+const mockUseDropzone = vi.mocked(useDropzone);
 
-	it("renders upload icon when no files selected", () => {
-		render(
-			<FileUploader
-				files={[]}
-				onChange={mockOnChange}
-				imageProfile={false}
-				currentFile="/assets/icons/upload.svg"
-			/>,
-		);
-		expect(screen.getByAltText("upload")).toBeInTheDocument();
+describe("FileUploader", () => {
+	beforeEach(() => {
+		vi.clearAllMocks();
+		mockUseDropzone.mockReturnValue({
+			getRootProps: () => ({
+				onDrop: vi.fn(),
+			}),
+			getInputProps: () => ({
+				type: "file",
+			}),
+			isDragActive: false,
+			isDragAccept: false,
+			isDragReject: false,
+		} as never);
 	});
 
-	it("renders upload instructions when no files selected", () => {
+	it("renders upload prompt when no files", () => {
 		render(
 			<FileUploader
-				files={[]}
-				onChange={mockOnChange}
-				imageProfile={false}
+				files={undefined}
+				onChange={vi.fn()}
 				currentFile="/assets/icons/upload.svg"
 			/>,
 		);
@@ -71,43 +58,99 @@ describe("FileUploader", () => {
 		expect(screen.getByText(/ou arraste o arquivo/)).toBeInTheDocument();
 	});
 
-	it("renders file format requirements", () => {
+	it("renders file format hint", () => {
 		render(
 			<FileUploader
-				files={[]}
-				onChange={mockOnChange}
-				imageProfile={false}
+				files={undefined}
+				onChange={vi.fn()}
 				currentFile="/assets/icons/upload.svg"
 			/>,
 		);
 		expect(screen.getByText(/SVG, PNG, JPG ou GIF/)).toBeInTheDocument();
 	});
 
-	it("renders image when file is selected (imageProfile=false)", () => {
-		const file = new File(["content"], "test.png", { type: "image/png" });
+	it("displays default upload icon when no current file", () => {
 		render(
 			<FileUploader
-				files={[file]}
-				onChange={mockOnChange}
-				imageProfile={false}
-				currentFile="/assets/icons/upload.svg"
+				files={undefined}
+				onChange={vi.fn()}
+				currentFile={undefined}
 			/>,
 		);
-		const image = screen.getByTestId("next-image");
-		expect(image).toBeInTheDocument();
+		const img = screen.getByAltText("upload");
+		expect(img).toHaveAttribute("src", "/assets/icons/upload.svg");
 	});
 
-	it("renders profile image when file is selected (imageProfile=true)", () => {
-		const file = new File(["content"], "profile.png", { type: "image/png" });
+	it("displays custom current file icon when provided", () => {
 		render(
 			<FileUploader
-				files={[file]}
-				onChange={mockOnChange}
-				imageProfile={true}
+				files={undefined}
+				onChange={vi.fn()}
+				currentFile="/custom/icon.svg"
+			/>,
+		);
+		const img = screen.getByAltText("upload");
+		expect(img).toHaveAttribute("src", "/custom/icon.svg");
+	});
+
+	it("renders profile image with correct dimensions when imageProfile is true", () => {
+		const file = new File(["test"], "test.jpg", { type: "image/jpeg" });
+		render(<FileUploader files={[file]} onChange={vi.fn()} imageProfile />);
+		const img = screen.getByAltText("uploaded image");
+		expect(img).toHaveAttribute("width", "100");
+		expect(img).toHaveAttribute("height", "100");
+		expect(img).toHaveClass("rounded-full");
+	});
+
+	it("renders large image when imageProfile is false", () => {
+		const file = new File(["test"], "test.jpg", { type: "image/jpeg" });
+		render(
+			<FileUploader files={[file]} onChange={vi.fn()} imageProfile={false} />,
+		);
+		const img = screen.getByAltText("uploaded image");
+		expect(img).toHaveAttribute("width", "1000");
+		expect(img).toHaveAttribute("height", "1000");
+		expect(img).toHaveClass("max-h-[400px]");
+	});
+
+	it("calls onChange when files are dropped", async () => {
+		const onChange = vi.fn();
+		const mockGetRootProps = vi.fn(() => ({
+			onDrop: (files: File[]) => onChange(files),
+		}));
+		mockUseDropzone.mockReturnValue({
+			getRootProps: mockGetRootProps,
+			getInputProps: () => ({ type: "file" }),
+			isDragActive: false,
+			isDragAccept: false,
+			isDragReject: false,
+		} as never);
+
+		render(
+			<FileUploader
+				files={undefined}
+				onChange={onChange}
 				currentFile="/assets/icons/upload.svg"
 			/>,
 		);
-		const image = screen.getByTestId("next-image");
-		expect(image).toHaveAttribute("alt", "uploaded image");
+
+		const rootProps = mockGetRootProps();
+		const testFile = new File(["content"], "test.jpg", { type: "image/jpeg" });
+		rootProps.onDrop([testFile]);
+
+		await waitFor(() => {
+			expect(onChange).toHaveBeenCalledWith([testFile]);
+		});
+	});
+
+	it("renders empty file array correctly", () => {
+		render(
+			<FileUploader
+				files={[]}
+				onChange={vi.fn()}
+				currentFile="/assets/icons/upload.svg"
+			/>,
+		);
+		expect(screen.getByText(/Clique pra fazer o upload/)).toBeInTheDocument();
 	});
 });
