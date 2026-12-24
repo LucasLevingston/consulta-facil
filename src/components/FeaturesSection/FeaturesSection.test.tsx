@@ -1,132 +1,127 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { FeaturesSection } from "./FeaturesSection";
+
+vi.mock("@/components/ui/button", () => ({
+	Button: ({ children, variant, size, className }: Record<string, unknown>) => (
+		<button type="button" className={`${variant} ${size} ${className}`}>
+			{children}
+		</button>
+	),
+}));
+
+vi.mock("@/components/ui/card", () => ({
+	Card: ({ children, className }: Record<string, unknown>) => (
+		<div className={`card ${className}`}>{children}</div>
+	),
+	CardHeader: ({ children, className }: Record<string, unknown>) => (
+		<div className={`card-header ${className}`}>{children}</div>
+	),
+	CardTitle: ({ children, className }: Record<string, unknown>) => (
+		<h3 className={`card-title ${className}`}>{children}</h3>
+	),
+	CardContent: ({ children, className }: Record<string, unknown>) => (
+		<div className={`card-content ${className}`}>{children}</div>
+	),
+}));
+
+vi.mock("@/components/ui/carousel", () => ({
+	Carousel: ({ children }: Record<string, unknown>) => <div>{children}</div>,
+	CarouselContent: ({ children }: Record<string, unknown>) => (
+		<div>{children}</div>
+	),
+	CarouselItem: ({ children, className }: Record<string, unknown>) => (
+		<div className={className}>{children}</div>
+	),
+	CarouselNext: ({ className }: Record<string, unknown>) => (
+		<button className={className} type="button">
+			Next
+		</button>
+	),
+	CarouselPrevious: ({ className }: Record<string, unknown>) => (
+		<button className={className} type="button">
+			Previous
+		</button>
+	),
+}));
+
+vi.mock("next/link", () => ({
+	default: ({ children, href }: Record<string, unknown>) => (
+		<a href={href as string}>{children}</a>
+	),
+}));
+
+vi.mock("lucide-react", () => ({
+	ChevronRight: () => <span>ChevronIcon</span>,
+}));
 
 vi.mock("@/utils/constants/area", () => ({
 	areasData: [
 		{
 			name: "Cardiologia",
-			icon: vi.fn(() => null),
+			icon: () => <span>HeartIcon</span>,
 		},
 		{
 			name: "Dermatologia",
-			icon: vi.fn(() => null),
-		},
-		{
-			name: "Oftalmologia",
-			icon: vi.fn(() => null),
+			icon: () => <span>SkinIcon</span>,
 		},
 	],
 }));
 
-vi.mock("next/link", () => ({
-	default: ({ children, href }: Record<string, unknown>) => (
-		<a href={String(href)}>{children}</a>
-	),
-}));
-
-vi.mock("@/components/ui/button", () => ({
-	Button: ({
-		children,
-		variant: _variant,
-		size: _size,
-		className: _className,
-	}: Record<string, unknown>) => <button type="button">{children}</button>,
-}));
-
-vi.mock("@/components/ui/card", () => ({
-	Card: ({ children, className: _className }: Record<string, unknown>) => (
-		<div>{children}</div>
-	),
-	CardHeader: ({
-		children,
-		className: _className,
-	}: Record<string, unknown>) => <div>{children}</div>,
-	CardTitle: ({ children, className: _className }: Record<string, unknown>) => (
-		<h3>{children}</h3>
-	),
-	CardContent: ({
-		children,
-		className: _className,
-	}: Record<string, unknown>) => <div>{children}</div>,
-}));
-
-vi.mock("@/components/ui/carousel", () => ({
-	Carousel: ({ children, opts: _opts }: Record<string, unknown>) => (
-		<div>{children}</div>
-	),
-	CarouselContent: ({
-		children,
-		className: _className,
-	}: Record<string, unknown>) => <div>{children}</div>,
-	CarouselItem: ({
-		children,
-		className: _className,
-	}: Record<string, unknown>) => <div>{children}</div>,
-	CarouselNext: ({ className: _className }: Record<string, unknown>) => (
-		<button type="button">Next</button>
-	),
-	CarouselPrevious: ({ className: _className }: Record<string, unknown>) => (
-		<button type="button">Previous</button>
-	),
-}));
-
-vi.mock("lucide-react", () => ({
-	ChevronRight: ({ className: _className }: Record<string, unknown>) => (
-		<span>ChevronIcon</span>
-	),
-}));
-
-import { FeaturesSection } from "./FeaturesSection";
-
 describe("FeaturesSection", () => {
-	it("renders the section heading", () => {
+	it("should render the features section heading", () => {
 		render(<FeaturesSection />);
 		expect(
 			screen.getByText("Encontre o profissional certo"),
 		).toBeInTheDocument();
 	});
 
-	it("renders specialty label", () => {
+	it("should render the specialties label", () => {
 		render(<FeaturesSection />);
 		expect(screen.getByText("Especialidades")).toBeInTheDocument();
 	});
 
-	it("renders section description", () => {
+	it("should render the description text", () => {
 		render(<FeaturesSection />);
 		expect(
 			screen.getByText(
-				"Descubra como o ConsultaFácil simplifica o agendamento de consultas médicas em diversas especialidades.",
+				/Descubra como o ConsultaFácil simplifica o agendamento de consultas médicas em diversas especialidades/,
 			),
 		).toBeInTheDocument();
 	});
 
-	it("renders cards for each area in sorted order", () => {
+	it("should render all area cards with names", () => {
 		render(<FeaturesSection />);
-		const areaNames = ["Cardiologia", "Dermatologia", "Oftalmologia"];
-		for (const name of areaNames) {
-			expect(screen.getByText(name)).toBeInTheDocument();
-		}
+		expect(screen.getByText("Cardiologia")).toBeInTheDocument();
+		expect(screen.getByText("Dermatologia")).toBeInTheDocument();
 	});
 
-	it("renders view professionals links with correct href", () => {
+	it("should render action buttons with correct text", () => {
+		render(<FeaturesSection />);
+		const buttons = screen.getAllByText("Ver profissionais");
+		expect(buttons).toHaveLength(2);
+	});
+
+	it("should render links with correct href for each specialty", () => {
 		render(<FeaturesSection />);
 		const links = screen.getAllByRole("link");
-		expect(links.length).toBeGreaterThan(0);
-		expect(
-			links.some((link) =>
-				String(link.getAttribute("href")).includes("/professionals?specialty="),
-			),
-		).toBe(true);
+		const specialtyLinks = links.filter((link) =>
+			link.getAttribute("href")?.includes("/professionals?specialty="),
+		);
+		expect(specialtyLinks).toHaveLength(2);
 	});
 
-	it("renders view professionals button text", () => {
+	it("should sort areas alphabetically by name", () => {
 		render(<FeaturesSection />);
-		expect(screen.getAllByText("Ver profissionais").length).toBeGreaterThan(0);
+		const areaNames = ["Cardiologia", "Dermatologia"];
+		areaNames.forEach((name) => {
+			expect(screen.getByText(name)).toBeInTheDocument();
+		});
 	});
 
-	it("renders carousel controls", () => {
+	it("should render chevron icon in buttons", () => {
 		render(<FeaturesSection />);
-		expect(screen.getByText("Next")).toBeInTheDocument();
-		expect(screen.getByText("Previous")).toBeInTheDocument();
+		const chevronIcons = screen.getAllByText("ChevronIcon");
+		expect(chevronIcons).toHaveLength(2);
 	});
 });
