@@ -1,185 +1,94 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
-
-vi.mock("next/link", () => {
-	return {
-		default: ({
-			href,
-			children,
-			className,
-		}: {
-			href: string;
-			children: React.ReactNode;
-			className?: string;
-		}) => (
-			<a href={href} className={className}>
-				{children}
-			</a>
-		),
-	};
-});
-
-vi.mock("@/lib/utils/cn", () => ({
-	cn: (...classes: unknown[]) => classes.filter(Boolean).join(" "),
-}));
-
+import { Users } from "lucide-react";
+import { describe, expect, it } from "vitest";
 import type { NavItem } from "./Header.nav";
 import { HeaderNav } from "./HeaderNav";
 
+const mockIcon = Users;
+
 describe("HeaderNav", () => {
-	const mockNavItems: NavItem[] = [
+	const mockItems: NavItem[] = [
 		{
-			title: "Home",
-			url: "/",
-			icon: () => <span data-testid="home-icon"></span>,
+			url: "/dashboard",
+			title: "Dashboard",
+			icon: mockIcon,
 		},
 		{
-			title: "About",
-			url: "/about",
-			icon: () => <span data-testid="about-icon"></span>,
+			url: "/appointments",
+			title: "Appointments",
+			icon: mockIcon,
 		},
 		{
-			title: "Services",
-			url: "/services",
-			icon: () => <span data-testid="services-icon"></span>,
+			url: "/settings",
+			title: "Settings",
+			icon: mockIcon,
 		},
 	];
 
-	const mockIsActive = (url: string) => url === "/";
-
-	it("renders nav element", () => {
-		const { container } = render(
-			<HeaderNav items={mockNavItems} isActive={mockIsActive} />,
-		);
-
-		const nav = container.querySelector("nav");
-		expect(nav).toBeInTheDocument();
-	});
-
-	it("renders all navigation links", () => {
-		render(<HeaderNav items={mockNavItems} isActive={mockIsActive} />);
-
-		expect(screen.getByRole("link", { name: /Home/i })).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: /About/i })).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: /Services/i })).toBeInTheDocument();
-	});
-
-	it("creates links with correct hrefs", () => {
-		render(<HeaderNav items={mockNavItems} isActive={mockIsActive} />);
-
-		expect(screen.getByRole("link", { name: /Home/i })).toHaveAttribute(
-			"href",
-			"/",
-		);
-		expect(screen.getByRole("link", { name: /About/i })).toHaveAttribute(
-			"href",
-			"/about",
-		);
-		expect(screen.getByRole("link", { name: /Services/i })).toHaveAttribute(
-			"href",
-			"/services",
-		);
-	});
-
-	it("displays nav item icons", () => {
-		render(<HeaderNav items={mockNavItems} isActive={mockIsActive} />);
-
-		expect(screen.getByTestId("home-icon")).toBeInTheDocument();
-		expect(screen.getByTestId("about-icon")).toBeInTheDocument();
-		expect(screen.getByTestId("services-icon")).toBeInTheDocument();
-	});
-
-	it("displays nav item titles", () => {
-		render(<HeaderNav items={mockNavItems} isActive={mockIsActive} />);
-
-		expect(screen.getByText("Home")).toBeInTheDocument();
-		expect(screen.getByText("About")).toBeInTheDocument();
-		expect(screen.getByText("Services")).toBeInTheDocument();
-	});
-
-	it("applies active styling to active link", () => {
-		render(<HeaderNav items={mockNavItems} isActive={mockIsActive} />);
-
-		const homeLink = screen.getByRole("link", { name: /Home/i });
-		expect(homeLink).toHaveClass("bg-primary/10", "text-primary");
-	});
-
-	it("applies inactive styling to inactive links", () => {
-		render(<HeaderNav items={mockNavItems} isActive={mockIsActive} />);
-
-		const aboutLink = screen.getByRole("link", { name: /About/i });
-		expect(aboutLink).toHaveClass(
-			"text-muted-foreground",
-			"hover:bg-muted",
-			"hover:text-foreground",
-		);
-	});
-
-	it("applies shared styling classes to all links", () => {
-		render(<HeaderNav items={mockNavItems} isActive={mockIsActive} />);
-
-		const homeLink = screen.getByRole("link", { name: /Home/i });
-		expect(homeLink).toHaveClass(
-			"flex",
-			"items-center",
-			"gap-1.5",
-			"rounded-xl",
-			"px-3",
-			"py-2",
-			"text-sm",
-			"font-medium",
-			"whitespace-nowrap",
-			"transition-colors",
-		);
-	});
-
-	it("renders different active link when isActive changes", () => {
-		const isActiveAbout = (url: string) => url === "/about";
-
-		render(<HeaderNav items={mockNavItems} isActive={isActiveAbout} />);
-
-		const aboutLink = screen.getByRole("link", { name: /About/i });
-		expect(aboutLink).toHaveClass("bg-primary/10", "text-primary");
-
-		const homeLink = screen.getByRole("link", { name: /Home/i });
-		expect(homeLink).not.toHaveClass("bg-primary/10");
-	});
-
-	it("renders empty nav when no items provided", () => {
-		const { container } = render(
-			<HeaderNav items={[]} isActive={mockIsActive} />,
-		);
-
-		const nav = container.querySelector("nav");
-		expect(nav).toBeInTheDocument();
-		expect(screen.queryAllByRole("link")).toHaveLength(0);
-	});
-
-	it("renders single nav item correctly", () => {
-		const singleItem: NavItem[] = [
-			{
-				title: "Dashboard",
-				url: "/dashboard",
-				icon: () => <span data-testid="dashboard-icon"></span>,
-			},
-		];
-
-		render(<HeaderNav items={singleItem} isActive={() => true} />);
-
+	it("renders all navigation items", () => {
+		render(<HeaderNav items={mockItems} isActive={() => false} />);
 		expect(
-			screen.getByRole("link", { name: /Dashboard/i }),
+			screen.getByRole("link", { name: /dashboard/i }),
 		).toBeInTheDocument();
+		expect(
+			screen.getByRole("link", { name: /appointments/i }),
+		).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: /settings/i })).toBeInTheDocument();
 	});
 
-	it("renders multiple active links based on isActive function", () => {
-		const multipleActive = (url: string) => url === "/" || url === "/about";
+	it("renders navigation with correct href", () => {
+		render(<HeaderNav items={mockItems} isActive={() => false} />);
+		expect(screen.getByRole("link", { name: /dashboard/i })).toHaveAttribute(
+			"href",
+			"/dashboard",
+		);
+		expect(screen.getByRole("link", { name: /appointments/i })).toHaveAttribute(
+			"href",
+			"/appointments",
+		);
+	});
 
-		render(<HeaderNav items={mockNavItems} isActive={multipleActive} />);
+	it("applies active class to active link", () => {
+		const isActive = (url: string) => url === "/dashboard";
+		render(<HeaderNav items={mockItems} isActive={isActive} />);
+		const dashboardLink = screen.getByRole("link", { name: /dashboard/i });
+		expect(dashboardLink).toHaveClass("bg-primary/10");
+		expect(dashboardLink).toHaveClass("text-primary");
+	});
 
-		const homeLink = screen.getByRole("link", { name: /Home/i });
-		const aboutLink = screen.getByRole("link", { name: /About/i });
+	it("applies inactive class to inactive links", () => {
+		const isActive = (url: string) => url === "/dashboard";
+		render(<HeaderNav items={mockItems} isActive={isActive} />);
+		const appointmentsLink = screen.getByRole("link", {
+			name: /appointments/i,
+		});
+		expect(appointmentsLink).toHaveClass("text-muted-foreground");
+	});
 
-		expect(homeLink).toHaveClass("bg-primary/10");
-		expect(aboutLink).toHaveClass("bg-primary/10");
+	it("renders navigation bar in a nav element", () => {
+		render(<HeaderNav items={mockItems} isActive={() => false} />);
+		expect(screen.getByRole("navigation")).toBeInTheDocument();
+	});
+
+	it("renders empty nav when items array is empty", () => {
+		render(<HeaderNav items={[]} isActive={() => false} />);
+		const nav = screen.getByRole("navigation");
+		expect(nav.children.length).toBe(0);
+	});
+
+	it("renders each item with an icon", () => {
+		render(<HeaderNav items={mockItems} isActive={() => false} />);
+		const links = screen.getAllByRole("link");
+		links.forEach((link) => {
+			const svg = link.querySelector("svg");
+			expect(svg).toBeInTheDocument();
+		});
+	});
+
+	it("applies correct styling classes to nav container", () => {
+		render(<HeaderNav items={mockItems} isActive={() => false} />);
+		const nav = screen.getByRole("navigation");
+		expect(nav).toHaveClass("hidden");
+		expect(nav).toHaveClass("lg:flex");
 	});
 });

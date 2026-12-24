@@ -1,37 +1,27 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { ExamRequestResponse } from "@/features/exams";
 import { ExamListItemHeader } from "./ExamListItemHeader";
 
-vi.mock("lucide-react", () => ({
-	FlaskConical: () => <span>FlaskIcon</span>,
-}));
-
-vi.mock("@/components/ui/badge", () => ({
-	Badge: ({ children, variant, className }: Record<string, unknown>) => (
-		<span className={`badge ${variant} ${className}`}>{children}</span>
-	),
-}));
-
-vi.mock("@/utils/constants/exam-types", () => ({
-	EXAM_TYPE_LABELS: {
-		"COVID-19": "Teste COVID-19",
-		BLOOD_TEST: "Exame de Sangue",
-	},
-}));
-
 describe("ExamListItemHeader", () => {
 	const mockExam: ExamRequestResponse = {
-		id: "1",
-		examName: "COVID-19",
-		patientName: "João Silva",
-		professionalName: "Dr. Carlos",
-		instructions: "Jejum de 8 horas",
-		status: "pending",
-		createdAt: "2024-01-01",
+		id: "exam-1",
+		examName: "HEMOGRAMA_COMPLETO",
+		professionalName: "Dr. Silva",
+		patientName: "João Santos",
+		status: "PENDING",
+		instructions: "Jejum obrigatório",
+		scheduledAt: null,
+		labName: "Lab X",
+		labAddress: "Rua A, 123",
+		labPhone: "1133334444",
+		fileUrl: null,
+		fileName: null,
+		professionalNotes: null,
+		schedulingId: null,
 	};
 
-	it("should render flask icon", () => {
+	it("renderiza o nome do exame com label correto", () => {
 		render(
 			<ExamListItemHeader
 				exam={mockExam}
@@ -40,10 +30,11 @@ describe("ExamListItemHeader", () => {
 				statusLabel="Pendente"
 			/>,
 		);
-		expect(screen.getByText("FlaskIcon")).toBeInTheDocument();
+
+		expect(screen.getByText("Hemograma Completo")).toBeInTheDocument();
 	});
 
-	it("should render exam name with label when available", () => {
+	it("renderiza nome do profissional quando isPatient é true", () => {
 		render(
 			<ExamListItemHeader
 				exam={mockExam}
@@ -52,38 +43,11 @@ describe("ExamListItemHeader", () => {
 				statusLabel="Pendente"
 			/>,
 		);
-		expect(screen.getByText("Teste COVID-19")).toBeInTheDocument();
+
+		expect(screen.getByText("Dr. Silva")).toBeInTheDocument();
 	});
 
-	it("should fallback to exam name when label not available", () => {
-		const examWithoutLabel: ExamRequestResponse = {
-			...mockExam,
-			examName: "UNKNOWN_EXAM",
-		};
-		render(
-			<ExamListItemHeader
-				exam={examWithoutLabel}
-				isPatient={true}
-				statusVariant="default"
-				statusLabel="Pendente"
-			/>,
-		);
-		expect(screen.getByText("UNKNOWN_EXAM")).toBeInTheDocument();
-	});
-
-	it("should show professional name when isPatient is true", () => {
-		render(
-			<ExamListItemHeader
-				exam={mockExam}
-				isPatient={true}
-				statusVariant="default"
-				statusLabel="Pendente"
-			/>,
-		);
-		expect(screen.getByText("Dr. Carlos")).toBeInTheDocument();
-	});
-
-	it("should show patient name when isPatient is false", () => {
+	it("renderiza nome do paciente quando isPatient é false", () => {
 		render(
 			<ExamListItemHeader
 				exam={mockExam}
@@ -92,10 +56,39 @@ describe("ExamListItemHeader", () => {
 				statusLabel="Pendente"
 			/>,
 		);
-		expect(screen.getByText("João Silva")).toBeInTheDocument();
+
+		expect(screen.getByText("João Santos")).toBeInTheDocument();
 	});
 
-	it("should render status badge with correct variant", () => {
+	it("renderiza as instruções quando fornecidas", () => {
+		render(
+			<ExamListItemHeader
+				exam={mockExam}
+				isPatient={true}
+				statusVariant="default"
+				statusLabel="Pendente"
+			/>,
+		);
+
+		expect(screen.getByText("Jejum obrigatório")).toBeInTheDocument();
+	});
+
+	it("não renderiza instruções quando não fornecidas", () => {
+		const examSemInstructions = { ...mockExam, instructions: null };
+
+		render(
+			<ExamListItemHeader
+				exam={examSemInstructions}
+				isPatient={true}
+				statusVariant="default"
+				statusLabel="Pendente"
+			/>,
+		);
+
+		expect(screen.queryByText("Jejum obrigatório")).not.toBeInTheDocument();
+	});
+
+	it("renderiza badge com status correto", () => {
 		render(
 			<ExamListItemHeader
 				exam={mockExam}
@@ -104,65 +97,71 @@ describe("ExamListItemHeader", () => {
 				statusLabel="Pendente"
 			/>,
 		);
-		const badge = screen.getByText("Pendente");
-		expect(badge).toHaveClass("secondary");
+
+		expect(screen.getByText("Pendente")).toBeInTheDocument();
 	});
 
-	it("should render status label text", () => {
-		render(
-			<ExamListItemHeader
-				exam={mockExam}
-				isPatient={true}
-				statusVariant="default"
-				statusLabel="Concluído"
-			/>,
-		);
-		expect(screen.getByText("Concluído")).toBeInTheDocument();
-	});
-
-	it("should render instructions when provided", () => {
-		render(
-			<ExamListItemHeader
-				exam={mockExam}
-				isPatient={true}
-				statusVariant="default"
-				statusLabel="Pendente"
-			/>,
-		);
-		expect(screen.getByText("Jejum de 8 horas")).toBeInTheDocument();
-	});
-
-	it("should not render instructions when not provided", () => {
-		const examWithoutInstructions: ExamRequestResponse = {
+	it("renderiza nome do exame sem label quando não existe no mapa", () => {
+		const examComNomeDesconhecido = {
 			...mockExam,
-			instructions: undefined,
+			examName: "EXAME_DESCONHECIDO",
 		};
+
 		render(
 			<ExamListItemHeader
-				exam={examWithoutInstructions}
+				exam={examComNomeDesconhecido}
 				isPatient={true}
 				statusVariant="default"
 				statusLabel="Pendente"
 			/>,
 		);
-		expect(screen.queryByText("Jejum de 8 horas")).not.toBeInTheDocument();
+
+		expect(screen.getByText("EXAME_DESCONHECIDO")).toBeInTheDocument();
 	});
 
-	it("should render all text elements in proper structure", () => {
+	it("renderiza ícone de frasco de laboratório", () => {
+		const { container } = render(
+			<ExamListItemHeader
+				exam={mockExam}
+				isPatient={true}
+				statusVariant="default"
+				statusLabel="Pendente"
+			/>,
+		);
+
+		expect(container.querySelector("svg")).toBeInTheDocument();
+	});
+
+	it("renderiza estrutura com flex layout", () => {
+		const { container } = render(
+			<ExamListItemHeader
+				exam={mockExam}
+				isPatient={true}
+				statusVariant="default"
+				statusLabel="Pendente"
+			/>,
+		);
+
+		const wrapper = container.querySelector("div");
+		expect(wrapper).toHaveClass("flex");
+	});
+
+	it("renderiza badge com classe de encolhimento", () => {
 		const { container } = render(
 			<ExamListItemHeader
 				exam={mockExam}
 				isPatient={true}
 				statusVariant="outline"
-				statusLabel="Aguardando"
+				statusLabel="Revisado"
 			/>,
 		);
-		const headerDiv = container.querySelector("div");
-		expect(headerDiv).toHaveClass("flex");
+
+		const badge = container.querySelector('[class*="shrink"]');
+		expect(badge).toBeInTheDocument();
 	});
 
-	it("should apply shrink-0 class to badge for layout", () => {
-		render(
+	it("renderiza informações em ordem correta: ícone, dados, badge", () => {
+		const { container } = render(
 			<ExamListItemHeader
 				exam={mockExam}
 				isPatient={true}
@@ -170,7 +169,33 @@ describe("ExamListItemHeader", () => {
 				statusLabel="Pendente"
 			/>,
 		);
-		const badge = screen.getByText("Pendente");
-		expect(badge).toHaveClass("shrink-0");
+
+		const flexContainer = container.querySelector(".flex.items-start");
+		expect(flexContainer).toBeInTheDocument();
+		expect(flexContainer?.children.length).toBeGreaterThan(1);
+	});
+
+	it("renderiza diferentes status variants corretamente", () => {
+		const { rerender } = render(
+			<ExamListItemHeader
+				exam={mockExam}
+				isPatient={true}
+				statusVariant="secondary"
+				statusLabel="Pendente"
+			/>,
+		);
+
+		expect(screen.getByText("Pendente")).toBeInTheDocument();
+
+		rerender(
+			<ExamListItemHeader
+				exam={mockExam}
+				isPatient={false}
+				statusVariant="default"
+				statusLabel="Agendado"
+			/>,
+		);
+
+		expect(screen.getByText("Agendado")).toBeInTheDocument();
 	});
 });

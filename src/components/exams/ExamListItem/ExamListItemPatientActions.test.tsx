@@ -1,296 +1,264 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import type { RefObject } from "react";
 import { describe, expect, it, vi } from "vitest";
-
-vi.mock("lucide-react", () => ({
-	MapPin: () => <span data-testid="map-pin-icon">MapPin</span>,
-	Upload: () => <span data-testid="upload-icon">Upload</span>,
-	X: () => <span data-testid="x-icon">X</span>,
-}));
-
-vi.mock("next/link", () => {
-	return {
-		default: ({
-			href,
-			children,
-		}: {
-			href: string;
-			children: React.ReactNode;
-		}) => <a href={href}>{children}</a>,
-	};
-});
-
-vi.mock("@/components/ui/button", () => ({
-	Button: ({
-		children,
-		disabled,
-		onClick,
-		className,
-		...props
-	}: {
-		children: React.ReactNode;
-		disabled?: boolean;
-		onClick?: () => void;
-		className?: string;
-		[key: string]: unknown;
-	}) => (
-		<button
-			type="button"
-			disabled={disabled}
-			onClick={onClick}
-			className={className}
-			{...props}
-		>
-			{children}
-		</button>
-	),
-}));
-
 import type { ExamRequestResponse } from "@/features/exams";
 import { ExamListItemPatientActions } from "./ExamListItemPatientActions";
+
+vi.mock("next/link", () => ({
+	default: ({
+		children,
+		href,
+	}: {
+		children: React.ReactNode;
+		href: string;
+	}) => <a href={href}>{children}</a>,
+}));
 
 describe("ExamListItemPatientActions", () => {
 	const mockExam: ExamRequestResponse = {
 		id: "exam-1",
-		appointmentId: "appt-1",
-		professionalId: "prof-1",
-		patientId: "pat-1",
 		examName: "HEMOGRAMA_COMPLETO",
 		professionalName: "Dr. Silva",
-		patientName: "John Doe",
+		patientName: "João Santos",
 		status: "PENDING",
 		instructions: null,
+		scheduledAt: null,
+		labName: "Lab X",
+		labAddress: "Rua A, 123",
+		labPhone: "1133334444",
 		fileUrl: null,
 		fileName: null,
 		professionalNotes: null,
-		createdAt: null,
-		updatedAt: null,
 		schedulingId: null,
-		scheduledAt: null,
-		labName: null,
-		labAddress: null,
-		labPhone: null,
 	};
 
-	const mockFileInputRef = { current: null };
-	const mockOnCancelScheduling = vi.fn();
-	const mockOnUpload = vi.fn();
+	const mockFileInputRef: RefObject<HTMLInputElement | null> = {
+		current: null,
+	};
 
-	it("renders action buttons container", () => {
-		const { container } = render(
+	const defaultProps = {
+		exam: mockExam,
+		cancelling: false,
+		uploading: false,
+		fileInputRef: mockFileInputRef,
+		onCancelScheduling: vi.fn(),
+		onUpload: vi.fn(),
+	};
+
+	it("renderiza botão 'Escolher laboratório' quando status é PENDING", () => {
+		render(<ExamListItemPatientActions {...defaultProps} />);
+
+		expect(screen.getByText("Escolher laboratório")).toBeInTheDocument();
+	});
+
+	it("não renderiza botão 'Escolher laboratório' quando status não é PENDING", () => {
+		const examScheduled = { ...mockExam, status: "SCHEDULED" as const };
+
+		render(
+			<ExamListItemPatientActions {...defaultProps} exam={examScheduled} />,
+		);
+
+		expect(screen.queryByText("Escolher laboratório")).not.toBeInTheDocument();
+	});
+
+	it("renderiza link para laboratories com examId correto", () => {
+		render(<ExamListItemPatientActions {...defaultProps} />);
+
+		const link = screen.getByRole("link", {
+			name: /Escolher laboratório/i,
+		});
+		expect(link).toHaveAttribute("href", `/laboratories?examId=${mockExam.id}`);
+	});
+
+	it("renderiza botão 'Cancelar agendamento' quando status é SCHEDULED com schedulingId", () => {
+		const examScheduled = {
+			...mockExam,
+			status: "SCHEDULED" as const,
+			schedulingId: "sched-123",
+		};
+
+		render(
+			<ExamListItemPatientActions {...defaultProps} exam={examScheduled} />,
+		);
+
+		expect(screen.getByText("Cancelar agendamento")).toBeInTheDocument();
+	});
+
+	it("não renderiza botão 'Cancelar agendamento' quando status é SCHEDULED sem schedulingId", () => {
+		const examScheduled = {
+			...mockExam,
+			status: "SCHEDULED" as const,
+			schedulingId: null,
+		};
+
+		render(
+			<ExamListItemPatientActions {...defaultProps} exam={examScheduled} />,
+		);
+
+		expect(screen.queryByText("Cancelar agendamento")).not.toBeInTheDocument();
+	});
+
+	it("chama onCancelScheduling quando botão cancelamento é clicado", async () => {
+		const onCancelScheduling = vi.fn();
+		const user = userEvent.setup();
+		const examScheduled = {
+			...mockExam,
+			status: "SCHEDULED" as const,
+			schedulingId: "sched-123",
+		};
+
+		render(
 			<ExamListItemPatientActions
-				exam={mockExam}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
+				{...defaultProps}
+				exam={examScheduled}
+				onCancelScheduling={onCancelScheduling}
 			/>,
 		);
 
-		expect(container.querySelector(".flex")).toBeInTheDocument();
+		await user.click(screen.getByText("Cancelar agendamento"));
+
+		expect(onCancelScheduling).toHaveBeenCalled();
 	});
 
-	it("displays file upload button always", () => {
+	it("desabilita botão cancelamento quando cancelling é true", () => {
+		const examScheduled = {
+			...mockExam,
+			status: "SCHEDULED" as const,
+			schedulingId: "sched-123",
+		};
+
 		render(
 			<ExamListItemPatientActions
-				exam={mockExam}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
-
-		expect(
-			screen.getByRole("button", { name: /Enviar resultado/i }),
-		).toBeInTheDocument();
-	});
-
-	it("displays upload icon in button", () => {
-		render(
-			<ExamListItemPatientActions
-				exam={mockExam}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
-
-		expect(screen.getByTestId("upload-icon")).toBeInTheDocument();
-	});
-
-	it("shows laboratory selection button when exam status is PENDING", () => {
-		render(
-			<ExamListItemPatientActions
-				exam={{ ...mockExam, status: "PENDING" }}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
-
-		expect(
-			screen.getByRole("link", { name: /Escolher laboratório/i }),
-		).toBeInTheDocument();
-	});
-
-	it("displays map pin icon in lab selection button", () => {
-		render(
-			<ExamListItemPatientActions
-				exam={{ ...mockExam, status: "PENDING" }}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
-
-		expect(screen.getByTestId("map-pin-icon")).toBeInTheDocument();
-	});
-
-	it("creates correct link href for lab selection", () => {
-		render(
-			<ExamListItemPatientActions
-				exam={{ ...mockExam, status: "PENDING", id: "exam-123" }}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
-
-		const link = screen.getByRole("link", { name: /Escolher laboratório/i });
-		expect(link).toHaveAttribute("href", "/laboratories?examId=exam-123");
-	});
-
-	it("hides laboratory selection button when status is not PENDING", () => {
-		render(
-			<ExamListItemPatientActions
-				exam={{ ...mockExam, status: "SCHEDULED" }}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
-
-		expect(
-			screen.queryByRole("link", { name: /Escolher laboratório/i }),
-		).not.toBeInTheDocument();
-	});
-
-	it("displays cancel scheduling button when exam status is SCHEDULED", () => {
-		render(
-			<ExamListItemPatientActions
-				exam={{
-					...mockExam,
-					status: "SCHEDULED",
-					schedulingId: "sched-1",
-				}}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
-
-		expect(
-			screen.getByRole("button", { name: /Cancelar agendamento/i }),
-		).toBeInTheDocument();
-	});
-
-	it("displays X icon in cancel button", () => {
-		render(
-			<ExamListItemPatientActions
-				exam={{
-					...mockExam,
-					status: "SCHEDULED",
-					schedulingId: "sched-1",
-				}}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
-
-		expect(screen.getByTestId("x-icon")).toBeInTheDocument();
-	});
-
-	it("disables cancel button when cancelling is true", () => {
-		render(
-			<ExamListItemPatientActions
-				exam={{
-					...mockExam,
-					status: "SCHEDULED",
-					schedulingId: "sched-1",
-				}}
-				cancelling
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
+				{...defaultProps}
+				exam={examScheduled}
+				cancelling={true}
 			/>,
 		);
 
 		expect(screen.getByRole("button", { name: /Cancelando/i })).toBeDisabled();
 	});
 
-	it("disables upload button when uploading is true", () => {
+	it("renderiza 'Cancelando...' quando cancelling é true", () => {
+		const examScheduled = {
+			...mockExam,
+			status: "SCHEDULED" as const,
+			schedulingId: "sched-123",
+		};
+
 		render(
 			<ExamListItemPatientActions
-				exam={mockExam}
-				cancelling={false}
-				uploading
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
+				{...defaultProps}
+				exam={examScheduled}
+				cancelling={true}
 			/>,
 		);
+
+		expect(screen.getByText("Cancelando...")).toBeInTheDocument();
+	});
+
+	it("renderiza input file hidden com atributos corretos", () => {
+		const { container } = render(
+			<ExamListItemPatientActions {...defaultProps} />,
+		);
+
+		const fileInput = container.querySelector("input[type='file']");
+		expect(fileInput).toBeInTheDocument();
+		expect(fileInput).toHaveClass("hidden");
+		expect(fileInput).toHaveAttribute("accept", ".pdf,.jpg,.jpeg,.png");
+	});
+
+	it("renderiza botão 'Enviar resultado'", () => {
+		render(<ExamListItemPatientActions {...defaultProps} />);
+
+		expect(screen.getByText("Enviar resultado")).toBeInTheDocument();
+	});
+
+	it("desabilita botão enviar quando uploading é true", () => {
+		render(<ExamListItemPatientActions {...defaultProps} uploading={true} />);
 
 		expect(screen.getByRole("button", { name: /Enviando/i })).toBeDisabled();
 	});
 
-	it("renders hidden file input", () => {
-		const { container } = render(
-			<ExamListItemPatientActions
-				exam={mockExam}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
-		);
+	it("renderiza 'Enviando...' quando uploading é true", () => {
+		render(<ExamListItemPatientActions {...defaultProps} uploading={true} />);
 
-		const fileInput = container.querySelector('input[type="file"]');
-		expect(fileInput).toBeInTheDocument();
-		expect(fileInput).toHaveClass("hidden");
+		expect(screen.getByText("Enviando...")).toBeInTheDocument();
 	});
 
-	it("file input accepts pdf and image formats", () => {
+	it("renderiza botão enviar resultado com atributos corretos", () => {
+		render(<ExamListItemPatientActions {...defaultProps} />);
+
+		const uploadButton = screen.getByRole("button", {
+			name: /Enviar resultado/i,
+		});
+		expect(uploadButton).toBeInTheDocument();
+		expect(uploadButton).not.toBeDisabled();
+	});
+
+	it("renderiza contêiner com gap entre botões", () => {
 		const { container } = render(
-			<ExamListItemPatientActions
-				exam={mockExam}
-				cancelling={false}
-				uploading={false}
-				fileInputRef={mockFileInputRef as never}
-				onCancelScheduling={mockOnCancelScheduling}
-				onUpload={mockOnUpload}
-			/>,
+			<ExamListItemPatientActions {...defaultProps} />,
 		);
 
-		const fileInput = container.querySelector('input[type="file"]');
-		expect(fileInput).toHaveAttribute("accept", ".pdf,.jpg,.jpeg,.png");
+		const wrapper = container.querySelector(".flex.flex-wrap.gap-2");
+		expect(wrapper).toBeInTheDocument();
+	});
+
+	it("renderiza múltiplos botões quando status é SCHEDULED com schedulingId", () => {
+		const examScheduled = {
+			...mockExam,
+			status: "SCHEDULED" as const,
+			schedulingId: "sched-123",
+		};
+
+		render(
+			<ExamListItemPatientActions {...defaultProps} exam={examScheduled} />,
+		);
+
+		const buttons = screen.getAllByRole("button");
+		expect(buttons.length).toBeGreaterThanOrEqual(2);
+	});
+
+	it("renderiza ícones nos botões", () => {
+		const { container } = render(
+			<ExamListItemPatientActions {...defaultProps} />,
+		);
+
+		const svgs = container.querySelectorAll("svg");
+		expect(svgs.length).toBeGreaterThan(0);
+	});
+
+	it("renderiza múltiplos botões quando status é PENDING", () => {
+		render(<ExamListItemPatientActions {...defaultProps} />);
+
+		const buttons = screen.getAllByRole("button");
+		expect(buttons.length).toBeGreaterThan(0);
+	});
+
+	it("renderiza botão laboratório como link", () => {
+		render(<ExamListItemPatientActions {...defaultProps} />);
+
+		const labButton = screen.getByRole("link", {
+			name: /Escolher laboratório/i,
+		});
+		expect(labButton).toHaveAttribute("href");
+	});
+
+	it("renderiza botão cancelamento com ícone X", () => {
+		const examScheduled = {
+			...mockExam,
+			status: "SCHEDULED" as const,
+			schedulingId: "sched-123",
+		};
+
+		render(
+			<ExamListItemPatientActions {...defaultProps} exam={examScheduled} />,
+		);
+
+		const cancelButton = screen.getByRole("button", {
+			name: /Cancelar agendamento/i,
+		});
+		expect(cancelButton).toBeInTheDocument();
 	});
 });
