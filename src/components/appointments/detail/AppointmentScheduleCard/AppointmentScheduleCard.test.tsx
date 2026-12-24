@@ -1,8 +1,74 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-const { useAppointmentScheduleCardMock } = vi.hoisted(() => ({
-	useAppointmentScheduleCardMock: vi.fn(() => ({
+vi.mock("lucide-react", () => ({
+	CalendarDays: () => <div data-testid="calendar-icon" />,
+}));
+
+vi.mock("@/components/ui/card", () => ({
+	Card: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card">{children}</div>
+	),
+	CardHeader: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card-header">{children}</div>
+	),
+	CardTitle: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card-title">{children}</div>
+	),
+}));
+
+vi.mock("@/components/ui/dialog", () => ({
+	Dialog: ({
+		open,
+		children,
+	}: {
+		open: boolean;
+		children: React.ReactNode;
+	}) => (
+		<div data-testid="dialog" data-open={open}>
+			{open && children}
+		</div>
+	),
+	DialogContent: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="dialog-content">{children}</div>
+	),
+	DialogDescription: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="dialog-description">{children}</div>
+	),
+	DialogHeader: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="dialog-header">{children}</div>
+	),
+	DialogTitle: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="dialog-title">{children}</div>
+	),
+}));
+
+vi.mock("@/components/forms/Appointments/RescheduleAppointmentForm", () => ({
+	RescheduleAppointmentForm: () => <div data-testid="reschedule-form" />,
+}));
+
+vi.mock("./AppointmentScheduleCardInfo", () => ({
+	AppointmentScheduleCardInfo: () => <div data-testid="schedule-info" />,
+}));
+
+vi.mock("./AppointmentScheduleCardVideoActions", () => ({
+	AppointmentScheduleCardVideoActions: () => (
+		<div data-testid="video-actions" />
+	),
+}));
+
+vi.mock("./AppointmentScheduleCardBookingActions", () => ({
+	AppointmentScheduleCardBookingActions: () => (
+		<div data-testid="booking-actions" />
+	),
+}));
+
+vi.mock("./QrCodeDialog", () => ({
+	QrCodeDialog: () => <div data-testid="qr-dialog" />,
+}));
+
+vi.mock("./useAppointmentScheduleCard", () => ({
+	useAppointmentScheduleCard: () => ({
 		generatingLink: false,
 		creatingRoom: false,
 		qrOpen: false,
@@ -11,137 +77,104 @@ const { useAppointmentScheduleCardMock } = vi.hoisted(() => ({
 		setRescheduleOpen: vi.fn(),
 		onGenerateMeetLink: vi.fn(),
 		handleStartVideoRoom: vi.fn(),
-	})),
+	}),
 }));
 
-vi.mock("./useAppointmentScheduleCard", () => ({
-	useAppointmentScheduleCard: useAppointmentScheduleCardMock,
-}));
-
-vi.mock("./AppointmentScheduleCardVideoActions", () => ({
-	AppointmentScheduleCardVideoActions: vi.fn(() => (
-		<div data-testid="video-actions" />
-	)),
-}));
-
-vi.mock("./AppointmentScheduleCardBookingActions", () => ({
-	AppointmentScheduleCardBookingActions: vi.fn(() => (
-		<div data-testid="booking-actions" />
-	)),
-}));
-
-vi.mock("./AppointmentScheduleCardInfo", () => ({
-	AppointmentScheduleCardInfo: vi.fn(() => <div data-testid="card-info" />),
-}));
-
-vi.mock("./QrCodeDialog", () => ({
-	QrCodeDialog: vi.fn(() => <div data-testid="qr-dialog" />),
-}));
-
-vi.mock("@/components/forms/Appointments/RescheduleAppointmentForm", () => ({
-	RescheduleAppointmentForm: vi.fn(() => <div data-testid="reschedule-form" />),
-}));
-
-vi.mock("@/components/ui/dialog", () => ({
-	Dialog: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="dialog-wrapper">{children}</div>
-	),
-	DialogContent: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="dialog-content">{children}</div>
-	),
-	DialogHeader: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
-	),
-	DialogTitle: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
-	),
-	DialogDescription: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
-	),
-}));
-
+import type { AppointmentResponse } from "@/features/appointments";
 import { AppointmentScheduleCard } from "./AppointmentScheduleCard";
 
-const appointment = {
-	id: "appt-1",
-	modality: "PRESENTIAL",
-	status: "SCHEDULED",
-	scheduledAt: "2026-01-15T10:00:00Z",
-};
-
 describe("AppointmentScheduleCard", () => {
-	it("renders Agendamento title", () => {
+	const mockAppointment: Partial<AppointmentResponse> = {
+		id: "apt-1",
+		modality: "ONLINE",
+		scheduledAt: "2026-12-25T14:30:00Z",
+		status: "CONFIRMED",
+	};
+
+	it("renders card with calendar icon", () => {
 		render(
 			<AppointmentScheduleCard
-				appointment={appointment}
+				appointment={mockAppointment as AppointmentResponse}
 				isPatient={true}
 				isProfessional={false}
-				userId="u1"
+				userId="user-1"
 				canReschedule={true}
 				videoRoom={null}
 				onVideoStart={vi.fn()}
 			/>,
 		);
+
+		expect(screen.getByTestId("calendar-icon")).toBeInTheDocument();
 		expect(screen.getByText("Agendamento")).toBeInTheDocument();
 	});
 
-	it("renders AppointmentScheduleCardInfo component", () => {
+	it("renders schedule info section", () => {
 		render(
 			<AppointmentScheduleCard
-				appointment={appointment}
+				appointment={mockAppointment as AppointmentResponse}
 				isPatient={true}
 				isProfessional={false}
-				userId="u1"
+				userId="user-1"
 				canReschedule={true}
 				videoRoom={null}
 				onVideoStart={vi.fn()}
 			/>,
 		);
-		expect(screen.getByTestId("card-info")).toBeInTheDocument();
+
+		expect(screen.getByTestId("schedule-info")).toBeInTheDocument();
 	});
 
-	it("renders Remarcar consulta dialog title in DOM", () => {
+	it("renders video actions component", () => {
 		render(
 			<AppointmentScheduleCard
-				appointment={appointment}
+				appointment={mockAppointment as AppointmentResponse}
 				isPatient={true}
 				isProfessional={false}
-				userId="u1"
+				userId="user-1"
 				canReschedule={true}
 				videoRoom={null}
 				onVideoStart={vi.fn()}
 			/>,
 		);
-		expect(screen.getByText("Remarcar consulta")).toBeInTheDocument();
+
+		expect(screen.getByTestId("video-actions")).toBeInTheDocument();
 	});
 
-	it("renders QR Code para check-in dialog title in DOM", () => {
+	it("renders booking actions component", () => {
 		render(
 			<AppointmentScheduleCard
-				appointment={appointment}
+				appointment={mockAppointment as AppointmentResponse}
 				isPatient={true}
 				isProfessional={false}
-				userId="u1"
+				userId="user-1"
 				canReschedule={true}
 				videoRoom={null}
 				onVideoStart={vi.fn()}
 			/>,
 		);
-		expect(screen.getByText("QR Code para check-in")).toBeInTheDocument();
+
+		expect(screen.getByTestId("booking-actions")).toBeInTheDocument();
 	});
 
-	it("passes appointment data to hook", () => {
+	it("renders for in-person appointments (PRESENCIAL modality)", () => {
+		const inPersonAppointment: Partial<AppointmentResponse> = {
+			...mockAppointment,
+			modality: "PRESENCIAL",
+		};
+
 		render(
 			<AppointmentScheduleCard
-				appointment={appointment}
-				isPatient={false}
-				isProfessional={true}
-				userId="u1"
-				canReschedule={false}
+				appointment={inPersonAppointment as AppointmentResponse}
+				isPatient={true}
+				isProfessional={false}
+				userId="user-1"
+				canReschedule={true}
 				videoRoom={null}
 				onVideoStart={vi.fn()}
 			/>,
 		);
-		expect(useAppointmentScheduleCardMock).toHaveBeenCalled();
+
+		expect(screen.getByTestId("schedule-info")).toBeInTheDocument();
+		expect(screen.getByTestId("booking-actions")).toBeInTheDocument();
 	});
 });

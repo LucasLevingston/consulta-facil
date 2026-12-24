@@ -1,40 +1,111 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("lucide-react", () => ({
+	Stethoscope: () => <div data-testid="stethoscope-icon" />,
+}));
+
+vi.mock("@/components/ui/avatar", () => ({
+	Avatar: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="avatar">{children}</div>
+	),
+	AvatarImage: ({ alt }: { alt: string }) => (
+		<div data-testid="avatar-image" data-alt={alt} />
+	),
+	AvatarFallback: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="avatar-fallback">{children}</div>
+	),
+}));
+
+vi.mock("@/components/ui/card", () => ({
+	Card: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card">{children}</div>
+	),
+	CardHeader: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card-header">{children}</div>
+	),
+	CardContent: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card-content">{children}</div>
+	),
+	CardTitle: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card-title">{children}</div>
+	),
+}));
+
+vi.mock("@/utils/constants/profession-specialties", () => ({
+	SPECIALTY_LABELS: {
+		CARDIOLOGIA: "Cardiologia",
+		PSICOLOGIA: "Psicologia",
+	},
+}));
+
 import type { AppointmentResponse } from "@/features/appointments";
 import { AppointmentProfessionalCard } from "./AppointmentProfessionalCard";
 
-const base = {
-	professionalName: "Dra. Ana Lima",
-	specialty: null,
-} as unknown as AppointmentResponse;
-
 describe("AppointmentProfessionalCard", () => {
+	const mockAppointment: Partial<AppointmentResponse> = {
+		id: "apt-1",
+		professionalName: "Dr. Silva",
+		specialty: "CARDIOLOGIA",
+	};
+
 	it("renders professional name", () => {
-		render(<AppointmentProfessionalCard appointment={base} />);
-		expect(screen.getByText("Dra. Ana Lima")).toBeInTheDocument();
+		render(
+			<AppointmentProfessionalCard
+				appointment={mockAppointment as AppointmentResponse}
+			/>,
+		);
+
+		expect(screen.getByText("Dr. Silva")).toBeInTheDocument();
 	});
 
-	it("renders Profissional heading", () => {
-		render(<AppointmentProfessionalCard appointment={base} />);
+	it("renders specialty label from SPECIALTY_LABELS", () => {
+		render(
+			<AppointmentProfessionalCard
+				appointment={mockAppointment as AppointmentResponse}
+			/>,
+		);
+
+		expect(screen.getByText("Cardiologia")).toBeInTheDocument();
+	});
+
+	it("renders Profissional header with stethoscope icon", () => {
+		render(
+			<AppointmentProfessionalCard
+				appointment={mockAppointment as AppointmentResponse}
+			/>,
+		);
+
+		expect(screen.getByTestId("stethoscope-icon")).toBeInTheDocument();
 		expect(screen.getByText("Profissional")).toBeInTheDocument();
 	});
 
-	it("renders avatar fallback with first letter of name", () => {
-		render(<AppointmentProfessionalCard appointment={base} />);
-		expect(screen.getByText("D")).toBeInTheDocument();
-	});
-
-	it("renders specialty label when provided", () => {
+	it("displays avatar with professional name as alt text", () => {
 		render(
 			<AppointmentProfessionalCard
-				appointment={
-					{
-						...base,
-						specialty: "CARDIOLOGY",
-					} as unknown as AppointmentResponse
-				}
+				appointment={mockAppointment as AppointmentResponse}
 			/>,
 		);
-		expect(screen.getByText(/Cardiolog/i)).toBeInTheDocument();
+
+		const avatarImage = screen.getByTestId("avatar-image");
+		expect(avatarImage.getAttribute("data-alt")).toBe("Dr. Silva");
+	});
+
+	it("renders specialty fallback when specialty is undefined", () => {
+		const appointmentNoSpecialty: Partial<AppointmentResponse> = {
+			...mockAppointment,
+			specialty: undefined,
+		};
+
+		render(
+			<AppointmentProfessionalCard
+				appointment={appointmentNoSpecialty as AppointmentResponse}
+			/>,
+		);
+
+		expect(screen.getByText("Dr. Silva")).toBeInTheDocument();
+		expect(
+			screen.queryByText(/Cardiologia|Psicologia/),
+		).not.toBeInTheDocument();
 	});
 });

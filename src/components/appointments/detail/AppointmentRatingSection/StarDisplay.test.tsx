@@ -1,72 +1,73 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("lucide-react", () => ({
-	Star: ({ className, key }: { className?: string; key?: string | number }) => (
-		<div data-testid={`star-${key}`} className={className} />
+	Star: ({ className }: { className?: string }) => (
+		<div data-testid="star" data-class={className} />
 	),
 }));
 
 import { StarDisplay } from "./StarDisplay";
 
 describe("StarDisplay", () => {
-	it("renders 5 stars", () => {
-		const { container } = render(<StarDisplay rating={3} />);
-		const stars = container.querySelectorAll("[data-testid^='star-']");
-		expect(stars.length).toBe(5);
+	it("renders 5 stars for rating of 5", () => {
+		render(<StarDisplay rating={5} />);
+
+		const stars = screen.getAllByTestId("star");
+		expect(stars).toHaveLength(5);
 	});
 
-	it("fills stars up to the rating value", () => {
-		const { container } = render(<StarDisplay rating={3} />);
-		const stars = Array.from(
-			container.querySelectorAll("[data-testid^='star-']"),
-		);
+	it("highlights filled stars based on rating", () => {
+		render(<StarDisplay rating={3} />);
 
-		stars.forEach((star, index) => {
-			if (index < 3) {
-				expect(star.className).toContain("fill-amber-400");
-				expect(star.className).toContain("text-amber-400");
-			} else {
-				expect(star.className).toContain("text-muted-foreground/30");
-			}
-		});
+		const stars = screen.getAllByTestId("star");
+		expect(stars[0].getAttribute("data-class")).toContain("fill-amber-400");
+		expect(stars[1].getAttribute("data-class")).toContain("fill-amber-400");
+		expect(stars[2].getAttribute("data-class")).toContain("fill-amber-400");
+		expect(stars[3].getAttribute("data-class")).toContain(
+			"text-muted-foreground/30",
+		);
+		expect(stars[4].getAttribute("data-class")).toContain(
+			"text-muted-foreground/30",
+		);
 	});
 
-	it("renders all stars filled when rating is 5", () => {
-		const { container } = render(<StarDisplay rating={5} />);
-		const stars = Array.from(
-			container.querySelectorAll("[data-testid^='star-']"),
-		);
+	it("renders all empty stars for rating of 0", () => {
+		render(<StarDisplay rating={0} />);
 
+		const stars = screen.getAllByTestId("star");
 		stars.forEach((star) => {
-			expect(star.className).toContain("fill-amber-400");
-			expect(star.className).toContain("text-amber-400");
+			expect(star.getAttribute("data-class")).toContain(
+				"text-muted-foreground/30",
+			);
 		});
 	});
 
-	it("renders no filled stars when rating is 0", () => {
-		const { container } = render(<StarDisplay rating={0} />);
-		const stars = Array.from(
-			container.querySelectorAll("[data-testid^='star-']"),
-		);
+	it("renders all filled stars for rating of 5", () => {
+		render(<StarDisplay rating={5} />);
 
+		const stars = screen.getAllByTestId("star");
 		stars.forEach((star) => {
-			expect(star.className).toContain("text-muted-foreground/30");
+			expect(star.getAttribute("data-class")).toContain("fill-amber-400");
 		});
 	});
 
-	it("renders correctly for different ratings", () => {
-		const { rerender, container } = render(<StarDisplay rating={1} />);
-		let stars = Array.from(
-			container.querySelectorAll("[data-testid^='star-']"),
-		);
-		expect(stars[0].className).toContain("fill-amber-400");
+	it("renders correctly for rating of 1", () => {
+		render(<StarDisplay rating={1} />);
 
-		rerender(<StarDisplay rating={4} />);
-		stars = Array.from(container.querySelectorAll("[data-testid^='star-']"));
-		const filledCount = stars.filter((s) =>
-			s.className.includes("fill-amber-400"),
-		).length;
-		expect(filledCount).toBe(4);
+		const stars = screen.getAllByTestId("star");
+		expect(stars[0].getAttribute("data-class")).toContain("fill-amber-400");
+		expect(stars[1].getAttribute("data-class")).toContain(
+			"text-muted-foreground/30",
+		);
+		expect(stars[2].getAttribute("data-class")).toContain(
+			"text-muted-foreground/30",
+		);
+		expect(stars[3].getAttribute("data-class")).toContain(
+			"text-muted-foreground/30",
+		);
+		expect(stars[4].getAttribute("data-class")).toContain(
+			"text-muted-foreground/30",
+		);
 	});
 });
