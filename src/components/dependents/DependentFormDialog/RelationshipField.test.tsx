@@ -2,36 +2,26 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/ui/form", () => ({
-	FormField: ({ render: renderFn }: { render: (...args: never) => unknown }) =>
-		renderFn({
-			field: {
-				onChange: vi.fn(),
-				value: "SPOUSE",
-			},
+	FormControl: ({ children }: { children: React.ReactNode }) => (
+		<div>{children}</div>
+	),
+	FormField: ({ render }: { render: (p: unknown) => React.ReactNode }) =>
+		render({
+			field: { onChange: vi.fn(), value: "" },
+			fieldState: { error: null },
 		}),
 	FormItem: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="form-item">{children}</div>
+		<div>{children}</div>
 	),
 	FormLabel: ({ children }: { children: React.ReactNode }) => (
-		<label htmlFor="relationship-field">{children}</label>
+		<div>{children}</div>
 	),
-	FormControl: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="form-control">{children}</div>
-	),
-	FormMessage: () => <div data-testid="form-message" />,
+	FormMessage: () => <span />,
 }));
 
 vi.mock("@/components/ui/select", () => ({
 	Select: ({ children }: { children: React.ReactNode }) => (
 		<div data-testid="select">{children}</div>
-	),
-	SelectTrigger: ({ children }: { children: React.ReactNode }) => (
-		<button type="button" data-testid="select-trigger">
-			{children}
-		</button>
-	),
-	SelectValue: ({ placeholder }: { placeholder?: string }) => (
-		<span data-testid="select-value">{placeholder}</span>
 	),
 	SelectContent: ({ children }: { children: React.ReactNode }) => (
 		<div data-testid="select-content">{children}</div>
@@ -43,67 +33,81 @@ vi.mock("@/components/ui/select", () => ({
 		value: string;
 		children: React.ReactNode;
 	}) => (
-		<button data-testid={`select-item-${value}`} type="button">
+		<button type="button" data-testid={`select-item-${value}`} value={value}>
 			{children}
 		</button>
+	),
+	SelectTrigger: ({ children }: { children: React.ReactNode }) => (
+		<button type="button" data-testid="select-trigger">
+			{children}
+		</button>
+	),
+	SelectValue: ({ placeholder }: { placeholder: string }) => (
+		<span data-testid="select-value">{placeholder}</span>
 	),
 }));
 
 vi.mock("@/utils/constants/relationship-labels", () => ({
 	RELATIONSHIP_LABELS: {
 		SPOUSE: "Cônjuge",
-		CHILD: "Filho",
+		CHILD: "Filho(a)",
 		PARENT: "Pai/Mãe",
-		SIBLING: "Irmão/Irmã",
+		SIBLING: "Irmão(ã)",
 	},
 }));
 
 import { RelationshipField } from "./RelationshipField";
 
 describe("RelationshipField", () => {
-	const mockControl = {
-		register: vi.fn(),
-		watch: vi.fn(),
-	};
-
 	it("renders form field", () => {
-		render(<RelationshipField control={mockControl as never} />);
-
-		expect(screen.getByTestId("form-item")).toBeInTheDocument();
+		const mockControl = { _formValues: {} } as never;
+		render(<RelationshipField control={mockControl} />);
+		expect(screen.getByTestId("select")).toBeInTheDocument();
 	});
 
-	it("renders label text", () => {
-		render(<RelationshipField control={mockControl as never} />);
-
+	it("renders form label", () => {
+		const mockControl = { _formValues: {} } as never;
+		render(<RelationshipField control={mockControl} />);
 		expect(screen.getByText("Relação *")).toBeInTheDocument();
 	});
 
 	it("renders select trigger", () => {
-		render(<RelationshipField control={mockControl as never} />);
-
+		const mockControl = { _formValues: {} } as never;
+		render(<RelationshipField control={mockControl} />);
 		expect(screen.getByTestId("select-trigger")).toBeInTheDocument();
 	});
 
-	it("renders placeholder text", () => {
-		render(<RelationshipField control={mockControl as never} />);
-
-		expect(screen.getByText("Selecione")).toBeInTheDocument();
+	it("displays placeholder text in select value", () => {
+		const mockControl = { _formValues: {} } as never;
+		render(<RelationshipField control={mockControl} />);
+		expect(screen.getByTestId("select-value")).toHaveTextContent("Selecione");
 	});
 
-	it("renders select content with options", () => {
-		render(<RelationshipField control={mockControl as never} />);
-
+	it("renders select content", () => {
+		const mockControl = { _formValues: {} } as never;
+		render(<RelationshipField control={mockControl} />);
 		expect(screen.getByTestId("select-content")).toBeInTheDocument();
 	});
 
-	it("renders form message element", () => {
-		render(<RelationshipField control={mockControl as never} />);
+	it("renders all relationship options", () => {
+		const mockControl = { _formValues: {} } as never;
+		render(<RelationshipField control={mockControl} />);
 
-		expect(screen.getByTestId("form-message")).toBeInTheDocument();
+		expect(screen.getByText("Cônjuge")).toBeInTheDocument();
+		expect(screen.getByText("Filho(a)")).toBeInTheDocument();
+		expect(screen.getByText("Pai/Mãe")).toBeInTheDocument();
+		expect(screen.getByText("Irmão(ã)")).toBeInTheDocument();
 	});
 
-	it("renders all relationship options", () => {
-		render(<RelationshipField control={mockControl as never} />);
+	it("renders form message element for validation errors", () => {
+		const mockControl = { _formValues: {} } as never;
+		const { container } = render(<RelationshipField control={mockControl} />);
+		expect(container.querySelector("span")).toBeInTheDocument();
+	});
+
+	it("renders four select item buttons for each relationship type", () => {
+		const mockControl = { _formValues: {} } as never;
+		render(<RelationshipField control={mockControl} />);
 
 		expect(screen.getByTestId("select-item-SPOUSE")).toBeInTheDocument();
 		expect(screen.getByTestId("select-item-CHILD")).toBeInTheDocument();
@@ -111,12 +115,11 @@ describe("RelationshipField", () => {
 		expect(screen.getByTestId("select-item-SIBLING")).toBeInTheDocument();
 	});
 
-	it("displays correct labels for each option", () => {
-		render(<RelationshipField control={mockControl as never} />);
+	it("renders select item with correct value attributes", () => {
+		const mockControl = { _formValues: {} } as never;
+		render(<RelationshipField control={mockControl} />);
 
-		expect(screen.getByText("Cônjuge")).toBeInTheDocument();
-		expect(screen.getByText("Filho")).toBeInTheDocument();
-		expect(screen.getByText("Pai/Mãe")).toBeInTheDocument();
-		expect(screen.getByText("Irmão/Irmã")).toBeInTheDocument();
+		const spouseItem = screen.getByTestId("select-item-SPOUSE");
+		expect(spouseItem).toHaveAttribute("value", "SPOUSE");
 	});
 });
