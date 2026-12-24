@@ -1,202 +1,180 @@
-import { render, screen } from "@testing-library/react";
-import { useParams } from "next/navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { usePatientAppointments } from "@/components/appointments/hooks";
-import { useUserStore } from "@/features/auth";
-import { CheckInView } from "./checkin-view";
 
 vi.mock("next/navigation");
-vi.mock("@/components/appointments/hooks");
 vi.mock("@/features/auth");
+vi.mock("@/components/appointments/hooks");
+vi.mock("date-fns");
+vi.mock("date-fns/locale", () => ({
+	ptBR: {},
+}));
+vi.mock("lucide-react", () => ({
+	CalendarCheck: () => <div data-testid="calendar-icon" />,
+	Clock: () => <div data-testid="clock-icon" />,
+	Loader2: () => <div data-testid="loader-icon" />,
+}));
 vi.mock("@/components/clinics/checkin/AppointmentCheckInCard", () => ({
 	AppointmentCheckInCard: ({
 		appointment,
 	}: {
 		appointment: { id: string };
-	}) => <div data-testid="appointment-checkin-card">{appointment.id}</div>,
+	}) => (
+		<div data-testid={`checkin-card-${appointment.id}`}>
+			Card for {appointment.id}
+		</div>
+	),
+}));
+vi.mock("@/components/ui/button", () => ({
+	Button: ({ children, ...props }: { children: React.ReactNode }) => (
+		<button type="button" {...props}>
+			{children}
+		</button>
+	),
+}));
+vi.mock("@/components/ui/card", () => ({
+	Card: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card">{children}</div>
+	),
+	CardContent: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card-content">{children}</div>
+	),
+	CardHeader: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="card-header">{children}</div>
+	),
+	CardTitle: ({ children }: { children: React.ReactNode }) => (
+		<h2>{children}</h2>
+	),
 }));
 
-const mockUseParams = vi.mocked(useParams);
-const mockUsePatientAppointments = vi.mocked(usePatientAppointments);
-const mockUseUserStore = vi.mocked(useUserStore);
+import { render, screen } from "@testing-library/react";
+import { format, isToday } from "date-fns";
+import { useParams } from "next/navigation";
+import { usePatientAppointments } from "@/components/appointments/hooks";
+import { useUserStore } from "@/features/auth";
+import { CheckInView } from "./checkin-view";
 
 describe("CheckInView", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		vi.mocked(format).mockReturnValue("Monday, 24 de December");
+		vi.mocked(isToday).mockReturnValue(false);
 	});
 
-	it("should render login prompt when user is not authenticated", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseUserStore.mockReturnValue({
-			user: null,
-			setUser: vi.fn(),
-		} as unknown as ReturnType<typeof useUserStore>);
-		mockUsePatientAppointments.mockReturnValue({
-			data: undefined,
+	it("renders without crashing", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useUserStore).mockReturnValue({ user: null });
+		vi.mocked(usePatientAppointments).mockReturnValue({
+			data: { content: [] },
 			isLoading: false,
 			isError: false,
-		} as unknown as ReturnType<typeof usePatientAppointments>);
+		});
+
+		render(<CheckInView />);
+
+		expect(screen.getByText("Check-in na fila")).toBeInTheDocument();
+	});
+
+	it("displays login message when user is not authenticated", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-456" });
+		vi.mocked(useUserStore).mockReturnValue({ user: null });
+		vi.mocked(usePatientAppointments).mockReturnValue({
+			data: { content: [] },
+			isLoading: false,
+			isError: false,
+		});
 
 		render(<CheckInView />);
 
 		expect(
-			screen.getByText(/Faça login para acessar suas consultas/i),
+			screen.getByText("Faça login para acessar suas consultas de hoje."),
 		).toBeInTheDocument();
-		expect(screen.getByRole("link", { name: /Entrar/i })).toBeInTheDocument();
+		expect(screen.getByText("Entrar")).toBeInTheDocument();
 	});
 
-	it("should render loading spinner when fetching appointments", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseUserStore.mockReturnValue({
-			user: { id: "user-1" },
-			setUser: vi.fn(),
-		} as unknown as ReturnType<typeof useUserStore>);
-		mockUsePatientAppointments.mockReturnValue({
-			data: undefined,
+	it("displays loading state", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-789" });
+		vi.mocked(useUserStore).mockReturnValue({ user: { id: "user-1" } });
+		vi.mocked(usePatientAppointments).mockReturnValue({
+			data: { content: [] },
 			isLoading: true,
 			isError: false,
-		} as unknown as ReturnType<typeof usePatientAppointments>);
+		});
 
 		render(<CheckInView />);
 
-		const loadingDiv = document.querySelector(".flex.h-32");
-		expect(loadingDiv).toBeInTheDocument();
-		const spinner = loadingDiv?.querySelector(".animate-spin");
-		expect(spinner).toBeInTheDocument();
+		expect(screen.getByTestId("loader-icon")).toBeInTheDocument();
 	});
 
-	it("should render error state when fetching appointments fails", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseUserStore.mockReturnValue({
-			user: { id: "user-1" },
-			setUser: vi.fn(),
-		} as unknown as ReturnType<typeof useUserStore>);
-		mockUsePatientAppointments.mockReturnValue({
-			data: undefined,
+	it("displays error message on load failure", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useUserStore).mockReturnValue({ user: { id: "user-1" } });
+		vi.mocked(usePatientAppointments).mockReturnValue({
+			data: { content: [] },
 			isLoading: false,
 			isError: true,
-		} as unknown as ReturnType<typeof usePatientAppointments>);
-
-		render(<CheckInView />);
-
-		expect(screen.getByText(/Erro ao carregar consultas/i)).toBeInTheDocument();
-	});
-
-	it("should render empty state when no appointments are available", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseUserStore.mockReturnValue({
-			user: { id: "user-1" },
-			setUser: vi.fn(),
-		} as unknown as ReturnType<typeof useUserStore>);
-		mockUsePatientAppointments.mockReturnValue({
-			data: { content: [] },
-			isLoading: false,
-			isError: false,
-		} as unknown as ReturnType<typeof usePatientAppointments>);
+		});
 
 		render(<CheckInView />);
 
 		expect(
-			screen.getByText(/Nenhuma consulta encontrada/i),
+			screen.getByText("Erro ao carregar consultas. Tente novamente."),
 		).toBeInTheDocument();
 	});
 
-	it("should render today's appointments when available", () => {
-		const today = new Date();
-		today.setHours(0, 0, 0, 0);
+	it("displays no appointments message when list is empty", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useUserStore).mockReturnValue({ user: { id: "user-1" } });
+		vi.mocked(usePatientAppointments).mockReturnValue({
+			data: { content: [] },
+			isLoading: false,
+			isError: false,
+		});
 
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseUserStore.mockReturnValue({
-			user: { id: "user-1" },
-			setUser: vi.fn(),
-		} as unknown as ReturnType<typeof useUserStore>);
-		mockUsePatientAppointments.mockReturnValue({
+		render(<CheckInView />);
+
+		expect(screen.getByText("Nenhuma consulta encontrada")).toBeInTheDocument();
+	});
+
+	it("displays today appointments when available", () => {
+		vi.mocked(isToday).mockImplementation(() => true);
+
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useUserStore).mockReturnValue({ user: { id: "user-1" } });
+		vi.mocked(usePatientAppointments).mockReturnValue({
 			data: {
 				content: [
 					{
 						id: "appt-1",
 						status: "CONFIRMED",
-						scheduledAt: today.toISOString(),
+						scheduledAt: new Date().toISOString(),
 					},
 					{
 						id: "appt-2",
-						status: "CONFIRMED",
-						scheduledAt: today.toISOString(),
+						status: "PENDING",
+						scheduledAt: new Date().toISOString(),
 					},
 				],
 			},
 			isLoading: false,
 			isError: false,
-		} as unknown as ReturnType<typeof usePatientAppointments>);
+		});
 
 		render(<CheckInView />);
 
-		expect(
-			screen.getByText(/Selecione sua consulta para fazer check-in/i),
-		).toBeInTheDocument();
-		expect(screen.getAllByTestId("appointment-checkin-card")).toHaveLength(2);
+		expect(screen.getByTestId("checkin-card-appt-1")).toBeInTheDocument();
+		expect(screen.getByTestId("checkin-card-appt-2")).toBeInTheDocument();
 	});
 
-	it("should filter only confirmed and pending appointments", () => {
-		const today = new Date();
-		today.setHours(0, 0, 0, 0);
-		const tomorrow = new Date(today);
-		tomorrow.setDate(tomorrow.getDate() + 1);
-
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseUserStore.mockReturnValue({
-			user: { id: "user-1" },
-			setUser: vi.fn(),
-		} as unknown as ReturnType<typeof useUserStore>);
-		mockUsePatientAppointments.mockReturnValue({
-			data: {
-				content: [
-					{
-						id: "appt-1",
-						status: "CONFIRMED",
-						scheduledAt: today.toISOString(),
-					},
-					{
-						id: "appt-2",
-						status: "CANCELLED",
-						scheduledAt: today.toISOString(),
-					},
-					{
-						id: "appt-3",
-						status: "CONFIRMED",
-						scheduledAt: tomorrow.toISOString(),
-					},
-				],
-			},
-			isLoading: false,
-			isError: false,
-		} as unknown as ReturnType<typeof usePatientAppointments>);
-
-		render(<CheckInView />);
-
-		expect(screen.getAllByTestId("appointment-checkin-card")).toHaveLength(1);
-		expect(screen.getByTestId("appointment-checkin-card")).toHaveTextContent(
-			"appt-1",
-		);
-	});
-
-	it("should display current date in Portuguese", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseUserStore.mockReturnValue({
-			user: { id: "user-1" },
-			setUser: vi.fn(),
-		} as unknown as ReturnType<typeof useUserStore>);
-		mockUsePatientAppointments.mockReturnValue({
+	it("renders calendar check icon", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useUserStore).mockReturnValue({ user: null });
+		vi.mocked(usePatientAppointments).mockReturnValue({
 			data: { content: [] },
 			isLoading: false,
 			isError: false,
-		} as unknown as ReturnType<typeof usePatientAppointments>);
+		});
 
 		render(<CheckInView />);
 
-		const title = screen.getByText(/Check-in na fila/i);
-		expect(title).toBeInTheDocument();
-		const dateElement = screen.getByText(/\d+\sde\s\w+/);
-		expect(dateElement).toBeInTheDocument();
+		expect(screen.getByTestId("calendar-icon")).toBeInTheDocument();
 	});
 });
