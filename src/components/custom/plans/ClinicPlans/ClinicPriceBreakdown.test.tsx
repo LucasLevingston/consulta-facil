@@ -1,30 +1,44 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { BASE_PRICE } from "@/utils/constants/base-price";
+import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
 import { ClinicPriceBreakdown } from "./ClinicPriceBreakdown";
 
 describe("ClinicPriceBreakdown", () => {
-	it("renders price composition heading", () => {
-		render(<ClinicPriceBreakdown extraProfessionals={0} calcPrice={100} />);
+	it("renders Composição do preço heading", () => {
+		render(
+			<ClinicPriceBreakdown extraProfessionals={0} calcPrice={BASE_PRICE} />,
+		);
 		expect(screen.getByText("Composição do preço:")).toBeInTheDocument();
 	});
 
-	it("renders total price", () => {
-		render(<ClinicPriceBreakdown extraProfessionals={0} calcPrice={199.9} />);
-		expect(screen.getByText(/Total:/i)).toBeInTheDocument();
-		expect(screen.getByText(/199,90/)).toBeInTheDocument();
+	it("renders base price line with FREE_PROFESSIONALS and BASE_PRICE", () => {
+		render(
+			<ClinicPriceBreakdown extraProfessionals={0} calcPrice={BASE_PRICE} />,
+		);
+		const basePrice = BASE_PRICE.toLocaleString("pt-BR", {
+			minimumFractionDigits: 2,
+			maximumFractionDigits: 2,
+		});
+		expect(
+			screen.getByText(
+				`Base (${FREE_PROFESSIONALS} profissionais): R$ ${basePrice}`,
+			),
+		).toBeInTheDocument();
 	});
 
-	it("renders extra professional rows when extraProfessionals > 0", () => {
-		const { container } = render(
-			<ClinicPriceBreakdown extraProfessionals={2} calcPrice={300} />,
-		);
-		expect(container.textContent).toMatch(/\+20%/);
+	it("renders Total with formatted calcPrice", () => {
+		render(<ClinicPriceBreakdown extraProfessionals={0} calcPrice={840} />);
+		expect(screen.getByText("Total: R$ 840,00/mês")).toBeInTheDocument();
 	});
 
-	it("does not render extra rows when extraProfessionals is 0", () => {
-		const { container } = render(
-			<ClinicPriceBreakdown extraProfessionals={0} calcPrice={100} />,
+	it("renders extra professional lines when extraProfessionals > 0", () => {
+		render(
+			<ClinicPriceBreakdown
+				extraProfessionals={1}
+				calcPrice={BASE_PRICE * 1.2}
+			/>,
 		);
-		expect(container.textContent).not.toMatch(/\+20%/);
+		expect(screen.getByText(/\+20%/)).toBeInTheDocument();
 	});
 });

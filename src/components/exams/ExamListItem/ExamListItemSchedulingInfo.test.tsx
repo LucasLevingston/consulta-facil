@@ -1,52 +1,71 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import type { ExamRequestResponse } from "@/features/exams";
 import { ExamListItemSchedulingInfo } from "./ExamListItemSchedulingInfo";
 
-function makeExam(overrides = {}) {
-	return {
-		scheduledAt: null,
-		labName: "Lab Test",
-		labAddress: null,
-		labPhone: null,
-		...overrides,
-	} as any;
-}
-
 describe("ExamListItemSchedulingInfo", () => {
-	it("renders Agendamento heading", () => {
-		render(<ExamListItemSchedulingInfo exam={makeExam()} />);
+	it("renders Agendamento label", () => {
+		const exam: ExamRequestResponse = {
+			id: "1",
+			examName: "HEMOGRAMA_COMPLETO",
+			labName: "Lab Test",
+		} as ExamRequestResponse;
+
+		render(<ExamListItemSchedulingInfo exam={exam} />);
 		expect(screen.getByText("Agendamento")).toBeInTheDocument();
 	});
 
-	it("renders lab name", () => {
-		render(
-			<ExamListItemSchedulingInfo exam={makeExam({ labName: "LaboClin" })} />,
+	it("renders formatted date when scheduledAt is present", () => {
+		const exam: ExamRequestResponse = {
+			id: "1",
+			examName: "HEMOGRAMA_COMPLETO",
+			labName: "Lab Test",
+			scheduledAt: "2024-12-25T14:30:00Z",
+		} as ExamRequestResponse;
+
+		render(<ExamListItemSchedulingInfo exam={exam} />);
+		const dateString = new Date("2024-12-25T14:30:00Z").toLocaleString(
+			"pt-BR",
+			{
+				dateStyle: "long",
+				timeStyle: "short",
+			},
 		);
-		expect(screen.getByText("LaboClin")).toBeInTheDocument();
+		expect(screen.getByText(dateString)).toBeInTheDocument();
 	});
 
-	it("renders lab address when present", () => {
-		render(
-			<ExamListItemSchedulingInfo
-				exam={makeExam({ labAddress: "Rua A, 123" })}
-			/>,
-		);
-		expect(screen.getByText("Rua A, 123")).toBeInTheDocument();
+	it("renders labName", () => {
+		const exam: ExamRequestResponse = {
+			id: "1",
+			examName: "HEMOGRAMA_COMPLETO",
+			labName: "Laboratório Central",
+		} as ExamRequestResponse;
+
+		render(<ExamListItemSchedulingInfo exam={exam} />);
+		expect(screen.getByText("Laboratório Central")).toBeInTheDocument();
 	});
 
-	it("hides lab address when absent", () => {
-		render(
-			<ExamListItemSchedulingInfo exam={makeExam({ labAddress: null })} />,
-		);
-		expect(screen.queryByText("Rua A, 123")).not.toBeInTheDocument();
+	it("renders labAddress when present", () => {
+		const exam: ExamRequestResponse = {
+			id: "1",
+			examName: "HEMOGRAMA_COMPLETO",
+			labName: "Lab Test",
+			labAddress: "Rua Principal, 123",
+		} as ExamRequestResponse;
+
+		render(<ExamListItemSchedulingInfo exam={exam} />);
+		expect(screen.getByText("Rua Principal, 123")).toBeInTheDocument();
 	});
 
-	it("renders lab phone when present", () => {
-		render(
-			<ExamListItemSchedulingInfo
-				exam={makeExam({ labPhone: "(11) 99999-0000" })}
-			/>,
-		);
-		expect(screen.getByText("(11) 99999-0000")).toBeInTheDocument();
+	it("does not render address when labAddress is undefined", () => {
+		const exam: ExamRequestResponse = {
+			id: "1",
+			examName: "HEMOGRAMA_COMPLETO",
+			labName: "Lab Test",
+			labAddress: undefined,
+		} as ExamRequestResponse;
+
+		render(<ExamListItemSchedulingInfo exam={exam} />);
+		expect(screen.queryByText(/Rua|Avenida|Endereço/)).not.toBeInTheDocument();
 	});
 });

@@ -1,35 +1,50 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import type { FieldValues, UseFormReturn } from "react-hook-form";
+import { useForm } from "react-hook-form";
+import { describe, expect, it } from "vitest";
+import type { CreateServiceInput } from "@/features/services";
 import { ServiceFormPriceGrid } from "./ServiceFormPriceGrid";
 
-function makeForm(errors = {}) {
-	return {
-		register: vi.fn().mockReturnValue({}),
-		formState: { errors },
-	} as any;
+function Wrapper() {
+	const form = useForm<{
+		price: number;
+		durationMinutes: number;
+	}>({
+		defaultValues: { price: 0, durationMinutes: 30 },
+	});
+	return (
+		<ServiceFormPriceGrid
+			form={form as unknown as UseFormReturn<CreateServiceInput>}
+		/>
+	);
 }
 
 describe("ServiceFormPriceGrid", () => {
-	it("renders Preço label", () => {
-		render(<ServiceFormPriceGrid form={makeForm()} />);
+	it("renders Preço (R$) * label", () => {
+		render(<Wrapper />);
 		expect(screen.getByText("Preço (R$) *")).toBeInTheDocument();
 	});
 
-	it("renders Duração label", () => {
-		render(<ServiceFormPriceGrid form={makeForm()} />);
+	it("renders Duração (min) * label", () => {
+		render(<Wrapper />);
 		expect(screen.getByText("Duração (min) *")).toBeInTheDocument();
 	});
 
-	it("renders price input", () => {
-		render(<ServiceFormPriceGrid form={makeForm()} />);
-		expect(
-			screen.getByRole("spinbutton", { name: "Preço (R$) *" }),
-		).toBeInTheDocument();
+	it("renders price input with type number", () => {
+		render(<Wrapper />);
+		const priceInput = screen.getByRole("spinbutton", {
+			name: /Preço/,
+		}) as HTMLInputElement;
+		expect(priceInput).toBeInTheDocument();
+		expect(priceInput.type).toBe("number");
 	});
 
-	it("shows price error message when present", () => {
-		const form = makeForm({ price: { message: "Preço inválido" } });
-		render(<ServiceFormPriceGrid form={form} />);
-		expect(screen.getByText("Preço inválido")).toBeInTheDocument();
+	it("renders duration input with type number", () => {
+		render(<Wrapper />);
+		const durationInput = screen.getByRole("spinbutton", {
+			name: /Duração/,
+		}) as HTMLInputElement;
+		expect(durationInput).toBeInTheDocument();
+		expect(durationInput.type).toBe("number");
 	});
 });

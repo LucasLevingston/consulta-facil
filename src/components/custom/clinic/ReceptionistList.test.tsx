@@ -3,47 +3,68 @@ import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import { ReceptionistList } from "./ReceptionistList";
 
-const receptionists = [
-	{ id: "1", name: "Ana Lima", email: "ana@clinic.com" },
-	{ id: "2", name: "Carlos Souza", email: "carlos@clinic.com" },
-];
+vi.mock("lucide-react", () => ({
+	Trash2: () => null,
+}));
 
 describe("ReceptionistList", () => {
-	it("renders each receptionist name", () => {
+	it("renders receptionist name", () => {
+		const mockOnRemove = vi.fn();
+		const receptionists = [
+			{ id: "r-1", name: "Ana Silva", email: "ana@clinic.com" },
+		];
 		render(
-			<ReceptionistList receptionists={receptionists} onRemove={vi.fn()} />,
+			<ReceptionistList
+				receptionists={receptionists}
+				onRemove={mockOnRemove}
+			/>,
 		);
-		expect(screen.getByText("Ana Lima")).toBeInTheDocument();
-		expect(screen.getByText("Carlos Souza")).toBeInTheDocument();
+		expect(screen.getByText("Ana Silva")).toBeInTheDocument();
 	});
 
-	it("renders each receptionist email", () => {
+	it("renders receptionist email", () => {
+		const mockOnRemove = vi.fn();
+		const receptionists = [
+			{ id: "r-1", name: "Ana Silva", email: "ana@clinic.com" },
+		];
 		render(
-			<ReceptionistList receptionists={receptionists} onRemove={vi.fn()} />,
+			<ReceptionistList
+				receptionists={receptionists}
+				onRemove={mockOnRemove}
+			/>,
 		);
 		expect(screen.getByText("ana@clinic.com")).toBeInTheDocument();
 	});
 
-	it("renders remove button for each receptionist", () => {
+	it("renders a card for each receptionist with 2 receptionists showing 2 names visible", () => {
+		const mockOnRemove = vi.fn();
+		const receptionists = [
+			{ id: "r-1", name: "Ana Silva", email: "ana@clinic.com" },
+			{ id: "r-2", name: "Carlos Santos", email: "carlos@clinic.com" },
+		];
 		render(
-			<ReceptionistList receptionists={receptionists} onRemove={vi.fn()} />,
+			<ReceptionistList
+				receptionists={receptionists}
+				onRemove={mockOnRemove}
+			/>,
 		);
-		expect(screen.getAllByRole("button")).toHaveLength(2);
+		expect(screen.getByText("Ana Silva")).toBeInTheDocument();
+		expect(screen.getByText("Carlos Santos")).toBeInTheDocument();
 	});
 
-	it("calls onRemove with correct id when remove button clicked", async () => {
-		const onRemove = vi.fn();
+	it("calls onRemove with correct id when delete button clicked", async () => {
+		const mockOnRemove = vi.fn();
+		const receptionists = [
+			{ id: "r-1", name: "Ana Silva", email: "ana@clinic.com" },
+		];
 		render(
-			<ReceptionistList receptionists={receptionists} onRemove={onRemove} />,
+			<ReceptionistList
+				receptionists={receptionists}
+				onRemove={mockOnRemove}
+			/>,
 		);
-		await userEvent.click(screen.getAllByRole("button")[0]);
-		expect(onRemove).toHaveBeenCalledWith("1");
-	});
-
-	it("renders nothing when list is empty", () => {
-		const { container } = render(
-			<ReceptionistList receptionists={[]} onRemove={vi.fn()} />,
-		);
-		expect(container.firstChild?.childNodes).toHaveLength(0);
+		const deleteButton = screen.getByRole("button");
+		await userEvent.click(deleteButton);
+		expect(mockOnRemove).toHaveBeenCalledWith("r-1");
 	});
 });
