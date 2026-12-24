@@ -2,63 +2,134 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/ui/form", () => ({
-	FormItem: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
-	),
-	FormLabel: ({
-		children,
-		className,
-	}: {
-		children: React.ReactNode;
-		className?: string;
-	}) => <div className={className}>{children}</div>,
 	FormControl: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
+		<div data-testid="form-control">{children}</div>
+	),
+	FormItem: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="form-item">{children}</div>
+	),
+	// biome-ignore lint/suspicious/noExplicitAny: test mock
+	FormLabel: ({ children, className }: any) => (
+		<div className={className} data-testid="form-label">
+			{children}
+		</div>
 	),
 }));
 
 vi.mock("@/components/ui/radio-group", () => ({
-	RadioGroupItem: ({ value }: { value: string }) => (
-		<input type="radio" value={value} readOnly />
+	RadioGroupItem: ({
+		value,
+		className,
+	}: {
+		value: string;
+		className?: string;
+	}) => (
+		<input
+			type="radio"
+			value={value}
+			className={className}
+			data-testid={`radio-${value}`}
+		/>
 	),
+}));
+
+vi.mock("@/lib/utils/cn", () => ({
+	// biome-ignore lint/suspicious/noExplicitAny: test mock
+	cn: (...classes: any[]) => classes.filter(Boolean).join(" "),
 }));
 
 import { ThemeOption } from "./ThemeOption";
 
 describe("ThemeOption", () => {
-	it("renders label text", () => {
+	it("renders form item and label", () => {
 		render(
-			<ThemeOption value="dark" label="Escuro" currentValue="light">
-				<span>preview</span>
+			<ThemeOption value="light" label="Light Theme" currentValue="light">
+				<div>Preview</div>
 			</ThemeOption>,
 		);
-		expect(screen.getByText("Escuro")).toBeInTheDocument();
+		expect(screen.getByTestId("form-item")).toBeInTheDocument();
+		expect(screen.getByTestId("form-label")).toBeInTheDocument();
 	});
 
-	it("renders children", () => {
+	it("displays the label text", () => {
 		render(
-			<ThemeOption value="dark" label="Escuro" currentValue="light">
-				<span>preview-content</span>
+			<ThemeOption value="light" label="Light Theme" currentValue="light">
+				<div>Preview</div>
 			</ThemeOption>,
 		);
-		expect(screen.getByText("preview-content")).toBeInTheDocument();
+		expect(screen.getByText("Light Theme")).toBeInTheDocument();
 	});
 
-	it("applies primary border when value matches currentValue", () => {
-		const { container } = render(
-			<ThemeOption value="dark" label="Escuro" currentValue="dark">
-				<span>preview</span>
+	it("renders children content", () => {
+		render(
+			<ThemeOption value="light" label="Light" currentValue="light">
+				<div>Preview Content</div>
 			</ThemeOption>,
 		);
-		expect(container.querySelector(".border-primary")).toBeInTheDocument();
+		expect(screen.getByText("Preview Content")).toBeInTheDocument();
 	});
 
-	it("applies muted border when value does not match currentValue", () => {
-		const { container } = render(
-			<ThemeOption value="dark" label="Escuro" currentValue="light">
-				<span>preview</span>
+	it("renders radio button with correct value", () => {
+		render(
+			<ThemeOption value="dark" label="Dark" currentValue="light">
+				<div>Preview</div>
 			</ThemeOption>,
 		);
-		expect(container.querySelector(".border-muted")).toBeInTheDocument();
+		expect(screen.getByTestId("radio-dark")).toBeInTheDocument();
+	});
+
+	it("applies primary border class when value matches current value", () => {
+		const { container } = render(
+			<ThemeOption value="light" label="Light" currentValue="light">
+				<div>Preview</div>
+			</ThemeOption>,
+		);
+		const borderDiv = container.querySelector("[class*='border-primary']");
+		expect(borderDiv).toBeInTheDocument();
+	});
+
+	it("applies muted border class when value does not match current value", () => {
+		const { container } = render(
+			<ThemeOption value="light" label="Light" currentValue="dark">
+				<div>Preview</div>
+			</ThemeOption>,
+		);
+		const borderDiv = container.querySelector("[class*='border-muted']");
+		expect(borderDiv).toBeInTheDocument();
+	});
+
+	it("renders with cursor pointer class on label", () => {
+		render(
+			<ThemeOption value="light" label="Light" currentValue="light">
+				<div>Preview</div>
+			</ThemeOption>,
+		);
+		const label = screen.getByTestId("form-label");
+		expect(label).toHaveClass("cursor-pointer");
+	});
+
+	it("renders form control inside label", () => {
+		render(
+			<ThemeOption value="light" label="Light" currentValue="light">
+				<div>Preview</div>
+			</ThemeOption>,
+		);
+		expect(screen.getByTestId("form-control")).toBeInTheDocument();
+	});
+
+	it("renders different values for different options", () => {
+		const { rerender } = render(
+			<ThemeOption value="light" label="Light" currentValue="light">
+				<div>Light Preview</div>
+			</ThemeOption>,
+		);
+		expect(screen.getByTestId("radio-light")).toBeInTheDocument();
+
+		rerender(
+			<ThemeOption value="dark" label="Dark" currentValue="light">
+				<div>Dark Preview</div>
+			</ThemeOption>,
+		);
+		expect(screen.getByTestId("radio-dark")).toBeInTheDocument();
 	});
 });
