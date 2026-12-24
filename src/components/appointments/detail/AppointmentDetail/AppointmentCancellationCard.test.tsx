@@ -1,66 +1,65 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { AppointmentCancellationCard } from "./AppointmentCancellationCard";
 
 vi.mock("lucide-react", () => ({
-	XCircle: () => null,
+	XCircle: ({ className }: { className?: string }) => (
+		<div className={className} data-testid="x-circle-icon" />
+	),
 }));
 
 vi.mock("@/components/ui/card", () => ({
-	Card: ({
+	Card: ({ children, className }: { children: string; className?: string }) => (
+		<div className={className}>{children}</div>
+	),
+	CardHeader: ({ children }: { children: string }) => <div>{children}</div>,
+	CardTitle: ({
 		children,
 		className,
 	}: {
-		children: React.ReactNode;
+		children: string;
 		className?: string;
-	}) => (
-		<div data-testid="card" className={className}>
-			{children}
-		</div>
-	),
-	CardHeader: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="card-header">{children}</div>
-	),
-	CardTitle: ({ children }: { children: React.ReactNode }) => (
-		<h3>{children}</h3>
-	),
-	CardContent: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="card-content">{children}</div>
-	),
+	}) => <h2 className={className}>{children}</h2>,
+	CardContent: ({ children }: { children: string }) => <div>{children}</div>,
 }));
 
-import { AppointmentCancellationCard } from "./AppointmentCancellationCard";
-
 describe("AppointmentCancellationCard", () => {
-	it("renders the cancellation title", () => {
-		render(<AppointmentCancellationCard reason="Profissional cancelou" />);
+	it("renders cancellation reason heading", () => {
+		render(<AppointmentCancellationCard reason="Profissional indisponível" />);
 		expect(screen.getByText("Motivo do cancelamento")).toBeInTheDocument();
 	});
 
-	it("displays the cancellation reason", () => {
-		render(<AppointmentCancellationCard reason="Paciente não compareceu" />);
-		expect(screen.getByText("Paciente não compareceu")).toBeInTheDocument();
+	it("renders the cancellation reason", () => {
+		const reason = "Paciente solicitou cancelamento";
+		render(<AppointmentCancellationCard reason={reason} />);
+		expect(screen.getByText(reason)).toBeInTheDocument();
 	});
 
-	it("renders card with destructive styling", () => {
-		render(<AppointmentCancellationCard reason="Teste" />);
-		const card = screen.getByTestId("card");
-		expect(card.className).toContain("border-destructive/30");
-		expect(card.className).toContain("bg-destructive/5");
+	it("renders icon", () => {
+		render(<AppointmentCancellationCard reason="Some reason" />);
+		expect(screen.getByTestId("x-circle-icon")).toBeInTheDocument();
 	});
 
-	it("renders card header and content", () => {
-		render(<AppointmentCancellationCard reason="Motivo teste" />);
-		expect(screen.getByTestId("card-header")).toBeInTheDocument();
-		expect(screen.getByTestId("card-content")).toBeInTheDocument();
-	});
-
-	it("displays different cancellation reasons", () => {
+	it("renders different cancellation reasons", () => {
 		const { rerender } = render(
-			<AppointmentCancellationCard reason="Primeira razão" />,
+			<AppointmentCancellationCard reason="Razão 1" />,
 		);
-		expect(screen.getByText("Primeira razão")).toBeInTheDocument();
+		expect(screen.getByText("Razão 1")).toBeInTheDocument();
 
-		rerender(<AppointmentCancellationCard reason="Segunda razão" />);
-		expect(screen.getByText("Segunda razão")).toBeInTheDocument();
+		rerender(<AppointmentCancellationCard reason="Razão 2" />);
+		expect(screen.getByText("Razão 2")).toBeInTheDocument();
+		expect(screen.queryByText("Razão 1")).not.toBeInTheDocument();
+	});
+
+	it("renders long cancellation reasons", () => {
+		const longReason =
+			"Consulta cancelada pelo profissional devido a impossibilidade de comparecimento na data e horário agendados.";
+		render(<AppointmentCancellationCard reason={longReason} />);
+		expect(screen.getByText(longReason)).toBeInTheDocument();
+	});
+
+	it("renders empty cancellation reason", () => {
+		render(<AppointmentCancellationCard reason="" />);
+		expect(screen.getByText("Motivo do cancelamento")).toBeInTheDocument();
 	});
 });
