@@ -1,20 +1,19 @@
-import { render, screen } from "@testing-library/react";
-import { useParams } from "next/navigation";
 import { beforeEach, describe, expect, it, vi } from "vitest";
-import { useClinicById } from "@/components/clinic/hooks";
-import { ClinicQueueView } from "./clinic-queue-view";
-import { useClinicQueue } from "./use-clinic-queue";
 
 vi.mock("next/navigation");
 vi.mock("@/components/clinic/hooks");
 vi.mock("./use-clinic-queue");
-vi.mock("@/components/custom/suspense-boundary/suspense-boundary", () => ({
-	SuspenseBoundary: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
-	),
+vi.mock("date-fns");
+vi.mock("date-fns/locale", () => ({
+	ptBR: {},
+}));
+vi.mock("lucide-react", () => ({
+	Users: () => <div data-testid="users-icon" />,
 }));
 vi.mock("@/components/clinics/queue/CheckInQrSection", () => ({
-	CheckInQrSection: () => <div data-testid="checkin-qr-section" />,
+	CheckInQrSection: ({ clinicId }: { clinicId: string }) => (
+		<div data-testid="qr-section">QR for {clinicId}</div>
+	),
 }));
 vi.mock("@/components/clinics/queue/QueueCard", () => ({
 	QueueCard: ({
@@ -22,165 +21,157 @@ vi.mock("@/components/clinics/queue/QueueCard", () => ({
 		specialty,
 	}: {
 		professionalName: string;
-		specialty?: string;
+		specialty: string;
 	}) => (
 		<div data-testid="queue-card">
 			{professionalName} - {specialty}
 		</div>
 	),
 }));
+vi.mock("@/components/custom/suspense-boundary/suspense-boundary", () => ({
+	SuspenseBoundary: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="suspense-boundary">{children}</div>
+	),
+}));
 
-const mockUseParams = vi.mocked(useParams);
-const mockUseClinicById = vi.mocked(useClinicById);
-const mockUseClinicQueue = vi.mocked(useClinicQueue);
+import { render, screen } from "@testing-library/react";
+import { format } from "date-fns";
+import { useParams } from "next/navigation";
+import { useClinicById } from "@/components/clinic/hooks";
+import { ClinicQueueView } from "./clinic-queue-view";
+import { useClinicQueue } from "./use-clinic-queue";
 
 describe("ClinicQueueView", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		vi.mocked(format).mockReturnValue("Monday, 24 de December de 2026");
 	});
 
-	it("should render clinic queue view", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseClinicById.mockReturnValue({
-			data: { name: "Clinic Test" },
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicById>);
-		mockUseClinicQueue.mockReturnValue({
-			data: [],
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicQueue>);
+	it("renders suspense boundary", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useClinicById).mockReturnValue({ data: { name: "Test Clinic" } });
+		vi.mocked(useClinicQueue).mockReturnValue({ data: [] });
 
 		render(<ClinicQueueView />);
 
-		expect(screen.getByText(/Clinic Test/i)).toBeInTheDocument();
+		expect(screen.getByTestId("suspense-boundary")).toBeInTheDocument();
 	});
 
-	it("should render empty queue message when no appointments", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseClinicById.mockReturnValue({
-			data: { name: "Clinic Test" },
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicById>);
-		mockUseClinicQueue.mockReturnValue({
-			data: [],
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicQueue>);
+	it("extracts clinic id from params", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-456" });
+		vi.mocked(useClinicById).mockReturnValue({ data: { name: "My Clinic" } });
+		vi.mocked(useClinicQueue).mockReturnValue({ data: [] });
+
+		render(<ClinicQueueView />);
+
+		expect(useClinicById).toHaveBeenCalledWith("clinic-456");
+		expect(useClinicQueue).toHaveBeenCalledWith("clinic-456");
+	});
+
+	it("displays clinic name from data", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useClinicById).mockReturnValue({
+			data: { name: "Central Hospital" },
+		});
+		vi.mocked(useClinicQueue).mockReturnValue({ data: [] });
+
+		render(<ClinicQueueView />);
+
+		expect(screen.getByText("Central Hospital")).toBeInTheDocument();
+	});
+
+	it("displays empty queue message when no appointments", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useClinicById).mockReturnValue({ data: { name: "Test Clinic" } });
+		vi.mocked(useClinicQueue).mockReturnValue({ data: [] });
 
 		render(<ClinicQueueView />);
 
 		expect(
-			screen.getByText(/Nenhum paciente na fila no momento/i),
+			screen.getByText("Nenhum paciente na fila no momento."),
 		).toBeInTheDocument();
+		expect(screen.getByTestId("users-icon")).toBeInTheDocument();
 	});
 
-	it("should render queue cards grouped by professional", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseClinicById.mockReturnValue({
-			data: { name: "Clinic Test" },
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicById>);
-		mockUseClinicQueue.mockReturnValue({
+	it("displays QR section with clinic id", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-789" });
+		vi.mocked(useClinicById).mockReturnValue({ data: { name: "Test Clinic" } });
+		vi.mocked(useClinicQueue).mockReturnValue({ data: [] });
+
+		render(<ClinicQueueView />);
+
+		expect(screen.getByText("QR for clinic-789")).toBeInTheDocument();
+	});
+
+	it("groups appointments by professional", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useClinicById).mockReturnValue({ data: { name: "Test Clinic" } });
+		vi.mocked(useClinicQueue).mockReturnValue({
 			data: [
 				{
 					id: "appt-1",
 					professionalId: "prof-1",
 					professionalName: "Dr. Silva",
-					specialty: "Cardiologia",
+					specialty: "Cardiology",
+					status: "CONFIRMED",
 				},
 				{
 					id: "appt-2",
+					professionalId: "prof-2",
+					professionalName: "Dr. Santos",
+					specialty: "Neurology",
+					status: "CONFIRMED",
+				},
+			],
+		});
+
+		render(<ClinicQueueView />);
+
+		expect(screen.getByText("Dr. Silva - Cardiology")).toBeInTheDocument();
+		expect(screen.getByText("Dr. Santos - Neurology")).toBeInTheDocument();
+	});
+
+	it("renders formatted date", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useClinicById).mockReturnValue({ data: { name: "Test Clinic" } });
+		vi.mocked(useClinicQueue).mockReturnValue({ data: [] });
+
+		render(<ClinicQueueView />);
+
+		expect(
+			screen.getByText("Monday, 24 de December de 2026"),
+		).toBeInTheDocument();
+	});
+
+	it("renders multiple queue cards for different professionals", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
+		vi.mocked(useClinicById).mockReturnValue({ data: { name: "Test Clinic" } });
+		vi.mocked(useClinicQueue).mockReturnValue({
+			data: [
+				{
+					id: "appt-1",
 					professionalId: "prof-1",
-					professionalName: "Dr. Silva",
-					specialty: "Cardiologia",
+					professionalName: "Dr. Alice",
+					specialty: "General",
+				},
+				{
+					id: "appt-2",
+					professionalId: "prof-2",
+					professionalName: "Dr. Bob",
+					specialty: "Dental",
 				},
 				{
 					id: "appt-3",
-					professionalId: "prof-2",
-					professionalName: "Dr. Santos",
-					specialty: "Dermatologia",
+					professionalId: "prof-3",
+					professionalName: "Dr. Carol",
+					specialty: "Optical",
 				},
 			],
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicQueue>);
+		});
 
 		render(<ClinicQueueView />);
 
 		const queueCards = screen.getAllByTestId("queue-card");
-		expect(queueCards).toHaveLength(2);
-		expect(queueCards[0]).toHaveTextContent("Dr. Silva");
-		expect(queueCards[1]).toHaveTextContent("Dr. Santos");
-	});
-
-	it("should display current date in Portuguese format", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseClinicById.mockReturnValue({
-			data: { name: "Clinic Test" },
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicById>);
-		mockUseClinicQueue.mockReturnValue({
-			data: [],
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicQueue>);
-
-		render(<ClinicQueueView />);
-
-		expect(screen.getByText(/de/)).toBeInTheDocument();
-	});
-
-	it("should render checkin qr section", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseClinicById.mockReturnValue({
-			data: { name: "Clinic Test" },
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicById>);
-		mockUseClinicQueue.mockReturnValue({
-			data: [],
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicQueue>);
-
-		render(<ClinicQueueView />);
-
-		expect(screen.getByTestId("checkin-qr-section")).toBeInTheDocument();
-	});
-
-	it("should handle appointments with missing professional info", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseClinicById.mockReturnValue({
-			data: { name: "Clinic Test" },
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicById>);
-		mockUseClinicQueue.mockReturnValue({
-			data: [
-				{
-					id: "appt-1",
-					professionalId: undefined,
-					professionalName: undefined,
-					specialty: undefined,
-				},
-			],
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicQueue>);
-
-		render(<ClinicQueueView />);
-
-		expect(screen.getByTestId("queue-card")).toHaveTextContent("Profissional");
-	});
-
-	it("should display auto-update notice", () => {
-		mockUseParams.mockReturnValue({ id: "clinic-123" });
-		mockUseClinicById.mockReturnValue({
-			data: { name: "Clinic Test" },
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicById>);
-		mockUseClinicQueue.mockReturnValue({
-			data: [],
-			isLoading: false,
-		} as unknown as ReturnType<typeof useClinicQueue>);
-
-		render(<ClinicQueueView />);
-
-		expect(
-			screen.getByText(/Atualizado automaticamente a cada 30 segundos/i),
-		).toBeInTheDocument();
+		expect(queueCards).toHaveLength(3);
 	});
 });

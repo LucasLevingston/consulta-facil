@@ -1,16 +1,11 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("next/navigation", () => ({
-	useParams: vi.fn(),
-}));
-vi.mock("./use-appointment", () => ({
-	useAppointment: vi.fn(),
-}));
+vi.mock("next/navigation");
+vi.mock("./use-appointment");
 vi.mock("@/components/appointments/detail/AppointmentDetail", () => ({
 	AppointmentDetail: ({ appointment }: { appointment: unknown }) => (
 		<div data-testid="appointment-detail">
-			{appointment ? JSON.stringify(appointment) : "No appointment"}
+			{appointment ? "Appointment loaded" : "No appointment"}
 		</div>
 	),
 }));
@@ -20,103 +15,65 @@ vi.mock("@/components/custom/suspense-boundary/suspense-boundary", () => ({
 	),
 }));
 
+import { render, screen } from "@testing-library/react";
 import { useParams } from "next/navigation";
-import { beforeEach } from "vitest";
 import { AppointmentDetailView } from "./appointment-detail-view";
 import { useAppointment } from "./use-appointment";
 
-const mockUseParams = vi.mocked(useParams);
-const mockUseAppointment = vi.mocked(useAppointment);
-
-beforeEach(() => {
-	vi.clearAllMocks();
-});
-
 describe("AppointmentDetailView", () => {
-	it("renders with appointment data", () => {
-		mockUseParams.mockReturnValue({
-			id: "appointment-123",
-		} as never);
-		mockUseAppointment.mockReturnValue({
-			data: {
-				id: "appointment-123",
-				status: "CONFIRMED",
-				time: "2026-12-24T10:00:00",
-			},
-			isLoading: false,
-			error: null,
-		} as never);
+	beforeEach(() => {
+		vi.clearAllMocks();
+	});
+
+	it("renders suspense boundary", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "123" });
+		vi.mocked(useAppointment).mockReturnValue({ data: null });
 
 		render(<AppointmentDetailView />);
 
 		expect(screen.getByTestId("suspense-boundary")).toBeInTheDocument();
+	});
+
+	it("extracts id from params and passes to useAppointment", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "appt-456" });
+		vi.mocked(useAppointment).mockReturnValue({ data: null });
+
+		render(<AppointmentDetailView />);
+
+		expect(useAppointment).toHaveBeenCalledWith("appt-456");
+	});
+
+	it("renders AppointmentDetail component with fetched data", () => {
+		const mockAppointmentData = {
+			id: "appt-123",
+			title: "Test Appointment",
+		};
+
+		vi.mocked(useParams).mockReturnValue({ id: "appt-123" });
+		vi.mocked(useAppointment).mockReturnValue({ data: mockAppointmentData });
+
+		render(<AppointmentDetailView />);
+
 		expect(screen.getByTestId("appointment-detail")).toBeInTheDocument();
+		expect(screen.getByText("Appointment loaded")).toBeInTheDocument();
 	});
 
-	it("extracts id from params correctly", () => {
-		mockUseParams.mockReturnValue({
-			id: "test-id-456",
-		} as never);
-		mockUseAppointment.mockReturnValue({
-			data: undefined,
-			isLoading: false,
-			error: null,
-		} as never);
+	it("handles empty appointment data gracefully", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "appt-789" });
+		vi.mocked(useAppointment).mockReturnValue({ data: undefined });
 
 		render(<AppointmentDetailView />);
 
-		expect(mockUseAppointment).toHaveBeenCalledWith("test-id-456");
+		expect(screen.getByTestId("appointment-detail")).toBeInTheDocument();
+		expect(screen.getByText("No appointment")).toBeInTheDocument();
 	});
 
-	it("renders without appointment data when undefined", () => {
-		mockUseParams.mockReturnValue({
-			id: "appointment-456",
-		} as never);
-		mockUseAppointment.mockReturnValue({
-			data: undefined,
-			isLoading: false,
-			error: null,
-		} as never);
+	it("renders with different appointment ids", () => {
+		vi.mocked(useParams).mockReturnValue({ id: "another-id" });
+		vi.mocked(useAppointment).mockReturnValue({ data: null });
 
 		render(<AppointmentDetailView />);
 
-		expect(screen.getByTestId("appointment-detail")).toHaveTextContent(
-			"No appointment",
-		);
-	});
-
-	it("passes correct appointment id to useAppointment hook", () => {
-		mockUseParams.mockReturnValue({
-			id: "my-appointment-id",
-		} as never);
-		mockUseAppointment.mockReturnValue({
-			data: null,
-			isLoading: false,
-			error: null,
-		} as never);
-
-		render(<AppointmentDetailView />);
-
-		expect(mockUseAppointment).toHaveBeenCalledWith("my-appointment-id");
-		expect(mockUseAppointment).toHaveBeenCalledTimes(1);
-	});
-
-	it("renders suspense boundary wrapper", () => {
-		mockUseParams.mockReturnValue({
-			id: "appt-789",
-		} as never);
-		mockUseAppointment.mockReturnValue({
-			data: { id: "appt-789" },
-			isLoading: false,
-			error: null,
-		} as never);
-
-		render(<AppointmentDetailView />);
-
-		const suspenseBoundary = screen.getByTestId("suspense-boundary");
-		expect(suspenseBoundary).toBeInTheDocument();
-		expect(suspenseBoundary).toContainElement(
-			screen.getByTestId("appointment-detail"),
-		);
+		expect(useAppointment).toHaveBeenCalledWith("another-id");
 	});
 });

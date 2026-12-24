@@ -1,100 +1,149 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { HowItWorksSection } from "./HowItWorksSection";
 
+vi.mock("lucide-react", () => ({
+	Search: () => <div data-testid="search-icon" />,
+	ClipboardList: () => <div data-testid="clipboard-icon" />,
+	UserCheck: () => <div data-testid="usercheck-icon" />,
+}));
+
 describe("HowItWorksSection", () => {
-	it("should render the section badge label", () => {
+	it("renders the section header badge", () => {
 		render(<HowItWorksSection />);
 		expect(screen.getByText("Como funciona")).toBeInTheDocument();
 	});
 
-	it("should render the main heading", () => {
+	it("renders the main heading with intro text", () => {
 		render(<HowItWorksSection />);
 		expect(screen.getByText(/Agende em/i)).toBeInTheDocument();
 	});
 
-	it("should render the highlighted heading text", () => {
+	it("renders the highlighted heading with gradient effect", () => {
 		render(<HowItWorksSection />);
-		expect(screen.getByText(/3 passos simples/i)).toBeInTheDocument();
+		expect(screen.getByText("3 passos simples")).toBeInTheDocument();
 	});
 
-	it("should render the section description", () => {
+	it("renders the section tagline about timing", () => {
 		render(<HowItWorksSection />);
 		expect(
 			screen.getByText(/Do cadastro à consulta em menos de 2 minutos/i),
 		).toBeInTheDocument();
 	});
 
-	it("should render all three step titles", () => {
+	it("renders all three step cards with titles", () => {
 		render(<HowItWorksSection />);
 		expect(screen.getByText("Encontre um profissional")).toBeInTheDocument();
 		expect(screen.getByText("Escolha data e horário")).toBeInTheDocument();
 		expect(screen.getByText("Compareça e seja atendido")).toBeInTheDocument();
 	});
 
-	it("should render all three step descriptions", () => {
+	it("renders step one description about search functionality", () => {
 		render(<HowItWorksSection />);
 		expect(
 			screen.getByText(/Busque por especialidade, localização ou clínica/i),
 		).toBeInTheDocument();
 		expect(
-			screen.getByText(/Selecione o melhor horário disponível/i),
-		).toBeInTheDocument();
-		expect(
-			screen.getByText(/Chegue na clínica, faça check-in digital/i),
+			screen.getByText(
+				/Veja perfis, avaliações e disponibilidade em tempo real/i,
+			),
 		).toBeInTheDocument();
 	});
 
-	it("should render all three step numbers", () => {
+	it("renders step two description about scheduling", () => {
+		render(<HowItWorksSection />);
+		expect(
+			screen.getByText(/Selecione o melhor horário disponível/i),
+		).toBeInTheDocument();
+		expect(
+			screen.getByText(/entre na fila de espera da clínica com um clique/i),
+		).toBeInTheDocument();
+	});
+
+	it("renders step three description about check-in process", () => {
+		render(<HowItWorksSection />);
+		expect(
+			screen.getByText(/Chegue na clínica, faça check-in digital/i),
+		).toBeInTheDocument();
+		expect(
+			screen.getByText(/acompanhe sua posição na fila em tempo real/i),
+		).toBeInTheDocument();
+	});
+
+	it("renders all step counter badges with numbers", () => {
 		render(<HowItWorksSection />);
 		expect(screen.getByText("01")).toBeInTheDocument();
 		expect(screen.getByText("02")).toBeInTheDocument();
 		expect(screen.getByText("03")).toBeInTheDocument();
 	});
 
-	it("should render h2 heading for the main title", () => {
+	it("renders all step icons from lucide-react", () => {
 		render(<HowItWorksSection />);
-		const headings = screen.getAllByRole("heading", { level: 2 });
-		expect(headings.length).toBeGreaterThan(0);
+		expect(screen.getByTestId("search-icon")).toBeInTheDocument();
+		expect(screen.getByTestId("clipboard-icon")).toBeInTheDocument();
+		expect(screen.getByTestId("usercheck-icon")).toBeInTheDocument();
 	});
 
-	it("should render h3 headings for step titles", () => {
-		render(<HowItWorksSection />);
-		const headings = screen.getAllByRole("heading", { level: 3 });
-		expect(headings.length).toBe(3);
-	});
-
-	it("should render section with correct styling", () => {
+	it("renders section with muted background and border", () => {
 		const { container } = render(<HowItWorksSection />);
 		const section = container.querySelector("section");
-		expect(section).toHaveClass("border-b", "border-border", "bg-muted/20");
+		expect(section).toHaveClass(
+			"border-b",
+			"border-border",
+			"bg-muted/20",
+			"py-28",
+		);
 	});
 
-	it("should render all step cards with group class", () => {
-		const { container } = render(<HowItWorksSection />);
-		const cards = container.querySelectorAll(".group");
-		expect(cards.length).toBeGreaterThanOrEqual(3);
-	});
-
-	it("should render grid with responsive layout", () => {
+	it("renders grid layout with three columns on desktop", () => {
 		const { container } = render(<HowItWorksSection />);
 		const grid = container.querySelector(".grid");
-		expect(grid).toHaveClass("gap-8", "md:grid-cols-3");
+		expect(grid).toHaveClass("md:grid-cols-3", "gap-8");
 	});
 
-	it("should render all step descriptions for each step", () => {
-		render(<HowItWorksSection />);
-		const descriptions = [
-			/Veja perfis, avaliações e disponibilidade em tempo real/i,
-			/entre na fila de espera da clínica com um clique/i,
-			/acompanhe sua posição na fila em tempo real/i,
-		];
-		descriptions.forEach((description) => {
-			expect(screen.getByText(description)).toBeInTheDocument();
+	it("renders step cards with interactive group styling", () => {
+		const { container } = render(<HowItWorksSection />);
+		const cards = container.querySelectorAll(".group");
+		expect(cards.length).toBe(3);
+		cards.forEach((card) => {
+			expect(card).toHaveClass(
+				"flex",
+				"flex-col",
+				"items-center",
+				"text-center",
+			);
 		});
 	});
 
-	it("should render container with correct styling", () => {
+	it("renders decorative connector line with aria-hidden", () => {
+		const { container } = render(<HowItWorksSection />);
+		const line = container.querySelector('[aria-hidden="true"]');
+		expect(line).toBeInTheDocument();
+	});
+
+	it("renders h2 heading for section title", () => {
+		render(<HowItWorksSection />);
+		const headings = screen.getAllByRole("heading", { level: 2 });
+		expect(headings.length).toBeGreaterThan(0);
+		expect(headings[0]).toHaveTextContent("Agende em");
+	});
+
+	it("renders h3 headings for each step title", () => {
+		render(<HowItWorksSection />);
+		const h3Headings = screen.getAllByRole("heading", { level: 3 });
+		expect(h3Headings).toHaveLength(3);
+		expect(h3Headings[0]).toHaveTextContent("Encontre um profissional");
+		expect(h3Headings[1]).toHaveTextContent("Escolha data e horário");
+		expect(h3Headings[2]).toHaveTextContent("Compareça e seja atendido");
+	});
+
+	it("renders step counter with badge styling", () => {
+		const { container } = render(<HowItWorksSection />);
+		const badges = container.querySelectorAll(".absolute.-right-2");
+		expect(badges.length).toBe(3);
+	});
+
+	it("renders container with responsive padding", () => {
 		const { container } = render(<HowItWorksSection />);
 		const containerDiv = container.querySelector(".container");
 		expect(containerDiv).toHaveClass("mx-auto", "px-4");
