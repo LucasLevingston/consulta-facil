@@ -15,6 +15,11 @@ describe("StatCard", () => {
 		expect(screen.getByText("0")).toBeInTheDocument();
 	});
 
+	it("renders large count values", () => {
+		render(<StatCard count={999} label="Total" onActive={false} />);
+		expect(screen.getByText("999")).toBeInTheDocument();
+	});
+
 	it("calls onClick when clicked", async () => {
 		const onClick = vi.fn();
 		render(
@@ -29,8 +34,14 @@ describe("StatCard", () => {
 		expect(onClick).toHaveBeenCalledTimes(1);
 	});
 
+	it("renders as button with type='button'", () => {
+		render(<StatCard count={2} label="Test" onActive={false} />);
+		const button = screen.getByRole("button");
+		expect(button).toHaveAttribute("type", "button");
+	});
+
 	it("renders CONFIRMED status style", () => {
-		render(
+		const { container } = render(
 			<StatCard
 				count={2}
 				label="Confirmados"
@@ -38,18 +49,18 @@ describe("StatCard", () => {
 				onActive={false}
 			/>,
 		);
-		expect(screen.getByRole("button")).toBeInTheDocument();
+		expect(container.querySelector("button")).toHaveClass("bg-green-500/10");
 	});
 
 	it("renders PENDING status style", () => {
-		render(
+		const { container } = render(
 			<StatCard count={1} label="Pendentes" type="PENDING" onActive={false} />,
 		);
-		expect(screen.getByRole("button")).toBeInTheDocument();
+		expect(container.querySelector("button")).toHaveClass("bg-yellow-500/10");
 	});
 
 	it("renders CANCELED status style", () => {
-		render(
+		const { container } = render(
 			<StatCard
 				count={0}
 				label="Cancelados"
@@ -57,11 +68,11 @@ describe("StatCard", () => {
 				onActive={false}
 			/>,
 		);
-		expect(screen.getByRole("button")).toBeInTheDocument();
+		expect(container.querySelector("button")).toHaveClass("bg-red-500/10");
 	});
 
 	it("renders COMPLETED status style", () => {
-		render(
+		const { container } = render(
 			<StatCard
 				count={10}
 				label="Concluídos"
@@ -69,14 +80,14 @@ describe("StatCard", () => {
 				onActive={false}
 			/>,
 		);
-		expect(screen.getByRole("button")).toBeInTheDocument();
+		expect(container.querySelector("button")).toHaveClass("bg-blue-500/10");
 	});
 
 	it("defaults to ALL style when no type", () => {
 		const { container } = render(
 			<StatCard count={7} label="Total" onActive={false} />,
 		);
-		expect(container.querySelector("button")).toBeInTheDocument();
+		expect(container.querySelector("button")).toHaveClass("bg-primary/10");
 	});
 
 	it("applies active ring when onActive=true", () => {
@@ -85,6 +96,8 @@ describe("StatCard", () => {
 		);
 		const btn = container.querySelector("button");
 		expect(btn?.className).toContain("ring-2");
+		expect(btn?.className).toContain("ring-primary/50");
+		expect(btn?.className).toContain("shadow-md");
 	});
 
 	it("does not apply active ring when onActive=false", () => {
@@ -93,5 +106,14 @@ describe("StatCard", () => {
 		);
 		const btn = container.querySelector("button");
 		expect(btn?.className).not.toContain("ring-2");
+	});
+
+	it("applies hover and transition classes", () => {
+		const { container } = render(
+			<StatCard count={5} label="Hover" onActive={false} />,
+		);
+		const btn = container.querySelector("button");
+		expect(btn?.className).toContain("hover:scale-[1.02]");
+		expect(btn?.className).toContain("transition-all");
 	});
 });
