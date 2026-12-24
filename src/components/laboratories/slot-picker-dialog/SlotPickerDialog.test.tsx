@@ -38,7 +38,7 @@ vi.mock("./SlotDatePicker", () => ({
 		<button
 			type="button"
 			onClick={() => {
-				const date = new Date("2026-01-15T00:00:00Z");
+				const date = new Date(2026, 0, 15); // local midnight — format() gives "2026-01-15"
 				onSelect(date);
 			}}
 			data-testid="slot-date-picker"
@@ -204,7 +204,7 @@ describe("SlotPickerDialog", () => {
 		expect(scheduleExamMutate).toHaveBeenCalledWith({
 			examRequestId: "exam-1",
 			examLabId: "lab-1",
-			scheduledDate: "2026-01-14",
+			scheduledDate: "2026-01-15",
 			scheduledTime: "09:00",
 		});
 	});

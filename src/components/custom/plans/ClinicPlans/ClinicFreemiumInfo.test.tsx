@@ -1,20 +1,36 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
+import { FREE_CONSULTS_PER_PROFESSIONAL } from "@/utils/constants/free-consults-per-professional";
+import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
 import { ClinicFreemiumInfo } from "./ClinicFreemiumInfo";
 
 describe("ClinicFreemiumInfo", () => {
-	it("renders free professionals info", () => {
-		const { container } = render(<ClinicFreemiumInfo />);
-		expect(container.textContent).toMatch(/profissionais grátis/i);
+	it("renders profissionais grátis label", () => {
+		render(<ClinicFreemiumInfo />);
+		expect(
+			screen.getByText(`${FREE_PROFESSIONALS} profissionais grátis`),
+		).toBeInTheDocument();
 	});
 
-	it("renders free consults info", () => {
-		const { container } = render(<ClinicFreemiumInfo />);
-		expect(container.textContent).toMatch(/consultas por profissional/i);
+	it("renders consultas por profissional label", () => {
+		render(<ClinicFreemiumInfo />);
+		expect(
+			screen.getByText(
+				`${FREE_CONSULTS_PER_PROFESSIONAL} consultas por profissional`,
+			),
+		).toBeInTheDocument();
 	});
 
-	it("renders extra professional pricing info", () => {
+	it("renders +20% por profissional extra", () => {
+		render(<ClinicFreemiumInfo />);
+		expect(screen.getByText("+20% por profissional extra")).toBeInTheDocument();
+	});
+
+	it("renders 3 cards total", () => {
 		const { container } = render(<ClinicFreemiumInfo />);
-		expect(container.textContent).toMatch(/\+20% por profissional extra/i);
+		const cards = container.querySelectorAll(
+			'[class*="border"][class*="rounded"]',
+		);
+		expect(cards.length).toBeGreaterThanOrEqual(3);
 	});
 });

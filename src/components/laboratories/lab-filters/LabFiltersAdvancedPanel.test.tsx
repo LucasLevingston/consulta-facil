@@ -1,5 +1,4 @@
-import { render, screen } from "@testing-library/react";
-import userEvent from "@testing-library/user-event";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("lucide-react", () => ({
@@ -30,15 +29,14 @@ describe("LabFiltersAdvancedPanel", () => {
 		).toBeInTheDocument();
 	});
 
-	it("calls setFilterCity on input change", async () => {
+	it("calls setFilterCity on input change", () => {
 		const hook = makeHook();
 		render(<LabFiltersAdvancedPanel hook={hook} />);
 		const input = screen.getByPlaceholderText(
 			"Ex: João Pessoa, Campina Grande...",
 		) as HTMLInputElement;
-		await userEvent.type(input, "JP");
-		expect(hook.actions.setFilterCity).toHaveBeenCalled();
-		expect(hook.actions.setFilterCity).toHaveBeenCalledWith("J");
+		fireEvent.change(input, { target: { value: "João Pessoa" } });
+		expect(hook.actions.setFilterCity).toHaveBeenCalledWith("João Pessoa");
 	});
 
 	it("renders current filterCity value in input", () => {

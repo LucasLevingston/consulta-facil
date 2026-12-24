@@ -93,7 +93,8 @@ describe("VaccineList", () => {
 
 		render(<VaccineList />);
 
-		const deleteBtn = screen.getByRole("button", { name: "" });
+		const buttons = screen.getAllByRole("button");
+		const deleteBtn = buttons[buttons.length - 1]; // last button is the delete icon
 		fireEvent.click(deleteBtn);
 
 		await waitFor(() => {
