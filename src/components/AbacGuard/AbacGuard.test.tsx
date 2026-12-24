@@ -1,105 +1,128 @@
-import { render } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+const mockCan = vi.hoisted(() => vi.fn());
+const mockUsePermission = vi.hoisted(() => vi.fn());
+
 vi.mock("@/components/auth/hooks", () => ({
-	usePermission: vi.fn(),
+	usePermission: mockUsePermission,
 }));
 
-import { usePermission } from "@/components/auth/hooks";
 import { AbacGuard } from "./AbacGuard";
 
-const mockUsePermission = vi.mocked(usePermission);
-
 describe("AbacGuard", () => {
-	it("renders children when permission is granted", () => {
-		mockUsePermission.mockReturnValue({
-			can: vi.fn(() => true),
-		} as never);
+	beforeEach(() => {
+		vi.clearAllMocks();
+	});
 
-		const { getByText } = render(
-			<AbacGuard permission="view" attrs={{ id: "1" }}>
-				<div>Protected Content</div>
+	it("renderiza children quando permissão é concedida", () => {
+		mockCan.mockReturnValue(true);
+		mockUsePermission.mockReturnValue({ can: mockCan });
+
+		render(
+			<AbacGuard permission="read_profile">
+				<div>Conteúdo Protegido</div>
 			</AbacGuard>,
 		);
 
-		expect(getByText("Protected Content")).toBeInTheDocument();
+		expect(screen.getByText("Conteúdo Protegido")).toBeInTheDocument();
 	});
 
-	it("renders fallback when permission is denied", () => {
-		mockUsePermission.mockReturnValue({
-			can: vi.fn(() => false),
-		} as never);
+	it("não renderiza children quando permissão é negada", () => {
+		mockCan.mockReturnValue(false);
+		mockUsePermission.mockReturnValue({ can: mockCan });
 
-		const { getByText } = render(
-			<AbacGuard
-				permission="view"
-				attrs={{ id: "1" }}
-				fallback={<div>Access Denied</div>}
-			>
-				<div>Protected Content</div>
+		render(
+			<AbacGuard permission="read_profile">
+				<div>Conteúdo Protegido</div>
 			</AbacGuard>,
 		);
 
-		expect(getByText("Access Denied")).toBeInTheDocument();
-		expect(() => render(<div>Protected Content</div>)).not.toThrow();
+		expect(screen.queryByText("Conteúdo Protegido")).not.toBeInTheDocument();
 	});
 
-	it("renders null fallback by default when permission is denied", () => {
-		mockUsePermission.mockReturnValue({
-			can: vi.fn(() => false),
-		} as never);
+	it("renderiza fallback quando permissão é negada e fallback é fornecido", () => {
+		mockCan.mockReturnValue(false);
+		mockUsePermission.mockReturnValue({ can: mockCan });
+
+		render(
+			<AbacGuard permission="read_profile" fallback={<div>Acesso Negado</div>}>
+				<div>Conteúdo Protegido</div>
+			</AbacGuard>,
+		);
+
+		expect(screen.getByText("Acesso Negado")).toBeInTheDocument();
+		expect(screen.queryByText("Conteúdo Protegido")).not.toBeInTheDocument();
+	});
+
+	it("renderiza null quando permissão é negada e sem fallback", () => {
+		mockCan.mockReturnValue(false);
+		mockUsePermission.mockReturnValue({ can: mockCan });
 
 		const { container } = render(
-			<AbacGuard permission="view" attrs={{ id: "1" }}>
-				<div>Protected Content</div>
+			<AbacGuard permission="read_profile">
+				<div>Conteúdo Protegido</div>
 			</AbacGuard>,
 		);
 
-		expect(container.textContent).not.toContain("Protected Content");
+		expect(container.firstChild).toBeNull();
 	});
 
-	it("passes permission and attrs to can function", () => {
-		const canMock = vi.fn(() => true);
-		mockUsePermission.mockReturnValue({
-			can: canMock,
-		} as never);
+	it("passa attrs para função can quando fornecido", () => {
+		mockCan.mockReturnValue(true);
+		mockUsePermission.mockReturnValue({ can: mockCan });
 
-		const attrs = { id: "123", action: "edit" };
+		const attrs = { userId: "123", role: "admin" };
+
 		render(
-			<AbacGuard permission="edit_user" attrs={attrs}>
-				<div>Content</div>
+			<AbacGuard permission="edit_profile" attrs={attrs}>
+				<div>Editar Perfil</div>
 			</AbacGuard>,
 		);
 
-		expect(canMock).toHaveBeenCalledWith("edit_user", attrs);
+		expect(mockCan).toHaveBeenCalledWith("edit_profile", attrs);
 	});
 
-	it("renders different children based on permission state", () => {
-		const canMock = vi.fn(() => true);
-		mockUsePermission.mockReturnValue({
-			can: canMock,
-		} as never);
+	it("chama can com undefined para attrs quando não fornecido", () => {
+		mockCan.mockReturnValue(true);
+		mockUsePermission.mockReturnValue({ can: mockCan });
 
-		const { rerender } = render(
-			<AbacGuard permission="view" attrs={{ id: "1" }}>
-				<div>Allowed</div>
+		render(
+			<AbacGuard permission="read_profile">
+				<div>Conteúdo</div>
 			</AbacGuard>,
 		);
 
-		expect(canMock).toHaveBeenCalled();
+		expect(mockCan).toHaveBeenCalledWith("read_profile", undefined);
+	});
 
-		canMock.mockReturnValue(false);
-		rerender(
-			<AbacGuard
-				permission="view"
-				attrs={{ id: "1" }}
-				fallback={<div>Denied</div>}
-			>
-				<div>Allowed</div>
+	it("renderiza múltiplos elementos filhos quando permissão é concedida", () => {
+		mockCan.mockReturnValue(true);
+		mockUsePermission.mockReturnValue({ can: mockCan });
+
+		render(
+			<AbacGuard permission="read_data">
+				<div>Elemento 1</div>
+				<div>Elemento 2</div>
 			</AbacGuard>,
 		);
 
-		// Permission denied, should not find allowed content
-		expect(canMock).toHaveBeenCalledTimes(2);
+		expect(screen.getByText("Elemento 1")).toBeInTheDocument();
+		expect(screen.getByText("Elemento 2")).toBeInTheDocument();
+	});
+
+	it("renderiza children com diferentes tipos de permissões", () => {
+		mockCan.mockReturnValue(true);
+		mockUsePermission.mockReturnValue({ can: mockCan });
+
+		render(
+			<AbacGuard permission="admin_access">
+				<button type="button">Admin Button</button>
+			</AbacGuard>,
+		);
+
+		expect(
+			screen.getByRole("button", { name: /Admin Button/i }),
+		).toBeInTheDocument();
 	});
 });

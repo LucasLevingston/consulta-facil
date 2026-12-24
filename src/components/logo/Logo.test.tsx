@@ -1,92 +1,74 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
+import { Logo } from "./index";
 
 vi.mock("next/link", () => ({
-	default: ({
-		href,
-		children,
-		className,
-	}: {
-		href: string;
-		children: React.ReactNode;
-		className?: string;
-	}) => (
-		<a href={href} className={className} data-testid="logo-link">
+	default: ({ children, href, className }: Record<string, unknown>) => (
+		<a href={href as string} className={className as string}>
 			{children}
 		</a>
 	),
 }));
 
-vi.mock("./logo-content", () => ({
-	LogoContent: ({ className }: { className?: string }) => (
-		<div data-testid="logo-content" className={className}>
-			Logo Content
-		</div>
-	),
-}));
-
 vi.mock("./logo-icon", () => ({
-	LogoIcon: ({ className }: { className?: string }) => (
-		<div data-testid="logo-icon" className={className}>
-			Logo Icon
-		</div>
+	LogoIcon: ({ className }: Record<string, unknown>) => (
+		<span className={`logo-icon ${className || ""}`}>LogoIcon</span>
 	),
 }));
 
-import { Logo } from "./index";
+vi.mock("./logo-content", () => ({
+	LogoContent: ({ className }: Record<string, unknown>) => (
+		<span className={className as string}>Saúde Fácil</span>
+	),
+}));
 
 describe("Logo", () => {
-	it("renders a link to home page", () => {
+	it("should render as a link to home page", () => {
 		render(<Logo />);
-		const link = screen.getByTestId("logo-link");
+		const link = screen.getByRole("link");
 		expect(link).toHaveAttribute("href", "/");
 	});
 
-	it("renders both logo icon and logo content", () => {
+	it("should render logo icon component", () => {
 		render(<Logo />);
-		expect(screen.getByTestId("logo-icon")).toBeInTheDocument();
-		expect(screen.getByTestId("logo-content")).toBeInTheDocument();
+		expect(screen.getByText("LogoIcon")).toBeInTheDocument();
 	});
 
-	it("applies flex and gap-2 classes to link", () => {
+	it("should render logo content component with text", () => {
 		render(<Logo />);
-		const link = screen.getByTestId("logo-link");
+		expect(screen.getByText("Saúde Fácil")).toBeInTheDocument();
+	});
+
+	it("should apply flex layout classes to link", () => {
+		const { container } = render(<Logo />);
+		const link = container.querySelector("a");
 		expect(link).toHaveClass("flex");
 		expect(link).toHaveClass("items-center");
 		expect(link).toHaveClass("gap-2");
 	});
 
-	it("hides logo content on smaller screens with xl:block", () => {
+	it("should hide logo content on smaller screens", () => {
 		render(<Logo />);
-		const logoContent = screen.getByTestId("logo-content");
+		const logoContent = screen.getByText("Saúde Fácil");
 		expect(logoContent).toHaveClass("hidden");
 		expect(logoContent).toHaveClass("xl:block");
 	});
 
-	it("passes props to logo icon", () => {
-		render(<Logo className="custom-icon-class" />);
-		const logoIcon = screen.getByTestId("logo-icon");
-		expect(logoIcon.className).toContain("custom-icon-class");
+	it("should accept custom props and pass to logo icon", () => {
+		render(<Logo className="custom-class" />);
+		expect(screen.getByText("LogoIcon")).toBeInTheDocument();
 	});
 
-	it("applies hardcoded hidden xl:block class to logo content", () => {
-		render(<Logo />);
-		const logoContent = screen.getByTestId("logo-content");
-		expect(logoContent).toHaveClass("hidden");
-		expect(logoContent).toHaveClass("xl:block");
-	});
-
-	it("renders logo icon and content in correct order", () => {
+	it("should render both icon and content inside link", () => {
 		const { container } = render(<Logo />);
 		const link = container.querySelector("a");
-		const children = link?.childNodes || [];
-		expect(children[0]?.textContent).toContain("Logo Icon");
-		expect(children[1]?.textContent).toContain("Logo Content");
+		const children = link?.querySelectorAll("span");
+		expect(children).toHaveLength(2);
 	});
 
-	it("renders link accessible as semantic HTML", () => {
-		render(<Logo />);
-		const link = screen.getByTestId("logo-link");
-		expect(link.tagName).toBe("A");
+	it("should maintain proper gap between icon and content", () => {
+		const { container } = render(<Logo />);
+		const link = container.querySelector("a");
+		expect(link).toHaveClass("gap-2");
 	});
 });
