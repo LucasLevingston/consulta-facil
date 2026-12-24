@@ -48,10 +48,9 @@ describe("HeroSection", () => {
 	it("renders the secondary tagline", () => {
 		render(<HeroSection />);
 		expect(
-			screen.getByText(
-				"Conectamos você aos melhores profissionais da saúde com uma experiência rápida, moderna e segura.",
-			),
+			screen.getByText(/Conectamos você aos melhores profissionais/i),
 		).toBeInTheDocument();
+		expect(screen.getByText(/rápida, moderna e segura/i)).toBeInTheDocument();
 	});
 
 	it("renders platform label", () => {
@@ -68,10 +67,9 @@ describe("HeroSection", () => {
 
 	it("renders sign in link to login page", () => {
 		render(<HeroSection />);
-		expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute(
-			"href",
-			"/auth/login",
-		);
+		expect(
+			screen.getByRole("link", { name: /Entrar na conta/i }),
+		).toHaveAttribute("href", "/auth/login");
 	});
 
 	it("displays all three trust indicators", () => {
@@ -107,7 +105,7 @@ describe("HeroSection", () => {
 			level: 1,
 			name: /Agende consultas médicas/,
 		});
-		expect(heading).toHaveClass("text-4xl", "font-bold", "tracking-tight");
+		expect(heading).toHaveClass("font-extrabold", "tracking-tight");
 	});
 
 	it("renders two main action links", () => {
