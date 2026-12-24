@@ -40,4 +40,17 @@ describe("ThemeSwitcher", () => {
 		await userEvent.click(screen.getByRole("switch"));
 		expect(mockSetTheme).toHaveBeenCalledWith("light");
 	});
+
+	it("renderiza com aria-label para acessibilidade", () => {
+		mockUseTheme.mockReturnValue({ theme: "light", setTheme: mockSetTheme });
+		render(<ThemeSwitcher />);
+		expect(screen.getByLabelText("Toggle theme")).toBeInTheDocument();
+	});
+
+	it("renderiza container com classes flexbox corretas", () => {
+		mockUseTheme.mockReturnValue({ theme: "light", setTheme: mockSetTheme });
+		const { container } = render(<ThemeSwitcher />);
+		const flexContainer = container.querySelector(".flex");
+		expect(flexContainer).toBeInTheDocument();
+	});
 });
