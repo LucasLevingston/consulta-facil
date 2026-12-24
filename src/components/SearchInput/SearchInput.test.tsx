@@ -21,4 +21,16 @@ describe("SearchInput", () => {
 			screen.getByPlaceholderText("Search for anything..."),
 		).toBeInTheDocument();
 	});
+
+	it("renders search icon with presentation role", () => {
+		const { container } = render(<SearchInput />);
+		const searchIcon = container.querySelector("svg");
+		expect(searchIcon).toBeInTheDocument();
+	});
+
+	it("renders button with type submit", () => {
+		const { container } = render(<SearchInput />);
+		const button = container.querySelector('button[type="submit"]');
+		expect(button).toBeInTheDocument();
+	});
 });

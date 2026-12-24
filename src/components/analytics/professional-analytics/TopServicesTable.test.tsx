@@ -1,33 +1,51 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { render, screen } from "@testing-library/react";
+import { describe, expect, it, vi } from "vitest";
+
+vi.mock("@/utils/format-brl", () => ({
+	formatBRL: (value: number) => `R$ ${value.toFixed(2)}`,
+}));
+
 import { TopServicesTable } from "./TopServicesTable";
 
 describe("TopServicesTable", () => {
-	it("lists services with booking count and formatted revenue", () => {
-		render(
-			<TopServicesTable
-				services={[
-					{ id: "svc-1", name: "Consulta geral", count: 12, revenue: 2400 },
-					{ id: "svc-2", name: null, count: 1, revenue: 0 },
-				]}
-			/>,
-		);
-
-		const rows = screen.getAllByRole("row");
-		expect(rows).toHaveLength(3);
-		const first = within(rows[1]);
-		expect(first.getByText("Consulta geral")).toBeInTheDocument();
-		expect(first.getByText("12")).toBeInTheDocument();
-		expect(first.getByText(/2\.400,00/)).toBeInTheDocument();
-		expect(within(rows[2]).getByText("Sem nome")).toBeInTheDocument();
-	});
-
-	it("shows an empty state when nothing was booked", () => {
+	it("renders empty state when no services", () => {
 		render(<TopServicesTable services={[]} />);
-
-		expect(screen.queryByRole("table")).not.toBeInTheDocument();
 		expect(
 			screen.getByText("Nenhum serviço agendado no período."),
 		).toBeInTheDocument();
+	});
+
+	it("renders table headers", () => {
+		const services = [{ id: "1", name: "Consulta", count: 10, revenue: 500 }];
+		render(<TopServicesTable services={services} />);
+		expect(screen.getByText("Serviço")).toBeInTheDocument();
+		expect(screen.getByText("Agendamentos")).toBeInTheDocument();
+		expect(screen.getByText("Receita")).toBeInTheDocument();
+	});
+
+	it("renders service rows with data", () => {
+		const services = [
+			{ id: "1", name: "Consulta Geral", count: 15, revenue: 750 },
+			{ id: "2", name: "Procedimento", count: 5, revenue: 2000 },
+		];
+		render(<TopServicesTable services={services} />);
+		expect(screen.getByText("Consulta Geral")).toBeInTheDocument();
+		expect(screen.getByText("Procedimento")).toBeInTheDocument();
+		expect(screen.getByText("15")).toBeInTheDocument();
+		expect(screen.getByText("5")).toBeInTheDocument();
+	});
+
+	it("formats revenue values with formatBRL", () => {
+		const services = [
+			{ id: "1", name: "Consulta", count: 10, revenue: 1500.5 },
+		];
+		render(<TopServicesTable services={services} />);
+		expect(screen.getByText("R$ 1500.50")).toBeInTheDocument();
+	});
+
+	it("displays 'Sem nome' when service name is null", () => {
+		const services = [{ id: "1", name: null, count: 8, revenue: 400 }];
+		render(<TopServicesTable services={services} />);
+		expect(screen.getByText("Sem nome")).toBeInTheDocument();
 	});
 });

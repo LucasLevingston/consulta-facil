@@ -42,4 +42,20 @@ describe("HeaderNav", () => {
 		const activeLink = screen.getByRole("link", { name: /Agenda/i });
 		expect(activeLink).toHaveClass("text-primary");
 	});
+
+	it("renders icons for each nav item", () => {
+		render(
+			<HeaderNav items={items} isActive={vi.fn().mockReturnValue(false)} />,
+		);
+		const icons = screen.getAllByTestId("icon");
+		expect(icons).toHaveLength(3);
+	});
+
+	it("renders nav as semantic nav element", () => {
+		const { container } = render(
+			<HeaderNav items={items} isActive={vi.fn().mockReturnValue(false)} />,
+		);
+		const nav = container.querySelector("nav");
+		expect(nav).toBeInTheDocument();
+	});
 });
