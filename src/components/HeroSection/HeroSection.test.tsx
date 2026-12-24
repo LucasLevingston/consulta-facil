@@ -29,7 +29,7 @@ vi.mock("@/components/custom/custom-button", () => ({
 }));
 
 describe("HeroSection", () => {
-	it("renders the headline and value proposition", () => {
+	it("renders the main headline", () => {
 		render(<HeroSection />);
 
 		expect(
@@ -38,29 +38,20 @@ describe("HeroSection", () => {
 				name: /Agende consultas médicas/,
 			}),
 		).toBeInTheDocument();
+	});
+
+	it("renders the value proposition in headline", () => {
+		render(<HeroSection />);
 		expect(screen.getByText("em poucos segundos")).toBeInTheDocument();
-		expect(screen.getByText("Sem filas")).toBeInTheDocument();
-		expect(screen.getByText("Profissionais verificados")).toBeInTheDocument();
 	});
 
-	it("links to sign up and sign in", () => {
+	it("renders the secondary tagline", () => {
 		render(<HeroSection />);
-
 		expect(
-			screen.getByRole("link", { name: "Criar conta grátis" }),
-		).toHaveAttribute("href", "/auth/register");
-		expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute(
-			"href",
-			"/auth/login",
-		);
-	});
-
-	it("shows the three platform stats", () => {
-		render(<HeroSection />);
-
-		const stats = screen.getAllByRole("heading", { level: 3 });
-		expect(stats.map((s) => s.textContent)).toEqual(["10k+", "500+", "98%"]);
-		expect(screen.getByText("Consultas realizadas")).toBeInTheDocument();
+			screen.getByText(
+				"Conectamos você aos melhores profissionais da saúde com uma experiência rápida, moderna e segura.",
+			),
+		).toBeInTheDocument();
 	});
 
 	it("renders platform label", () => {
@@ -68,20 +59,26 @@ describe("HeroSection", () => {
 		expect(screen.getByText("Plataforma de saúde digital")).toBeInTheDocument();
 	});
 
-	it("renders tagline features", () => {
+	it("renders sign up link to registration page", () => {
+		render(<HeroSection />);
+		expect(
+			screen.getByRole("link", { name: "Criar conta grátis" }),
+		).toHaveAttribute("href", "/auth/register");
+	});
+
+	it("renders sign in link to login page", () => {
+		render(<HeroSection />);
+		expect(screen.getByRole("link", { name: "Entrar" })).toHaveAttribute(
+			"href",
+			"/auth/login",
+		);
+	});
+
+	it("displays all three trust indicators", () => {
 		render(<HeroSection />);
 		expect(screen.getByText("Sem filas")).toBeInTheDocument();
 		expect(screen.getByText("Agendamento online")).toBeInTheDocument();
 		expect(screen.getByText("Profissionais verificados")).toBeInTheDocument();
-	});
-
-	it("renders secondary tagline", () => {
-		render(<HeroSection />);
-		expect(
-			screen.getByText(
-				"Conectamos você aos melhores profissionais da saúde com uma experiência rápida, moderna e segura.",
-			),
-		).toBeInTheDocument();
 	});
 
 	it("displays all three statistics", () => {
@@ -91,11 +88,26 @@ describe("HeroSection", () => {
 		expect(screen.getByText("98%")).toBeInTheDocument();
 	});
 
-	it("displays stat labels", () => {
+	it("displays correct stat labels", () => {
 		render(<HeroSection />);
 		expect(screen.getByText("Consultas realizadas")).toBeInTheDocument();
 		expect(screen.getByText("Profissionais cadastrados")).toBeInTheDocument();
 		expect(screen.getByText("Satisfação")).toBeInTheDocument();
+	});
+
+	it("renders section with border styling", () => {
+		const { container } = render(<HeroSection />);
+		const section = container.querySelector("section");
+		expect(section).toHaveClass("border-b", "border-border");
+	});
+
+	it("applies heading styling classes", () => {
+		render(<HeroSection />);
+		const heading = screen.getByRole("heading", {
+			level: 1,
+			name: /Agende consultas médicas/,
+		});
+		expect(heading).toHaveClass("text-4xl", "font-bold", "tracking-tight");
 	});
 
 	it("renders two main action links", () => {
@@ -104,18 +116,33 @@ describe("HeroSection", () => {
 		expect(links.length).toBeGreaterThanOrEqual(2);
 	});
 
-	it("applies correct styling to main heading", () => {
+	it("renders stat values as h3 headings", () => {
 		render(<HeroSection />);
-		const heading = screen.getByRole("heading", {
-			level: 1,
-			name: /Agende consultas médicas/,
-		});
-		expect(heading).toHaveClass("text-4xl", "font-bold");
+		const statHeadings = screen.getAllByRole("heading", { level: 3 });
+		expect(statHeadings.length).toBe(3);
+		expect(statHeadings[0]).toHaveTextContent("10k+");
+		expect(statHeadings[1]).toHaveTextContent("500+");
+		expect(statHeadings[2]).toHaveTextContent("98%");
 	});
 
-	it("renders section with correct layout class", () => {
+	it("renders stat labels with correct styling", () => {
+		render(<HeroSection />);
+		const labels = screen.getAllByText(
+			/Consultas realizadas|Profissionais cadastrados|Satisfação/,
+		);
+		expect(labels.length).toBe(3);
+	});
+
+	it("renders container with responsive layout", () => {
 		const { container } = render(<HeroSection />);
-		const section = container.querySelector("section");
-		expect(section).toHaveClass("border-b", "border-border");
+		const div = container.querySelector(".container");
+		expect(div).toHaveClass("mx-auto", "px-4");
+	});
+
+	it("renders trust indicators in flex layout", () => {
+		const { container } = render(<HeroSection />);
+		const trustSection = container.querySelector(".flex");
+		expect(trustSection).toBeInTheDocument();
+		expect(screen.getByText("Sem filas")).toBeInTheDocument();
 	});
 });
