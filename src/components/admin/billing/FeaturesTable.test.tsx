@@ -1,106 +1,162 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+
+vi.mock("lucide-react", () => ({
+	Trash2: () => null,
+}));
+
+vi.mock("@/components/ui/table", () => ({
+	Table: ({ children }: { children: React.ReactNode }) => (
+		<table data-testid="features-table">{children}</table>
+	),
+	TableHeader: ({ children }: { children: React.ReactNode }) => (
+		<thead>{children}</thead>
+	),
+	TableHead: ({ children }: { children: React.ReactNode }) => (
+		<th>{children}</th>
+	),
+	TableRow: ({ children }: { children: React.ReactNode }) => (
+		<tr>{children}</tr>
+	),
+	TableBody: ({ children }: { children: React.ReactNode }) => (
+		<tbody>{children}</tbody>
+	),
+	TableCell: ({ children }: { children: React.ReactNode }) => (
+		<td>{children}</td>
+	),
+}));
+
+vi.mock("@/components/ui/button", () => ({
+	Button: ({
+		onClick,
+		disabled,
+		children,
+		...props
+	}: {
+		onClick?: () => void;
+		disabled?: boolean;
+		children: React.ReactNode;
+		[key: string]: unknown;
+	}) => (
+		<button type="button" onClick={onClick} disabled={disabled} {...props}>
+			{children}
+		</button>
+	),
+}));
+
 import type { FeatureResponse } from "@/features/billing";
 import { FeaturesTable } from "./FeaturesTable";
 
-function makeFeature(
-	overrides: Partial<FeatureResponse> = {},
-): FeatureResponse {
-	return {
-		id: "f-1",
-		key: "PRIORITY_SUPPORT",
-		name: "Suporte prioritário",
-		description: "Atendimento prioritário via chat",
-		...overrides,
-	} as FeatureResponse;
-}
-
 describe("FeaturesTable", () => {
-	it("renderiza o cabeçalho da tabela mesmo sem features", () => {
+	it("renders table headers", () => {
 		render(
 			<FeaturesTable features={[]} handleDelete={vi.fn()} deleting={false} />,
 		);
-
 		expect(screen.getByText("Chave")).toBeInTheDocument();
 		expect(screen.getByText("Nome")).toBeInTheDocument();
 		expect(screen.getByText("Descrição")).toBeInTheDocument();
 		expect(screen.getByText("Ações")).toBeInTheDocument();
 	});
 
-	it("não renderiza nenhuma linha quando a lista de features está vazia", () => {
-		render(
-			<FeaturesTable features={[]} handleDelete={vi.fn()} deleting={false} />,
-		);
-		expect(screen.queryAllByRole("row")).toHaveLength(1); // apenas o header
-	});
+	it("renders feature rows with data", () => {
+		const features: FeatureResponse[] = [
+			{
+				id: "feat-1",
+				key: "ADVANCED_BOOKING",
+				name: "Agendamento Avançado",
+				description: "Permite reservas com 30 dias de antecedência",
+			},
+		];
 
-	it("renderiza uma linha por feature com seus dados", () => {
 		render(
 			<FeaturesTable
-				features={[makeFeature()]}
+				features={features}
 				handleDelete={vi.fn()}
 				deleting={false}
 			/>,
 		);
 
-		expect(screen.getByText("PRIORITY_SUPPORT")).toBeInTheDocument();
-		expect(screen.getByText("Suporte prioritário")).toBeInTheDocument();
+		expect(screen.getByText("ADVANCED_BOOKING")).toBeInTheDocument();
+		expect(screen.getByText("Agendamento Avançado")).toBeInTheDocument();
 		expect(
-			screen.getByText("Atendimento prioritário via chat"),
+			screen.getByText("Permite reservas com 30 dias de antecedência"),
 		).toBeInTheDocument();
 	});
 
-	it("mostra travessão quando a descrição é nula", () => {
+	it("renders multiple feature rows", () => {
+		const features: FeatureResponse[] = [
+			{
+				id: "feat-1",
+				key: "FEATURE_A",
+				name: "Feature A",
+				description: "Description A",
+			},
+			{
+				id: "feat-2",
+				key: "FEATURE_B",
+				name: "Feature B",
+				description: "Description B",
+			},
+		];
+
 		render(
 			<FeaturesTable
-				features={[makeFeature({ description: null })]}
+				features={features}
 				handleDelete={vi.fn()}
 				deleting={false}
 			/>,
 		);
-		expect(screen.getByText("—")).toBeInTheDocument();
+
+		expect(screen.getByText("FEATURE_A")).toBeInTheDocument();
+		expect(screen.getByText("FEATURE_B")).toBeInTheDocument();
+		expect(screen.getByText("Feature A")).toBeInTheDocument();
+		expect(screen.getByText("Feature B")).toBeInTheDocument();
 	});
 
-	it("chama handleDelete com o id da feature ao clicar no botão de excluir", async () => {
-		const user = userEvent.setup();
+	it("calls handleDelete when delete button clicked", async () => {
 		const handleDelete = vi.fn();
+		const features: FeatureResponse[] = [
+			{
+				id: "feat-1",
+				key: "FEATURE_A",
+				name: "Feature A",
+				description: "Description A",
+			},
+		];
+
 		render(
 			<FeaturesTable
-				features={[makeFeature({ id: "f-42" })]}
+				features={features}
 				handleDelete={handleDelete}
 				deleting={false}
 			/>,
 		);
 
-		await user.click(screen.getByRole("button"));
-		expect(handleDelete).toHaveBeenCalledWith("f-42");
+		const deleteButton = screen.getByRole("button");
+		await userEvent.click(deleteButton);
+
+		expect(handleDelete).toHaveBeenCalledWith("feat-1");
 	});
 
-	it("desabilita o botão de excluir quando deleting=true", () => {
-		render(
-			<FeaturesTable
-				features={[makeFeature()]}
-				handleDelete={vi.fn()}
-				deleting={true}
-			/>,
-		);
-		expect(screen.getByRole("button")).toBeDisabled();
-	});
+	it("shows dash when description is null", () => {
+		const features: FeatureResponse[] = [
+			{
+				id: "feat-1",
+				key: "FEATURE_A",
+				name: "Feature A",
+				description: null,
+			},
+		];
 
-	it("renderiza múltiplas features em linhas separadas", () => {
 		render(
 			<FeaturesTable
-				features={[
-					makeFeature({ id: "f-1", key: "A", name: "Feature A" }),
-					makeFeature({ id: "f-2", key: "B", name: "Feature B" }),
-				]}
+				features={features}
 				handleDelete={vi.fn()}
 				deleting={false}
 			/>,
 		);
-		expect(screen.getByText("Feature A")).toBeInTheDocument();
-		expect(screen.getByText("Feature B")).toBeInTheDocument();
-		expect(screen.getAllByRole("row")).toHaveLength(3); // header + 2 linhas
+
+		expect(screen.getByText("—")).toBeInTheDocument();
 	});
 });

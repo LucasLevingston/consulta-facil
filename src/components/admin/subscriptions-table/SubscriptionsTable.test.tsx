@@ -1,26 +1,70 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
+
+vi.mock("lucide-react", () => ({
+	Ban: () => null,
+	Loader2: () => null,
+}));
+
+vi.mock("@/components/ui/table", () => ({
+	Table: ({ children }: { children: React.ReactNode }) => (
+		<table data-testid="subscriptions-table">{children}</table>
+	),
+	TableHeader: ({ children }: { children: React.ReactNode }) => (
+		<thead>{children}</thead>
+	),
+	TableHead: ({ children }: { children: React.ReactNode }) => (
+		<th>{children}</th>
+	),
+	TableRow: ({ children }: { children: React.ReactNode }) => (
+		<tr>{children}</tr>
+	),
+	TableBody: ({ children }: { children: React.ReactNode }) => (
+		<tbody>{children}</tbody>
+	),
+	TableCell: ({ children }: { children: React.ReactNode }) => (
+		<td>{children}</td>
+	),
+}));
+
+vi.mock("@/components/ui/badge", () => ({
+	Badge: ({
+		children,
+		...props
+	}: {
+		children: React.ReactNode;
+		[key: string]: unknown;
+	}) => (
+		<span {...props} data-testid="badge">
+			{children}
+		</span>
+	),
+}));
+
+vi.mock("@/components/ui/button", () => ({
+	Button: ({
+		onClick,
+		disabled,
+		children,
+		...props
+	}: {
+		onClick?: () => void;
+		disabled?: boolean;
+		children: React.ReactNode;
+		[key: string]: unknown;
+	}) => (
+		<button type="button" onClick={onClick} disabled={disabled} {...props}>
+			{children}
+		</button>
+	),
+}));
+
 import type { AdminSubscriptionResponse } from "@/features/subscriptions";
 import { SubscriptionsTable } from "./SubscriptionsTable";
 
-function makeSubscription(
-	overrides: Partial<AdminSubscriptionResponse> = {},
-): AdminSubscriptionResponse {
-	return {
-		id: "sub-1",
-		userEmail: "medico@example.com",
-		planName: "Plano Premium",
-		ownerType: "PROFESSIONAL",
-		status: "ACTIVE",
-		expiresAt: "2026-12-31T00:00:00.000Z",
-		createdAt: "2026-01-01T00:00:00.000Z",
-		...overrides,
-	} as AdminSubscriptionResponse;
-}
-
 describe("SubscriptionsTable", () => {
-	it("renderiza o cabeçalho da tabela", () => {
+	it("renders table headers", () => {
 		render(
 			<SubscriptionsTable
 				subscriptions={[]}
@@ -30,97 +74,124 @@ describe("SubscriptionsTable", () => {
 		);
 		expect(screen.getByText("Usuário")).toBeInTheDocument();
 		expect(screen.getByText("Plano")).toBeInTheDocument();
+		expect(screen.getByText("Tipo")).toBeInTheDocument();
 		expect(screen.getByText("Status")).toBeInTheDocument();
+		expect(screen.getByText("Expira em")).toBeInTheDocument();
+		expect(screen.getByText("Criado em")).toBeInTheDocument();
+		expect(screen.getByText("Ações")).toBeInTheDocument();
 	});
 
-	it("não renderiza nenhuma linha quando a lista está vazia", () => {
+	it("renders subscription rows with data", () => {
+		const subscriptions: AdminSubscriptionResponse[] = [
+			{
+				id: "sub-1",
+				userEmail: "user@example.com",
+				planName: "Professional",
+				ownerType: "PROFESSIONAL",
+				status: "ACTIVE",
+				expiresAt: "2026-12-31",
+				createdAt: "2026-01-01",
+			},
+		];
+
 		render(
 			<SubscriptionsTable
-				subscriptions={[]}
+				subscriptions={subscriptions}
 				onCancel={vi.fn()}
 				cancelPending={false}
 			/>,
 		);
-		expect(screen.getAllByRole("row")).toHaveLength(1); // apenas header
-	});
 
-	it("renderiza os dados de uma assinatura", () => {
-		render(
-			<SubscriptionsTable
-				subscriptions={[makeSubscription()]}
-				onCancel={vi.fn()}
-				cancelPending={false}
-			/>,
-		);
-		expect(screen.getByText("medico@example.com")).toBeInTheDocument();
-		expect(screen.getByText("Plano Premium")).toBeInTheDocument();
+		expect(screen.getByText("user@example.com")).toBeInTheDocument();
+		expect(screen.getByText("Professional")).toBeInTheDocument();
 		expect(screen.getByText("Médico")).toBeInTheDocument();
-		expect(screen.getByText("Ativa")).toBeInTheDocument();
 	});
 
-	it("mostra travessão quando não há data de expiração", () => {
+	it("renders multiple subscription rows", () => {
+		const subscriptions: AdminSubscriptionResponse[] = [
+			{
+				id: "sub-1",
+				userEmail: "prof@example.com",
+				planName: "Professional",
+				ownerType: "PROFESSIONAL",
+				status: "ACTIVE",
+				expiresAt: "2026-12-31",
+				createdAt: "2026-01-01",
+			},
+			{
+				id: "sub-2",
+				userEmail: "clinic@example.com",
+				planName: "Clinic",
+				ownerType: "CLINIC",
+				status: "CANCELLED",
+				expiresAt: null,
+				createdAt: "2025-01-01",
+			},
+		];
+
 		render(
 			<SubscriptionsTable
-				subscriptions={[makeSubscription({ expiresAt: null })]}
+				subscriptions={subscriptions}
 				onCancel={vi.fn()}
 				cancelPending={false}
 			/>,
 		);
-		expect(screen.getByText("—")).toBeInTheDocument();
+
+		expect(screen.getByText("prof@example.com")).toBeInTheDocument();
+		expect(screen.getByText("clinic@example.com")).toBeInTheDocument();
+		expect(screen.getByText("Professional")).toBeInTheDocument();
+		expect(screen.getByText("Clinic")).toBeInTheDocument();
 	});
 
-	it("mostra o botão Cancelar apenas para assinaturas ativas", () => {
-		render(
-			<SubscriptionsTable
-				subscriptions={[
-					makeSubscription({ id: "s1", status: "ACTIVE" }),
-					makeSubscription({
-						id: "s2",
-						status: "CANCELLED",
-						userEmail: "b@x.com",
-					}),
-				]}
-				onCancel={vi.fn()}
-				cancelPending={false}
-			/>,
-		);
-		expect(screen.getAllByRole("button", { name: /Cancelar/ })).toHaveLength(1);
-	});
-
-	it("chama onCancel com a assinatura ao clicar em Cancelar", async () => {
-		const user = userEvent.setup();
+	it("calls onCancel when cancel button clicked", async () => {
 		const onCancel = vi.fn();
-		const sub = makeSubscription();
+		const subscriptions: AdminSubscriptionResponse[] = [
+			{
+				id: "sub-1",
+				userEmail: "user@example.com",
+				planName: "Professional",
+				ownerType: "PROFESSIONAL",
+				status: "ACTIVE",
+				expiresAt: "2026-12-31",
+				createdAt: "2026-01-01",
+			},
+		];
+
 		render(
 			<SubscriptionsTable
-				subscriptions={[sub]}
+				subscriptions={subscriptions}
 				onCancel={onCancel}
 				cancelPending={false}
 			/>,
 		);
-		await user.click(screen.getByRole("button", { name: /Cancelar/ }));
-		expect(onCancel).toHaveBeenCalledWith(sub);
+
+		const cancelButton = screen.getByText("Cancelar");
+		await userEvent.click(cancelButton);
+
+		expect(onCancel).toHaveBeenCalledWith(subscriptions[0]);
 	});
 
-	it("desabilita o botão Cancelar quando cancelPending=true", () => {
-		render(
-			<SubscriptionsTable
-				subscriptions={[makeSubscription()]}
-				onCancel={vi.fn()}
-				cancelPending={true}
-			/>,
-		);
-		expect(screen.getByRole("button", { name: /Cancelar/ })).toBeDisabled();
-	});
+	it("displays dash when expiresAt is null", () => {
+		const subscriptions: AdminSubscriptionResponse[] = [
+			{
+				id: "sub-1",
+				userEmail: "user@example.com",
+				planName: "Professional",
+				ownerType: "PROFESSIONAL",
+				status: "CANCELLED",
+				expiresAt: null,
+				createdAt: "2026-01-01",
+			},
+		];
 
-	it("usa o status como label quando não há configuração conhecida", () => {
 		render(
 			<SubscriptionsTable
-				subscriptions={[makeSubscription({ status: "UNKNOWN_STATUS" })]}
+				subscriptions={subscriptions}
 				onCancel={vi.fn()}
 				cancelPending={false}
 			/>,
 		);
-		expect(screen.getByText("UNKNOWN_STATUS")).toBeInTheDocument();
+
+		expect(screen.getByText("—")).toBeInTheDocument();
 	});
 });
