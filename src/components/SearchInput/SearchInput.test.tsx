@@ -1,95 +1,92 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-import SearchInput from "./SearchInput";
 
 vi.mock("@/components/ui/input", () => ({
-	Input: ({
-		className,
-		placeholder,
-		type,
-		...rest
-	}: Record<string, unknown>) => (
+	Input: ({ className, ...props }: Record<string, unknown>) => (
 		<input
-			{...rest}
 			className={className as string}
-			placeholder={placeholder as string}
-			type={type as string}
+			{...(props as Record<string, unknown>)}
 		/>
 	),
 }));
 
-vi.mock("lucide-react", () => ({
-	Search: ({ size, strokeWidth, role }: Record<string, unknown>) => (
-		<span role={role as string} data-size={size} data-stroke={strokeWidth}>
-			SearchIcon
-		</span>
-	),
-	ArrowRight: ({ size, strokeWidth, role }: Record<string, unknown>) => (
-		<span role={role as string} data-size={size} data-stroke={strokeWidth}>
-			ArrowIcon
-		</span>
-	),
-}));
+import SearchInput from "./SearchInput";
 
 describe("SearchInput", () => {
-	it("should render the search input field", () => {
-		const { container } = render(<SearchInput />);
-		const input = container.querySelector("input");
-		expect(input).toBeInTheDocument();
-	});
-
-	it("should render input with correct placeholder text", () => {
+	it("renders search input field", () => {
 		render(<SearchInput />);
-		const input = screen.getByPlaceholderText("Search for anything...");
-		expect(input).toBeInTheDocument();
+		expect(
+			screen.getByPlaceholderText(/search for anything/i),
+		).toBeInTheDocument();
 	});
 
-	it("should render input with search type", () => {
-		const { container } = render(<SearchInput />);
-		const input = container.querySelector("input");
+	it("renders search input with correct type", () => {
+		render(<SearchInput />);
+		const input = screen.getByPlaceholderText(/search for anything/i);
 		expect(input).toHaveAttribute("type", "search");
 	});
 
-	it("should render search icon", () => {
+	it("renders search icon", () => {
 		render(<SearchInput />);
-		expect(screen.getByText("SearchIcon")).toBeInTheDocument();
+		const container =
+			screen.getByPlaceholderText(/search for anything/i).parentElement;
+		const svgs = container?.querySelectorAll("svg");
+		expect(svgs?.length).toBeGreaterThanOrEqual(1);
 	});
 
-	it("should render submit button with arrow icon", () => {
+	it("renders submit button with arrow icon", () => {
 		render(<SearchInput />);
-		expect(screen.getByText("ArrowIcon")).toBeInTheDocument();
+		const button = screen.getByRole("button", { name: /submit search/i });
+		expect(button).toBeInTheDocument();
+		expect(button).toHaveAttribute("type", "submit");
 	});
 
-	it("should have submit button with correct type", () => {
+	it("applies correct styling to input", () => {
 		render(<SearchInput />);
-		const submitButton = screen.getByRole("button");
-		expect(submitButton).toHaveAttribute("type", "submit");
-	});
-
-	it("should apply padding classes to input", () => {
-		const { container } = render(<SearchInput />);
-		const input = container.querySelector("input");
+		const input = screen.getByPlaceholderText(/search for anything/i);
+		expect(input).toHaveClass("peer");
+		expect(input).toHaveClass("w-full");
 		expect(input).toHaveClass("pl-9");
 		expect(input).toHaveClass("pr-9");
 	});
 
-	it("should render icon with presentation role", () => {
+	it("renders button with correct styling", () => {
 		render(<SearchInput />);
-		const icons = screen.getAllByRole("presentation");
-		expect(icons.length).toBeGreaterThan(0);
+		const button = screen.getByRole("button", { name: /submit search/i });
+		expect(button).toHaveClass("rounded-r-lg");
 	});
 
-	it("should have input with peer class for styling", () => {
-		const { container } = render(<SearchInput />);
-		const input = container.querySelector("input");
-		expect(input).toHaveClass("peer");
+	it("renders container with space-y-2", () => {
+		render(<SearchInput />);
+		const container =
+			screen.getByPlaceholderText(/search for anything/i).parentElement
+				?.parentElement;
+		expect(container).toHaveClass("space-y-2");
 	});
 
-	it("should render all interactive elements", () => {
+	it("button is not disabled by default", () => {
+		render(<SearchInput />);
+		const button = screen.getByRole("button", { name: /submit search/i });
+		expect(button).not.toBeDisabled();
+	});
+
+	it("renders proper aria-label for button", () => {
+		render(<SearchInput />);
+		expect(
+			screen.getByRole("button", { name: /submit search/i }),
+		).toBeInTheDocument();
+	});
+
+	it("input field accepts user input", async () => {
+		render(<SearchInput />);
+		const input = screen.getByPlaceholderText(/search for anything/i);
+		await userEvent.type(input, "test query");
+		expect(input).toHaveValue("test query");
+	});
+
+	it("renders without crashing", () => {
 		const { container } = render(<SearchInput />);
-		const input = container.querySelector("input");
-		const button = screen.getByRole("button");
-		expect(input).toBeInTheDocument();
-		expect(button).toBeInTheDocument();
+		expect(container).toBeInTheDocument();
 	});
 });

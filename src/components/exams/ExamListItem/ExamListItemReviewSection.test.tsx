@@ -1,69 +1,12 @@
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
-
-vi.mock("lucide-react", () => ({
-	FileText: () => <span data-testid="file-text-icon">FileText</span>,
-}));
-
-vi.mock("@/components/ui/button", () => ({
-	Button: ({
-		children,
-		disabled,
-		onClick,
-		className,
-		...props
-	}: {
-		children: React.ReactNode;
-		disabled?: boolean;
-		onClick?: () => void;
-		className?: string;
-		[key: string]: unknown;
-	}) => (
-		<button
-			type="button"
-			disabled={disabled}
-			onClick={onClick}
-			className={className}
-			{...props}
-		>
-			{children}
-		</button>
-	),
-}));
-
-vi.mock("@/components/ui/textarea", () => ({
-	Textarea: ({
-		value,
-		onChange,
-		placeholder,
-		rows,
-		className,
-		...props
-	}: {
-		value: string;
-		onChange: (e: unknown) => void;
-		placeholder?: string;
-		rows?: number;
-		className?: string;
-		[key: string]: unknown;
-	}) => (
-		<textarea
-			value={value}
-			onChange={onChange}
-			placeholder={placeholder}
-			rows={rows}
-			className={className}
-			{...props}
-		/>
-	),
-}));
-
 import { ExamListItemReviewSection } from "./ExamListItemReviewSection";
 
 describe("ExamListItemReviewSection", () => {
 	const defaultProps = {
-		isProfessional: false,
-		examStatus: "PENDING" as const,
+		isProfessional: true,
+		examStatus: "UPLOADED" as const,
 		showReviewForm: false,
 		setShowReviewForm: vi.fn(),
 		reviewNotes: "",
@@ -72,156 +15,192 @@ describe("ExamListItemReviewSection", () => {
 		onReview: vi.fn(),
 	};
 
-	it("renders nothing when not professional and status is not UPLOADED", () => {
-		const { container } = render(
-			<ExamListItemReviewSection {...defaultProps} />,
-		);
+	it("renderiza botão para adicionar observações quando profissional, status UPLOADED e form não visível", () => {
+		render(<ExamListItemReviewSection {...defaultProps} />);
 
-		expect(container.firstChild).toBeNull();
+		expect(screen.getByText("Adicionar observações")).toBeInTheDocument();
 	});
 
-	it("renders add observations button when professional and exam status is UPLOADED", () => {
+	it("não renderiza botão quando status não é UPLOADED", () => {
+		render(
+			<ExamListItemReviewSection {...defaultProps} examStatus="PENDING" />,
+		);
+
+		expect(screen.queryByText("Adicionar observações")).not.toBeInTheDocument();
+	});
+
+	it("não renderiza botão quando não é profissional", () => {
+		render(
+			<ExamListItemReviewSection {...defaultProps} isProfessional={false} />,
+		);
+
+		expect(screen.queryByText("Adicionar observações")).not.toBeInTheDocument();
+	});
+
+	it("não renderiza botão quando form já está visível", () => {
+		render(
+			<ExamListItemReviewSection {...defaultProps} showReviewForm={true} />,
+		);
+
+		expect(screen.queryByText("Adicionar observações")).not.toBeInTheDocument();
+	});
+
+	it("chama setShowReviewForm quando botão é clicado", async () => {
+		const setShowReviewForm = vi.fn();
+		const user = userEvent.setup();
+
 		render(
 			<ExamListItemReviewSection
 				{...defaultProps}
-				isProfessional
-				examStatus="UPLOADED"
-				showReviewForm={false}
+				setShowReviewForm={setShowReviewForm}
 			/>,
 		);
 
+		await user.click(screen.getByText("Adicionar observações"));
+
+		expect(setShowReviewForm).toHaveBeenCalledWith(true);
+	});
+
+	it("renderiza textarea quando showReviewForm é true", () => {
+		render(
+			<ExamListItemReviewSection {...defaultProps} showReviewForm={true} />,
+		);
+
 		expect(
-			screen.getByRole("button", { name: /Adicionar observações/i }),
+			screen.getByPlaceholderText(
+				"Descreva suas observações sobre o resultado...",
+			),
 		).toBeInTheDocument();
 	});
 
-	it("displays file text icon in observations button", () => {
+	it("renderiza textarea com valor correto", () => {
 		render(
 			<ExamListItemReviewSection
 				{...defaultProps}
-				isProfessional
-				examStatus="UPLOADED"
-				showReviewForm={false}
+				showReviewForm={true}
+				reviewNotes="Teste de observação"
 			/>,
 		);
 
-		expect(screen.getByTestId("file-text-icon")).toBeInTheDocument();
+		const textareaElement = screen.getByDisplayValue("Teste de observação");
+		expect(textareaElement).toBeInTheDocument();
 	});
 
-	it("hides add observations button when review form is shown", () => {
+	it("renderiza botão Salvar quando form visível", () => {
 		render(
-			<ExamListItemReviewSection
-				{...defaultProps}
-				isProfessional
-				examStatus="UPLOADED"
-				showReviewForm
-			/>,
+			<ExamListItemReviewSection {...defaultProps} showReviewForm={true} />,
 		);
-
-		expect(
-			screen.queryByRole("button", { name: /Adicionar observações/i }),
-		).not.toBeInTheDocument();
-	});
-
-	it("renders review form when showReviewForm is true", () => {
-		render(<ExamListItemReviewSection {...defaultProps} showReviewForm />);
-
-		expect(
-			screen.getByPlaceholderText(/Descreva suas observações/i),
-		).toBeInTheDocument();
-	});
-
-	it("renders textarea with correct placeholder", () => {
-		render(<ExamListItemReviewSection {...defaultProps} showReviewForm />);
-
-		const textarea = screen.getByPlaceholderText(
-			/Descreva suas observações sobre o resultado/i,
-		);
-		expect(textarea).toBeInTheDocument();
-	});
-
-	it("textarea has 3 rows", () => {
-		render(<ExamListItemReviewSection {...defaultProps} showReviewForm />);
-
-		const textarea = screen.getByPlaceholderText(/Descreva suas observações/i);
-		expect(textarea).toHaveAttribute("rows", "3");
-	});
-
-	it("renders save button when form is shown", () => {
-		render(<ExamListItemReviewSection {...defaultProps} showReviewForm />);
 
 		expect(screen.getByRole("button", { name: /Salvar/i })).toBeInTheDocument();
 	});
 
-	it("renders cancel button when form is shown", () => {
-		render(<ExamListItemReviewSection {...defaultProps} showReviewForm />);
+	it("renderiza botão Cancelar quando form visível", () => {
+		render(
+			<ExamListItemReviewSection {...defaultProps} showReviewForm={true} />,
+		);
 
 		expect(
 			screen.getByRole("button", { name: /Cancelar/i }),
 		).toBeInTheDocument();
 	});
 
-	it("disables save button when reviewing", () => {
+	it("chama onReview quando botão Salvar é clicado", async () => {
+		const onReview = vi.fn();
+		const user = userEvent.setup();
+
 		render(
-			<ExamListItemReviewSection {...defaultProps} showReviewForm reviewing />,
+			<ExamListItemReviewSection
+				{...defaultProps}
+				showReviewForm={true}
+				onReview={onReview}
+			/>,
+		);
+
+		await user.click(screen.getByRole("button", { name: /Salvar/i }));
+
+		expect(onReview).toHaveBeenCalled();
+	});
+
+	it("chama setShowReviewForm(false) quando botão Cancelar é clicado", async () => {
+		const setShowReviewForm = vi.fn();
+		const user = userEvent.setup();
+
+		render(
+			<ExamListItemReviewSection
+				{...defaultProps}
+				showReviewForm={true}
+				setShowReviewForm={setShowReviewForm}
+			/>,
+		);
+
+		await user.click(screen.getByRole("button", { name: /Cancelar/i }));
+
+		expect(setShowReviewForm).toHaveBeenCalledWith(false);
+	});
+
+	it("desabilita botão Salvar quando reviewing é true", () => {
+		render(
+			<ExamListItemReviewSection
+				{...defaultProps}
+				showReviewForm={true}
+				reviewing={true}
+			/>,
 		);
 
 		expect(screen.getByRole("button", { name: /Salvando/i })).toBeDisabled();
 	});
 
-	it("displays review notes in textarea", () => {
+	it("renderiza 'Salvando...' quando reviewing é true", () => {
 		render(
 			<ExamListItemReviewSection
 				{...defaultProps}
-				showReviewForm
-				reviewNotes="Sample review notes"
+				showReviewForm={true}
+				reviewing={true}
 			/>,
 		);
 
-		const textarea = screen.getByDisplayValue("Sample review notes");
-		expect(textarea).toBeInTheDocument();
+		expect(screen.getByText("Salvando...")).toBeInTheDocument();
 	});
 
-	it("hides add observations button when form is already shown", () => {
+	it("renderiza 'Salvar' quando reviewing é false", () => {
 		render(
 			<ExamListItemReviewSection
 				{...defaultProps}
-				isProfessional
-				examStatus="UPLOADED"
-				showReviewForm
+				showReviewForm={true}
+				reviewing={false}
 			/>,
+		);
+
+		expect(screen.getByRole("button", { name: "Salvar" })).toBeInTheDocument();
+	});
+
+	it("renderiza textarea com 3 linhas por padrão", () => {
+		render(
+			<ExamListItemReviewSection {...defaultProps} showReviewForm={true} />,
+		);
+
+		const textarea = screen.getByPlaceholderText(
+			"Descreva suas observações sobre o resultado...",
+		);
+		expect(textarea).toHaveAttribute("rows", "3");
+	});
+
+	it("renderiza form sem botão quando showReviewForm é false", () => {
+		render(
+			<ExamListItemReviewSection {...defaultProps} showReviewForm={false} />,
 		);
 
 		expect(
-			screen.queryByRole("button", { name: /Adicionar observações/i }),
+			screen.queryByPlaceholderText(
+				"Descreva suas observações sobre o resultado...",
+			),
 		).not.toBeInTheDocument();
 	});
 
-	it("renders both save and cancel buttons in correct order", () => {
-		render(<ExamListItemReviewSection {...defaultProps} showReviewForm />);
+	it("renderiza ícone FileText no botão adicionar observações", () => {
+		render(<ExamListItemReviewSection {...defaultProps} />);
 
-		const buttons = screen.getAllByRole("button");
-		const saveButton = buttons.find((b) => b.textContent?.includes("Salvar"));
-		const cancelButton = buttons.find((b) =>
-			b.textContent?.includes("Cancelar"),
-		);
-
-		expect(saveButton).toBeInTheDocument();
-		expect(cancelButton).toBeInTheDocument();
-	});
-
-	it("renders different button text when not professional even if conditions met", () => {
-		render(
-			<ExamListItemReviewSection
-				{...defaultProps}
-				isProfessional={false}
-				examStatus="UPLOADED"
-				showReviewForm={false}
-			/>,
-		);
-
-		expect(
-			screen.queryByRole("button", { name: /Adicionar observações/i }),
-		).not.toBeInTheDocument();
+		const button = screen.getByText("Adicionar observações");
+		expect(button.querySelector("svg")).toBeInTheDocument();
 	});
 });

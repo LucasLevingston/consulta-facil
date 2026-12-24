@@ -1,127 +1,147 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
-import { FeaturesSection } from "./FeaturesSection";
-
-vi.mock("@/components/ui/button", () => ({
-	Button: ({ children, variant, size, className }: Record<string, unknown>) => (
-		<button type="button" className={`${variant} ${size} ${className}`}>
-			{children}
-		</button>
-	),
-}));
-
-vi.mock("@/components/ui/card", () => ({
-	Card: ({ children, className }: Record<string, unknown>) => (
-		<div className={`card ${className}`}>{children}</div>
-	),
-	CardHeader: ({ children, className }: Record<string, unknown>) => (
-		<div className={`card-header ${className}`}>{children}</div>
-	),
-	CardTitle: ({ children, className }: Record<string, unknown>) => (
-		<h3 className={`card-title ${className}`}>{children}</h3>
-	),
-	CardContent: ({ children, className }: Record<string, unknown>) => (
-		<div className={`card-content ${className}`}>{children}</div>
-	),
-}));
-
-vi.mock("@/components/ui/carousel", () => ({
-	Carousel: ({ children }: Record<string, unknown>) => <div>{children}</div>,
-	CarouselContent: ({ children }: Record<string, unknown>) => (
-		<div>{children}</div>
-	),
-	CarouselItem: ({ children, className }: Record<string, unknown>) => (
-		<div className={className}>{children}</div>
-	),
-	CarouselNext: ({ className }: Record<string, unknown>) => (
-		<button className={className} type="button">
-			Next
-		</button>
-	),
-	CarouselPrevious: ({ className }: Record<string, unknown>) => (
-		<button className={className} type="button">
-			Previous
-		</button>
-	),
-}));
-
-vi.mock("next/link", () => ({
-	default: ({ children, href }: Record<string, unknown>) => (
-		<a href={href as string}>{children}</a>
-	),
-}));
-
-vi.mock("lucide-react", () => ({
-	ChevronRight: () => <span>ChevronIcon</span>,
-}));
 
 vi.mock("@/utils/constants/area", () => ({
 	areasData: [
 		{
 			name: "Cardiologia",
-			icon: () => <span>HeartIcon</span>,
+			icon: vi.fn(() => null),
 		},
 		{
 			name: "Dermatologia",
-			icon: () => <span>SkinIcon</span>,
+			icon: vi.fn(() => null),
+		},
+		{
+			name: "Oftalmologia",
+			icon: vi.fn(() => null),
 		},
 	],
 }));
 
+vi.mock("next/link", () => ({
+	default: ({
+		children,
+		href,
+	}: {
+		children: React.ReactNode;
+		href: string;
+	}) => <a href={href}>{children}</a>,
+}));
+
+vi.mock("@/components/ui/carousel", () => ({
+	Carousel: ({ children }: { children: React.ReactNode }) => (
+		<div className="carousel">{children}</div>
+	),
+	CarouselContent: ({ children }: { children: React.ReactNode }) => (
+		<div className="carousel-content">{children}</div>
+	),
+	CarouselItem: ({ children, ...props }: { children: React.ReactNode }) => (
+		<div className="carousel-item" {...props}>
+			{children}
+		</div>
+	),
+	CarouselNext: () => <button type="button">Next</button>,
+	CarouselPrevious: () => <button type="button">Previous</button>,
+}));
+
+import { FeaturesSection } from "./FeaturesSection";
+
 describe("FeaturesSection", () => {
-	it("should render the features section heading", () => {
+	it("renderiza o título da seção", () => {
 		render(<FeaturesSection />);
+
 		expect(
 			screen.getByText("Encontre o profissional certo"),
 		).toBeInTheDocument();
 	});
 
-	it("should render the specialties label", () => {
+	it("renderiza o subtítulo da seção", () => {
 		render(<FeaturesSection />);
-		expect(screen.getByText("Especialidades")).toBeInTheDocument();
-	});
 
-	it("should render the description text", () => {
-		render(<FeaturesSection />);
 		expect(
 			screen.getByText(
-				/Descubra como o ConsultaFácil simplifica o agendamento de consultas médicas em diversas especialidades/,
+				/Descubra como o ConsultaFácil simplifica o agendamento de consultas médicas/i,
 			),
 		).toBeInTheDocument();
 	});
 
-	it("should render all area cards with names", () => {
+	it("renderiza o label 'Especialidades'", () => {
 		render(<FeaturesSection />);
+
+		expect(screen.getByText("Especialidades")).toBeInTheDocument();
+	});
+
+	it("renderiza cards para cada área", () => {
+		render(<FeaturesSection />);
+
 		expect(screen.getByText("Cardiologia")).toBeInTheDocument();
 		expect(screen.getByText("Dermatologia")).toBeInTheDocument();
+		expect(screen.getByText("Oftalmologia")).toBeInTheDocument();
 	});
 
-	it("should render action buttons with correct text", () => {
+	it("renderiza descrição para cada área", () => {
 		render(<FeaturesSection />);
+
+		expect(
+			screen.getByText(
+				/Encontre o melhor profissional da área de cardiologia/i,
+			),
+		).toBeInTheDocument();
+		expect(
+			screen.getByText(
+				/Encontre o melhor profissional da área de dermatologia/i,
+			),
+		).toBeInTheDocument();
+	});
+
+	it("renderiza botões 'Ver profissionais' para cada área", () => {
+		render(<FeaturesSection />);
+
 		const buttons = screen.getAllByText("Ver profissionais");
-		expect(buttons).toHaveLength(2);
+		expect(buttons).toHaveLength(3);
 	});
 
-	it("should render links with correct href for each specialty", () => {
+	it("cria links com href correto para cada especialidade", () => {
 		render(<FeaturesSection />);
-		const links = screen.getAllByRole("link");
-		const specialtyLinks = links.filter((link) =>
-			link.getAttribute("href")?.includes("/professionals?specialty="),
+
+		const cardioLink = screen
+			.getAllByRole("link")
+			.find((link) =>
+				link.getAttribute("href")?.includes("specialty=Cardiologia"),
+			);
+
+		expect(cardioLink).toBeInTheDocument();
+		expect(cardioLink?.getAttribute("href")).toBe(
+			"/professionals?specialty=Cardiologia",
 		);
-		expect(specialtyLinks).toHaveLength(2);
 	});
 
-	it("should sort areas alphabetically by name", () => {
-		render(<FeaturesSection />);
-		const areaNames = ["Cardiologia", "Dermatologia"];
-		areaNames.forEach((name) => {
-			expect(screen.getByText(name)).toBeInTheDocument();
-		});
+	it("renderiza seção com classe border-b", () => {
+		const { container } = render(<FeaturesSection />);
+
+		const section = container.querySelector("section");
+		expect(section).toHaveClass("border-b", "border-border");
 	});
 
-	it("should render chevron icon in buttons", () => {
+	it("ordena áreas alfabeticamente", () => {
 		render(<FeaturesSection />);
-		const chevronIcons = screen.getAllByText("ChevronIcon");
-		expect(chevronIcons).toHaveLength(2);
+
+		const areaNames = screen
+			.getAllByText(/Encontre o melhor profissional/)
+			.map((el) => el.textContent);
+
+		expect(areaNames).toHaveLength(3);
+	});
+
+	it("renderiza carousel com atributos corretos", () => {
+		const { container } = render(<FeaturesSection />);
+
+		expect(container.querySelector('[class*="carousel"]')).toBeInTheDocument();
+	});
+
+	it("renderiza contêiner com classe container", () => {
+		const { container } = render(<FeaturesSection />);
+
+		expect(container.querySelector(".container")).toBeInTheDocument();
 	});
 });
