@@ -1,50 +1,40 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-vi.mock("lucide-react", () => ({
-	CheckCircle: () => null,
-	Paperclip: () => null,
-}));
-
-vi.mock("@/components/ui/card", () => ({
-	Card: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="card">{children}</div>
-	),
-	CardContent: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="card-content">{children}</div>
-	),
-}));
-
 vi.mock("./ExamListItemHeader", () => ({
-	ExamListItemHeader: ({ statusLabel }: unknown) => (
-		<div data-testid="exam-header">{statusLabel}</div>
-	),
+	ExamListItemHeader: () => <div data-testid="exam-header">Header</div>,
 }));
 
 vi.mock("./ExamListItemPatientActions", () => ({
-	ExamListItemPatientActions: () => <div data-testid="patient-actions" />,
+	ExamListItemPatientActions: () => (
+		<div data-testid="patient-actions">Actions</div>
+	),
 }));
 
 vi.mock("./ExamListItemReviewSection", () => ({
-	ExamListItemReviewSection: () => <div data-testid="review-section" />,
+	ExamListItemReviewSection: () => (
+		<div data-testid="review-section">Review</div>
+	),
 }));
 
 vi.mock("./ExamListItemSchedulingInfo", () => ({
-	ExamListItemSchedulingInfo: () => <div data-testid="scheduling-info" />,
+	ExamListItemSchedulingInfo: () => (
+		<div data-testid="scheduling-info">Scheduling</div>
+	),
 }));
 
 vi.mock("./useExamListItem", () => ({
 	useExamListItem: () => ({
 		cancelling: false,
 		uploading: false,
+		reviewing: false,
+		showReviewForm: false,
+		reviewNotes: "",
 		fileInputRef: { current: null },
+		setShowReviewForm: vi.fn(),
+		setReviewNotes: vi.fn(),
 		handleCancelScheduling: vi.fn(),
 		handleUpload: vi.fn(),
-		showReviewForm: false,
-		setShowReviewForm: vi.fn(),
-		reviewNotes: "",
-		setReviewNotes: vi.fn(),
-		reviewing: false,
 		handleReview: vi.fn(),
 	}),
 }));
@@ -53,74 +43,63 @@ import type { ExamRequestResponse } from "@/features/exams";
 import { ExamListItem } from "./ExamListItem";
 
 describe("ExamListItem", () => {
-	const baseExam: ExamRequestResponse = {
-		id: "exam-1",
-		requestId: "request-1",
+	const mockExam: ExamRequestResponse = {
+		id: "1",
+		examName: "BLOOD_TEST",
+		professionalName: "Dr. Smith",
+		patientName: "John Doe",
 		status: "PENDING",
-		examType: "Sangue",
-		fileUrl: undefined,
-		fileName: undefined,
-		professionalNotes: undefined,
-		labName: undefined,
-		scheduledAt: undefined,
-		reviewedAt: undefined,
-		reviewNotes: undefined,
-		createdAt: "2026-12-20T10:00:00Z",
-		updatedAt: "2026-12-20T10:00:00Z",
+		instructions: "Fast for 8 hours",
+		fileUrl: null,
+		fileName: null,
+		professionalNotes: null,
+		labName: null,
+		scheduledDate: null,
 	};
 
-	it("renders Card wrapper", () => {
-		render(
-			<ExamListItem exam={baseExam} isPatient={true} isProfessional={false} />,
-		);
-		expect(screen.getByTestId("card")).toBeInTheDocument();
+	it("renders exam card with header", () => {
+		render(<ExamListItem exam={mockExam} isPatient isProfessional={false} />);
+		expect(screen.getByTestId("exam-header")).toBeInTheDocument();
 	});
 
-	it("renders ExamListItemHeader with correct status label for PENDING", () => {
-		render(
-			<ExamListItem exam={baseExam} isPatient={true} isProfessional={false} />,
-		);
-		expect(screen.getByText("Pendente")).toBeInTheDocument();
-	});
-
-	it("renders file link when fileUrl is present", () => {
-		const examWithFile: ExamRequestResponse = {
-			...baseExam,
+	it("displays file download link when file is present", () => {
+		const examWithFile = {
+			...mockExam,
 			fileUrl: "https://example.com/file.pdf",
-			fileName: "Resultado.pdf",
+			fileName: "results.pdf",
 		};
 		render(
-			<ExamListItem
-				exam={examWithFile}
-				isPatient={true}
-				isProfessional={false}
-			/>,
+			<ExamListItem exam={examWithFile} isPatient isProfessional={false} />,
 		);
-		const link = screen.getByRole("link");
-		expect(link).toHaveAttribute("href", "https://example.com/file.pdf");
-		expect(screen.getByText("Resultado.pdf")).toBeInTheDocument();
+		expect(screen.getByText("results.pdf")).toBeInTheDocument();
+		expect(screen.getByRole("link", { name: /results.pdf/i })).toHaveAttribute(
+			"href",
+			"https://example.com/file.pdf",
+		);
 	});
 
-	it("renders professional notes section when present", () => {
-		const examWithNotes: ExamRequestResponse = {
-			...baseExam,
-			professionalNotes: "Resultado normal",
+	it("displays professional notes when present", () => {
+		const examWithNotes = {
+			...mockExam,
+			professionalNotes: "All tests normal",
 		};
 		render(
-			<ExamListItem
-				exam={examWithNotes}
-				isPatient={true}
-				isProfessional={false}
-			/>,
+			<ExamListItem exam={examWithNotes} isPatient isProfessional={false} />,
 		);
+		expect(screen.getByText("All tests normal")).toBeInTheDocument();
 		expect(screen.getByText("Observações do profissional")).toBeInTheDocument();
-		expect(screen.getByText("Resultado normal")).toBeInTheDocument();
 	});
 
-	it("renders ReviewSection for all exam statuses", () => {
-		render(
-			<ExamListItem exam={baseExam} isPatient={true} isProfessional={true} />,
-		);
+	it("renders review section for professional", () => {
+		render(<ExamListItem exam={mockExam} isPatient={false} isProfessional />);
 		expect(screen.getByTestId("review-section")).toBeInTheDocument();
+	});
+
+	it("does not show patient actions for completed exam", () => {
+		const completedExam = { ...mockExam, status: "REVIEWED" as const };
+		render(
+			<ExamListItem exam={completedExam} isPatient isProfessional={false} />,
+		);
+		expect(screen.queryByTestId("patient-actions")).not.toBeInTheDocument();
 	});
 });

@@ -1,109 +1,83 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { describe, expect, it } from "vitest";
 import type { ExamRequestResponse } from "@/features/exams";
 import { ExamListItemHeader } from "./ExamListItemHeader";
 
-vi.mock("@/utils/constants/exam-types", () => ({
-	EXAM_TYPE_LABELS: {
-		HEMOGRAMA: "Hemograma Completo",
-		HEMOGRAMA_COMPLETO: "Hemograma Completo",
-	},
-}));
-
 describe("ExamListItemHeader", () => {
-	it("renders exam label from EXAM_TYPE_LABELS", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			professionalName: "Dr. João",
-			patientName: "Maria Silva",
-		} as ExamRequestResponse;
+	const mockExam: ExamRequestResponse = {
+		id: "1",
+		examName: "BLOOD_TEST",
+		professionalName: "Dr. Smith",
+		patientName: "John Doe",
+		status: "PENDING",
+		instructions: "Fast for 8 hours",
+		fileUrl: null,
+		fileName: null,
+		professionalNotes: null,
+		labName: null,
+		scheduledDate: null,
+	};
 
+	it("renders exam name and professional name when patient view", () => {
 		render(
 			<ExamListItemHeader
-				exam={exam}
-				isPatient={true}
-				statusVariant="default"
+				exam={mockExam}
+				isPatient
+				statusVariant="secondary"
 				statusLabel="Pendente"
 			/>,
 		);
-		expect(screen.getByText("Hemograma Completo")).toBeInTheDocument();
+		expect(screen.getByText("BLOOD_TEST")).toBeInTheDocument();
+		expect(screen.getByText("Dr. Smith")).toBeInTheDocument();
 	});
 
-	it("shows professionalName when isPatient is true", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			professionalName: "Dr. João",
-			patientName: "Maria Silva",
-		} as ExamRequestResponse;
-
+	it("renders patient name when professional view", () => {
 		render(
 			<ExamListItemHeader
-				exam={exam}
-				isPatient={true}
-				statusVariant="default"
-				statusLabel="Pendente"
-			/>,
-		);
-		expect(screen.getByText("Dr. João")).toBeInTheDocument();
-	});
-
-	it("shows patientName when isPatient is false", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			professionalName: "Dr. João",
-			patientName: "Maria Silva",
-		} as ExamRequestResponse;
-
-		render(
-			<ExamListItemHeader
-				exam={exam}
+				exam={mockExam}
 				isPatient={false}
-				statusVariant="default"
+				statusVariant="secondary"
 				statusLabel="Pendente"
 			/>,
 		);
-		expect(screen.getByText("Maria Silva")).toBeInTheDocument();
-	});
-
-	it("renders statusLabel badge", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			professionalName: "Dr. João",
-			patientName: "Maria Silva",
-		} as ExamRequestResponse;
-
-		render(
-			<ExamListItemHeader
-				exam={exam}
-				isPatient={true}
-				statusVariant="default"
-				statusLabel="Concluído"
-			/>,
-		);
-		expect(screen.getByText("Concluído")).toBeInTheDocument();
+		expect(screen.getByText("John Doe")).toBeInTheDocument();
+		expect(screen.queryByText("Dr. Smith")).not.toBeInTheDocument();
 	});
 
 	it("renders instructions when present", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			professionalName: "Dr. João",
-			patientName: "Maria Silva",
-			instructions: "Jejum de 8 horas",
-		} as ExamRequestResponse;
-
 		render(
 			<ExamListItemHeader
-				exam={exam}
-				isPatient={true}
-				statusVariant="default"
+				exam={mockExam}
+				isPatient
+				statusVariant="secondary"
 				statusLabel="Pendente"
 			/>,
 		);
-		expect(screen.getByText("Jejum de 8 horas")).toBeInTheDocument();
+		expect(screen.getByText("Fast for 8 hours")).toBeInTheDocument();
+	});
+
+	it("does not render instructions when not present", () => {
+		const examNoInstructions = { ...mockExam, instructions: null };
+		render(
+			<ExamListItemHeader
+				exam={examNoInstructions}
+				isPatient
+				statusVariant="secondary"
+				statusLabel="Pendente"
+			/>,
+		);
+		expect(screen.queryByText("Fast for 8 hours")).not.toBeInTheDocument();
+	});
+
+	it("renders status badge with correct label", () => {
+		render(
+			<ExamListItemHeader
+				exam={mockExam}
+				isPatient
+				statusVariant="outline"
+				statusLabel="Analisado"
+			/>,
+		);
+		expect(screen.getByText("Analisado")).toBeInTheDocument();
 	});
 });

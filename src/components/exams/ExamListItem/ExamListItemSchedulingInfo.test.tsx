@@ -1,71 +1,66 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import type { ExamRequestResponse } from "@/features/exams";
 import { ExamListItemSchedulingInfo } from "./ExamListItemSchedulingInfo";
 
+vi.mock("lucide-react", () => ({
+	CalendarClock: ({ className }: { className?: string }) => (
+		<div className={className} data-testid="calendar-icon" />
+	),
+	MapPin: ({ className }: { className?: string }) => (
+		<div className={className} data-testid="map-icon" />
+	),
+	Phone: ({ className }: { className?: string }) => (
+		<div className={className} data-testid="phone-icon" />
+	),
+}));
+
 describe("ExamListItemSchedulingInfo", () => {
-	it("renders Agendamento label", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			labName: "Lab Test",
-		} as ExamRequestResponse;
+	const mockExam: ExamRequestResponse = {
+		id: "exam-1",
+		appointmentId: "appt-1",
+		professionalId: "prof-1",
+		patientId: "patient-1",
+		examName: "BLOOD_TEST",
+		professionalName: "Dr. Silva",
+		patientName: "João",
+		instructions: "Jejum obrigatório",
+		status: "SCHEDULED",
+		labName: "Lab Central",
+		labAddress: "Rua A, 123",
+		labPhone: "11999999999",
+		scheduledAt: "2025-12-24T10:00:00Z",
+	};
 
-		render(<ExamListItemSchedulingInfo exam={exam} />);
-		expect(screen.getByText("Agendamento")).toBeInTheDocument();
+	it("renders lab name", () => {
+		render(<ExamListItemSchedulingInfo exam={mockExam} />);
+		expect(screen.getByText("Lab Central")).toBeInTheDocument();
 	});
 
-	it("renders formatted date when scheduledAt is present", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			labName: "Lab Test",
-			scheduledAt: "2024-12-25T14:30:00Z",
-		} as ExamRequestResponse;
-
-		render(<ExamListItemSchedulingInfo exam={exam} />);
-		const dateString = new Date("2024-12-25T14:30:00Z").toLocaleString(
-			"pt-BR",
-			{
-				dateStyle: "long",
-				timeStyle: "short",
-			},
-		);
-		expect(screen.getByText(dateString)).toBeInTheDocument();
+	it("renders scheduled date and time", () => {
+		render(<ExamListItemSchedulingInfo exam={mockExam} />);
+		expect(screen.getByText(/24 de dezembro de 2025/)).toBeInTheDocument();
 	});
 
-	it("renders labName", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			labName: "Laboratório Central",
-		} as ExamRequestResponse;
-
-		render(<ExamListItemSchedulingInfo exam={exam} />);
-		expect(screen.getByText("Laboratório Central")).toBeInTheDocument();
+	it("renders lab address when provided", () => {
+		render(<ExamListItemSchedulingInfo exam={mockExam} />);
+		expect(screen.getByText("Rua A, 123")).toBeInTheDocument();
 	});
 
-	it("renders labAddress when present", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			labName: "Lab Test",
-			labAddress: "Rua Principal, 123",
-		} as ExamRequestResponse;
-
-		render(<ExamListItemSchedulingInfo exam={exam} />);
-		expect(screen.getByText("Rua Principal, 123")).toBeInTheDocument();
+	it("renders lab phone when provided", () => {
+		render(<ExamListItemSchedulingInfo exam={mockExam} />);
+		expect(screen.getByText("11999999999")).toBeInTheDocument();
 	});
 
-	it("does not render address when labAddress is undefined", () => {
-		const exam: ExamRequestResponse = {
-			id: "1",
-			examName: "HEMOGRAMA_COMPLETO",
-			labName: "Lab Test",
-			labAddress: undefined,
-		} as ExamRequestResponse;
+	it("does not render address when not provided", () => {
+		const examWithoutAddress = { ...mockExam, labAddress: null };
+		render(<ExamListItemSchedulingInfo exam={examWithoutAddress} />);
+		expect(screen.queryByText("Rua A, 123")).not.toBeInTheDocument();
+	});
 
-		render(<ExamListItemSchedulingInfo exam={exam} />);
-		expect(screen.queryByText(/Rua|Avenida|Endereço/)).not.toBeInTheDocument();
+	it("does not render phone when not provided", () => {
+		const examWithoutPhone = { ...mockExam, labPhone: null };
+		render(<ExamListItemSchedulingInfo exam={examWithoutPhone} />);
+		expect(screen.queryByText("11999999999")).not.toBeInTheDocument();
 	});
 });

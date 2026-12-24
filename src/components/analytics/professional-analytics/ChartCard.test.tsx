@@ -3,79 +3,76 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/ui/card", () => ({
 	Card: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="chart-card">{children}</div>
+		<div data-testid="card">{children}</div>
 	),
 	CardHeader: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="chart-header">{children}</div>
+		<div data-testid="card-header">{children}</div>
 	),
 	CardTitle: ({ children }: { children: React.ReactNode }) => (
-		<h3>{children}</h3>
+		<div data-testid="card-title">{children}</div>
 	),
 	CardContent: ({ children }: { children: React.ReactNode }) => (
-		<div data-testid="chart-content">{children}</div>
+		<div data-testid="card-content">{children}</div>
 	),
 }));
 
 import { ChartCard } from "./ChartCard";
 
 describe("ChartCard", () => {
-	it("renders the title", () => {
+	it("renders card with title", () => {
 		render(
-			<ChartCard title="Receita por Período">
+			<ChartCard title="Consultas Mensais">
 				<div>Chart content</div>
 			</ChartCard>,
 		);
-		expect(screen.getByText("Receita por Período")).toBeInTheDocument();
+
+		expect(screen.getByText("Consultas Mensais")).toBeInTheDocument();
+		expect(screen.getByTestId("card")).toBeInTheDocument();
 	});
 
-	it("renders the children content", () => {
+	it("renders children inside card content", () => {
 		render(
-			<ChartCard title="Test Title">
-				<div>Custom chart content</div>
+			<ChartCard title="Test Card">
+				<span data-testid="child-element">Child content</span>
 			</ChartCard>,
 		);
-		expect(screen.getByText("Custom chart content")).toBeInTheDocument();
+
+		expect(screen.getByTestId("child-element")).toBeInTheDocument();
+		expect(screen.getByText("Child content")).toBeInTheDocument();
 	});
 
-	it("renders card structure", () => {
+	it("renders card with multiple children", () => {
 		render(
-			<ChartCard title="Título">
-				<span>Conteúdo</span>
+			<ChartCard title="Multi Child Card">
+				<div>First child</div>
+				<div>Second child</div>
 			</ChartCard>,
 		);
-		expect(screen.getByTestId("chart-card")).toBeInTheDocument();
-		expect(screen.getByTestId("chart-header")).toBeInTheDocument();
-		expect(screen.getByTestId("chart-content")).toBeInTheDocument();
+
+		expect(screen.getByText("First child")).toBeInTheDocument();
+		expect(screen.getByText("Second child")).toBeInTheDocument();
 	});
 
-	it("renders with different titles", () => {
-		const { rerender } = render(
-			<ChartCard title="Primeira Métrica">
-				<div>Content</div>
-			</ChartCard>,
-		);
-		expect(screen.getByText("Primeira Métrica")).toBeInTheDocument();
-
-		rerender(
-			<ChartCard title="Segunda Métrica">
-				<div>Content</div>
-			</ChartCard>,
-		);
-		expect(screen.getByText("Segunda Métrica")).toBeInTheDocument();
-	});
-
-	it("renders complex children", () => {
+	it("renders card header and title", () => {
 		render(
-			<ChartCard title="Complex Chart">
-				<div>
-					<ul>
-						<li>Item 1</li>
-						<li>Item 2</li>
-					</ul>
-				</div>
+			<ChartCard title="Header Test">
+				<div>content</div>
 			</ChartCard>,
 		);
-		expect(screen.getByText("Item 1")).toBeInTheDocument();
-		expect(screen.getByText("Item 2")).toBeInTheDocument();
+
+		expect(screen.getByTestId("card-header")).toBeInTheDocument();
+		expect(screen.getByTestId("card-title")).toBeInTheDocument();
+		expect(screen.getByTestId("card-content")).toBeInTheDocument();
+	});
+
+	it("renders card with empty title", () => {
+		render(
+			<ChartCard title="">
+				<div>Empty title card</div>
+			</ChartCard>,
+		);
+
+		expect(screen.getByText("Empty title card")).toBeInTheDocument();
+		expect(screen.getByTestId("card")).toBeInTheDocument();
 	});
 });
