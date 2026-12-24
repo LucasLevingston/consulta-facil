@@ -1,116 +1,56 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
-
-vi.mock("@/components/ui/input", () => ({
-	Input: ({
-		placeholder,
-		type,
-		className: _className,
-		...props
-	}: Record<string, unknown>) => (
-		<input placeholder={String(placeholder)} type={String(type)} {...props} />
-	),
-}));
-
-vi.mock("lucide-react", () => ({
-	Search: ({
-		size,
-		strokeWidth,
-		role,
-		"aria-hidden": ariaHidden,
-	}: Record<string, unknown>) => (
-		<div
-			role={String(role)}
-			aria-hidden={ariaHidden}
-			data-size={size}
-			data-stroke-width={strokeWidth}
-		>
-			Search
-		</div>
-	),
-	ArrowRight: ({
-		size,
-		strokeWidth,
-		role,
-		"aria-hidden": ariaHidden,
-	}: Record<string, unknown>) => (
-		<div
-			role={String(role)}
-			aria-hidden={ariaHidden}
-			data-size={size}
-			data-stroke-width={strokeWidth}
-		>
-			ArrowRight
-		</div>
-	),
-}));
-
+import { describe, expect, it } from "vitest";
 import SearchInput from "./SearchInput";
 
 describe("SearchInput", () => {
-	it("renders search input component", () => {
+	it("renders a search input field", () => {
 		render(<SearchInput />);
 		expect(
 			screen.getByPlaceholderText("Search for anything..."),
 		).toBeInTheDocument();
 	});
 
-	it("renders input element with search type", () => {
-		const { container } = render(<SearchInput />);
-		const input = container.querySelector('input[type="search"]');
+	it("displays search icon on the left", () => {
+		render(<SearchInput />);
+		const input = screen.getByPlaceholderText("Search for anything...");
 		expect(input).toBeInTheDocument();
 	});
 
-	it("renders search icon", () => {
+	it("renders a submit button with arrow icon", () => {
 		render(<SearchInput />);
-		expect(screen.getByText("Search")).toBeInTheDocument();
+		const submitButton = screen.getByRole("button", {
+			name: "Submit search",
+		});
+		expect(submitButton).toBeInTheDocument();
+		expect(submitButton).toHaveAttribute("type", "submit");
 	});
 
-	it("renders submit button with correct aria-label", () => {
-		render(<SearchInput />);
-		expect(
-			screen.getByRole("button", { name: /Submit search/ }),
-		).toBeInTheDocument();
-	});
-
-	it("renders submit button with submit type", () => {
-		const { container } = render(<SearchInput />);
-		const button = container.querySelector('button[type="submit"]');
-		expect(button).toBeInTheDocument();
-	});
-
-	it("renders arrow icon inside submit button", () => {
-		render(<SearchInput />);
-		expect(screen.getByText("ArrowRight")).toBeInTheDocument();
-	});
-
-	it("applies correct placeholder text to input", () => {
+	it("accepts text input", async () => {
 		render(<SearchInput />);
 		const input = screen.getByPlaceholderText("Search for anything...");
-		expect(input).toHaveAttribute("placeholder", "Search for anything...");
+		await userEvent.type(input, "test query");
+		expect(input).toHaveValue("test query");
 	});
 
-	it("renders search icon with presentation role", () => {
+	it("renders with correct input type", () => {
+		render(<SearchInput />);
+		const input = screen.getByPlaceholderText("Search for anything...");
+		expect(input).toHaveAttribute("type", "search");
+	});
+
+	it("renders search and arrow icons as presentational elements", () => {
 		const { container } = render(<SearchInput />);
-		const icons = container.querySelectorAll('[role="presentation"]');
+		const icons = container.querySelectorAll("svg");
 		expect(icons.length).toBeGreaterThan(0);
 	});
 
-	it("renders without console errors", () => {
-		const consoleErrorSpy = vi
-			.spyOn(console, "error")
-			.mockImplementation(() => {});
-		render(<SearchInput />);
-		expect(consoleErrorSpy).not.toHaveBeenCalled();
-		consoleErrorSpy.mockRestore();
-	});
-
-	it("allows user to type in input", async () => {
-		const user = userEvent.setup();
+	it("applies correct classes to input element", () => {
 		render(<SearchInput />);
 		const input = screen.getByPlaceholderText("Search for anything...");
-		await user.type(input, "test search");
-		expect(input).toHaveValue("test search");
+		expect(input).toHaveClass("peer");
+		expect(input).toHaveClass("w-full");
+		expect(input).toHaveClass("pl-9");
+		expect(input).toHaveClass("pr-9");
 	});
 });

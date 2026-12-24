@@ -1,19 +1,27 @@
-import { fireEvent, render, screen } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/ui/button", () => ({
 	Button: ({
-		children,
-		disabled,
 		onClick,
+		disabled,
+		children,
 		type,
+		...props
 	}: {
-		children: React.ReactNode;
-		disabled?: boolean;
 		onClick?: () => void;
-		type?: "button" | "submit";
+		disabled?: boolean;
+		children: React.ReactNode;
+		type?: string;
+		[key: string]: unknown;
 	}) => (
-		<button type={type} disabled={disabled} onClick={onClick}>
+		<button
+			type={type || "button"}
+			onClick={onClick}
+			disabled={disabled}
+			{...props}
+		>
 			{children}
 		</button>
 	),
@@ -23,114 +31,152 @@ vi.mock("@/components/ui/dialog", () => ({
 	Dialog: ({
 		children,
 		open,
-		onOpenChange: _,
+		onOpenChange,
 	}: {
 		children: React.ReactNode;
 		open?: boolean;
-		onOpenChange?: (open: boolean) => void;
-	}) =>
-		open && (
-			<div data-testid="dialog" data-open={open}>
-				{children}
-			</div>
-		),
+		onOpenChange?: (v: boolean) => void;
+	}) => (
+		<div data-testid="dialog" data-open={open} data-open-change={onOpenChange}>
+			{children}
+		</div>
+	),
 	DialogContent: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
+		<div data-testid="dialog-content">{children}</div>
 	),
 	DialogHeader: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
+		<div data-testid="dialog-header">{children}</div>
 	),
 	DialogTitle: ({ children }: { children: React.ReactNode }) => (
-		<h2>{children}</h2>
+		<h2 data-testid="dialog-title">{children}</h2>
 	),
 }));
 
 vi.mock("@/components/ui/form", () => ({
-	Form: ({ children }: { children: React.ReactNode }) => <div>{children}</div>,
+	Form: ({ children }: { children: React.ReactNode }) => (
+		<div data-testid="form">{children}</div>
+	),
 }));
 
 vi.mock("./DependentFormFields", () => ({
-	DependentFormFields: () => <div data-testid="dependent-fields" />,
+	DependentFormFields: () => <div data-testid="dependent-form-fields" />,
 }));
 
 vi.mock("./use-dependent-form", () => ({
-	useDependentForm: vi.fn(() => ({
-		form: {
-			control: {},
-			handleSubmit:
-				(fn: (data: unknown) => void) =>
-				(e: { preventDefault: () => void }) => {
-					e.preventDefault();
-					fn({});
-				},
-		},
-		isPending: false,
-		onSubmit: vi.fn(),
-	})),
+	useDependentForm: vi.fn(),
 }));
 
-import type { DependentResponse } from "@/lib/schemas/dependent/dependent-response.schema";
 import { DependentFormDialog } from "./DependentFormDialog";
+import { useDependentForm } from "./use-dependent-form";
+
+const mockUseDependentForm = vi.mocked(useDependentForm);
 
 describe("DependentFormDialog", () => {
-	const mockOnClose = vi.fn();
+	const mockForm = {
+		control: {},
+		handleSubmit: (fn: (...args: never) => unknown) => (_e?: React.FormEvent) =>
+			fn({}),
+	};
 
 	beforeEach(() => {
-		vi.clearAllMocks();
+		mockUseDependentForm.mockReturnValue({
+			form: mockForm as never,
+			onSubmit: vi.fn(),
+			isPending: false,
+		});
 	});
 
-	it("renders dialog title 'Adicionar dependente' when not editing", () => {
+	it("renders dialog when open is true", () => {
 		render(
-			<DependentFormDialog open={true} onClose={mockOnClose} editing={null} />,
+			<DependentFormDialog open={true} onClose={vi.fn()} editing={false} />,
 		);
+
+		expect(screen.getByTestId("dialog")).toBeInTheDocument();
+		expect(screen.getByTestId("dialog-content")).toBeInTheDocument();
+	});
+
+	it("displays add title when not editing", () => {
+		render(
+			<DependentFormDialog open={true} onClose={vi.fn()} editing={false} />,
+		);
+
 		expect(screen.getByText("Adicionar dependente")).toBeInTheDocument();
 	});
 
-	it("renders dialog title 'Editar dependente' when editing is provided", () => {
-		const editing = {
-			id: "dep-1",
-			name: "João",
-			relationship: "filho",
-			birthDate: "2020-01-15",
-			cpf: null,
-			rg: null,
-			healthInsurance: null,
-			healthInsuranceNumber: null,
-		} as DependentResponse;
-
+	it("displays edit title when editing", () => {
 		render(
-			<DependentFormDialog
-				open={true}
-				onClose={mockOnClose}
-				editing={editing}
-			/>,
+			<DependentFormDialog open={true} onClose={vi.fn()} editing={true} />,
 		);
+
 		expect(screen.getByText("Editar dependente")).toBeInTheDocument();
 	});
 
-	it("renders DependentFormFields component", () => {
+	it("renders form fields", () => {
 		render(
-			<DependentFormDialog open={true} onClose={mockOnClose} editing={null} />,
+			<DependentFormDialog open={true} onClose={vi.fn()} editing={false} />,
 		);
-		expect(screen.getByTestId("dependent-fields")).toBeInTheDocument();
+
+		expect(screen.getByTestId("dependent-form-fields")).toBeInTheDocument();
 	});
 
-	it("renders Cancelar button and calls onClose when clicked", () => {
+	it("renders cancel button", () => {
 		render(
-			<DependentFormDialog open={true} onClose={mockOnClose} editing={null} />,
+			<DependentFormDialog open={true} onClose={vi.fn()} editing={false} />,
 		);
 
-		const cancelButton = screen.getByRole("button", { name: "Cancelar" });
-		expect(cancelButton).toBeInTheDocument();
-
-		fireEvent.click(cancelButton);
-		expect(mockOnClose).toHaveBeenCalledTimes(1);
+		expect(
+			screen.getByRole("button", { name: /Cancelar/i }),
+		).toBeInTheDocument();
 	});
 
-	it("renders Salvar button", () => {
+	it("renders submit button with save text when not pending", () => {
 		render(
-			<DependentFormDialog open={true} onClose={mockOnClose} editing={null} />,
+			<DependentFormDialog open={true} onClose={vi.fn()} editing={false} />,
 		);
-		expect(screen.getByRole("button", { name: "Salvar" })).toBeInTheDocument();
+
+		expect(screen.getByRole("button", { name: /Salvar/i })).toBeInTheDocument();
+	});
+
+	it("renders submit button with saving text when pending", () => {
+		mockUseDependentForm.mockReturnValue({
+			form: mockForm as never,
+			onSubmit: vi.fn(),
+			isPending: true,
+		});
+
+		render(
+			<DependentFormDialog open={true} onClose={vi.fn()} editing={false} />,
+		);
+
+		expect(
+			screen.getByRole("button", { name: /Salvando/i }),
+		).toBeInTheDocument();
+	});
+
+	it("calls onClose when cancel button clicked", async () => {
+		const onClose = vi.fn();
+		render(
+			<DependentFormDialog open={true} onClose={onClose} editing={false} />,
+		);
+
+		const cancelButton = screen.getAllByRole("button")[0];
+		await userEvent.click(cancelButton);
+
+		expect(onClose).toHaveBeenCalled();
+	});
+
+	it("disables submit button when isPending is true", () => {
+		mockUseDependentForm.mockReturnValue({
+			form: mockForm as never,
+			onSubmit: vi.fn(),
+			isPending: true,
+		});
+
+		render(
+			<DependentFormDialog open={true} onClose={vi.fn()} editing={false} />,
+		);
+
+		const submitButton = screen.getByRole("button", { name: /Salvando/i });
+		expect(submitButton).toBeDisabled();
 	});
 });
