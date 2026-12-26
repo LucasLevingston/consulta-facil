@@ -1,4 +1,4 @@
-import assert from "node:assert/strict";
+import { execSync } from "node:child_process";
 import { mkdirSync, readFileSync } from "node:fs";
 import { chromium } from "@playwright/test";
 
@@ -91,7 +91,11 @@ await shot(patient, `/clinics/${clinicId}/checkin`, "checkin-paciente", "Selecio
 	console.log("OK recepção colocou na fila; fila com 2 pacientes");
 }
 
+// Hora de chegada plausível nos prints (o servidor de teste roda em UTC, à noite).
+execSync(
+	`psql -h localhost -U postgres -d consulta_facil_db -v ON_ERROR_STOP=1 -c "UPDATE appointments SET checked_in_at = scheduled_at - interval '12 minutes' WHERE status = 'CHECKED_IN' AND scheduled_at::date = current_date"`,
+);
+
 await shot(desk, "/dashboard/reception", "recepcao-fila", "Fila de espera (2)");
-assert.ok(true);
 await browser.close();
 console.log("TUDO OK");
