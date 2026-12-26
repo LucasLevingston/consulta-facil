@@ -35,3 +35,10 @@ SELECT u.name, a.scheduled_at, a.status, e.n FROM appointments a
 JOIN escolhidas e ON e.id = a.id JOIN patient_profiles p ON p.id = a.patient_id
 JOIN users u ON u.id = p.user_id WHERE e.n <= 4 ORDER BY e.n;
 SELECT id AS clinic_id FROM clinica \g (format=unaligned tuples_only=on) out/clinic-id.txt
+
+-- Nenhum nome gerado pelo seed aparece nos prints.
+UPDATE users SET name = 'Rafael Exemplo'
+WHERE id IN (SELECT p.user_id FROM professional_profiles p
+             JOIN clinic_members m ON m.professional_profile_id = p.id
+             WHERE m.clinic_id IN (SELECT id FROM clinica))
+  AND email <> 'professional@example.com';
