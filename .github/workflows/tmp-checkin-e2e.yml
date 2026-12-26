@@ -33,7 +33,8 @@ jobs:
       - name: API
         run: |
           mkdir -p out
-          cd api && chmod +x gradlew && ./gradlew bootJar --no-daemon -q -x installGitHooks
+          cd api && chmod +x gradlew && ./gradlew bootJar --no-daemon -x installGitHooks 2>&1 | tail -80 > ../out/build.txt
+          test ${PIPESTATUS[0]} -eq 0
           jar=$(ls build/libs/*.jar | grep -v plain | head -1)
           nohup java -jar "$jar" > ../api.log 2>&1 &
           for i in $(seq 90); do grep -q "Started " ../api.log && break; sleep 4; done
@@ -59,7 +60,8 @@ jobs:
       - name: Publicar resultado
         if: always()
         run: |
-          grep -E "ERROR|WARN|Erro" api.log | tail -60 > out/api-erros.txt || true
+          grep -E "ERROR|WARN|Erro|Exception" api.log | tail -60 > out/api-erros.txt || true
+          cp web.log out/web.txt || true
           cd out && git init -q && git checkout -q -b tmp/checkin-shots
           git add -A && git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "resultado $GITHUB_SHA"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" tmp/checkin-shots
