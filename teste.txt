@@ -1,0 +1,3 @@
+OK paciente fez check-in
+OK recepção colocou na fila; fila com 2 pacientes
+TUDO OK

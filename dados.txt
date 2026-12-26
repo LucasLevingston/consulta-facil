@@ -1,0 +1,18 @@
+UPDATE 1
+UPDATE 1
+UPDATE 1
+SELECT 1
+UPDATE 1
+UPDATE 0
+SELECT 21
+UPDATE 4
+UPDATE 4
+      name       |    scheduled_at     |  status   | n 
+-----------------+---------------------+-----------+---
+ Marina Exemplo  | 2026-12-26 09:00:00 | CONFIRMED | 1
+ Carlos Modelo   | 2026-12-26 09:30:00 | CONFIRMED | 2
+ Beatriz Amostra | 2026-12-26 10:00:00 | CONFIRMED | 3
+ João Teste      | 2026-12-26 10:30:00 | CONFIRMED | 4
+(4 rows)
+
+UPDATE 2
