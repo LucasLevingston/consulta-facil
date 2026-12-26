@@ -82,7 +82,9 @@ await shot(patient, `/clinics/${clinicId}/checkin`, "checkin-paciente", "Selecio
 	const ctx = await context("pc", desk);
 	const page = await ctx.newPage();
 	await page.goto(`${WEB}/dashboard/reception`);
-	const row = page.locator("li", { hasText: "Carlos Modelo" });
+	const row = page
+		.locator("li", { hasText: "Carlos Modelo" })
+		.filter({ has: page.getByRole("button", { name: "Colocar na fila" }) });
 	await row.getByRole("button", { name: "Colocar na fila" }).click();
 	await page.getByText("Carlos Modelo está na fila.").waitFor();
 	await row.waitFor({ state: "detached" });
