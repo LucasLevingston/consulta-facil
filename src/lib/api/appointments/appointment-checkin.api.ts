@@ -19,6 +19,22 @@ export const appointmentCheckinApi = {
 		return response.data;
 	},
 
+	getAwaitingCheckIn: async (): Promise<AppointmentResponse[]> => {
+		const response = await api.get<AppointmentResponse[]>(
+			"/appointments/awaiting-checkin",
+		);
+		return response.data;
+	},
+
+	checkInByStaff: async (
+		appointmentId: string,
+	): Promise<AppointmentResponse> => {
+		const response = await api.post<AppointmentResponse>(
+			`/appointments/${appointmentId}/checkin`,
+		);
+		return response.data;
+	},
+
 	getQueue: async (): Promise<AppointmentResponse[]> => {
 		const response = await api.get<AppointmentResponse[]>(
 			"/appointments/queue",

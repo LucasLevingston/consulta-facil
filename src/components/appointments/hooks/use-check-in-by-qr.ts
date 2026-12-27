@@ -9,7 +9,9 @@ export function useCheckInByQr() {
 	return useMutation({
 		mutationFn: (token: string) =>
 			appointmentCheckinRepository.checkInByQr(token),
-		onSuccess: () =>
-			queryClient.invalidateQueries({ queryKey: queueKeys.queue }),
+		onSuccess: () => {
+			queryClient.invalidateQueries({ queryKey: queueKeys.queue });
+			queryClient.invalidateQueries({ queryKey: queueKeys.awaitingCheckIn });
+		},
 	});
 }

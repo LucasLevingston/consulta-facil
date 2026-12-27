@@ -9,6 +9,12 @@ export const appointmentCheckinRepository = {
 	checkInByQr: (token: string): Promise<AppointmentResponse> =>
 		appointmentCheckinApi.checkInByQr(token),
 
+	getAwaitingCheckIn: (): Promise<AppointmentResponse[]> =>
+		appointmentCheckinApi.getAwaitingCheckIn(),
+
+	checkInByStaff: (appointmentId: string): Promise<AppointmentResponse> =>
+		appointmentCheckinApi.checkInByStaff(appointmentId),
+
 	getQueue: (): Promise<AppointmentResponse[]> =>
 		appointmentCheckinApi.getQueue(),
 
