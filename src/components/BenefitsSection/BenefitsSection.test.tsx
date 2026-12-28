@@ -32,9 +32,7 @@ describe("BenefitsSection", () => {
 	it("should render all three benefit card descriptions", () => {
 		render(<BenefitsSection />);
 		expect(
-			screen.getByText(
-				/cadastros de profissionais passam por análise/i,
-			),
+			screen.getByText(/cadastros de profissionais passam por análise/i),
 		).toBeInTheDocument();
 		expect(
 			screen.getByText(/Marque consultas a qualquer hora e em qualquer lugar/i),
