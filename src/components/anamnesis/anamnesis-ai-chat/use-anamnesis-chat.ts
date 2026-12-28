@@ -51,7 +51,6 @@ export function useAnamnesisChat() {
 				},
 			);
 
-			// Em erro o corpo é o JSON da API, não a resposta do assistente.
 			if (!response.ok) {
 				toast.error("Não foi possível falar com o assistente.");
 				return;
