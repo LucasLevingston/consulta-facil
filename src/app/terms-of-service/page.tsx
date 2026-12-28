@@ -47,11 +47,12 @@ export default function TermsOfServicePage() {
 
 			<LegalSection title="4. Assinatura e pagamentos">
 				<p>
-					Os valores, limites e períodos de teste de cada plano são os
-					informados na página de planos no momento da contratação. Pagamentos
-					são processados pelo Mercado Pago. O cancelamento pode ser solicitado
-					a qualquer momento pelo canal de contato abaixo. O direito de
-					arrependimento do Código de Defesa do Consumidor é respeitado.
+					Profissionais têm 14 dias de teste a partir da criação do perfil
+					profissional. Os valores e limites de cada plano são os informados na
+					página de planos no momento da contratação. Pagamentos são processados
+					pelo Mercado Pago. O cancelamento pode ser solicitado a qualquer
+					momento pelo canal de contato abaixo. O direito de arrependimento do
+					Código de Defesa do Consumidor é respeitado.
 				</p>
 			</LegalSection>
 
