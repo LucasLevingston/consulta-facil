@@ -30,7 +30,7 @@ export function useProfessionalDetailsForm({
 			name: defaultData?.name ?? "",
 			email: defaultData?.email ?? userEmail,
 			phone: defaultData?.phone ?? "",
-			gender: "MALE",
+			gender: "",
 			birthDate: new Date(),
 			cpf: "",
 			address: "",

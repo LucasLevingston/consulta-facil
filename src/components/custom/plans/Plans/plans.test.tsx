@@ -97,14 +97,16 @@ describe("Plans", () => {
 		);
 	});
 
-	it("não chama checkout.mutate ao clicar no plano gratuito", async () => {
+	it("não oferece checkout para o plano gratuito", () => {
 		vi.mocked(usePlans).mockReturnValueOnce({
 			data: [makePlan({ slug: "free", name: "Free", price: 0 })],
 			isLoading: false,
 			error: null,
 		} as never);
 		render(<Plans />);
-		await userEvent.click(screen.getByText("Assinar agora"));
-		expect(mutate).not.toHaveBeenCalled();
+		expect(
+			screen.getByRole("button", { name: "Plano gratuito" }),
+		).toBeDisabled();
+		expect(screen.queryByText("Assinar agora")).not.toBeInTheDocument();
 	});
 });

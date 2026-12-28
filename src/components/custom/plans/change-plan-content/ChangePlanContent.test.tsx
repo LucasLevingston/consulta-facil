@@ -2,15 +2,42 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { mockCheckoutMutate, mockToast, mockSubscription } = vi.hoisted(() => ({
-	mockSubscription: {
-		planId: "basic",
-		status: "ACTIVE",
-		cancelAtPeriodEnd: false,
-	},
-	mockCheckoutMutate: vi.fn(),
-	mockToast: vi.fn(),
-}));
+const { mockCheckoutMutate, mockToast, mockSubscription, mockPlans } =
+	vi.hoisted(() => ({
+		mockPlans: [
+			{
+				id: "plan-1",
+				slug: "basic",
+				name: "Básico",
+				description: "Para profissionais individuais",
+				price: 100,
+				billingPeriod: "MONTHLY",
+			},
+			{
+				id: "plan-2",
+				slug: "pro",
+				name: "Pro",
+				description: "Para clínicas pequenas",
+				price: 300,
+				billingPeriod: "MONTHLY",
+			},
+			{
+				id: "plan-3",
+				slug: "enterprise",
+				name: "Enterprise",
+				description: "Para grandes redes",
+				price: 1000,
+				billingPeriod: "MONTHLY",
+			},
+		],
+		mockSubscription: {
+			planId: "basic",
+			status: "ACTIVE",
+			cancelAtPeriodEnd: false,
+		},
+		mockCheckoutMutate: vi.fn(),
+		mockToast: vi.fn(),
+	}));
 
 vi.mock("sonner", () => ({
 	toast: {
@@ -89,34 +116,7 @@ vi.mock("@/components/custom/plans/plan-period.constants", () => ({
 }));
 
 vi.mock("@/features/plans", () => ({
-	usePlans: () => ({
-		data: [
-			{
-				id: "plan-1",
-				slug: "basic",
-				name: "Básico",
-				description: "Para profissionais individuais",
-				price: 100,
-				billingPeriod: "MONTHLY",
-			},
-			{
-				id: "plan-2",
-				slug: "pro",
-				name: "Pro",
-				description: "Para clínicas pequenas",
-				price: 300,
-				billingPeriod: "MONTHLY",
-			},
-			{
-				id: "plan-3",
-				slug: "enterprise",
-				name: "Enterprise",
-				description: "Para grandes redes",
-				price: 1000,
-				billingPeriod: "MONTHLY",
-			},
-		],
-	}),
+	usePlans: () => ({ data: mockPlans }),
 }));
 
 vi.mock("@/utils/format-brl", () => ({
@@ -311,5 +311,24 @@ describe("ChangePlanContent", () => {
 			"plan-1",
 			expect.any(Object),
 		);
+	});
+
+	it("does not offer checkout for the free plan", () => {
+		mockPlans.push({
+			id: "plan-free",
+			slug: "free",
+			name: "Gratuito",
+			description: "Para começar",
+			price: 0,
+			billingPeriod: "MONTHLY",
+		});
+		render(<ChangePlanContent />);
+		expect(
+			screen.getByRole("button", { name: "Plano gratuito" }),
+		).toBeDisabled();
+		expect(screen.getAllByRole("button", { name: "Selecionar" })).toHaveLength(
+			2,
+		);
+		mockPlans.pop();
 	});
 });

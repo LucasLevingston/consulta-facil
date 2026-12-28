@@ -2,7 +2,7 @@ export const ProfessionalDefaultValues = {
 	name: "",
 	email: "",
 	phone: "",
-	gender: "male" as const,
+	gender: "" as const,
 	birthDate: new Date(),
 	cpf: "",
 	address: "",

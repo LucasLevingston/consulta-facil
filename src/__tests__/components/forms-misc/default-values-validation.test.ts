@@ -8,7 +8,7 @@ describe("ProfessionalDefaultValues", () => {
 		expect(ProfessionalDefaultValues.name).toBe("");
 		expect(ProfessionalDefaultValues.email).toBe("");
 		expect(ProfessionalDefaultValues.phone).toBe("");
-		expect(ProfessionalDefaultValues.gender).toBe("male");
+		expect(ProfessionalDefaultValues.gender).toBe("");
 		expect(ProfessionalDefaultValues.cpf).toBe("");
 		expect(ProfessionalDefaultValues.address).toBe("");
 		expect(ProfessionalDefaultValues.specialty).toBe("");

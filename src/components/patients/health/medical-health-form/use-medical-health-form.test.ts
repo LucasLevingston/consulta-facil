@@ -13,18 +13,18 @@ vi.mock("@/features/patients", () => ({
 	updateMedicalRecordSchema: {},
 }));
 vi.mock("@/components/patients/hooks", () => ({
-	useMedicalRecords: vi.fn(),
+	useMyPatientProfile: vi.fn(),
 }));
 vi.mock("./use-update-medical-records", () => ({
 	useUpdateMedicalRecords: vi.fn(),
 }));
 
 import { toast } from "sonner";
-import { useMedicalRecords } from "@/components/patients/hooks";
+import { useMyPatientProfile } from "@/components/patients/hooks";
 import { useMedicalHealthForm } from "./use-medical-health-form";
 import { useUpdateMedicalRecords } from "./use-update-medical-records";
 
-const mockUseMedicalRecords = vi.mocked(useMedicalRecords);
+const mockUseMyProfile = vi.mocked(useMyPatientProfile);
 const mockUseUpdate = vi.mocked(useUpdateMedicalRecords);
 
 function wrapper() {
@@ -37,7 +37,7 @@ function wrapper() {
 
 beforeEach(() => {
 	vi.clearAllMocks();
-	mockUseMedicalRecords.mockReturnValue({ data: undefined } as never);
+	mockUseMyProfile.mockReturnValue({ data: undefined } as never);
 	mockUseUpdate.mockReturnValue({ mutate: vi.fn(), isPending: false } as never);
 });
 
@@ -52,7 +52,7 @@ describe("useMedicalHealthForm", () => {
 	});
 
 	it("reseta o form com os dados do registro médico quando disponível", async () => {
-		mockUseMedicalRecords.mockReturnValue({
+		mockUseMyProfile.mockReturnValue({
 			data: {
 				bloodType: "O_POSITIVE",
 				height: 1.8,
@@ -73,7 +73,7 @@ describe("useMedicalHealthForm", () => {
 	});
 
 	it("calcula o bmi a partir de altura e peso informados", async () => {
-		mockUseMedicalRecords.mockReturnValue({
+		mockUseMyProfile.mockReturnValue({
 			data: {
 				bloodType: null,
 				height: 2,
@@ -107,17 +107,32 @@ describe("useMedicalHealthForm", () => {
 		const data = {
 			bloodType: "A_POSITIVE",
 			height: 1.7,
-			weight: 70,
+			weight: null,
 			allergies: "",
-			currentMedication: "",
-			familyMedicalHistory: "",
+			currentMedication: "Ibuprofeno",
+			familyMedicalHistory: "  ",
 			pastMedicalHistory: "",
 		};
 		act(() => {
 			result.current.onSubmit(data as never);
 		});
-		expect(mutate).toHaveBeenCalledWith(data, expect.any(Object));
+		// Empty fields are not sent: they would overwrite what is stored.
+		expect(mutate).toHaveBeenCalledWith(
+			{
+				bloodType: "A_POSITIVE",
+				height: 1.7,
+				currentMedication: "Ibuprofeno",
+			},
+			expect.any(Object),
+		);
 		expect(toast.success).toHaveBeenCalledWith("Dados de saúde atualizados!");
+	});
+
+	it("só libera o salvamento depois de carregar o perfil", () => {
+		const { result } = renderHook(() => useMedicalHealthForm("u-1"), {
+			wrapper: wrapper(),
+		});
+		expect(result.current.isLoaded).toBe(false);
 	});
 
 	it("onSubmit mostra toast de erro quando a mutation falha", () => {

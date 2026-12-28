@@ -7,6 +7,7 @@ export interface Plan {
 	description: string;
 	features: string[];
 	highlight?: boolean;
+	isFree?: boolean;
 	icon: React.ReactNode;
 	maxAppointments?: number | null;
 }

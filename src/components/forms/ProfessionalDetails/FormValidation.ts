@@ -7,7 +7,7 @@ export const ProfessionalFormValidation = z.object({
 		.string()
 		.min(10, "Número de telefone deve ter pelo menos 10 caracteres."),
 	imageProfile: z.union([z.custom<File[]>(), z.string()]).optional(),
-	gender: z.enum(["MALE", "FEMALE", "OTHER"]),
+	gender: z.enum(["", "MALE", "FEMALE", "OTHER"]),
 	birthDate: z.date(),
 	cpf: z
 		.string()

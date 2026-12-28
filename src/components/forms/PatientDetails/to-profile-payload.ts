@@ -1,5 +1,6 @@
 import { format, isToday } from "date-fns";
 import type { z } from "zod";
+import { omitEmpty } from "@/utils/omit-empty";
 import type { PatientFormValidation } from "./FormValidation";
 
 /** The consent checkboxes only exist on registration: never overwrite them on edit. */
@@ -18,7 +19,7 @@ export function toProfilePayload(
 		...fields
 	} = values;
 	return {
-		...fields,
+		...omitEmpty(fields),
 		// The date picker starts on today: that means "not informed", not a birth date.
 		...(!isToday(birthDate) && {
 			birthDate: format(birthDate, "yyyy-MM-dd"),

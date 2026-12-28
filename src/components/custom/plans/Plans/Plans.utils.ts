@@ -36,6 +36,7 @@ export function apiPlanToUiPlan(p: PlanResponse, icon: ReactNode): Plan {
 			return [...new Set(hasLimit ? flat : [...flat, limitLabel])];
 		})(),
 		highlight: HIGHLIGHT_TIERS.has(p.tier),
+		isFree: Number(p.price) <= 0,
 		icon,
 		maxAppointments: p.maxAppointments,
 	};

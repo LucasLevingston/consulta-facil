@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { bloodTypeSchema } from "./medical-record.schema";
 
 export const patientProfileSchema = z.object({
 	id: z.string().optional(),
@@ -14,6 +15,16 @@ export const patientProfileSchema = z.object({
 	address: z.string().nullable().optional(),
 	emergencyContactName: z.string().nullable().optional(),
 	emergencyContactNumber: z.string().nullable().optional(),
+	allergies: z.string().nullable().optional(),
+	currentMedication: z.string().nullable().optional(),
+	familyMedicalHistory: z.string().nullable().optional(),
+	pastMedicalHistory: z.string().nullable().optional(),
+	privacyConsent: z.boolean().nullable().optional(),
+	treatmentConsent: z.boolean().nullable().optional(),
+	disclosureConsent: z.boolean().nullable().optional(),
+	bloodType: bloodTypeSchema.nullable().optional(),
+	height: z.number().nullable().optional(),
+	weight: z.number().nullable().optional(),
 	createdAt: z.string().nullable().optional(),
 	updatedAt: z.string().nullable().optional(),
 });

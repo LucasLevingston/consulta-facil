@@ -63,7 +63,7 @@ export default function Plans() {
 							key={plan.id}
 							plan={plan}
 							subscription={hasActiveSubscription ? subscription : undefined}
-							onSelect={plan.id === "free" ? () => {} : handleSelect}
+							onSelect={handleSelect}
 							isPending={checkout.isPending}
 						/>
 					))}

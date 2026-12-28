@@ -12,14 +12,12 @@ describe("PatientDefaultValues", () => {
 		expect(PatientDefaultValues.cpf).toBe("");
 	});
 
-	it("usa 'male' como gênero padrão", () => {
-		expect(PatientDefaultValues.gender).toBe("male");
+	it("não pré-seleciona gênero", () => {
+		expect(PatientDefaultValues.gender).toBe("");
 	});
 
-	it("usa 'Birth Certificate' como tipo de documento padrão", () => {
-		expect(PatientDefaultValues.identificationDocumentType).toBe(
-			"Birth Certificate",
-		);
+	it("não pré-seleciona tipo de documento", () => {
+		expect(PatientDefaultValues.identificationDocumentType).toBe("");
 	});
 
 	it("define birthDate como uma instância de Date", () => {

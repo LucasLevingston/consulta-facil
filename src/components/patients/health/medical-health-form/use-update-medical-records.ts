@@ -10,8 +10,11 @@ export function useUpdateMedicalRecords(userId: string) {
 		mutationFn: (data: Record<string, unknown>) =>
 			patientsRepository.updateMedicalRecords(userId, data),
 		onSuccess: () =>
-			queryClient.invalidateQueries({
-				queryKey: patientKeys.medicalRecords(userId),
-			}),
+			Promise.all([
+				queryClient.invalidateQueries({
+					queryKey: patientKeys.medicalRecords(userId),
+				}),
+				queryClient.invalidateQueries({ queryKey: patientKeys.me() }),
+			]),
 	});
 }

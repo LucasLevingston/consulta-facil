@@ -4,20 +4,22 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
-import { useMedicalRecords } from "@/components/patients/hooks";
+import { useMyPatientProfile } from "@/components/patients/hooks";
 import {
-	type MedicalRecord,
 	type UpdateMedicalRecordInput,
 	updateMedicalRecordSchema,
 } from "@/features/patients";
 import { getBmiLabel } from "@/features/patients/services/bmi.service";
+import { omitEmpty } from "@/utils/omit-empty";
 import { toNumber } from "@/utils/to-number";
+import { toHealthFormValues } from "./to-health-form-values";
 import { useUpdateMedicalRecords } from "./use-update-medical-records";
 
 export { getBmiLabel, toNumber };
 
 export function useMedicalHealthForm(userId: string) {
-	const { data: record } = useMedicalRecords(userId);
+	// The medical-records route is for professionals: the patient reads /patients/me.
+	const { data: profile, isError } = useMyPatientProfile();
 	const { mutate, isPending } = useUpdateMedicalRecords(userId);
 
 	const form = useForm<UpdateMedicalRecordInput>({
@@ -34,18 +36,10 @@ export function useMedicalHealthForm(userId: string) {
 	});
 
 	useEffect(() => {
-		if (record) {
-			form.reset({
-				bloodType: (record as MedicalRecord).bloodType ?? null,
-				height: (record as MedicalRecord).height ?? null,
-				weight: (record as MedicalRecord).weight ?? null,
-				allergies: record.allergies ?? "",
-				currentMedication: record.currentMedication ?? "",
-				familyMedicalHistory: record.familyMedicalHistory ?? "",
-				pastMedicalHistory: record.pastMedicalHistory ?? "",
-			});
+		if (profile) {
+			form.reset(toHealthFormValues(profile), { keepDirtyValues: true });
 		}
-	}, [record, form]);
+	}, [profile, form]);
 
 	const height = form.watch("height");
 	const weight = form.watch("weight");
@@ -53,11 +47,24 @@ export function useMedicalHealthForm(userId: string) {
 		height && weight && height > 0 ? weight / (height * height) : null;
 
 	function onSubmit(data: UpdateMedicalRecordInput) {
-		mutate(data, {
-			onSuccess: () => toast.success("Dados de saúde atualizados!"),
+		mutate(omitEmpty(data), {
+			onSuccess: (saved) => {
+				// Shows what is stored: a field left blank keeps its previous value.
+				form.reset(toHealthFormValues(saved ?? data));
+				toast.success("Dados de saúde atualizados!");
+			},
 			onError: () => toast.error("Erro ao salvar."),
 		});
 	}
 
-	return { form, bmi, getBmiLabel, toNumber, isPending, onSubmit };
+	return {
+		form,
+		bmi,
+		getBmiLabel,
+		toNumber,
+		isPending,
+		isLoaded: !!profile,
+		isError,
+		onSubmit,
+	};
 }
