@@ -26,7 +26,6 @@ export function RescheduleAppointmentForm({
 }: RescheduleAppointmentFormProps) {
 	const { mutateAsync: reschedule } = useRescheduleAppointment();
 
-	// The date picker only yields a day (midnight): the time is chosen separately.
 	const [time, setTime] = useState(() =>
 		appointment.scheduledAt
 			? format(new Date(appointment.scheduledAt), "HH:mm")
