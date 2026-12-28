@@ -1,0 +1,1 @@
+export { DataPrivacyCard } from "./DataPrivacyCard";

@@ -13,4 +13,6 @@ export const usersRepository = {
 		preferences: UpdateNotificationPreferences,
 	): Promise<UserResponse> =>
 		usersApi.updateNotificationPreferences(preferences),
+	exportMyData: (): Promise<Record<string, unknown>> => usersApi.exportMyData(),
+	deleteMyAccount: (): Promise<void> => usersApi.deleteMyAccount(),
 };
