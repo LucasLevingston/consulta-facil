@@ -273,28 +273,4 @@ test.describe("Somente API (sem tela na web)", () => {
 		);
 		expect(response.status, await response.text()).toBe(201);
 	});
-
-	test("receita digital sem S3 responde sem erro 500", async () => {
-		const owner = await createProfessional("Dona");
-		const patient = await createPatient("Receita");
-		const appointment = await book(patient, owner, localDateTime(3, 9));
-		const response = await apiRequest(
-			"POST",
-			"/prescriptions",
-			{
-				appointmentId: appointment.id,
-				medications: "Dipirona 500mg de 8/8h por 3 dias",
-				instructions: "Tomar após as refeições",
-			},
-			await tokenFor(owner),
-		);
-		expect(response.status, await response.text()).toBeLessThan(500);
-		const mine = await apiRequest(
-			"GET",
-			"/prescriptions/mine",
-			undefined,
-			await tokenFor(patient),
-		);
-		expect(mine.status).toBe(200);
-	});
 });

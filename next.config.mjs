@@ -26,6 +26,17 @@ const nextConfig = {
 				destination: "/settings/billing",
 				permanent: true,
 			},
+			// Paths the API writes into e-mails.
+			{
+				source: "/reset-password",
+				destination: "/auth/reset-password",
+				permanent: false,
+			},
+			{
+				source: "/planos",
+				destination: "/settings/billing",
+				permanent: false,
+			},
 			{
 				source: "/auth/completar-cadastro",
 				destination: "/auth/complete-profile",

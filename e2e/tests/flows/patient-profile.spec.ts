@@ -35,11 +35,6 @@ test.describe("Perfil do paciente", () => {
 		as,
 	}) => {
 		const person = await createPatient("Saude");
-		// Older API builds do not send the health data back to the patient.
-		test.skip(
-			!("allergies" in (await myProfile(person))),
-			"a API ainda não devolve os dados de saúde em /patients/me",
-		);
 		const page = await as(person);
 		await open(page, "/settings");
 		const allergies = healthForm(page).getByLabel("Alergias");
@@ -67,10 +62,21 @@ test.describe("Perfil do paciente", () => {
 		as,
 		health,
 	}) => {
-		// CI has no file storage: both uploads answer 503 and the form reports it.
 		health.allow(/HTTP 503 .*(users\/me\/avatar|patients\/me\/documents)/);
 		const person = await createPatient("Cadastro");
 		const page = await as(person);
+		// Simulates a storage outage, so the failure warnings stay covered.
+		await page.route(
+			/\/(users\/me\/avatar|patients\/me\/documents)$/,
+			(route) =>
+				route.request().method() === "POST"
+					? route.fulfill({
+							status: 503,
+							json: { message: "indisponível" },
+							headers: { "Access-Control-Allow-Origin": "*" },
+						})
+					: route.continue(),
+		);
 		await open(page, "/auth/complete-profile");
 
 		await expect(
