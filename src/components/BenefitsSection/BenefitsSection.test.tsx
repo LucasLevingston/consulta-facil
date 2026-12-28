@@ -41,7 +41,7 @@ describe("BenefitsSection", () => {
 		).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				/Seus dados de saúde protegidos tratados conforme a nossa Política/i,
+				/Seus dados de saúde tratados conforme a nossa Política/i,
 			),
 		).toBeInTheDocument();
 	});
