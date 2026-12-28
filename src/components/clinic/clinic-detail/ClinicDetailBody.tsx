@@ -18,7 +18,7 @@ export function ClinicDetailBody({
 }: ClinicDetailBodyProps) {
 	const user = useUserStore((s) => s.user);
 	const { data: clinic } = useClinicById(clinicId);
-	const { data: myProfessionalProfile } = useApplicationStatus();
+	const { data: myProfessionalProfile } = useApplicationStatus(!!user);
 	const { can } = usePermission();
 
 	const isOwner = !!user && clinic.ownerId === user.id;

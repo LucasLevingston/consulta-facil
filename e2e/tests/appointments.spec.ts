@@ -267,6 +267,7 @@ test.describe("Prontuário, anamnese e exames", () => {
 			.filter({ has: doctor.getByText("Prontuário", { exact: true }) })
 			.last();
 		await prontuario.getByRole("button", { name: "Preencher" }).click();
+		await prontuario.locator("textarea").first().fill("Queixa principal E2E");
 		await prontuario.locator("textarea").nth(1).fill("Hipertensão leve E2E");
 		await prontuario.getByRole("button", { name: "Salvar" }).click();
 		await expect(prontuario.getByText("Hipertensão leve E2E")).toBeVisible();

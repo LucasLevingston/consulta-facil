@@ -10,7 +10,7 @@ on:
       api_ref:
         description: Branch, tag or SHA of consulta-facil-api
         required: false
-        default: master
+        default: fix/e2e-bugs
 
 concurrency:
   group: e2e-${{ github.ref }}
@@ -59,11 +59,12 @@ jobs:
       - name: Checkout web
         uses: actions/checkout@v4
 
+      # TODO: back to master once consulta-facil-api#189 is merged.
       - name: Checkout API
         uses: actions/checkout@v4
         with:
           repository: LucasLevingston/consulta-facil-api
-          ref: ${{ inputs.api_ref || 'master' }}
+          ref: ${{ inputs.api_ref || 'fix/e2e-bugs' }}
           path: .api
 
       - uses: docker/setup-buildx-action@v3

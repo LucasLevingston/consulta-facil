@@ -63,7 +63,11 @@ export const test = base.extend<Fixtures>({
 		await loginAs(page, "receptionist");
 		await use(page);
 	},
-	as: async ({ browser, contextOptions, baseURL, viewport, health }, use) => {
+	as: async (
+		{ browser, contextOptions, baseURL, viewport, health },
+		use,
+		testInfo,
+	) => {
 		const contexts: Awaited<ReturnType<typeof browser.newContext>>[] = [];
 		await use(async (who) => {
 			const context = await browser.newContext({
@@ -79,6 +83,16 @@ export const test = base.extend<Fixtures>({
 			await loginAs(page, who);
 			return page;
 		});
+		// The error-context file skips these pages: print what was on screen when a test fails.
+		if (testInfo.status !== testInfo.expectedStatus) {
+			for (const page of contexts.flatMap((c) => c.pages())) {
+				const tree = await page
+					.locator("body")
+					.ariaSnapshot({ timeout: 2000 })
+					.catch(() => "(indisponível)");
+				console.log(`[screen] ${testInfo.title} ${page.url()}\n${tree}`);
+			}
+		}
 		await Promise.all(contexts.map((c) => c.close()));
 	},
 });

@@ -109,13 +109,13 @@ test.describe("Minha clínica", () => {
 		await boss.getByRole("button", { name: "Adicionar" }).click();
 		await boss.getByLabel("E-mail do usuário").fill(invitee.email);
 		await boss.getByRole("button", { name: "Adicionar", exact: true }).click();
-		await expect(boss.getByText("Recepcionista adicionado!")).toBeVisible();
+		await expect(boss.getByText(/convite enviado/i)).toBeVisible();
 
 		const page = await as(invitee);
 		await page.getByRole("button", { name: "Notificações" }).click();
 		await expect(page.getByText(clinic.name).first()).toBeVisible();
 		await page.getByRole("button", { name: "Aceitar" }).click();
-		await expect(page.getByText(/você entrou na clínica/i)).toBeVisible();
+		await expect(page.getByText(/você agora é recepcionista/i)).toBeVisible();
 		await expect
 			.poll(
 				async () =>
@@ -161,8 +161,12 @@ test.describe("Recepção, fila e check-in", () => {
 		await expect(desk.getByText(patient.name)).toBeVisible();
 		await desk.getByRole("button", { name: "Colocar na fila" }).click();
 		await expect(desk.getByText(`${patient.name} está na fila.`)).toBeVisible();
-		await desk.getByRole("button", { name: "Chamar" }).click();
-		await expect(desk.getByText("Em atendimento").first()).toBeVisible();
+		// Calling is the professional's action; the front desk has no button for it.
+		await expect(desk.getByRole("button", { name: "Chamar" })).toHaveCount(0);
+		const doctor = await as(owner);
+		await open(doctor, "/dashboard/reception");
+		await doctor.getByRole("button", { name: "Chamar" }).click();
+		await expect(doctor.getByText("Em atendimento").first()).toBeVisible();
 		expect((await getAppointment(owner, appointment.id)).status).toBe(
 			"IN_PROGRESS",
 		);

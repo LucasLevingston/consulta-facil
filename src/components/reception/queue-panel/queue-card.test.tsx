@@ -5,6 +5,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("./use-call-patient", () => ({
 	useCallPatient: vi.fn(),
 }));
+vi.mock("@/components/auth/hooks", () => ({
+	usePermission: () => ({ can: () => true }),
+}));
 vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), error: vi.fn() },
 }));

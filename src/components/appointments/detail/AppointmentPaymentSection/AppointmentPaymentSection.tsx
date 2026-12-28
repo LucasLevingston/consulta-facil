@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { CreditCard } from "lucide-react";
+import { toast } from "sonner";
 import { CustomButton } from "@/components/custom/custom-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import type { AppointmentPaymentSectionProps } from "./AppointmentPaymentSection.types";
@@ -54,10 +55,14 @@ export function AppointmentPaymentSection({
 					className="gap-2 w-fit"
 					disabled={creatingPayment}
 					onClick={async () => {
-						const result = await createPayment({
-							appointmentId: appointment.id,
-						});
-						window.open(result.checkoutUrl, "_blank");
+						try {
+							const result = await createPayment({
+								appointmentId: appointment.id,
+							});
+							window.open(result.checkoutUrl, "_blank");
+						} catch {
+							toast.error("Pagamento indisponível no momento.");
+						}
 					}}
 				>
 					<CreditCard className="h-4 w-4" />

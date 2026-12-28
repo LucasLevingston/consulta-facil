@@ -14,9 +14,13 @@ export function ProfessionalComboboxTrigger({
 	open,
 	disabled,
 	hasValue,
+	// Popover's `asChild` passes onClick and ref here: without them the list never opens.
+	...triggerProps
 }: ProfessionalComboboxTriggerProps) {
 	return (
 		<Button
+			{...triggerProps}
+			type="button"
 			variant="outline"
 			role="combobox"
 			aria-expanded={open}
