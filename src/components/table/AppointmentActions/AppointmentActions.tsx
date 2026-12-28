@@ -7,7 +7,6 @@ import {
 } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import { Button } from "@/components/ui/button";
-import { useUserStore } from "@/features/auth";
 import type { AppointmentActionsProps } from "./AppointmentActions.types";
 import { AppointmentCancelButton } from "./AppointmentCancelButton";
 import { AppointmentRateButton } from "./AppointmentRateButton";
@@ -16,15 +15,12 @@ export function AppointmentActions({ appointment }: AppointmentActionsProps) {
 	const confirm = useConfirmAppointment();
 	const complete = useCompleteAppointment();
 	const { can } = usePermission();
-	const { user } = useUserStore();
 
 	const { status } = appointment;
 
+	// patientId/professionalId are profile ids, not user ids: ownership is enforced by the API.
 	const canCancel =
-		can("appointment:cancel:own", {
-			userId: user?.id,
-			ownerId: appointment.patientId,
-		}) &&
+		can("appointment:cancel:own") &&
 		(status === "PENDING" || status === "CONFIRMED");
 	const canConfirm = can("appointment:confirm") && status === "PENDING";
 	const canComplete =

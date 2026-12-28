@@ -332,7 +332,7 @@ test.describe("Prontuário, anamnese e exames", () => {
 		await apiJson(
 			"POST",
 			`/appointments/${appointment.id}/exams`,
-			{ examName: "HEMOGRAMA" },
+			{ examName: "HEMOGRAMA_COMPLETO" },
 			await tokenFor(professional),
 		);
 		const page = await as(person);

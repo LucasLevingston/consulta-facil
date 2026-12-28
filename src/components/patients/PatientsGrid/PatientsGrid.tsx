@@ -39,19 +39,23 @@ export function PatientsGrid({ patients }: PatientsGridProps) {
 								<p className="truncate font-semibold text-foreground">
 									{p.name}
 								</p>
-								<div className="mt-1.5 flex flex-wrap gap-2">
-									<Badge variant="secondary" className="gap-1 text-xs">
-										<CalendarDays className="h-3 w-3" />
-										{p.totalAppointments}{" "}
-										{p.totalAppointments === 1 ? "consulta" : "consultas"}
-									</Badge>
-								</div>
-								<p className="mt-2 text-xs text-muted-foreground">
-									Última:{" "}
-									{format(new Date(p.lastAppointment), "dd/MM/yyyy", {
-										locale: ptBR,
-									})}
-								</p>
+								{p.totalAppointments != null && (
+									<div className="mt-1.5 flex flex-wrap gap-2">
+										<Badge variant="secondary" className="gap-1 text-xs">
+											<CalendarDays className="h-3 w-3" />
+											{p.totalAppointments}{" "}
+											{p.totalAppointments === 1 ? "consulta" : "consultas"}
+										</Badge>
+									</div>
+								)}
+								{p.lastAppointment && (
+									<p className="mt-2 text-xs text-muted-foreground">
+										Última:{" "}
+										{format(new Date(p.lastAppointment), "dd/MM/yyyy", {
+											locale: ptBR,
+										})}
+									</p>
+								)}
 							</div>
 						</div>
 						<div className="mt-4 flex gap-2">

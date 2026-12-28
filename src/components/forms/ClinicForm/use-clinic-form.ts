@@ -47,7 +47,13 @@ export function useClinicForm(clinic?: ClinicResponse) {
 		form.setValue("longitude", selectedLng);
 	}
 
-	const onSubmit = form.handleSubmit(async (values: CreateClinicInput) => {
+	const onSubmit = form.handleSubmit(async (input: CreateClinicInput) => {
+		// Untouched optional fields are "": the API validates them when present.
+		const values = {
+			...input,
+			phone: input.phone || undefined,
+			zipCode: input.zipCode || undefined,
+		};
 		try {
 			if (isEdit) {
 				await updateClinic({ id: clinic.id, data: values });

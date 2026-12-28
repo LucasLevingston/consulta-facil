@@ -54,7 +54,11 @@ describe("SettingsPageView", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockUseUserStore.mockReturnValue({
-			user: { id: "user-123", email: "test@example.com" } as never,
+			user: {
+				id: "user-123",
+				email: "test@example.com",
+				role: "PATIENT",
+			} as never,
 			setUser: vi.fn(),
 		});
 		mockUsePermission.mockReturnValue({
@@ -101,6 +105,21 @@ describe("SettingsPageView", () => {
 		).not.toBeInTheDocument();
 	});
 
+	it("hides the health record from receptionists", () => {
+		mockUseUserStore.mockReturnValue({
+			user: {
+				id: "u-1",
+				email: "r@example.com",
+				role: "RECEPTIONIST",
+			} as never,
+			setUser: vi.fn(),
+		});
+
+		render(<SettingsPageView />);
+
+		expect(screen.queryByTestId("patient-settings")).not.toBeInTheDocument();
+	});
+
 	it("renders professional settings fields when user is a professional", () => {
 		mockUsePermission.mockReturnValue({
 			can: vi.fn((permission: string) => permission === "professional:manage"),
@@ -117,6 +136,7 @@ describe("SettingsPageView", () => {
 			user: {
 				id: "user-456",
 				email: "other@example.com",
+				role: "PATIENT",
 			} as never,
 			setUser: vi.fn(),
 		});

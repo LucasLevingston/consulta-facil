@@ -190,7 +190,7 @@ test.describe("Recepção, fila e check-in", () => {
 		const page = await as(patient);
 		await open(page, `/clinics/${clinic.id}/checkin`);
 		await page.getByRole("button", { name: "Check-in", exact: true }).click();
-		await expect(page.getByText("Na fila")).toBeVisible();
+		await expect(page.getByText("Na fila", { exact: true })).toBeVisible();
 		expect((await getAppointment(owner, appointment.id)).status).toBe(
 			"CHECKED_IN",
 		);

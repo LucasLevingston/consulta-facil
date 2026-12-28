@@ -78,7 +78,10 @@ test.describe("Cadastro", () => {
 		await page.getByLabel(/e-?mail/i).fill(email);
 		await page.getByLabel("Senha", { exact: true }).fill("SenhaE2e!123");
 		await page.getByLabel("Confirmar senha").fill("SenhaE2e!123");
-		await page.getByRole("button", { name: /criar conta/i }).click();
+		await page
+			.getByTestId("register-form")
+			.getByRole("button", { name: /criar conta/i })
+			.click();
 		await expect(page).toHaveURL(/\/auth\/complete-profile/);
 
 		await page.getByLabel("Número de Telefone").fill("85999990000");
@@ -115,7 +118,10 @@ test.describe("Cadastro", () => {
 		await page.getByLabel(/e-?mail/i).fill(ACCOUNTS.patient.email);
 		await page.getByLabel("Senha", { exact: true }).fill("SenhaE2e!123");
 		await page.getByLabel("Confirmar senha").fill("SenhaE2e!123");
-		await page.getByRole("button", { name: /criar conta/i }).click();
+		await page
+			.getByTestId("register-form")
+			.getByRole("button", { name: /criar conta/i })
+			.click();
 		await expect(page.getByText(/erro ao criar conta/i)).toBeVisible();
 		await expect(page).toHaveURL(/\/auth\/register/);
 	});
@@ -128,7 +134,10 @@ test.describe("Cadastro", () => {
 		await page.getByLabel(/e-?mail/i).fill("diferente@example.com");
 		await page.getByLabel("Senha", { exact: true }).fill("SenhaE2e!123");
 		await page.getByLabel("Confirmar senha").fill("OutraSenha!123");
-		await page.getByRole("button", { name: /criar conta/i }).click();
+		await page
+			.getByTestId("register-form")
+			.getByRole("button", { name: /criar conta/i })
+			.click();
 		await expect(
 			page.getByText(/senhas não (coincidem|conferem)/i),
 		).toBeVisible();

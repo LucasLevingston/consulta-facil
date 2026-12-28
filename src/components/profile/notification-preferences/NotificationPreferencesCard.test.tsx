@@ -94,6 +94,7 @@ describe("NotificationPreferencesCard — email toggle", () => {
 		await userEvent.click(toggle);
 
 		expect(mutate).toHaveBeenCalledWith({
+			whatsappNotificationsEnabled: true,
 			emailNotificationsEnabled: false,
 		});
 	});

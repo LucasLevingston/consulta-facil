@@ -35,12 +35,12 @@ function wrapper() {
 describe("useApplicationStatus", () => {
 	beforeEach(() => vi.clearAllMocks());
 
-	it("não dispara quando enabled=false (padrão)", () => {
+	it("busca o perfil por padrão", async () => {
+		mockAppStatus.mockResolvedValueOnce({ id: "p-1" } as never);
 		const { result } = renderHook(() => useApplicationStatus(), {
 			wrapper: wrapper(),
 		});
-		expect(result.current.fetchStatus).toBe("idle");
-		expect(mockAppStatus).not.toHaveBeenCalled();
+		await waitFor(() => expect(result.current.data).toEqual({ id: "p-1" }));
 	});
 
 	it("não dispara quando enabled=false explícito", () => {

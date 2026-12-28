@@ -56,10 +56,13 @@ export function SettingsPageView() {
 					profile={myProfile ?? undefined}
 				/>
 			) : (
-				<PatientSettingsFields
-					userId={user?.id ?? ""}
-					userEmail={user?.email ?? ""}
-				/>
+				// Receptionists and admins have no patient health record: the API answers 403.
+				user?.role === "PATIENT" && (
+					<PatientSettingsFields
+						userId={user?.id ?? ""}
+						userEmail={user?.email ?? ""}
+					/>
+				)
 			)}
 		</div>
 	);

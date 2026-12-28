@@ -6,6 +6,7 @@ export const createClinicSchema = z.object({
 	phone: z
 		.string()
 		.regex(/^\+?[\d\s\-().]{10,20}$/, "Telefone inválido")
+		.or(z.literal(""))
 		.optional(),
 	address: z.string().optional(),
 	city: z.string().optional(),
@@ -13,6 +14,7 @@ export const createClinicSchema = z.object({
 	zipCode: z
 		.string()
 		.regex(/^\d{5}-?\d{3}$/, "CEP inválido")
+		.or(z.literal(""))
 		.optional(),
 	latitude: z.number().optional(),
 	longitude: z.number().optional(),

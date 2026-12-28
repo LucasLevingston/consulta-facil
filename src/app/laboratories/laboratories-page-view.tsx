@@ -1,7 +1,9 @@
 "use client";
 
 import { FlaskConical } from "lucide-react";
+import Link from "next/link";
 import { useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { LabCard } from "@/components/laboratories/lab-card";
@@ -76,6 +78,25 @@ function LaboratoriesPageContent() {
 }
 
 export function LaboratoriesPageView() {
+	// The labs API requires a session, which only exists in the browser.
+	const [signedIn, setSignedIn] = useState<boolean | null>(null);
+	useEffect(() => setSignedIn(!!localStorage.getItem("authToken")), []);
+
+	if (signedIn === null) return null;
+	if (!signedIn) {
+		return (
+			<div className="flex flex-col items-center gap-4 p-12 text-center">
+				<h1 className="text-2xl font-bold">Laboratórios de Exames</h1>
+				<p className="text-sm text-muted-foreground">
+					Entre na sua conta para ver os laboratórios e agendar exames.
+				</p>
+				<Button asChild>
+					<Link href="/auth/login?redirect=/laboratories">Entrar</Link>
+				</Button>
+			</div>
+		);
+	}
+
 	return (
 		<SuspenseBoundary>
 			<LaboratoriesPageContent />

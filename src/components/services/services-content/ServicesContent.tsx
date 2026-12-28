@@ -11,10 +11,13 @@ export function ServicesContent() {
 
 	return (
 		<div className="space-y-6 max-w-3xl">
+			{/* The cards copy the saved values into local state: remount once the profile arrives. */}
 			<ConsultationPriceCard
+				key={`price-${professionalId}`}
 				consultationPrice={profile?.consultationPrice ?? null}
 			/>
 			<PaymentSettingsCard
+				key={`payment-${professionalId}`}
 				acceptedPaymentMethods={profile?.acceptedPaymentMethods ?? []}
 				paymentTiming={profile?.paymentTiming ?? null}
 			/>

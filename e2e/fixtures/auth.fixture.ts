@@ -1,10 +1,18 @@
-import { test as base, expect, type Page } from "@playwright/test";
+import {
+	type BrowserContext,
+	test as base,
+	expect,
+	type Page,
+} from "@playwright/test";
 import type { Credentials, SeedRole } from "../helpers/accounts";
 import { loginAs } from "../helpers/login.helper";
 
 type Fixtures = {
 	/** Fails the test on uncaught page errors or 5xx answers from the API. */
-	health: { allow: (pattern: RegExp) => void };
+	health: {
+		allow: (pattern: RegExp) => void;
+		watch: (context: BrowserContext) => void;
+	};
 	authenticatedPage: Page;
 	professionalPage: Page;
 	adminPage: Page;
@@ -17,17 +25,21 @@ export const test = base.extend<Fixtures>({
 		async ({ context }, use) => {
 			const problems: string[] = [];
 			const allowed: RegExp[] = [];
-			context.on("weberror", (error) =>
-				problems.push(`pageerror: ${error.error().message}`),
-			);
-			context.on("response", (response) => {
-				if (response.status() >= 500) {
-					problems.push(
-						`HTTP ${response.status()} ${response.request().method()} ${response.url()}`,
-					);
-				}
-			});
-			await use({ allow: (pattern) => allowed.push(pattern) });
+			const watch = (target: BrowserContext) => {
+				target.on("weberror", (error) =>
+					problems.push(`pageerror: ${error.error().message}`),
+				);
+				target.on("response", (response) => {
+					const status = response.status();
+					if (status < 400 || !response.url().includes("/v1/")) return;
+					const line = `HTTP ${status} ${response.request().method()} ${response.url()}`;
+					// Printed so that a failed CI run shows which call the API refused.
+					console.log(`[api] ${line}`);
+					if (status >= 500) problems.push(line);
+				});
+			};
+			watch(context);
+			await use({ allow: (pattern) => allowed.push(pattern), watch });
 			expect(
 				problems.filter((p) => !allowed.some((a) => a.test(p))),
 				"erros de página ou respostas 5xx",
@@ -51,7 +63,7 @@ export const test = base.extend<Fixtures>({
 		await loginAs(page, "receptionist");
 		await use(page);
 	},
-	as: async ({ browser, contextOptions, baseURL, viewport }, use) => {
+	as: async ({ browser, contextOptions, baseURL, viewport, health }, use) => {
 		const contexts: Awaited<ReturnType<typeof browser.newContext>>[] = [];
 		await use(async (who) => {
 			const context = await browser.newContext({
@@ -62,6 +74,7 @@ export const test = base.extend<Fixtures>({
 				timezoneId: "America/Fortaleza",
 			});
 			contexts.push(context);
+			health.watch(context);
 			const page = await context.newPage();
 			await loginAs(page, who);
 			return page;

@@ -44,9 +44,21 @@ export const patientProfileApi = {
 	getAll: async (
 		params: ProfessionalPatientsParams,
 	): Promise<ApiPage<PatientSummary>> => {
-		const response = await api.get<ApiPage<PatientSummary>>("/patients", {
-			params,
+		// This endpoint sorts by entity property and returns profile records, unlike the
+		// professional one: translate the sort and key each row by the user id.
+		const { sort, ...rest } = params;
+		const response = await api.get<
+			ApiPage<PatientSummary & { userId?: string }>
+		>("/patients", {
+			params: {
+				...rest,
+				sort: sort === "name" ? "user.name,asc" : "user.createdAt,desc",
+			},
 		});
-		return response.data;
+		const content = (response.data.content ?? []).map((p) => ({
+			...p,
+			id: p.userId ?? p.id,
+		}));
+		return { ...response.data, content };
 	},
 };

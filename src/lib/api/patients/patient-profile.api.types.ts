@@ -1,8 +1,9 @@
 export interface PatientSummary {
 	id: string;
 	name: string;
-	lastAppointment: string;
-	totalAppointments: number;
+	/** Absent in the admin listing. */
+	lastAppointment?: string;
+	totalAppointments?: number;
 }
 
 export interface ProfessionalPatientsParams {

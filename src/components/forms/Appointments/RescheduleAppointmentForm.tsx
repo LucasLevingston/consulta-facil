@@ -1,6 +1,8 @@
 ﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { format } from "date-fns";
+import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 
@@ -9,6 +11,8 @@ import CustomFormField, {
 } from "@/components/custom/forms-components/custom-form-field";
 import { CustomSubmitButton } from "@/components/custom/forms-components/custom-submit-button";
 import { Form } from "@/components/ui/form";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import {
 	type RescheduleAppointmentInput,
 	rescheduleAppointmentSchema,
@@ -22,6 +26,13 @@ export function RescheduleAppointmentForm({
 }: RescheduleAppointmentFormProps) {
 	const { mutateAsync: reschedule } = useRescheduleAppointment();
 
+	// The date picker only yields a day (midnight): the time is chosen separately.
+	const [time, setTime] = useState(() =>
+		appointment.scheduledAt
+			? format(new Date(appointment.scheduledAt), "HH:mm")
+			: "09:00",
+	);
+
 	const form = useForm<RescheduleAppointmentInput>({
 		resolver: zodResolver(rescheduleAppointmentSchema),
 		defaultValues: { reason: appointment.reason ?? "" },
@@ -29,14 +40,23 @@ export function RescheduleAppointmentForm({
 
 	async function onSubmit(values: RescheduleAppointmentInput) {
 		try {
-			await reschedule({ id: appointment.id, data: values });
+			const [hours, minutes] = time.split(":").map(Number);
+			const scheduledAt = new Date(values.scheduledAt);
+			scheduledAt.setHours(hours, minutes, 0, 0);
+			await reschedule({
+				id: appointment.id,
+				data: { ...values, scheduledAt },
+			});
 			toast.success("Consulta remarcada com sucesso!");
 			setOpen(false);
 			form.reset();
 		} catch (error: unknown) {
+			const status = (error as { response?: { status?: number } })?.response
+				?.status;
 			toast.error(
-				(error instanceof Error ? error.message : null) ??
-					"Erro ao remarcar consulta.",
+				status === 400 || status === 409
+					? "Horário indisponível para este profissional."
+					: "Erro ao remarcar consulta.",
 			);
 		}
 	}
@@ -48,9 +68,21 @@ export function RescheduleAppointmentForm({
 					form={form}
 					fieldType={FormFieldType.DATE_PICKER}
 					name="scheduledAt"
-					label="Nova data e horário"
+					label="Nova data"
 					placeholder="Selecione a nova data"
 				/>
+
+				<div className="space-y-2">
+					<Label htmlFor="reschedule-time">Horário</Label>
+					<Input
+						id="reschedule-time"
+						type="time"
+						required
+						value={time}
+						onChange={(e) => setTime(e.target.value)}
+						className="h-12 rounded-xl"
+					/>
+				</div>
 
 				<CustomFormField
 					form={form}

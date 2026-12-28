@@ -45,7 +45,11 @@ test.describe("Conta do paciente", () => {
 		const saved = page.waitForResponse(
 			(r) => r.request().method() === "PUT" && r.url().includes("/patients/me"),
 		);
-		await page.getByRole("button", { name: "Salvar", exact: true }).click();
+		await page
+			.locator("form")
+			.filter({ has: page.getByLabel("Ocupação") })
+			.getByRole("button", { name: "Salvar", exact: true })
+			.click();
 		const response = await saved;
 		expect(response.status(), await response.text()).toBe(200);
 		await page.reload();
@@ -63,7 +67,7 @@ test.describe("Conta do paciente", () => {
 		const page = await as(person);
 		await open(page, "/dashboard/become-professional");
 		await page.getByLabel("Profissão").click();
-		await page.getByRole("option", { name: /médic/i }).click();
+		await page.getByRole("option", { name: "Médico", exact: true }).click();
 		await page.getByLabel("Especialidade").click();
 		await page.getByRole("option", { name: "Cardiologia" }).click();
 		await page.getByLabel("Número de registro").fill(`CRM-${uniqueSuffix()}`);
@@ -146,7 +150,8 @@ test.describe("Perfil profissional", () => {
 		const page = await as(professional);
 		await open(page, "/settings/schedule");
 		await expect(page.getByText("Dias da semana")).toBeVisible();
-		const monday = page.getByRole("switch").first();
+		// The header also has a switch (theme): look only at the page content.
+		const monday = page.getByRole("main").getByRole("switch").first();
 		await expect(monday).toHaveAttribute("data-state", "checked");
 		await monday.click();
 		const saved = page.waitForResponse(
@@ -156,10 +161,7 @@ test.describe("Perfil profissional", () => {
 		expect((await saved).status()).toBe(200);
 		await page.reload();
 		await page.waitForLoadState("networkidle");
-		await expect(page.getByRole("switch").first()).toHaveAttribute(
-			"data-state",
-			"unchecked",
-		);
+		await expect(monday).toHaveAttribute("data-state", "unchecked");
 	});
 
 	for (const [route, message] of [

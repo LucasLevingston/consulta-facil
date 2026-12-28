@@ -20,7 +20,7 @@ test.describe("Painel admin", () => {
 			);
 			await open(page, "/admin/requests");
 			const card = page
-				.locator('[data-slot="card"]')
+				.getByTestId("application-card")
 				.filter({ hasText: applicant.name });
 			await card.getByRole("button", { name: button }).click();
 			await expect(page.getByText(message).first()).toBeVisible();

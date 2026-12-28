@@ -74,7 +74,8 @@ describe("RescheduleAppointmentForm", () => {
 			/>,
 		);
 		expect(screen.getByTestId("field-scheduledAt")).toBeInTheDocument();
-		expect(screen.getByText(/nova data e horário/i)).toBeInTheDocument();
+		expect(screen.getByText("Nova data")).toBeInTheDocument();
+		expect(screen.getByLabelText("Horário")).toHaveAttribute("type", "time");
 	});
 
 	it("renders date picker with correct placeholder", () => {
