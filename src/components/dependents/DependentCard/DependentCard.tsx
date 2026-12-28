@@ -59,13 +59,19 @@ export function DependentCard({
 					</p>
 				</div>
 				<div className="flex gap-2 shrink-0">
-					<Button size="icon" variant="ghost" onClick={() => onEdit(dep)}>
+					<Button
+						size="icon"
+						variant="ghost"
+						aria-label="Editar dependente"
+						onClick={() => onEdit(dep)}
+					>
 						<Pencil className="h-4 w-4" />
 					</Button>
 					<Button
 						size="icon"
 						variant="ghost"
 						className="text-destructive hover:text-destructive"
+						aria-label="Excluir dependente"
 						onClick={() => onDelete(dep.id)}
 						disabled={deleting}
 					>

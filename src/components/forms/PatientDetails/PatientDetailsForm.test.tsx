@@ -39,6 +39,10 @@ vi.mock("@/components/custom/forms-components/custom-submit-button", () => ({
 	),
 }));
 
+vi.mock("@/components/forms/PatientDetails/use-prefill-patient-form", () => ({
+	usePrefillPatientForm: vi.fn(),
+}));
+
 import PatientDetailsForm from "./PatientDetailsForm";
 
 const defaultData = { name: "Test", email: "test@test.com" };

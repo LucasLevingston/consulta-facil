@@ -27,6 +27,7 @@ export function NotificationBell() {
 			<PopoverTrigger asChild>
 				<Button
 					size="icon"
+					aria-label="Notificações"
 					className="relative h-10 w-10 rounded-2xl border border-border bg-background/60 text-foreground backdrop-blur hover:bg-primary/10 hover:text-primary"
 				>
 					<Bell className="h-4 w-4" />

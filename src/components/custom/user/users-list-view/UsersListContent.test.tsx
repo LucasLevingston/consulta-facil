@@ -2,7 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const push = vi.fn();
-vi.mock("next/navigation", () => ({ useRouter: () => ({ push }) }));
+vi.mock("next/navigation", () => ({
+	useRouter: () => ({ push }),
+	usePathname: () => "/dashboard/users",
+}));
 vi.mock("@/components/auth/hooks", () => ({ usePermission: vi.fn() }));
 vi.mock("@/hooks/use-url-list-state", () => ({ useUrlListState: vi.fn() }));
 const bodyProps = vi.hoisted(() => vi.fn());

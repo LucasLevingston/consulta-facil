@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("next/navigation", () => ({
 	useSearchParams: vi.fn(() => ({
@@ -94,6 +94,16 @@ vi.mock("./use-lab-filters", () => ({
 import { LaboratoriesPageView } from "./laboratories-page-view";
 
 describe("LaboratoriesPageView", () => {
+	beforeEach(() => localStorage.setItem("authToken", "token"));
+
+	it("asks visitors to sign in", () => {
+		localStorage.removeItem("authToken");
+		render(<LaboratoriesPageView />);
+
+		expect(screen.getByRole("link", { name: "Entrar" })).toBeInTheDocument();
+		expect(screen.queryByTestId("lab-filters")).not.toBeInTheDocument();
+	});
+
 	it("renders page header with correct title", () => {
 		render(<LaboratoriesPageView />);
 

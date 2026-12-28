@@ -20,9 +20,10 @@ export function useDependentForm({ editing, onClose }: UseDependentFormProps) {
 	const create = useCreateDependent();
 	const update = useUpdateDependent();
 
+	// `values` refills the always-mounted dialog whenever another dependent is picked.
 	const form = useForm<CreateDependentInput>({
 		resolver: zodResolver(createDependentSchema),
-		defaultValues: {
+		values: {
 			name: editing?.name ?? "",
 			cpf: editing?.cpf ?? "",
 			birthDate: editing?.birthDate ?? "",

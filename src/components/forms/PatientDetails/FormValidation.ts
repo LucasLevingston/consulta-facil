@@ -18,7 +18,9 @@ export const PatientFormValidation = z.object({
 		.string()
 		.min(2, "Nome deve ter pelo menos 2 caracteres")
 		.max(50),
-	emergencyContactNumber: z.string(),
+	emergencyContactNumber: z
+		.string()
+		.min(1, "Telefone do contato de emergência é obrigatório"),
 	allergies: z.string(),
 	currentMedication: z.string(),
 	familyMedicalHistory: z.string(),

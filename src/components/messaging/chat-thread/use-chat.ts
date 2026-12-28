@@ -1,7 +1,7 @@
 "use client";
 
 import { Client } from "@stomp/stompjs";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
 import { env } from "@/env";
 import type { MessageResponse } from "@/lib/schemas/messaging/message.schema";
@@ -42,17 +42,18 @@ export function useChat(conversationId: string | null) {
 		};
 	}, [conversationId, token]);
 
-	function sendMessage(content: string) {
-		if (!client.current?.connected || !conversationId) return;
+	/** Returns false when the message could not be sent, so the caller keeps the text. */
+	function sendMessage(content: string): boolean {
+		if (!client.current?.connected || !conversationId) return false;
 		client.current.publish({
 			destination: `/app/chat/${conversationId}`,
 			body: JSON.stringify({ content }),
 		});
+		return true;
 	}
 
-	function resetMessages() {
-		setMessages([]);
-	}
+	// Stable identity: ChatThread lists it as an effect dependency.
+	const resetMessages = useCallback(() => setMessages([]), []);
 
 	return { messages, sendMessage, resetMessages };
 }

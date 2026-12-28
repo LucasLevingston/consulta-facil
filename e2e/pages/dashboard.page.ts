@@ -19,9 +19,11 @@ export class DashboardPage {
 	async assertLoaded(): Promise<void> {
 		await this.page.waitForURL("**/dashboard**");
 		await expect(
-			this.page.getByTestId("dashboard-heading").or(
-				this.page.getByRole("heading", { name: /dashboard|início|painel/i }),
-			),
+			this.page
+				.getByTestId("dashboard-heading")
+				.or(
+					this.page.getByRole("heading", { name: /dashboard|início|painel/i }),
+				),
 		).toBeVisible();
 	}
 

@@ -62,9 +62,10 @@ describe("FormFieldTextarea", () => {
 		expect(screen.getByPlaceholderText("Escreva aqui")).toBeDisabled();
 	});
 
-	it("NÃO associa o id do FormControl ao textarea — ele cai na div wrapper, não no textarea", () => {
+	it("associa o rótulo ao textarea", () => {
 		render(<Harness />);
-		expect(() => screen.getByLabelText("Observações")).toThrow();
-		expect(screen.getByPlaceholderText("Escreva aqui")).toBeInTheDocument();
+		expect(screen.getByLabelText("Observações")).toBe(
+			screen.getByPlaceholderText("Escreva aqui"),
+		);
 	});
 });

@@ -39,6 +39,10 @@ export function useProntuarioSection(appointmentId: string) {
 	}
 
 	async function handleSave() {
+		if (!form.clinicalNotes?.trim()) {
+			toast.error("Preencha as anotações clínicas.");
+			return;
+		}
 		try {
 			await save(form);
 			toast.success("Prontuário salvo com sucesso!");

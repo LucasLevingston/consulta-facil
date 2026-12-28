@@ -20,7 +20,6 @@ export function AppointmentScheduleCardBookingActions({
 	isOnline,
 	isPatient,
 	canReschedule,
-	userId,
 	onQrOpen,
 	onRescheduleOpen,
 }: Props) {
@@ -38,15 +37,7 @@ export function AppointmentScheduleCardBookingActions({
 				</CustomButton>
 			)}
 			{canReschedule && (
-				<AbacGuard
-					permission="appointment:reschedule:own"
-					attrs={{
-						userId,
-						ownerId: isPatient
-							? appointment.patientId
-							: appointment.professionalId,
-					}}
-				>
+				<AbacGuard permission="appointment:reschedule:own">
 					<CustomButton
 						variant="outline"
 						size="sm"

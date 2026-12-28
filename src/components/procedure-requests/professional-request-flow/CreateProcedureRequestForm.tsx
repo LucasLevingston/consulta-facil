@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useProfessionalPatients } from "@/components/patients/hooks";
 import { useGetProfessionalServices } from "@/components/services/services-card/use-get-professional-services";
+import { useUserStore } from "@/features/auth";
 import {
 	type CreateProcedureRequestInput,
 	createProcedureRequestSchema,
@@ -17,8 +18,10 @@ export function CreateProcedureRequestForm({
 	professionalId,
 	onClose,
 }: CreateProcedureRequestFormProps) {
+	// Services hang off the professional profile; the patient list is keyed by the user id.
+	const userId = useUserStore((state) => state.user?.id ?? "");
 	const { data: services = [] } = useGetProfessionalServices(professionalId);
-	const { data: patientsPage } = useProfessionalPatients(professionalId, {
+	const { data: patientsPage } = useProfessionalPatients(userId, {
 		size: 100,
 	});
 	const patients = patientsPage?.content ?? [];

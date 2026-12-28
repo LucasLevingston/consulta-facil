@@ -41,7 +41,10 @@ export function PendingApplicationCard({
 	}
 
 	return (
-		<div className="flex items-center gap-4 rounded-xl border border-border p-4">
+		<div
+			data-testid="application-card"
+			className="flex items-center gap-4 rounded-xl border border-border p-4"
+		>
 			<Avatar className="h-10 w-10 shrink-0">
 				<AvatarImage
 					src={professional.imageUrl ?? undefined}

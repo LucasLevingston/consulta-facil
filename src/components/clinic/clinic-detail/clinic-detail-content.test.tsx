@@ -6,6 +6,7 @@ const mockUseSearchParams = vi.fn();
 const mockReplace = vi.fn();
 vi.mock("next/navigation", () => ({
 	useParams: () => mockUseParams(),
+	usePathname: () => "/clinics/clinic-1",
 	useRouter: () => ({ replace: mockReplace }),
 	useSearchParams: () => mockUseSearchParams(),
 }));

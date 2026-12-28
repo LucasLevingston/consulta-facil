@@ -18,7 +18,10 @@ export function middleware(request: NextRequest) {
 		publicRoutes.includes(pathname) ||
 		publicRoutePrefixes.some((prefix) => pathname.startsWith(prefix));
 
-	if (isAuthRoute && isLoggedIn) {
+	// Onboarding lives under /auth but is meant for the freshly signed-in user.
+	const isOnboarding = pathname === "/auth/complete-profile";
+
+	if (isAuthRoute && isLoggedIn && !isOnboarding) {
 		return NextResponse.redirect(new URL(DEFAULT_LOGIN_REDIRECT, nextUrl));
 	}
 

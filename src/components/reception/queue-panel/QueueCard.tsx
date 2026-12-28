@@ -4,6 +4,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { PhoneCall } from "lucide-react";
 import { toast } from "sonner";
+import { usePermission } from "@/components/auth/hooks";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import type { QueueCardProps } from "./QueueCard.types";
@@ -11,6 +12,9 @@ import { useCallPatient } from "./use-call-patient";
 
 export function QueueCard({ appointment }: QueueCardProps) {
 	const { mutateAsync: call, isPending } = useCallPatient();
+	// Only the professional (or admin) calls the patient: the API answers 403 to the front desk.
+	const { can } = usePermission();
+	const canCall = can("appointment:confirm");
 
 	async function handleCall() {
 		try {
@@ -49,7 +53,7 @@ export function QueueCard({ appointment }: QueueCardProps) {
 					)}
 				</div>
 			</div>
-			{appointment.status === "CHECKED_IN" && (
+			{canCall && appointment.status === "CHECKED_IN" && (
 				<Button
 					size="sm"
 					variant="outline"

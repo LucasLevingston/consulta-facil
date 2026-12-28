@@ -5,7 +5,7 @@ import { professionalApplicationsRepository } from "@/features/professionals";
 import type { ProfessionalResponse } from "@/lib/schemas/professional/professional-response.schema";
 import { applicationKeys } from "./application-keys";
 
-export function useApplicationStatus(enabled = false) {
+export function useApplicationStatus(enabled = true) {
 	return useQuery({
 		queryKey: applicationKeys.status(),
 		queryFn: async (): Promise<ProfessionalResponse | null> => {

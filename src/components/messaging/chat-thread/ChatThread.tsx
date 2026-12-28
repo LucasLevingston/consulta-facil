@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -40,7 +41,10 @@ export function ChatThread({ conversation }: ChatThreadProps) {
 
 	function handleSend() {
 		if (!input.trim()) return;
-		sendMessage(input.trim());
+		if (sendMessage(input.trim()) === false) {
+			toast.error("Sem conexão com o chat. Tente novamente em instantes.");
+			return;
+		}
 		setInput("");
 	}
 

@@ -14,12 +14,12 @@ export class AppointmentsPage {
 		this.createButton = page.getByRole("button", {
 			name: /nova consulta|novo agendamento|agendar|criar/i,
 		});
-		this.searchInput = page.getByRole("searchbox").or(
-			page.getByPlaceholder(/buscar|pesquisar|search/i),
-		);
-		this.emptyState = page.getByTestId("appointments-empty").or(
-			page.getByText(/nenhum agendamento|no appointments/i),
-		);
+		this.searchInput = page
+			.getByRole("searchbox")
+			.or(page.getByPlaceholder(/buscar|pesquisar|search/i));
+		this.emptyState = page
+			.getByTestId("appointments-empty")
+			.or(page.getByText(/nenhum agendamento|no appointments/i));
 	}
 
 	async goto(): Promise<void> {

@@ -2,6 +2,10 @@ import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 import { QueueCard } from "./QueueCard";
 
+vi.mock("@/components/auth/hooks", () => ({
+	usePermission: () => ({ can: () => true }),
+}));
+
 vi.mock("./use-call-patient", () => ({
 	useCallPatient: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }));

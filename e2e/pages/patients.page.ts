@@ -10,12 +10,12 @@ export class PatientsPage {
 	constructor(page: Page) {
 		this.page = page;
 		this.table = page.getByTestId("patients-table");
-		this.searchInput = page.getByRole("searchbox").or(
-			page.getByPlaceholder(/buscar|pesquisar|search/i),
-		);
-		this.emptyState = page.getByTestId("patients-empty").or(
-			page.getByText(/nenhum paciente|no patients/i),
-		);
+		this.searchInput = page
+			.getByRole("searchbox")
+			.or(page.getByPlaceholder(/buscar|pesquisar|search/i));
+		this.emptyState = page
+			.getByTestId("patients-empty")
+			.or(page.getByText(/nenhum paciente|no patients/i));
 	}
 
 	async goto(): Promise<void> {

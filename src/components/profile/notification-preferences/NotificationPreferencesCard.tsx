@@ -80,7 +80,12 @@ export function NotificationPreferencesCard() {
 						checked={emailEnabled}
 						disabled={isPending || !user}
 						onCheckedChange={(checked) =>
-							mutate({ emailNotificationsEnabled: checked })
+							mutate({
+								// The API requires the WhatsApp flag on every update.
+								whatsappNotificationsEnabled:
+									user?.whatsappNotificationsEnabled ?? true,
+								emailNotificationsEnabled: checked,
+							})
 						}
 					/>
 				</div>

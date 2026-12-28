@@ -72,10 +72,7 @@ export function AppointmentDetail({ appointment }: AppointmentDetailProps) {
 			/>
 			<ProntuarioSection
 				appointmentId={appointment.id}
-				canEdit={can("clinical-note:edit:own", {
-					userId: user?.id,
-					ownerId: appointment.professionalId,
-				})}
+				canEdit={can("clinical-note:edit:own")}
 			/>
 			{appointment.status === "CANCELED" && appointment.cancellationReason && (
 				<AppointmentCancellationCard reason={appointment.cancellationReason} />

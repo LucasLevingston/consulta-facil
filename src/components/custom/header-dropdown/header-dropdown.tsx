@@ -32,7 +32,12 @@ export function HeaderDropdown({ user }: HeaderDropdownProps) {
 	return (
 		<DropdownMenu>
 			<DropdownMenuTrigger asChild>
-				<Button variant="ghost" className="relative h-9 w-9 rounded-full p-0">
+				<Button
+					variant="ghost"
+					className="relative h-9 w-9 rounded-full p-0"
+					aria-label="Menu da conta"
+					data-testid="user-menu"
+				>
 					<Avatar className="h-9 w-9 border border-primary/30">
 						<AvatarImage
 							src={user.imageUrl ?? undefined}
@@ -69,6 +74,7 @@ export function HeaderDropdown({ user }: HeaderDropdownProps) {
 				<DropdownMenuSeparator />
 				<DropdownMenuItem
 					onClick={handleLogout}
+					data-testid="logout-btn"
 					className="text-destructive focus:text-destructive"
 				>
 					<LogOut className="mr-2 h-4 w-4" />

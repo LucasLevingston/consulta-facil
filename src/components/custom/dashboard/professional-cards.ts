@@ -32,7 +32,7 @@ export const professionalCards: QuickCard[] = [
 	{
 		title: "Minha Clínica",
 		description: "Gerencie sua clínica e membros.",
-		href: "/dashboard/my-clinic",
+		href: "/settings/my-clinic",
 		icon: Building2,
 		accent: "bg-teal-500/10 text-teal-500",
 	},

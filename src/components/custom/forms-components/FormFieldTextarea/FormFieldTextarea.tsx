@@ -22,14 +22,14 @@ export function FormFieldTextarea({
 	className,
 }: Props) {
 	return (
-		<FormControl>
-			<div
-				className={cn(
-					"group relative flex min-h-[140px] w-full overflow-hidden rounded-2xl border transition-all duration-200",
-					"border-border bg-bg-input",
-					"focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20",
-				)}
-			>
+		<div
+			className={cn(
+				"group relative flex min-h-[140px] w-full overflow-hidden rounded-2xl border transition-all duration-200",
+				"border-border bg-bg-input",
+				"focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/20",
+			)}
+		>
+			<FormControl>
 				<Textarea
 					placeholder={placeholder}
 					disabled={disabled}
@@ -41,7 +41,7 @@ export function FormFieldTextarea({
 						className,
 					)}
 				/>
-			</div>
-		</FormControl>
+			</FormControl>
+		</div>
 	);
 }
