@@ -5,26 +5,22 @@ import { PricingCard } from "./PricingCard";
 const baseProps = {
 	name: "Pro",
 	monthlyPrice: 9900,
-	annualPrice: 7900,
 	features: ["Feature A", "Feature B"],
-	isAnnual: false,
-	tier: "PRO",
 };
 
 describe("PricingCard", () => {
-	it("renders plan name", () => {
+	it("renders plan name, price and features", () => {
 		render(<PricingCard {...baseProps} />);
 		expect(screen.getByText("Pro")).toBeInTheDocument();
-	});
-
-	it("renders monthly price when not annual", () => {
-		render(<PricingCard {...baseProps} isAnnual={false} monthlyPrice={9900} />);
 		expect(screen.getByText("9900,00")).toBeInTheDocument();
+		expect(screen.getByText("Feature A")).toBeInTheDocument();
+		expect(screen.getByText("Feature B")).toBeInTheDocument();
 	});
 
-	it("renders Grátis for FREE tier", () => {
-		render(<PricingCard {...baseProps} tier="FREE" />);
+	it("renders Grátis and its CTA for a zero price", () => {
+		render(<PricingCard {...baseProps} monthlyPrice={0} />);
 		expect(screen.getByText("Grátis")).toBeInTheDocument();
+		expect(screen.getByText("Começar grátis")).toBeInTheDocument();
 	});
 
 	it("renders Mais popular badge when isPopular", () => {
@@ -32,18 +28,7 @@ describe("PricingCard", () => {
 		expect(screen.getByText("Mais popular")).toBeInTheDocument();
 	});
 
-	it("renders features list", () => {
-		render(<PricingCard {...baseProps} />);
-		expect(screen.getByText("Feature A")).toBeInTheDocument();
-		expect(screen.getByText("Feature B")).toBeInTheDocument();
-	});
-
-	it("renders Começar grátis CTA for FREE tier", () => {
-		render(<PricingCard {...baseProps} tier="FREE" />);
-		expect(screen.getByText("Começar grátis")).toBeInTheDocument();
-	});
-
-	it("renders 7 dias grátis CTA for paid tier", () => {
+	it("renders 7 dias grátis CTA for a paid plan", () => {
 		render(<PricingCard {...baseProps} />);
 		expect(screen.getByText("7 dias grátis")).toBeInTheDocument();
 	});
