@@ -24,10 +24,6 @@ vi.mock("@/components/ui/form", () => ({
 	Form: ({ children }: Record<string, unknown>) => <div>{children}</div>,
 }));
 
-vi.mock("./ProfessionalPersonalFields", () => ({
-	ProfessionalPersonalFields: () => <div data-testid="personal-fields" />,
-}));
-
 vi.mock("./use-professional-details-form", () => ({
 	useProfessionalDetailsForm: (_props: Record<string, unknown>) => ({
 		form: {
@@ -63,11 +59,6 @@ describe("ProfessionalDetailsForm", () => {
 		const { container } = render(<ProfessionalDetailsForm {...defaultProps} />);
 		const form = container.querySelector("form");
 		expect(form).toBeInTheDocument();
-	});
-
-	it("displays personal fields section", () => {
-		render(<ProfessionalDetailsForm {...defaultProps} />);
-		expect(screen.getByTestId("personal-fields")).toBeInTheDocument();
 	});
 
 	it("displays professional information header", () => {
