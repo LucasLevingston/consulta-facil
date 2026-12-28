@@ -33,7 +33,7 @@ describe("BenefitsSection", () => {
 		render(<BenefitsSection />);
 		expect(
 			screen.getByText(
-				/Todos os profissionais passam por validação de CRM\/CFM/i,
+				/cadastros de profissionais passam por análise/i,
 			),
 		).toBeInTheDocument();
 		expect(
@@ -41,7 +41,7 @@ describe("BenefitsSection", () => {
 		).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				/Seus dados de saúde protegidos em conformidade com a LGPD/i,
+				/Seus dados de saúde protegidos tratados conforme a nossa Política/i,
 			),
 		).toBeInTheDocument();
 	});

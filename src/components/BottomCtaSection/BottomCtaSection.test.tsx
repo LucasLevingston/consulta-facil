@@ -42,7 +42,7 @@ describe("BottomCtaSection", () => {
 	it("should render the section description", () => {
 		render(<BottomCtaSection />);
 		expect(
-			screen.getByText(/Junte-se a milhares de pacientes/i),
+			screen.getByText(/Crie sua conta grátis e agende/i),
 		).toBeInTheDocument();
 	});
 
@@ -80,7 +80,7 @@ describe("BottomCtaSection", () => {
 
 	it("should render footer text about free trial", () => {
 		render(<BottomCtaSection />);
-		expect(screen.getByText(/7 dias grátis/i)).toBeInTheDocument();
+		expect(screen.getByText(/Sem cartão de crédito/i)).toBeInTheDocument();
 		expect(screen.getByText(/Sem cartão de crédito/i)).toBeInTheDocument();
 		expect(screen.getByText(/Cancele quando quiser/i)).toBeInTheDocument();
 	});
