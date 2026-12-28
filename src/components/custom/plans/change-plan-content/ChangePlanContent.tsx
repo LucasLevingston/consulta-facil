@@ -38,6 +38,8 @@ export function ChangePlanContent() {
 					subscription.planId === plan.slug;
 				// Com cancelamento agendado, o plano atual pode ser assinado de novo.
 				const isLocked = isCurrent && !subscription.cancelAtPeriodEnd;
+				// The API refuses a checkout for the free plan.
+				const isFree = Number(plan.price) <= 0;
 				return (
 					<Card
 						key={plan.id}
@@ -70,17 +72,23 @@ export function ChangePlanContent() {
 							</p>
 						</CardContent>
 						<CardFooter>
-							<Button
-								className="w-full"
-								variant={isLocked ? "outline" : "default"}
-								disabled={isLocked || checkout.isPending}
-								onClick={() => handleSelect(plan.id)}
-							>
-								{checkout.isPending && !isLocked ? (
-									<Loader2 className="h-4 w-4 animate-spin mr-2" />
-								) : null}
-								{isLocked ? "Plano atual" : "Selecionar"}
-							</Button>
+							{isFree ? (
+								<Button className="w-full" variant="outline" disabled>
+									{isLocked ? "Plano atual" : "Plano gratuito"}
+								</Button>
+							) : (
+								<Button
+									className="w-full"
+									variant={isLocked ? "outline" : "default"}
+									disabled={isLocked || checkout.isPending}
+									onClick={() => handleSelect(plan.id)}
+								>
+									{checkout.isPending && !isLocked ? (
+										<Loader2 className="h-4 w-4 animate-spin mr-2" />
+									) : null}
+									{isLocked ? "Plano atual" : "Selecionar"}
+								</Button>
+							)}
 						</CardFooter>
 					</Card>
 				);

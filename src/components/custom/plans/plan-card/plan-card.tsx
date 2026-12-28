@@ -86,6 +86,7 @@ export function PlanCard({
 			</CardContent>
 			<PlanCardFooter
 				isActive={isActive}
+				isFree={!!plan.isFree}
 				isPending={isPending}
 				highlight={!!plan.highlight}
 				onSelect={() => onSelect(plan.id)}

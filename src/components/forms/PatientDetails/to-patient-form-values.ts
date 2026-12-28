@@ -11,7 +11,7 @@ export function toPatientFormValues(
 		email: data?.email ?? userEmail,
 		phone: data?.phone ?? "",
 		birthDate: data?.birthDate ?? new Date(),
-		gender: data?.gender ?? "MALE",
+		gender: data?.gender ?? "",
 		address: data?.address ?? "",
 		occupation: data?.occupation ?? "",
 		emergencyContactName: data?.emergencyContactName ?? "",
@@ -20,8 +20,7 @@ export function toPatientFormValues(
 		currentMedication: data?.currentMedication ?? "",
 		familyMedicalHistory: data?.familyMedicalHistory ?? "",
 		pastMedicalHistory: data?.pastMedicalHistory ?? "",
-		identificationDocumentType:
-			data?.identificationDocumentType ?? "Birth Certificate",
+		identificationDocumentType: data?.identificationDocumentType ?? "",
 		cpf: data?.cpf ?? "",
 		identificationDocument: undefined,
 		imageProfile: undefined,

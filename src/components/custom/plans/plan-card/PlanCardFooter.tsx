@@ -6,6 +6,7 @@ import { CardFooter } from "@/components/ui/card";
 
 interface Props {
 	isActive: boolean;
+	isFree?: boolean;
 	isPending: boolean;
 	highlight: boolean;
 	onSelect: () => void;
@@ -13,6 +14,7 @@ interface Props {
 
 export function PlanCardFooter({
 	isActive,
+	isFree,
 	isPending,
 	highlight,
 	onSelect,
@@ -23,6 +25,11 @@ export function PlanCardFooter({
 				<Button className="w-full" variant="outline" disabled>
 					<CheckCircle2 className="mr-2 h-4 w-4 text-green-500" />
 					Plano atual
+				</Button>
+			) : isFree ? (
+				// The API refuses a checkout for the free plan.
+				<Button className="w-full" variant="outline" disabled>
+					Plano gratuito
 				</Button>
 			) : (
 				<Button

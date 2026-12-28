@@ -5,7 +5,8 @@ export const PatientFormValidation = z.object({
 	email: z.string().email("Endereço de e-mail inválido"),
 	phone: z.string().min(1, "Telefone é obrigatório"),
 	birthDate: z.date(),
-	gender: z.enum(["MALE", "FEMALE", "OTHER"]),
+	// Empty means "not informed": nothing is pre-selected nor saved.
+	gender: z.enum(["", "MALE", "FEMALE", "OTHER"]),
 	address: z
 		.string()
 		.min(5, "Endereço deve ter pelo menos 5 caracteres")
