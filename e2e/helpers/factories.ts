@@ -73,9 +73,16 @@ export async function applyAsProfessional(
 	return { ...user, profileId: profile.id };
 }
 
-/** Approved professional with a 7-day 08:00-18:00 agenda, isolated from the seed data. */
+/** For tests that book "later today": open all day, so they pass at any hour. */
+export const ALL_DAY = { startTime: "00:00", endTime: "23:59" };
+
+/** Approved professional with a 7-day agenda (08:00-18:00 by default), isolated from the seed data. */
 export async function createProfessional(
 	label = "Doutora",
+	hours: { startTime: string; endTime: string } = {
+		startTime: "08:00",
+		endTime: "18:00",
+	},
 ): Promise<TestProfessional> {
 	const professional = await applyAsProfessional(await createPatient(label));
 	await apiJson(
@@ -91,8 +98,7 @@ export async function createProfessional(
 		"/professionals/me/schedule",
 		WEEK.map((dayOfWeek) => ({
 			dayOfWeek,
-			startTime: "08:00",
-			endTime: "18:00",
+			...hours,
 			consultationDurationMinutes: 30,
 			breakBetweenConsultationsMinutes: 0,
 			isActive: true,
@@ -119,7 +125,8 @@ export function localDateTime(
 export function laterToday(minutesAhead = 15): string {
 	const now = new Date();
 	const endOfDay = new Date(now);
-	endOfDay.setHours(23, 59, 0, 0);
+	// Leaves room for a 30-minute consultation before the agenda closes.
+	endOfDay.setHours(23, 25, 0, 0);
 	const d = new Date(
 		Math.min(now.getTime() + minutesAhead * 60_000, endOfDay.getTime()),
 	);

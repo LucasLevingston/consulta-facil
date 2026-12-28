@@ -1,6 +1,7 @@
 import { expect, test } from "../../fixtures/auth.fixture";
 import { apiJson, apiRequest, tokenFor } from "../../helpers/api";
 import {
+	ALL_DAY,
 	book,
 	createClinic,
 	createPatient,
@@ -151,7 +152,7 @@ test.describe("Recepção, fila e check-in", () => {
 		as,
 		page: visitor,
 	}) => {
-		const owner = await createProfessional("Dona");
+		const owner = await createProfessional("Dona", ALL_DAY);
 		const clinic = await createClinic(owner);
 		const receptionist = await createReceptionist(owner, clinic.id);
 		const patient = await createPatient("Fila");
@@ -182,7 +183,7 @@ test.describe("Recepção, fila e check-in", () => {
 	});
 
 	test("paciente faz check-in pela página da clínica", async ({ as }) => {
-		const owner = await createProfessional("Dona");
+		const owner = await createProfessional("Dona", ALL_DAY);
 		const clinic = await createClinic(owner);
 		const patient = await createPatient("CheckIn");
 		const appointment = await book(patient, owner, laterToday(20));
@@ -204,7 +205,7 @@ test.describe("Recepção, fila e check-in", () => {
 	test("paciente mostra o QR code e a recepção valida o token", async ({
 		as,
 	}) => {
-		const owner = await createProfessional("Dona");
+		const owner = await createProfessional("Dona", ALL_DAY);
 		const clinic = await createClinic(owner);
 		const receptionist = await createReceptionist(owner, clinic.id);
 		const patient = await createPatient("QR");
