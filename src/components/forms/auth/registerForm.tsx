@@ -8,6 +8,7 @@ import CustomFormField, {
 	FormFieldType,
 } from "@/components/custom/forms-components/custom-form-field";
 import { CustomSubmitButton } from "@/components/custom/forms-components/custom-submit-button";
+import { RegisterTermsNotice } from "@/components/legal/RegisterTermsNotice";
 import { Form } from "@/components/ui/form";
 import { type RegisterInput, registerSchema } from "@/features/auth";
 import type { RegisterFormProps } from "./registerForm.types";
@@ -74,17 +75,7 @@ export function RegisterForm({ onSubmit, isPending }: RegisterFormProps) {
 					Criar conta
 				</CustomSubmitButton>
 
-				<p className="text-center text-xs text-muted-foreground">
-					Ao criar a conta, você concorda com os{" "}
-					<Link href="/terms-of-service" className="underline">
-						Termos de Uso
-					</Link>{" "}
-					e declara ter lido a{" "}
-					<Link href="/privacy-policy" className="underline">
-						Política de Privacidade
-					</Link>
-					.
-				</p>
+				<RegisterTermsNotice />
 
 				<p className="text-center text-sm text-muted-foreground">
 					Já tem uma conta?{" "}
