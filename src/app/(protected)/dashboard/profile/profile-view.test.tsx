@@ -307,4 +307,36 @@ describe("ProfileView", () => {
 
 		expect(screen.getByTestId("profile-appointment-stats")).toBeInTheDocument();
 	});
+
+	it("should load professional appointments by professional profile id, not user id", () => {
+		mockUseUserStore.mockReturnValue({
+			user: {
+				id: "user-9",
+				role: "PROFESSIONAL",
+				name: "Dra. Ana",
+			},
+			setUser: vi.fn(),
+		} as unknown as ReturnType<typeof useUserStore>);
+		mockUsePatientAppointments.mockReturnValue({
+			data: { content: [] },
+			isLoading: false,
+			error: null,
+		} as unknown as ReturnType<typeof usePatientAppointments>);
+		mockUseProfessionalAppointments.mockReturnValue({
+			data: { content: [] },
+			isLoading: false,
+			error: null,
+		} as unknown as ReturnType<typeof useProfessionalAppointments>);
+		mockUseMyProfessionalProfile.mockReturnValue({
+			data: { id: "prof-profile-9" },
+			isLoading: false,
+		} as unknown as ReturnType<typeof useMyProfessionalProfile>);
+
+		render(<ProfileView />);
+
+		expect(mockUseProfessionalAppointments).toHaveBeenCalledWith(
+			"prof-profile-9",
+		);
+		expect(mockUseProfessionalAppointments).not.toHaveBeenCalledWith("user-9");
+	});
 });

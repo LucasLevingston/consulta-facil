@@ -22,13 +22,15 @@ export function ProfileView() {
 	const isProfessional =
 		user?.role === "PROFESSIONAL" || user?.role === "ADMIN";
 
+	const professionalProfile = useMyProfessionalProfile(isProfessional);
+	const professionalProfileId = professionalProfile.data?.id ?? "";
+
 	const patientQuery = usePatientAppointments(
 		isProfessional ? "" : (user?.id ?? ""),
 	);
 	const professionalQuery = useProfessionalAppointments(
-		isProfessional ? (user?.id ?? "") : "",
+		isProfessional ? professionalProfileId : "",
 	);
-	const professionalProfile = useMyProfessionalProfile(isProfessional);
 
 	const appointments = isProfessional
 		? (professionalQuery.data?.content ?? [])
