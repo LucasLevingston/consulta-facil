@@ -28,7 +28,7 @@ const mockUseDaily = vi.mocked(useDaily);
 
 describe("VideoRoomInner", () => {
 	it("renders video tiles and controls", () => {
-		const mockDaily = { leave: vi.fn() };
+		const mockDaily = { join: vi.fn().mockResolvedValue({}), leave: vi.fn() };
 		mockUseDaily.mockReturnValue(mockDaily as never);
 
 		const { getByTestId } = render(<VideoRoomInner onEnd={() => {}} />);
@@ -38,7 +38,7 @@ describe("VideoRoomInner", () => {
 
 	it("calls daily.leave on unmount", () => {
 		const mockLeave = vi.fn();
-		const mockDaily = { leave: mockLeave };
+		const mockDaily = { join: vi.fn().mockResolvedValue({}), leave: mockLeave };
 		mockUseDaily.mockReturnValue(mockDaily as never);
 
 		const { unmount } = render(<VideoRoomInner onEnd={() => {}} />);
@@ -47,7 +47,7 @@ describe("VideoRoomInner", () => {
 	});
 
 	it("renders container with proper styling classes", () => {
-		const mockDaily = { leave: vi.fn() };
+		const mockDaily = { join: vi.fn().mockResolvedValue({}), leave: vi.fn() };
 		mockUseDaily.mockReturnValue(mockDaily as never);
 
 		const { container } = render(<VideoRoomInner onEnd={() => {}} />);
@@ -62,7 +62,7 @@ describe("VideoRoomInner", () => {
 	});
 
 	it("passes onEnd callback to VideoControls", () => {
-		const mockDaily = { leave: vi.fn() };
+		const mockDaily = { join: vi.fn().mockResolvedValue({}), leave: vi.fn() };
 		mockUseDaily.mockReturnValue(mockDaily as never);
 		const onEnd = vi.fn();
 
@@ -78,5 +78,13 @@ describe("VideoRoomInner", () => {
 		const { getByTestId } = render(<VideoRoomInner onEnd={() => {}} />);
 		expect(getByTestId("video-tiles")).toBeInTheDocument();
 		expect(getByTestId("video-controls")).toBeInTheDocument();
+	});
+
+	it("entra na chamada ao montar", () => {
+		const join = vi.fn().mockResolvedValue({});
+		mockUseDaily.mockReturnValue({ join, leave: vi.fn() } as never);
+
+		render(<VideoRoomInner onEnd={() => {}} />);
+		expect(join).toHaveBeenCalled();
 	});
 });

@@ -14,6 +14,8 @@ vi.mock("@daily-co/daily-react", () => ({
 	useDaily: mockUseDaily,
 	useLocalSessionId: mockUseLocalSessionId,
 	useParticipantIds: mockUseParticipantIds,
+	DailyAudio: () => null,
+	DailyVideo: () => null,
 }));
 
 vi.mock("@/env", () => ({
@@ -104,7 +106,10 @@ describe("VideoRoomInner", () => {
 	});
 
 	it("renderiza os tiles e os controles de vídeo", () => {
-		mockUseDaily.mockReturnValue({ leave: vi.fn() });
+		mockUseDaily.mockReturnValue({
+			join: vi.fn().mockResolvedValue({}),
+			leave: vi.fn(),
+		});
 		render(<VideoRoomInner onEnd={vi.fn()} />);
 		expect(screen.getByText("Encerrar consulta")).toBeInTheDocument();
 		expect(
@@ -114,7 +119,10 @@ describe("VideoRoomInner", () => {
 
 	it("chama daily.leave() ao desmontar o componente", () => {
 		const leave = vi.fn();
-		mockUseDaily.mockReturnValue({ leave });
+		mockUseDaily.mockReturnValue({
+			join: vi.fn().mockResolvedValue({}),
+			leave,
+		});
 		const { unmount } = render(<VideoRoomInner onEnd={vi.fn()} />);
 		unmount();
 		expect(leave).toHaveBeenCalledTimes(1);
@@ -124,7 +132,10 @@ describe("VideoRoomInner", () => {
 describe("VideoRoom", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockUseDaily.mockReturnValue({ leave: vi.fn() });
+		mockUseDaily.mockReturnValue({
+			join: vi.fn().mockResolvedValue({}),
+			leave: vi.fn(),
+		});
 		mockUseLocalSessionId.mockReturnValue("local-1");
 		mockUseParticipantIds.mockReturnValue([]);
 	});
