@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../../fixtures/auth.fixture";
 
 async function hasHorizontalOverflow(page: import("@playwright/test").Page) {
 	return page.evaluate(
@@ -39,23 +39,17 @@ test.describe("Responsive appointments list — mobile 375px", () => {
 	test.use({ viewport: { width: 375, height: 667 } });
 
 	test("appointments table scrollable horizontally on mobile", async ({
-		page,
+		authenticatedPage: page,
 	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
 		await page.goto("/dashboard/appointments");
 		await page.waitForLoadState("networkidle");
 		const tableWrapper = page.locator(".overflow-x-auto").first();
 		await expect(tableWrapper).toBeVisible();
 	});
 
-	test("appointments page no body overflow", async ({ page }) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
+	test("appointments page no body overflow", async ({
+		authenticatedPage: page,
+	}) => {
 		await page.goto("/dashboard/appointments");
 		await page.waitForLoadState("networkidle");
 		expect(await hasHorizontalOverflow(page)).toBe(false);

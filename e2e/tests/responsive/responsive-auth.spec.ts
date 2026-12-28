@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../../fixtures/auth.fixture";
 
 async function hasHorizontalOverflow(page: import("@playwright/test").Page) {
 	return page.evaluate(

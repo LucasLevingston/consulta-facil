@@ -1,89 +1,62 @@
-import { expect } from "@playwright/test";
-import { test } from "../fixtures/auth.fixture";
+import type { Page } from "@playwright/test";
+import { expect, test } from "../fixtures/auth.fixture";
+import { createPatient, createProfessional } from "../helpers/factories";
+import { noHorizontalOverflow, open } from "../helpers/ui";
 
-const SKIP_MSG =
-	"Requires live backend with seeded patient + professional accounts and active WebSocket";
-
-test.describe("Messaging — access control (no backend)", () => {
-	test("messages page redirects unauthenticated to login", async ({ page }) => {
-		await page.goto("/dashboard/messages");
-		await expect(page).toHaveURL(/\/auth\/login/);
-	});
-});
-
-test.describe("Messaging — conversations list", () => {
-	test("messages page loads without horizontal overflow", async ({
-		authenticatedPage: page,
-	}) => {
-		await page.goto("/dashboard/messages");
-		await page.waitForLoadState("networkidle");
-		await expect(page).toHaveURL(/messages/);
-		expect(
-			await page.evaluate(
-				() => document.documentElement.scrollWidth > window.innerWidth,
+/** Resolves once the STOMP session is up; sending before that drops the message. */
+function stompConnected(page: Page): Promise<unknown> {
+	return page
+		.waitForEvent("websocket")
+		.then((ws) =>
+			ws.waitForEvent("framereceived", (frame) =>
+				String(frame.payload).includes("CONNECTED"),
 			),
-		).toBe(false);
-	});
-
-	test("messages page renders main content area", async ({
-		authenticatedPage: page,
-	}) => {
-		await page.goto("/dashboard/messages");
-		await page.waitForLoadState("networkidle");
-		const main = page.locator("main").first();
-		await expect(main).toBeVisible();
-	});
-
-	test("no JavaScript errors in console on messages page", async ({
-		authenticatedPage: page,
-	}) => {
-		const errors: string[] = [];
-		page.on("console", (msg) => {
-			if (msg.type() === "error") errors.push(msg.text());
-		});
-
-		await page.goto("/dashboard/messages");
-		await page.waitForLoadState("networkidle");
-
-		const wsErrors = errors.filter(
-			(e) =>
-				e.toLowerCase().includes("websocket") ||
-				e.toLowerCase().includes("stomp") ||
-				e.toLowerCase().includes("sockjs"),
 		);
-		expect(wsErrors).toHaveLength(0);
+}
+
+test.describe("Mensagens", () => {
+	test("sem conversas mostra o estado vazio e cabe na tela", async ({ as }) => {
+		const page = await as(await createPatient("SemChat"));
+		await open(page, "/dashboard/messages");
+		await expect(page.getByText("Nenhuma conversa ainda.")).toBeVisible();
+		await noHorizontalOverflow(page);
 	});
-});
 
-test.describe("Messaging — mobile responsive", () => {
-	test.use({ viewport: { width: 375, height: 667 } });
-
-	test("messages page loads on mobile without overflow", async ({
-		authenticatedPage: page,
+	test("paciente inicia a conversa e as mensagens chegam em tempo real", async ({
+		as,
 	}) => {
-		await page.goto("/dashboard/messages");
+		const professional = await createProfessional("Chat");
+		const patient = await createPatient("Chat");
+
+		const page = await as(patient);
+		await open(page, `/professionals/${professional.profileId}`);
+		const patientSocket = stompConnected(page);
+		await page.getByRole("button", { name: /mensagem/i }).click();
+		await expect(page).toHaveURL(/\/dashboard\/messages\?c=/);
+		await patientSocket;
+
+		const doctor = await as(professional);
+		await open(doctor, "/dashboard/messages");
+		const doctorSocket = stompConnected(doctor);
+		await doctor
+			.getByRole("button", { name: new RegExp(patient.name) })
+			.click();
+		await doctorSocket;
+
+		await page
+			.getByPlaceholder("Escreva uma mensagem...")
+			.fill("Olá, doutora E2E");
+		await page.getByRole("button", { name: "Enviar" }).click();
+		await expect(doctor.getByText("Olá, doutora E2E").last()).toBeVisible();
+
+		await doctor
+			.getByPlaceholder("Escreva uma mensagem...")
+			.fill("Bom dia, paciente E2E");
+		await doctor.getByPlaceholder("Escreva uma mensagem...").press("Enter");
+		await expect(page.getByText("Bom dia, paciente E2E").last()).toBeVisible();
+
+		await page.reload();
 		await page.waitForLoadState("networkidle");
-		expect(
-			await page.evaluate(
-				() => document.documentElement.scrollWidth > window.innerWidth,
-			),
-		).toBe(false);
-	});
-});
-
-// Real-time messaging tests require two simultaneous browser contexts
-// (patient + professional), active WebSocket connection, and seeded test data.
-// These are documented here as acceptance criteria stubs.
-
-test.describe("Messaging — real-time (live backend required)", () => {
-	test.skip(() => !process.env.E2E_PROFESSIONAL_EMAIL, SKIP_MSG);
-
-	test("conversation list shows existing conversations", async ({
-		authenticatedPage: page,
-	}) => {
-		await page.goto("/dashboard/messages");
-		await page.waitForLoadState("networkidle");
-		const main = page.locator("main").first();
-		await expect(main).toBeVisible();
+		await expect(page.getByText("Olá, doutora E2E").last()).toBeVisible();
 	});
 });

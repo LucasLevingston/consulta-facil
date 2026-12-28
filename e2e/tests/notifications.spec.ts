@@ -1,512 +1,98 @@
-import { expect, test } from "@playwright/test";
-import { loginAs } from "../helpers/login.helper";
+import { expect, test } from "../fixtures/auth.fixture";
+import { apiJson, tokenFor } from "../helpers/api";
+import {
+	book,
+	createPatient,
+	createProfessional,
+	localDateTime,
+} from "../helpers/factories";
+import { open } from "../helpers/ui";
 
-// ---------------------------------------------------------------------------
-// Notification bell / dropdown — happy paths
-// ---------------------------------------------------------------------------
+const bell = { name: "Notificações" } as const;
 
-test.describe("Notificações — bell & dropdown", () => {
-	test("notification bell is visible in header after patient login", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.waitForLoadState("networkidle");
-
-		// The bell button is rendered as an icon-only button inside the header
+test.describe("Notificações", () => {
+	test("conta nova mostra o estado vazio", async ({ as }) => {
+		const page = await as(await createPatient("SemAviso"));
+		await page.getByRole("button", bell).click();
 		await expect(
-			page.getByRole("banner").getByRole("button", { name: /bell/i }),
+			page.getByText("Nenhuma notificação por enquanto."),
 		).toBeVisible();
-	});
-
-	test("notification bell is visible in header after professional login", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PROFESSIONAL_EMAIL,
-			"Requires live backend with seeded professional account",
-		);
-
-		await loginAs(page, "professional");
-		await page.waitForLoadState("networkidle");
-
-		await expect(
-			page.getByRole("banner").getByRole("button", { name: /bell/i }),
-		).toBeVisible();
-	});
-
-	test("clicking bell opens notification popover", async ({ page }) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
-		// Popover heading "Notificações" becomes visible
-		await expect(page.getByText("Notificações").first()).toBeVisible();
-	});
-
-	test("notification popover shows list or empty state after open", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
-		// Either the empty state message or a notification list item is rendered
-		const listOrEmpty = page
-			.getByText(/nenhuma notificação/i)
-			.or(page.getByRole("list"));
-		await expect(listOrEmpty.first()).toBeVisible();
-	});
-
-	test("unread badge is visible when unread count is greater than zero", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with at least one unread notification for the patient",
-		);
-
-		await loginAs(page, "patient");
-		await page.waitForLoadState("networkidle");
-
-		const bellButton = page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i });
-		await expect(bellButton).toBeVisible();
-
-		// Badge sits inside the bell button — graceful check to avoid flakiness
-		const badge = bellButton.locator("[class*='badge']").first();
-		if (await badge.isVisible()) {
-			const text = await badge.textContent();
-			expect(Number(text?.replace("+", ""))).toBeGreaterThan(0);
-		}
-	});
-});
-
-// ---------------------------------------------------------------------------
-// Notification interactions
-// ---------------------------------------------------------------------------
-
-test.describe("Notificações — interações", () => {
-	test("empty state renders when account has no notifications", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with a patient that has zero notifications",
-		);
-
-		await loginAs(page, "patient");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
-		await expect(page.getByText(/nenhuma notificação/i)).toBeVisible();
-	});
-
-	test("'Marcar todas como lidas' button is shown when unread notifications exist", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with at least one unread notification for the patient",
-		);
-
-		await loginAs(page, "patient");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
 		await expect(
 			page.getByRole("button", { name: /marcar todas como lidas/i }),
-		).toBeVisible();
+		).toHaveCount(0);
 	});
 
-	test("clicking 'Marcar todas como lidas' removes the button", async ({
-		page,
+	test("agendamento notifica o profissional e permite marcar tudo como lido", async ({
+		as,
 	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with at least one unread notification for the patient",
-		);
+		const professional = await createProfessional("Avisada");
+		const patient = await createPatient("Avisa");
+		await book(patient, professional, localDateTime(2, 9));
+		const unread = async () =>
+			(
+				await apiJson<{ count: number }>(
+					"GET",
+					"/notifications/me/unread-count",
+					undefined,
+					await tokenFor(professional),
+				)
+			).count;
+		await expect.poll(unread).toBeGreaterThan(0);
 
-		await loginAs(page, "patient");
-		await page.waitForLoadState("networkidle");
-
+		const page = await as(professional);
+		const button = page.getByRole("button", bell);
+		await expect(button).toHaveText(/\d/);
+		await button.click();
+		await expect(page.getByText(patient.name).first()).toBeVisible();
 		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
+			.getByRole("button", { name: /marcar todas como lidas/i })
 			.click();
-
-		const markAllBtn = page.getByRole("button", {
-			name: /marcar todas como lidas/i,
-		});
-		await markAllBtn.waitFor({ state: "visible" });
-		await markAllBtn.click();
-
-		// After marking all read the button disappears (unreadCount becomes 0)
-		await expect(markAllBtn).not.toBeVisible();
-	});
-
-	test("PENDING CLINIC_INVITE notification shows 'Aceitar' and 'Recusar' actions", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PROFESSIONAL_EMAIL,
-			"Requires live backend with a pending clinic invite notification for the professional",
-		);
-
-		await loginAs(page, "professional");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
+		await expect.poll(unread).toBe(0);
 		await expect(
-			page.getByRole("button", { name: /aceitar/i }).first(),
-		).toBeVisible();
+			page.getByRole("button", { name: /marcar todas como lidas/i }),
+		).toHaveCount(0);
+	});
+
+	test("nova consulta aparece sem recarregar a página", async ({ as }) => {
+		test.slow();
+		const professional = await createProfessional("AoVivo");
+		const patient = await createPatient("AoVivo");
+		const page = await as(professional);
+		await page.getByRole("button", bell).click();
 		await expect(
-			page.getByRole("button", { name: /recusar/i }).first(),
+			page.getByText("Nenhuma notificação por enquanto."),
 		).toBeVisible();
-	});
-
-	test("accepting a clinic invite shows 'Convite aceito' confirmation", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PROFESSIONAL_EMAIL,
-			"Requires live backend with a pending clinic invite notification for the professional",
-		);
-
-		await loginAs(page, "professional");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
-		const acceptBtn = page.getByRole("button", { name: /aceitar/i }).first();
-		await acceptBtn.waitFor({ state: "visible" });
-		await acceptBtn.click();
-
-		await expect(page.getByText(/convite aceito/i)).toBeVisible();
-	});
-
-	test("declining a clinic invite shows 'Convite recusado' confirmation", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PROFESSIONAL_EMAIL,
-			"Requires live backend with a pending clinic invite notification for the professional",
-		);
-
-		await loginAs(page, "professional");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
-		const declineBtn = page.getByRole("button", { name: /recusar/i }).first();
-		await declineBtn.waitFor({ state: "visible" });
-		await declineBtn.click();
-
-		await expect(page.getByText(/convite recusado/i)).toBeVisible();
-	});
-});
-
-// ---------------------------------------------------------------------------
-// Notification preferences
-// ---------------------------------------------------------------------------
-
-test.describe("Notificações — preferências", () => {
-	test("notification preferences card is visible on /settings page", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.goto("/settings");
-		await page.waitForLoadState("networkidle");
-
-		await expect(
-			page.getByRole("heading", { name: "Notificações" }),
-		).toBeVisible();
-	});
-
-	test("WhatsApp notifications switch is rendered on /settings page", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.goto("/settings");
-		await page.waitForLoadState("networkidle");
-
-		await expect(
-			page.getByRole("switch", { name: /mensagens pelo whatsapp/i }),
-		).toBeVisible();
-	});
-
-	test("email notifications switch is rendered on /settings page", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.goto("/settings");
-		await page.waitForLoadState("networkidle");
-
-		await expect(
-			page.getByRole("switch", { name: /mensagens por e-mail/i }),
-		).toBeVisible();
-	});
-
-	test("toggling the WhatsApp switch changes its state", async ({ page }) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.goto("/settings");
-		await page.waitForLoadState("networkidle");
-
-		const whatsappSwitch = page.getByRole("switch", {
-			name: /mensagens pelo whatsapp/i,
-		});
-		await whatsappSwitch.waitFor({ state: "visible" });
-
-		const initialChecked = await whatsappSwitch.isChecked();
-		await whatsappSwitch.click();
-		await page.waitForTimeout(500);
-
-		await expect(whatsappSwitch).toHaveAttribute(
-			"data-state",
-			initialChecked ? "unchecked" : "checked",
-		);
-	});
-
-	test("toggling the email notifications switch changes its state", async ({
-		page,
-	}) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.goto("/settings");
-		await page.waitForLoadState("networkidle");
-
-		const emailSwitch = page.getByRole("switch", {
-			name: /mensagens por e-mail/i,
-		});
-		await emailSwitch.waitFor({ state: "visible" });
-
-		const initialChecked = await emailSwitch.isChecked();
-		await emailSwitch.click();
-		await page.waitForTimeout(500);
-
-		await expect(emailSwitch).toHaveAttribute(
-			"data-state",
-			initialChecked ? "unchecked" : "checked",
-		);
-	});
-
-	test("WhatsApp preference persists after page reload", async ({ page }) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.goto("/settings");
-		await page.waitForLoadState("networkidle");
-
-		const whatsappSwitch = page.getByRole("switch", {
-			name: /mensagens pelo whatsapp/i,
-		});
-		await whatsappSwitch.waitFor({ state: "visible" });
-
-		const before = await whatsappSwitch.isChecked();
-		await whatsappSwitch.click();
-		await page.waitForTimeout(800);
-
-		await page.reload();
-		await page.waitForLoadState("networkidle");
-
-		const afterReload = page.getByRole("switch", {
-			name: /mensagens pelo whatsapp/i,
-		});
-		await afterReload.waitFor({ state: "visible" });
-
-		await expect(afterReload).toHaveAttribute(
-			"data-state",
-			before ? "unchecked" : "checked",
-		);
-
-		// Restore original state to avoid side-effects on subsequent runs
-		await afterReload.click();
-		await page.waitForTimeout(500);
-	});
-
-	test("email preference persists after page reload", async ({ page }) => {
-		test.skip(
-			!process.env.E2E_PATIENT_EMAIL,
-			"Requires live backend with seeded patient account",
-		);
-
-		await loginAs(page, "patient");
-		await page.goto("/settings");
-		await page.waitForLoadState("networkidle");
-
-		const emailSwitch = page.getByRole("switch", {
-			name: /mensagens por e-mail/i,
-		});
-		await emailSwitch.waitFor({ state: "visible" });
-
-		const before = await emailSwitch.isChecked();
-		await emailSwitch.click();
-		await page.waitForTimeout(800);
-
-		await page.reload();
-		await page.waitForLoadState("networkidle");
-
-		const afterReload = page.getByRole("switch", {
-			name: /mensagens por e-mail/i,
-		});
-		await afterReload.waitFor({ state: "visible" });
-
-		await expect(afterReload).toHaveAttribute(
-			"data-state",
-			before ? "unchecked" : "checked",
-		);
-
-		// Restore original state
-		await afterReload.click();
-		await page.waitForTimeout(500);
-	});
-});
-
-// ---------------------------------------------------------------------------
-// Real-time notifications (SSE / polling)
-// ---------------------------------------------------------------------------
-
-test.describe("Notificações — tempo real", () => {
-	test("new appointment triggers in-app notification for professional", async ({
-		page,
-	}) => {
-		test.skip(
-			true,
-			"Requires backend event trigger — manual verification or dedicated test harness",
-		);
-
-		// Scenario (manual):
-		// 1. Log in as professional and open the notification bell.
-		// 2. From a second session, book an appointment with that professional.
-		// 3. Within 30 s the professional's unread badge increments and
-		//    an APPOINTMENT_SCHEDULED item appears in the popover without page reload.
-		await loginAs(page, "professional");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
-		await expect(page.getByText(/consulta agendada/i)).toBeVisible({
-			timeout: 35_000,
+		await book(patient, professional, localDateTime(2, 9));
+		await expect(page.getByText(patient.name).first()).toBeVisible({
+			timeout: 45_000,
 		});
 	});
 
-	test("new message triggers in-app notification", async ({ page }) => {
-		test.skip(
-			true,
-			"Requires backend event trigger — manual verification or dedicated test harness",
-		);
-
-		// Scenario (manual):
-		// 1. Log in as patient.
-		// 2. Trigger a system message from a second session or backend seed.
-		// 3. The patient's notification bell badge increments within 30 s without reload.
-		await loginAs(page, "patient");
-		await page.waitForLoadState("networkidle");
-
-		await page
-			.getByRole("banner")
-			.getByRole("button", { name: /bell/i })
-			.click();
-
-		await expect(page.getByText(/nova mensagem/i)).toBeVisible({
-			timeout: 35_000,
-		});
-	});
-});
-
-// ---------------------------------------------------------------------------
-// Access control
-// ---------------------------------------------------------------------------
-
-test.describe("Notificações — controle de acesso", () => {
-	test("unauthenticated user is redirected to /auth/login from /settings", async ({
-		page,
-	}) => {
-		await page.goto("/settings");
-
-		await expect(page).toHaveURL(/\/auth\/login/);
-	});
-
-	test("notification bell is NOT rendered when user is logged out", async ({
-		page,
-	}) => {
+	test("visitante não vê o sino", async ({ page }) => {
 		await page.goto("/auth/login");
 		await page.waitForLoadState("networkidle");
-
-		// No bell button in the header when unauthenticated
-		await expect(
-			page.getByRole("banner").getByRole("button", { name: /bell/i }),
-		).not.toBeVisible();
+		await expect(page.getByRole("button", bell)).toHaveCount(0);
 	});
+});
+
+test.describe("Preferências de notificação", () => {
+	for (const label of [/mensagens pelo whatsapp/i, /mensagens por e-mail/i]) {
+		test(`${label.source} muda e persiste após recarregar`, async ({ as }) => {
+			const page = await as(await createPatient("Preferencia"));
+			await open(page, "/settings");
+			const toggle = page.getByRole("switch", { name: label });
+			const before = await toggle.getAttribute("data-state");
+			const saved = page.waitForResponse((r) =>
+				r.url().includes("/notification-preferences"),
+			);
+			await toggle.click();
+			expect((await saved).status()).toBe(200);
+			await page.reload();
+			await page.waitForLoadState("networkidle");
+			await expect(toggle).toHaveAttribute(
+				"data-state",
+				before === "checked" ? "unchecked" : "checked",
+			);
+		});
+	}
 });

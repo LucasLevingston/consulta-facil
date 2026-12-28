@@ -31,14 +31,13 @@ test.describe("Responsive appointments — mobile 375px", () => {
 	}) => {
 		await page.goto("/dashboard/appointments");
 		await page.waitForLoadState("networkidle");
-		const createBtn = page.getByRole("link", { name: /nova|agendar|criar/i });
-		if (await createBtn.isVisible()) {
-			const box = await createBtn.boundingBox();
-			expect(box).not.toBeNull();
-			if (box) {
-				expect(box.height).toBeGreaterThanOrEqual(36);
-			}
-		}
+		const createLink = page
+			.getByRole("link", { name: /agendar/i })
+			.locator("visible=true")
+			.first();
+		await expect(createLink).toBeVisible();
+		const box = await createLink.boundingBox();
+		expect(box?.height).toBeGreaterThanOrEqual(36);
 	});
 });
 

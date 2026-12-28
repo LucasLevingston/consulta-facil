@@ -3,43 +3,133 @@ name: E2E Tests
 on:
   push:
     branches: [master]
-    paths:
-      - '**'
-      - '.github/workflows/e2e.yml'
   pull_request:
     branches: [master]
-    paths:
-      - '**'
-      - '.github/workflows/e2e.yml'
+  workflow_dispatch:
+    inputs:
+      api_ref:
+        description: Branch, tag or SHA of consulta-facil-api
+        required: false
+        default: fix/auditoria
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   e2e:
-    name: Playwright E2E (Chromium)
+    name: Playwright E2E (${{ matrix.project }})
     runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [chromium, mobile-chrome]
+
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: consulta_facil_db
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports:
+          - 6379:6379
+        options: >-
+          --health-cmd "redis-cli ping"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
 
     env:
       CI: true
-      E2E_PATIENT_EMAIL: ${{ secrets.E2E_PATIENT_EMAIL || '' }}
-      E2E_PATIENT_PASSWORD: ${{ secrets.E2E_PATIENT_PASSWORD || '' }}
-      E2E_PROFESSIONAL_EMAIL: ${{ secrets.E2E_PROFESSIONAL_EMAIL || '' }}
-      E2E_PROFESSIONAL_PASSWORD: ${{ secrets.E2E_PROFESSIONAL_PASSWORD || '' }}
-      E2E_ADMIN_EMAIL: ${{ secrets.E2E_ADMIN_EMAIL || '' }}
-      E2E_ADMIN_PASSWORD: ${{ secrets.E2E_ADMIN_PASSWORD || '' }}
-      # Hardcoded placeholder — the secret value may not be a valid URL, which
-      # causes env.ts z.string().url() to throw and prevents React from hydrating.
-      # Backend-dependent tests guard on E2E_PATIENT_EMAIL, not on this URL.
-      NEXT_PUBLIC_API_URL: http://localhost:8080
+      NEXT_PUBLIC_API_URL: http://localhost:8080/v1
 
     steps:
-      - name: Checkout
+      - name: Checkout web
         uses: actions/checkout@v4
+
+      # TODO: change the default to master once fix/auditoria is merged in the API.
+      - name: Checkout API
+        uses: actions/checkout@v4
+        with:
+          repository: LucasLevingston/consulta-facil-api
+          ref: ${{ inputs.api_ref || 'fix/auditoria' }}
+          path: .api
+
+      - uses: docker/setup-buildx-action@v3
+
+      - name: Build API image
+        uses: docker/build-push-action@v6
+        with:
+          context: .api
+          load: true
+          tags: consulta-facil-api:e2e
+          cache-from: type=gha,scope=e2e-api
+          cache-to: type=gha,scope=e2e-api,mode=max
+
+      # All values are dummy CI values, not secrets. No external service is configured.
+      - name: Start API (railway + seed profiles)
+        run: |
+          docker run -d --name cf-api --network host \
+            -e SPRING_PROFILES_ACTIVE=railway,seed \
+            -e PGHOST=localhost \
+            -e PGPORT=5432 \
+            -e PGDATABASE=consulta_facil_db \
+            -e PGUSER=postgres \
+            -e PGPASSWORD=postgres \
+            -e FLYWAY_DB_USERNAME=postgres \
+            -e FLYWAY_DB_PASSWORD=postgres \
+            -e DB_USERNAME=cfapp \
+            -e DB_PASSWORD=ci-dummy-cfapp-password \
+            -e REDIS_URL=redis://localhost:6379 \
+            -e JWT_SECRET=ci-dummy-jwt-secret-0123456789abcdef0123456789abcdef0123456789abcdef0123456789 \
+            -e APP_URL=http://localhost:3000 \
+            -e CORS_ALLOWED_ORIGINS=http://localhost:3000 \
+            -e AWS_ENABLED=false \
+            -e TZ=America/Fortaleza \
+            -e MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED=true \
+            -e AUTH_RATE_LIMIT_LOGIN_REQUESTS_PER_MINUTE=10000 \
+            -e AUTH_RATE_LIMIT_FORGOT_PASSWORD_REQUESTS_PER_15MIN=10000 \
+            consulta-facil-api:e2e
+
+      # Readiness only turns UP after the seed runner has finished.
+      - name: Wait for API and seed
+        run: |
+          for i in $(seq 1 90); do
+            code=$(curl -s -o /dev/null -w '%{http_code}' http://localhost:8080/v1/actuator/health/readiness || true)
+            if [ "$code" = "200" ]; then
+              echo "API ready after $((i * 5))s"
+              docker logs cf-api 2>&1 | grep -E "Erro durante o seed|Erro ao criar|\[Seed\]" || true
+              curl -fsS -X POST http://localhost:8080/v1/auth/login \
+                -H 'Content-Type: application/json' \
+                -d '{"email":"admin@example.com","password":"admin1234"}' > /dev/null
+              exit 0
+            fi
+            if [ "$(docker inspect -f '{{.State.Running}}' cf-api 2>/dev/null)" != "true" ]; then
+              break
+            fi
+            sleep 5
+          done
+          docker logs cf-api 2>&1 | tail -200
+          echo "::error::API did not become ready (last code: ${code:-none})"
+          exit 1
 
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
           node-version: '22'
           cache: 'npm'
-          cache-dependency-path: package-lock.json
 
       - name: Install dependencies
         run: HUSKY=0 npm ci
@@ -47,31 +137,32 @@ jobs:
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
 
-      - name: Build app
-        run: npm run build
-        env:
-          NEXT_PUBLIC_API_URL: http://localhost:8080
-
-      - name: Copy standalone static assets
+      - name: Build web
         run: |
+          npm run build
           cp -r .next/static .next/standalone/.next/static
           cp -r public .next/standalone/public
 
       - name: Run E2E tests
-        run: npm run test:e2e -- --project=chromium
+        run: npm run test:e2e -- --project=${{ matrix.project }}
 
-      - name: Upload test results
+      # Printed to the log so failures can be diagnosed without downloading artifacts.
+      - name: Print failure context
         if: failure()
-        uses: actions/upload-artifact@v4
-        with:
-          name: playwright-test-results
-          path: test-results/
-          retention-days: 7
+        run: |
+          find test-results -name error-context.md | head -40 | while read -r f; do
+            echo "::group::$f"; head -c 6000 "$f"; echo; echo "::endgroup::"
+          done
+          echo "::group::API errors"
+          docker logs cf-api 2>&1 | grep -E " ERROR | WARN |Exception:|Caused by" | tail -300
+          echo "::endgroup::"
 
       - name: Upload Playwright report
         if: failure()
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-report
-          path: playwright-report/
+          name: playwright-report-${{ matrix.project }}
+          path: |
+            playwright-report/
+            test-results/
           retention-days: 7
