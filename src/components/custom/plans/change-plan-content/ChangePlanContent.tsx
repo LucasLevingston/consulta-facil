@@ -25,7 +25,6 @@ export function ChangePlanContent() {
 	const checkout = useCreateCheckout();
 
 	function handleSelect(planId: string) {
-		if (planId === subscription?.planId) return;
 		checkout.mutate(planId, {
 			onError: () => toast.error("Erro ao iniciar checkout."),
 		});
@@ -34,7 +33,11 @@ export function ChangePlanContent() {
 	return (
 		<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{plans.map((plan) => {
-				const isCurrent = plan.id === subscription?.planId;
+				const isCurrent =
+					subscription?.status === "ACTIVE" &&
+					subscription.planId === plan.slug;
+				// Com cancelamento agendado, o plano atual pode ser assinado de novo.
+				const isLocked = isCurrent && !subscription.cancelAtPeriodEnd;
 				return (
 					<Card
 						key={plan.id}
@@ -69,14 +72,14 @@ export function ChangePlanContent() {
 						<CardFooter>
 							<Button
 								className="w-full"
-								variant={isCurrent ? "outline" : "default"}
-								disabled={isCurrent || checkout.isPending}
+								variant={isLocked ? "outline" : "default"}
+								disabled={isLocked || checkout.isPending}
 								onClick={() => handleSelect(plan.id)}
 							>
-								{checkout.isPending && !isCurrent ? (
+								{checkout.isPending && !isLocked ? (
 									<Loader2 className="h-4 w-4 animate-spin mr-2" />
 								) : null}
-								{isCurrent ? "Plano atual" : "Selecionar"}
+								{isLocked ? "Plano atual" : "Selecionar"}
 							</Button>
 						</CardFooter>
 					</Card>

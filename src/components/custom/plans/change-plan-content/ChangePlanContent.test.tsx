@@ -2,7 +2,12 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { mockCheckoutMutate, mockToast } = vi.hoisted(() => ({
+const { mockCheckoutMutate, mockToast, mockSubscription } = vi.hoisted(() => ({
+	mockSubscription: {
+		planId: "basic",
+		status: "ACTIVE",
+		cancelAtPeriodEnd: false,
+	},
 	mockCheckoutMutate: vi.fn(),
 	mockToast: vi.fn(),
 }));
@@ -73,11 +78,7 @@ vi.mock("@/components/custom/plans/hooks", () => ({
 		mutate: mockCheckoutMutate,
 		isPending: false,
 	}),
-	useMySubscription: () => ({
-		data: {
-			planId: "plan-1",
-		},
-	}),
+	useMySubscription: () => ({ data: mockSubscription }),
 }));
 
 vi.mock("@/components/custom/plans/plan-period.constants", () => ({
@@ -92,6 +93,7 @@ vi.mock("@/features/plans", () => ({
 		data: [
 			{
 				id: "plan-1",
+				slug: "basic",
 				name: "Básico",
 				description: "Para profissionais individuais",
 				price: 100,
@@ -99,6 +101,7 @@ vi.mock("@/features/plans", () => ({
 			},
 			{
 				id: "plan-2",
+				slug: "pro",
 				name: "Pro",
 				description: "Para clínicas pequenas",
 				price: 300,
@@ -106,6 +109,7 @@ vi.mock("@/features/plans", () => ({
 			},
 			{
 				id: "plan-3",
+				slug: "enterprise",
 				name: "Enterprise",
 				description: "Para grandes redes",
 				price: 1000,
@@ -124,6 +128,11 @@ import { ChangePlanContent } from "./ChangePlanContent";
 describe("ChangePlanContent", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		Object.assign(mockSubscription, {
+			planId: "basic",
+			status: "ACTIVE",
+			cancelAtPeriodEnd: false,
+		});
 	});
 
 	it("renders plan cards for each plan", () => {
@@ -276,5 +285,31 @@ describe("ChangePlanContent", () => {
 		expect(screen.getByText("Básico")).toBeInTheDocument();
 		expect(screen.getByText("Pro")).toBeInTheDocument();
 		expect(screen.getByText("Enterprise")).toBeInTheDocument();
+	});
+
+	it.each(["PENDING", "CANCELLED", "EXPIRED"])(
+		"does not mark any plan as current when subscription is %s",
+		(status) => {
+			mockSubscription.status = status;
+			render(<ChangePlanContent />);
+			expect(screen.queryByTestId("badge")).not.toBeInTheDocument();
+			expect(
+				screen.getAllByRole("button", { name: "Selecionar" }),
+			).toHaveLength(3);
+		},
+	);
+
+	it("lets the current plan be selected again when cancellation is scheduled", async () => {
+		mockSubscription.cancelAtPeriodEnd = true;
+		const user = userEvent.setup();
+		render(<ChangePlanContent />);
+		expect(screen.getByTestId("badge")).toHaveTextContent("Atual");
+
+		await user.click(screen.getAllByRole("button", { name: "Selecionar" })[0]);
+
+		expect(mockCheckoutMutate).toHaveBeenCalledWith(
+			"plan-1",
+			expect.any(Object),
+		);
 	});
 });

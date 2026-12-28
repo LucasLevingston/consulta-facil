@@ -48,15 +48,17 @@ export function PatientsGrid({ patients }: PatientsGridProps) {
 								</div>
 								<p className="mt-2 text-xs text-muted-foreground">
 									Última:{" "}
-									{format(new Date(p.lastAppointment), "dd/MM/yyyy", {
-										locale: ptBR,
-									})}
+									{p.lastAppointment
+										? format(new Date(p.lastAppointment), "dd/MM/yyyy", {
+												locale: ptBR,
+											})
+										: "nenhuma consulta"}
 								</p>
 							</div>
 						</div>
 						<div className="mt-4 flex gap-2">
 							<CustomButton asChild>
-								<Link href={`/dashboard/patients/${p.id}`}>
+								<Link href={`/dashboard/patients/${p.userId ?? p.id}`}>
 									<User />
 									Ver perfil
 								</Link>
