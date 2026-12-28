@@ -115,6 +115,17 @@ export function localDateTime(
 	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(hour)}:${pad(minute)}:00`;
 }
 
+/** A time still ahead of now but on today's date, whatever time CI runs. */
+export function laterToday(minutesAhead = 15): string {
+	const now = new Date();
+	const endOfDay = new Date(now);
+	endOfDay.setHours(23, 59, 0, 0);
+	const d = new Date(
+		Math.min(now.getTime() + minutesAhead * 60_000, endOfDay.getTime()),
+	);
+	return localDateTime(0, d.getHours(), d.getMinutes());
+}
+
 export async function book(
 	patient: Credentials,
 	professional: TestProfessional,

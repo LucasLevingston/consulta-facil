@@ -7,6 +7,7 @@ import {
 	createProfessional,
 	createReceptionist,
 	getAppointment,
+	laterToday,
 	localDateTime,
 	uniqueSuffix,
 } from "../../helpers/factories";
@@ -154,7 +155,7 @@ test.describe("Recepção, fila e check-in", () => {
 		const clinic = await createClinic(owner);
 		const receptionist = await createReceptionist(owner, clinic.id);
 		const patient = await createPatient("Fila");
-		const appointment = await book(patient, owner, localDateTime(0, 17, 30));
+		const appointment = await book(patient, owner, laterToday(30));
 
 		const desk = await as(receptionist);
 		await open(desk, "/dashboard/reception");
@@ -184,7 +185,7 @@ test.describe("Recepção, fila e check-in", () => {
 		const owner = await createProfessional("Dona");
 		const clinic = await createClinic(owner);
 		const patient = await createPatient("CheckIn");
-		const appointment = await book(patient, owner, localDateTime(0, 17));
+		const appointment = await book(patient, owner, laterToday(20));
 		await apiJson(
 			"PUT",
 			`/appointments/${appointment.id}/confirm`,
@@ -207,7 +208,7 @@ test.describe("Recepção, fila e check-in", () => {
 		const clinic = await createClinic(owner);
 		const receptionist = await createReceptionist(owner, clinic.id);
 		const patient = await createPatient("QR");
-		const appointment = await book(patient, owner, localDateTime(0, 16));
+		const appointment = await book(patient, owner, laterToday());
 		await apiJson(
 			"PUT",
 			`/appointments/${appointment.id}/confirm`,

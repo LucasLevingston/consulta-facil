@@ -34,6 +34,7 @@ export default function CompleteProfilePage() {
 					userId={user.id}
 					userEmail={user.email}
 					type="create"
+					defaultData={{ name: user.name ?? "", cpf: user.cpf ?? "" }}
 				/>
 			</div>
 		</div>
