@@ -289,7 +289,12 @@ test.describe("Prontuário, anamnese e exames", () => {
 		await expect(page.getByText("Dor de cabeça E2E")).toBeVisible();
 	});
 
-	test("profissional pede exame, paciente envia resultado", async ({ as }) => {
+	test("profissional pede exame, paciente envia resultado", async ({
+		as,
+		health,
+	}) => {
+		// No file storage in CI: the API answers 503 and the screen must say so.
+		health.allow(/HTTP 503 .*\/exams\/[^/]+\/upload/);
 		const person = await createPatient("Exame");
 		const appointment = await book(person, professional, localDateTime(13, 9));
 		const doctor = await as(professional);
@@ -314,15 +319,12 @@ test.describe("Prontuário, anamnese e exames", () => {
 			page.getByRole("link", { name: /escolher laboratório/i }),
 		).toBeVisible();
 
-		// S3 is disabled in CI: the upload must succeed or fail with a clear message, never a 5xx.
 		await page.locator('input[type="file"]').setInputFiles({
 			name: "resultado.pdf",
 			mimeType: "application/pdf",
 			buffer: Buffer.from("%PDF-1.4\n%E2E\n"),
 		});
-		await expect(
-			page.getByText(/arquivo enviado com sucesso|erro ao enviar arquivo/i),
-		).toBeVisible();
+		await expect(page.getByText("Erro ao enviar arquivo.")).toBeVisible();
 	});
 
 	test("laboratórios aparecem para o paciente que vai agendar o exame", async ({
