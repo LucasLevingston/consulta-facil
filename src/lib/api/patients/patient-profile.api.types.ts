@@ -1,9 +1,11 @@
 export interface PatientSummary {
+	/** Lista do profissional: id do usuário. Lista do admin: id do perfil. */
 	id: string;
+	/** Só a lista do admin envia. */
+	userId?: string;
 	name: string;
-	/** Absent in the admin listing. */
-	lastAppointment?: string;
-	totalAppointments?: number;
+	lastAppointment: string | null;
+	totalAppointments: number;
 }
 
 export interface ProfessionalPatientsParams {
