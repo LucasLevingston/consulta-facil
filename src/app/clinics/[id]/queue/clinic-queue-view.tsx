@@ -4,7 +4,7 @@ import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { Users } from "lucide-react";
 import { useParams } from "next/navigation";
-import { useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useClinicById } from "@/components/clinic/hooks";
 import { CheckInQrSection } from "@/components/clinics/queue/CheckInQrSection";
 import { QueueCard } from "@/components/clinics/queue/QueueCard";
@@ -78,10 +78,14 @@ function ClinicQueueContent({ id }: { id: string }) {
 
 export function ClinicQueueView() {
 	const { id } = useParams<{ id: string }>();
+	// The queue and clinic queries need the session token, which only exists in the browser.
+	// Rendering their suspense hooks on the server made the API answer 401 during SSR.
+	const [mounted, setMounted] = useState(false);
+	useEffect(() => setMounted(true), []);
 
 	return (
 		<SuspenseBoundary>
-			<ClinicQueueContent id={id} />
+			{mounted && <ClinicQueueContent id={id} />}
 		</SuspenseBoundary>
 	);
 }

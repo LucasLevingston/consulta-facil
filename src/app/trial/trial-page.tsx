@@ -7,10 +7,8 @@ import {
 	CheckCircle2,
 	Clock,
 	FileText,
-	Search,
 	ShieldCheck,
 	Star,
-	Users,
 	Video,
 } from "lucide-react";
 import Link from "next/link";
@@ -19,13 +17,6 @@ import { CustomButton } from "@/components/custom/custom-button";
 import { PricingCard } from "@/components/pricing/PricingCard";
 import { professionalPlans } from "@/components/pricing/pricing.data";
 import { cn } from "@/lib/utils/cn";
-
-const metrics = [
-	{ value: "98%", label: "Satisfação dos pacientes" },
-	{ value: "2 min", label: "Para agendar uma consulta" },
-	{ value: "1.200+", label: "Profissionais ativos" },
-	{ value: "5h", label: "Economizadas por semana" },
-];
 
 const features = [
 	{
@@ -65,27 +56,6 @@ const trustBadges = [
 	{ icon: Star, label: "Suporte incluso" },
 ];
 
-const mockProfiles = [
-	{
-		name: "Dra. Ana Ferreira",
-		specialty: "Cardiologia",
-		rating: 4.9,
-		reviews: 142,
-	},
-	{
-		name: "Dr. Carlos Lima",
-		specialty: "Clínica Geral",
-		rating: 4.8,
-		reviews: 98,
-	},
-	{
-		name: "Dra. Julia Nunes",
-		specialty: "Dermatologia",
-		rating: 5.0,
-		reviews: 213,
-	},
-];
-
 export function TrialPage() {
 	const [isAnnual, setIsAnnual] = useState(false);
 
@@ -112,8 +82,8 @@ export function TrialPage() {
 					</h1>
 
 					<p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
-						Junte-se a mais de 1.200 profissionais que já usam o ConsultaFácil
-						para crescer e atender melhor.
+						Crie sua conta, configure sua agenda e comece a receber agendamentos
+						com o ConsultaFácil.
 					</p>
 
 					<div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
@@ -131,23 +101,6 @@ export function TrialPage() {
 								<Icon className="h-4 w-4 text-primary" />
 								{label}
 							</span>
-						))}
-					</div>
-
-					{/* Metrics */}
-					<div className="mx-auto mt-20 grid max-w-3xl grid-cols-2 gap-px border border-border bg-border sm:grid-cols-4">
-						{metrics.map((m) => (
-							<div
-								key={m.label}
-								className="flex flex-col items-center bg-background px-6 py-8"
-							>
-								<span className="text-3xl font-black text-foreground">
-									{m.value}
-								</span>
-								<span className="mt-1 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-									{m.label}
-								</span>
-							</div>
 						))}
 					</div>
 				</div>
@@ -182,47 +135,6 @@ export function TrialPage() {
 									</li>
 								))}
 							</ul>
-						</div>
-
-						{/* Mock patient search */}
-						<div className="rounded-2xl border border-border bg-card p-6 shadow-xl">
-							<div className="mb-4 flex items-center gap-2 rounded-xl border border-border bg-muted px-4 py-3">
-								<Search className="h-4 w-4 text-muted-foreground" />
-								<span className="text-sm text-muted-foreground">
-									Buscar cardiologista em São Paulo...
-								</span>
-							</div>
-							<div className="flex flex-col gap-3">
-								{mockProfiles.map((profile) => (
-									<div
-										key={profile.name}
-										className="flex items-center gap-4 rounded-xl border border-border bg-background p-4 transition-colors hover:border-primary/30"
-									>
-										<div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-sm font-bold text-primary">
-											{profile.name.split(" ")[1]?.[0] ?? ""}
-										</div>
-										<div className="flex-1 min-w-0">
-											<p className="text-sm font-semibold truncate">
-												{profile.name}
-											</p>
-											<p className="text-xs text-muted-foreground">
-												{profile.specialty}
-											</p>
-										</div>
-										<div className="flex shrink-0 items-center gap-1 text-xs text-amber-500">
-											<Star className="h-3.5 w-3.5 fill-current" />
-											<span className="font-medium">{profile.rating}</span>
-											<span className="text-muted-foreground">
-												({profile.reviews})
-											</span>
-										</div>
-									</div>
-								))}
-								<div className="rounded-xl border-2 border-dashed border-primary/30 bg-primary/5 p-4 text-center text-sm text-primary">
-									<Users className="mx-auto mb-1 h-5 w-5" />
-									Seu perfil aparece aqui
-								</div>
-							</div>
 						</div>
 					</div>
 				</div>

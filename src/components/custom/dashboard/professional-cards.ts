@@ -18,7 +18,7 @@ export const professionalCards: QuickCard[] = [
 	{
 		title: "Horários",
 		description: "Gerencie sua disponibilidade semanal.",
-		href: "/dashboard/schedule",
+		href: "/settings/schedule",
 		icon: Clock,
 		accent: "bg-blue-500/10 text-blue-500",
 	},

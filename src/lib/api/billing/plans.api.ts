@@ -33,6 +33,6 @@ export const plansApi = {
 	},
 
 	adminDeactivate: async (id: string): Promise<void> => {
-		await api.patch(`/admin/plans/${id}/deactivate`);
+		await api.patch(`/admin/plans/${id}`, { status: "INACTIVE" });
 	},
 };

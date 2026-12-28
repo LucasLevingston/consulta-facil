@@ -1,10 +1,18 @@
 import { appointmentsCrudApi } from "@/lib/api/appointments/appointments.api";
 import type { AppointmentResponse } from "@/lib/schemas/appointment/appointment-response.schema";
+import type { BusySlot } from "@/lib/schemas/appointment/busy-slot.schema";
 import type { CreateAppointmentInput } from "@/lib/schemas/appointment/create-appointment.schema";
 import type { RescheduleAppointmentInput } from "@/lib/schemas/appointment/reschedule-appointment.schema";
 import type { ApiPage } from "@/lib/schemas/professional/api-page.schema";
 
 export const appointmentsRepository = {
+	getBusySlots: (
+		professionalId: string,
+		from: string,
+		to?: string,
+	): Promise<BusySlot[]> =>
+		appointmentsCrudApi.getBusySlots(professionalId, from, to),
+
 	schedule: (data: CreateAppointmentInput): Promise<AppointmentResponse> =>
 		appointmentsCrudApi.schedule(data),
 

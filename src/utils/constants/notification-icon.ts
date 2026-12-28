@@ -3,12 +3,19 @@ import {
 	Building2,
 	CalendarCheck,
 	CalendarX,
+	MessageSquare,
 	Stethoscope,
+	UserPlus,
 } from "lucide-react";
 
 export const NOTIFICATION_ICON = {
 	CLINIC_INVITE: {
 		icon: Building2,
+		color: "text-primary",
+		bg: "bg-primary/10",
+	},
+	RECEPTIONIST_INVITE: {
+		icon: UserPlus,
 		color: "text-primary",
 		bg: "bg-primary/10",
 	},
@@ -27,5 +34,10 @@ export const NOTIFICATION_ICON = {
 		icon: CalendarX,
 		color: "text-red-500",
 		bg: "bg-red-500/10",
+	},
+	NEW_MESSAGE: {
+		icon: MessageSquare,
+		color: "text-blue-600",
+		bg: "bg-blue-500/10",
 	},
 } as const;

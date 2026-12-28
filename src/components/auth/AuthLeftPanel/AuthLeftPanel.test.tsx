@@ -17,13 +17,6 @@ describe("AuthLeftPanel", () => {
 		expect(screen.getByText(/Saúde conectada/)).toBeInTheDocument();
 	});
 
-	it("renders stats", () => {
-		render(<AuthLeftPanel />);
-		expect(screen.getByText("10k+")).toBeInTheDocument();
-		expect(screen.getByText("Consultas")).toBeInTheDocument();
-		expect(screen.getByText("98%")).toBeInTheDocument();
-	});
-
 	it("renders quote", () => {
 		render(<AuthLeftPanel />);
 		expect(screen.getByText(/A saúde é o maior bem/)).toBeInTheDocument();

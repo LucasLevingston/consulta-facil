@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/env", () => ({
 	env: {
-		NEXT_PUBLIC_DAILY_API_KEY: "test-api-key",
+		NEXT_PUBLIC_DAILY_ENABLED: true,
 	},
 }));
 

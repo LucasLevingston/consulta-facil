@@ -125,59 +125,11 @@ describe("HeroSection Trust Signals", () => {
 	});
 });
 
-describe("HeroSection Social Proof", () => {
-	it("renders satisfied patients count", () => {
+describe("HeroSection Invented Data", () => {
+	it("does not render unverified statistics or social proof", () => {
 		render(<HeroSection />);
-		expect(screen.getByText(/\+10 mil/)).toBeInTheDocument();
-		expect(screen.getByText(/pacientes satisfeitos/)).toBeInTheDocument();
-	});
-
-	it("renders star rating icons", () => {
-		render(<HeroSection />);
-		const stars = screen.getAllByTestId("star-icon");
-		expect(stars.length).toBeGreaterThanOrEqual(5);
-	});
-
-	it("displays avatar placeholders for social proof", () => {
-		const { container } = render(<HeroSection />);
-		const avatars = container.querySelectorAll(".rounded-full");
-		expect(avatars.length).toBeGreaterThan(0);
-	});
-
-	it("renders patient satisfaction statement", () => {
-		render(<HeroSection />);
-		expect(screen.getByText(/pacientes satisfeitos/)).toBeInTheDocument();
-	});
-});
-
-describe("HeroSection Statistics Grid", () => {
-	it("renders stats with values", () => {
-		render(<HeroSection />);
-		expect(screen.getByText("10k+")).toBeInTheDocument();
-		expect(screen.getByText("500+")).toBeInTheDocument();
-		expect(screen.getByText("98%")).toBeInTheDocument();
-	});
-
-	it("renders stat labels", () => {
-		render(<HeroSection />);
-		expect(screen.getByText("Consultas realizadas")).toBeInTheDocument();
-		expect(screen.getByText("Profissionais cadastrados")).toBeInTheDocument();
-		expect(screen.getByText("Satisfação")).toBeInTheDocument();
-	});
-
-	it("displays correct consultation count", () => {
-		render(<HeroSection />);
-		expect(screen.getByText("10k+")).toBeInTheDocument();
-	});
-
-	it("displays correct professionals count", () => {
-		render(<HeroSection />);
-		expect(screen.getByText("500+")).toBeInTheDocument();
-	});
-
-	it("displays satisfaction percentage", () => {
-		render(<HeroSection />);
-		expect(screen.getByText("98%")).toBeInTheDocument();
+		expect(screen.queryByText("10k+")).not.toBeInTheDocument();
+		expect(screen.queryByText(/\+10 mil/)).not.toBeInTheDocument();
 	});
 });
 
@@ -255,11 +207,5 @@ describe("HeroSection Icons and Decoration", () => {
 		render(<HeroSection />);
 		const checks = screen.getAllByTestId("check-icon");
 		expect(checks.length).toBeGreaterThanOrEqual(3);
-	});
-
-	it("renders all star icons for rating", () => {
-		render(<HeroSection />);
-		const stars = screen.getAllByTestId("star-icon");
-		expect(stars.length).toBeGreaterThanOrEqual(5);
 	});
 });

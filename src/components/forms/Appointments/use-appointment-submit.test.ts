@@ -16,6 +16,7 @@ vi.mock("./use-cancel-appointment", () => ({
 
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
+import { toLocalDateTime } from "@/lib/utils/to-local-date-time";
 import { useAppointmentSubmit } from "./use-appointment-submit";
 import { useCancelAppointment } from "./use-cancel-appointment";
 import { useScheduleAppointment } from "./use-schedule-appointment";
@@ -84,7 +85,7 @@ describe("useAppointmentSubmit", () => {
 			expect.objectContaining({
 				professionalId: "prof-1",
 				serviceId: "service-1",
-				scheduledAt: baseValues.scheduledAt.toISOString(),
+				scheduledAt: toLocalDateTime(baseValues.scheduledAt),
 			}),
 		);
 		expect(form.reset).toHaveBeenCalled();

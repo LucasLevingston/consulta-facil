@@ -76,7 +76,7 @@ export function SidebarUserDropdown({
 							</Link>
 						</DropdownMenuItem>
 						<DropdownMenuItem asChild>
-							<Link href="/settings/billing/clinic">
+							<Link href="/settings/billing">
 								<Building2 className="mr-2 h-4 w-4" />
 								Plano Clínica
 							</Link>

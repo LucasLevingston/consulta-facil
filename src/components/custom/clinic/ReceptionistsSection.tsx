@@ -32,7 +32,7 @@ export function ReceptionistsSection({ clinicId }: ReceptionistsSectionProps) {
 	async function onSubmit(values: InviteReceptionistInput) {
 		try {
 			await invite(values);
-			toast.success("Recepcionista adicionado!");
+			toast.success("Convite enviado! Fica pendente até o usuário aceitar.");
 			form.reset();
 			setOpen(false);
 		} catch {

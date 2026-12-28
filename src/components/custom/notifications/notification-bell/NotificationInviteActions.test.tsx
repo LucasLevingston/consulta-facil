@@ -25,11 +25,34 @@ describe("NotificationInviteActions", () => {
 		mockDecline.mockReturnValue({ mutate: vi.fn(), isPending: false } as never);
 	});
 
-	it("não renderiza nada quando o tipo não é CLINIC_INVITE", () => {
+	it("não renderiza nada quando o tipo não é um convite", () => {
 		const { container } = render(
 			<NotificationInviteActions
 				notificationId="n-1"
 				type="GENERAL"
+				status="PENDING"
+			/>,
+		);
+		expect(container.firstChild).toBeNull();
+	});
+
+	it("renderiza Aceitar e Recusar para um RECEPTIONIST_INVITE pendente", () => {
+		render(
+			<NotificationInviteActions
+				notificationId="n-1"
+				type="RECEPTIONIST_INVITE"
+				status="PENDING"
+			/>,
+		);
+		expect(screen.getByText("Aceitar")).toBeInTheDocument();
+		expect(screen.getByText("Recusar")).toBeInTheDocument();
+	});
+
+	it("não renderiza ações para um tipo de notificação que não é convite", () => {
+		const { container } = render(
+			<NotificationInviteActions
+				notificationId="n-1"
+				type="NEW_MESSAGE"
 				status="PENDING"
 			/>,
 		);

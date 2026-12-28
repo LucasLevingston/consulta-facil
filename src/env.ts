@@ -13,13 +13,17 @@ export const env = z
 		// Optional: app version shown in Faro traces
 		NEXT_PUBLIC_APP_VERSION: z.string().optional(),
 
-		// Optional: Daily.co API key for video telemedicine (degrades gracefully when absent)
-		NEXT_PUBLIC_DAILY_API_KEY: z.string().optional(),
+		// Optional: enables Daily.co video telemedicine. A boolean flag only: the Daily key
+		// stays on the server, so no secret can end up in the client bundle.
+		NEXT_PUBLIC_DAILY_ENABLED: z
+			.enum(["true", "false"])
+			.optional()
+			.transform((v) => v === "true"),
 	})
 	.parse({
 		NEXT_PUBLIC_API_URL: process.env.NEXT_PUBLIC_API_URL,
 		NEXT_PUBLIC_GRAFANA_FARO_URL:
 			process.env.NEXT_PUBLIC_GRAFANA_FARO_URL ?? "",
 		NEXT_PUBLIC_APP_VERSION: process.env.NEXT_PUBLIC_APP_VERSION,
-		NEXT_PUBLIC_DAILY_API_KEY: process.env.NEXT_PUBLIC_DAILY_API_KEY,
+		NEXT_PUBLIC_DAILY_ENABLED: process.env.NEXT_PUBLIC_DAILY_ENABLED,
 	});

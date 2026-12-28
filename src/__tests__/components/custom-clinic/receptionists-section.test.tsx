@@ -140,7 +140,9 @@ describe("ReceptionistsSection", () => {
 		await user.click(screen.getByText("Adicionar"));
 		await user.click(screen.getByText("submeter-convite"));
 		expect(mutateAsync).toHaveBeenCalled();
-		expect(toast.success).toHaveBeenCalledWith("Recepcionista adicionado!");
+		expect(toast.success).toHaveBeenCalledWith(
+			"Convite enviado! Fica pendente até o usuário aceitar.",
+		);
 	});
 
 	it("mostra toast de erro quando invite falha", async () => {

@@ -71,22 +71,6 @@ describe("HeroSection", () => {
 		expect(screen.getByText("Profissionais verificados")).toBeInTheDocument();
 	});
 
-	it("renders all statistics with values and labels", () => {
-		render(<HeroSection />);
-		expect(screen.getByText("10k+")).toBeInTheDocument();
-		expect(screen.getByText("Consultas realizadas")).toBeInTheDocument();
-		expect(screen.getByText("500+")).toBeInTheDocument();
-		expect(screen.getByText("Profissionais cadastrados")).toBeInTheDocument();
-		expect(screen.getByText("98%")).toBeInTheDocument();
-		expect(screen.getByText("Satisfação")).toBeInTheDocument();
-	});
-
-	it("renders social proof section with avatars and rating", () => {
-		render(<HeroSection />);
-		expect(screen.getByText(/\+10 mil/)).toBeInTheDocument();
-		expect(screen.getByText(/pacientes satisfeitos/)).toBeInTheDocument();
-	});
-
 	it("renders section with proper structural styling", () => {
 		const { container } = render(<HeroSection />);
 		const section = container.querySelector("section");
@@ -109,10 +93,10 @@ describe("HeroSection", () => {
 		);
 	});
 
-	it("renders stat cards in grid layout", () => {
-		const { container } = render(<HeroSection />);
-		const statGrid = container.querySelector(".grid");
-		expect(statGrid).toHaveClass("grid-cols-1", "sm:grid-cols-3");
+	it("does not render invented statistics", () => {
+		render(<HeroSection />);
+		expect(screen.queryByText("10k+")).not.toBeInTheDocument();
+		expect(screen.queryByText(/\+10 mil/)).not.toBeInTheDocument();
 	});
 
 	it("renders decorative gradient background elements with aria-hidden", () => {
@@ -127,17 +111,6 @@ describe("HeroSection", () => {
 		expect(buttons.length).toBeGreaterThanOrEqual(2);
 		expect(buttons[0]).toHaveClass("px-8");
 		expect(buttons[1]).toHaveClass("border-border/60");
-	});
-
-	it("renders stat value headings with gradient styling", () => {
-		render(<HeroSection />);
-		const statHeadings = screen.getAllByRole("heading", { level: 3 });
-		expect(statHeadings).toHaveLength(3);
-		statHeadings.forEach((heading) => {
-			expect(heading).toHaveStyle({
-				backgroundImage: expect.stringContaining("linear-gradient"),
-			});
-		});
 	});
 
 	it("renders section with minimum height viewport coverage", () => {

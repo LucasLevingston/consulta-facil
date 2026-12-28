@@ -4,10 +4,12 @@ export const notificationSchema = z.object({
 	id: z.string(),
 	type: z.enum([
 		"CLINIC_INVITE",
+		"RECEPTIONIST_INVITE",
 		"GENERAL",
 		"APPOINTMENT_SCHEDULED",
 		"APPOINTMENT_CONFIRMED",
 		"APPOINTMENT_CANCELED",
+		"NEW_MESSAGE",
 	]),
 	title: z.string(),
 	message: z.string(),
