@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { PERIOD_LABELS_SHORT } from "@/components/custom/plans/plan-period.constants";
 import type { PlanResponse } from "@/features/plans";
 import type { Plan } from "../types";
 
@@ -26,7 +27,7 @@ export function apiPlanToUiPlan(p: PlanResponse, icon: ReactNode): Plan {
 						minimumFractionDigits: 2,
 						maximumFractionDigits: 2,
 					}),
-		period: "/mês",
+		period: `/${PERIOD_LABELS_SHORT[p.billingPeriod] ?? "mês"}`,
 		description: p.description ?? "",
 		features: (() => {
 			const flat = p.features

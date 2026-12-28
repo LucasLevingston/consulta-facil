@@ -6,6 +6,7 @@ import {
 	useCreateCheckout,
 	useMySubscription,
 } from "@/components/custom/plans/hooks";
+import { PatientPlanNotice } from "@/components/custom/plans/patient-plan-notice";
 import { PERIOD_LABELS_SHORT } from "@/components/custom/plans/plan-period.constants";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -32,6 +33,9 @@ export function ChangePlanContent() {
 
 	return (
 		<div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			<div className="col-span-full empty:hidden">
+				<PatientPlanNotice />
+			</div>
 			{plans.map((plan) => {
 				const isCurrent =
 					subscription?.status === "ACTIVE" &&
