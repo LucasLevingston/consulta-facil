@@ -177,9 +177,7 @@ describe("RescheduleAppointmentForm", () => {
 			<RescheduleAppointmentForm appointment={appointment} setOpen={setOpen} />,
 		);
 
-		await user.click(
-			screen.getByRole("button", { name: "Nova data e horário" }),
-		);
+		await user.click(screen.getByRole("button", { name: "Nova data" }));
 		await user.click(
 			screen.getByRole("button", { name: "Confirmar remarcação" }),
 		);
@@ -188,7 +186,8 @@ describe("RescheduleAppointmentForm", () => {
 			expect(mutateAsync).toHaveBeenCalledWith({
 				id: "appt-1",
 				data: {
-					scheduledAt: new Date("2026-08-10T10:00:00"),
+					// sem horário anterior, o campo "Horário" começa em 09:00
+					scheduledAt: new Date("2026-08-10T09:00:00"),
 					reason: "Motivo anterior",
 				},
 			}),
@@ -200,22 +199,22 @@ describe("RescheduleAppointmentForm", () => {
 		const user = userEvent.setup();
 		const mutateAsync = vi
 			.fn()
-			.mockRejectedValue(new Error("Horário indisponível"));
+			.mockRejectedValue({ response: { status: 409 } });
 		mockUseRescheduleAppointment.mockReturnValue({ mutateAsync } as never);
 
 		render(
 			<RescheduleAppointmentForm appointment={appointment} setOpen={vi.fn()} />,
 		);
 
-		await user.click(
-			screen.getByRole("button", { name: "Nova data e horário" }),
-		);
+		await user.click(screen.getByRole("button", { name: "Nova data" }));
 		await user.click(
 			screen.getByRole("button", { name: "Confirmar remarcação" }),
 		);
 
 		await waitFor(() =>
-			expect(toast.error).toHaveBeenCalledWith("Horário indisponível"),
+			expect(toast.error).toHaveBeenCalledWith(
+				"Horário indisponível para este profissional.",
+			),
 		);
 	});
 });

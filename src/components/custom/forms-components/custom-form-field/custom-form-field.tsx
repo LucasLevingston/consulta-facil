@@ -8,6 +8,7 @@ import {
 } from "@/components/ui/form";
 import { getLabelByFormName } from "@/lib/utils/get-label-by-form-name";
 import { getPlaceholderByFormName } from "@/lib/utils/get-placeholder-by-form-name";
+import { FormFieldCheckbox } from "../FormFieldCheckbox";
 import { FormFieldDatePicker } from "../FormFieldDatePicker";
 import { FormFieldInput } from "../FormFieldInput";
 import { FormFieldPassword } from "../FormFieldPassword";
@@ -79,6 +80,13 @@ export default function CustomFormField({
 						<FormFieldDatePicker
 							field={field}
 							placeholder={finalPlaceholder}
+							disabled={disabled}
+						/>
+					)}
+					{fieldType === FormFieldType.CHECKBOX && (
+						<FormFieldCheckbox
+							field={field}
+							label={finalLabel}
 							disabled={disabled}
 						/>
 					)}

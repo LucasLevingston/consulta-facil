@@ -33,6 +33,7 @@ export function PatientPersonalTopColumns({ form }: Props) {
 					fieldType={FormFieldType.EMAIL}
 					name="email"
 					label="Endereço de E-mail"
+					disabled
 				/>
 				<CustomFormField
 					form={form}
@@ -67,13 +68,8 @@ export function PatientPersonalTopColumns({ form }: Props) {
 					name="gender"
 					fieldType={FormFieldType.SELECT}
 					label="Gênero"
-				>
-					{GenderOptions.map((option) => (
-						<option key={option.value} value={option.value}>
-							{option.label}
-						</option>
-					))}
-				</CustomFormField>
+					selectOptions={GenderOptions}
+				/>
 			</div>
 		</div>
 	);

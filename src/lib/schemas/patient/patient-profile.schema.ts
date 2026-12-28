@@ -11,6 +11,9 @@ export const patientProfileSchema = z.object({
 	gender: z.enum(["MALE", "FEMALE", "OTHER"]).nullable().optional(),
 	imageUrl: z.string().nullable().optional(),
 	occupation: z.string().nullable().optional(),
+	address: z.string().nullable().optional(),
+	emergencyContactName: z.string().nullable().optional(),
+	emergencyContactNumber: z.string().nullable().optional(),
 	createdAt: z.string().nullable().optional(),
 	updatedAt: z.string().nullable().optional(),
 });

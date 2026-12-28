@@ -26,13 +26,11 @@ export function PatientIdentificationSection({
 				name="identificationDocumentType"
 				label="Tipo de Identificação"
 				placeholder="Selecione o tipo de identificação"
-			>
-				{IdentificationTypes.map((idType) => (
-					<option key={idType} value={idType}>
-						{idType}
-					</option>
-				))}
-			</CustomFormField>
+				selectOptions={IdentificationTypes.map((idType) => ({
+					value: idType,
+					label: idType,
+				}))}
+			/>
 
 			<FormField
 				control={form.control}

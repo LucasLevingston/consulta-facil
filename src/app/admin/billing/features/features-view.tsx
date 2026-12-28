@@ -31,8 +31,8 @@ function AdminFeaturesContent() {
 				icon={<Tag className="h-6 w-6" />}
 			/>
 
-			<div className="flex gap-2 items-end">
-				<div className="space-y-1">
+			<div className="flex flex-wrap gap-2 items-end">
+				<div className="w-full space-y-1 sm:w-auto">
 					<label
 						htmlFor="feature-key"
 						className="text-xs text-muted-foreground"
@@ -44,10 +44,10 @@ function AdminFeaturesContent() {
 						placeholder="CONSULTATIONS"
 						value={newKey}
 						onChange={(e) => setNewKey(e.target.value.toUpperCase())}
-						className="w-48"
+						className="w-full sm:w-48"
 					/>
 				</div>
-				<div className="space-y-1">
+				<div className="w-full space-y-1 sm:w-auto">
 					<label
 						htmlFor="feature-name"
 						className="text-xs text-muted-foreground"
@@ -59,7 +59,7 @@ function AdminFeaturesContent() {
 						placeholder="Consultas mensais"
 						value={newName}
 						onChange={(e) => setNewName(e.target.value)}
-						className="w-64"
+						className="w-full sm:w-64"
 					/>
 				</div>
 				<Button

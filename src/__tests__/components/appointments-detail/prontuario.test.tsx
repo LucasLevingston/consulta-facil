@@ -239,7 +239,9 @@ describe("ProntuarioSection", () => {
 	});
 
 	it("salva o prontuário e chama a mutation ao clicar em Salvar", async () => {
-		const { save } = setup({ prontuario: { diagnosis: "Gripe forte" } });
+		const { save } = setup({
+			prontuario: { clinicalNotes: "Exame normal", diagnosis: "Gripe forte" },
+		});
 		render(<ProntuarioSection appointmentId="a-1" canEdit={true} />);
 		await userEvent.click(screen.getByText("Editar"));
 		await userEvent.click(screen.getByText("Salvar"));
@@ -249,10 +251,22 @@ describe("ProntuarioSection", () => {
 
 	it("mostra erro quando a mutation de salvar falha", async () => {
 		const save = vi.fn().mockRejectedValue(new Error("erro"));
-		setup({ prontuario: { diagnosis: "Gripe forte" }, save });
+		setup({
+			prontuario: { clinicalNotes: "Exame normal", diagnosis: "Gripe forte" },
+			save,
+		});
 		render(<ProntuarioSection appointmentId="a-1" canEdit={true} />);
 		await userEvent.click(screen.getByText("Editar"));
 		await userEvent.click(screen.getByText("Salvar"));
 		expect(toast.error).toHaveBeenCalledWith("Erro ao salvar prontuário.");
+	});
+
+	it("não salva sem anotações clínicas", async () => {
+		const { save } = setup({ prontuario: { diagnosis: "Gripe forte" } });
+		render(<ProntuarioSection appointmentId="a-1" canEdit={true} />);
+		await userEvent.click(screen.getByText("Editar"));
+		await userEvent.click(screen.getByText("Salvar"));
+		expect(save).not.toHaveBeenCalled();
+		expect(toast.error).toHaveBeenCalledWith("Preencha as anotações clínicas.");
 	});
 });

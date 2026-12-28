@@ -7,16 +7,18 @@ vi.mock("@/components/custom/forms-components/custom-form-field", () => ({
 		label,
 		_placeholder: _p,
 		name,
-		children,
+		selectOptions,
 	}: {
 		label: string;
 		placeholder?: string;
 		name: string;
-		children?: React.ReactNode;
+		selectOptions?: { value: string; label: string }[];
 	}) => (
 		<div data-testid={`field-${name}`}>
 			<div>{label}</div>
-			{children}
+			{selectOptions?.map((option) => (
+				<span key={option.value}>{option.label}</span>
+			))}
 		</div>
 	),
 	FormFieldType: { INPUT: "INPUT", TEXTAREA: "TEXTAREA", SELECT: "SELECT" },

@@ -5,8 +5,8 @@ import {
 	createPatient,
 	createProfessional,
 	localDateTime,
-	uniqueSuffix,
 } from "../../helpers/factories";
+import { generateCpf } from "../../helpers/generate-cpf";
 import { open } from "../../helpers/ui";
 
 test.describe("Conta do paciente", () => {
@@ -41,7 +41,10 @@ test.describe("Conta do paciente", () => {
 			.fill("Avenida Central, 500");
 		await page.getByLabel("Ocupação").fill("Professora");
 		await page.getByLabel("Nome do Contato de Emergência").fill("Maria E2E");
-		await page.getByLabel("CPF").fill("52998224725");
+		await page
+			.getByLabel("Número do Contato de Emergência")
+			.fill("85988880000");
+		await page.getByLabel("CPF").fill(generateCpf());
 		const saved = page.waitForResponse(
 			(r) => r.request().method() === "PUT" && r.url().includes("/patients/me"),
 		);
@@ -58,6 +61,9 @@ test.describe("Conta do paciente", () => {
 			"Avenida Central, 500",
 		);
 		await expect(page.getByLabel("Ocupação")).toHaveValue("Professora");
+		await expect(page.getByLabel("Número de Telefone")).toHaveValue(
+			"85977776666",
+		);
 	});
 
 	test("virar profissional: envia, fica em análise e é aprovado", async ({
@@ -70,7 +76,9 @@ test.describe("Conta do paciente", () => {
 		await page.getByRole("option", { name: "Médico", exact: true }).click();
 		await page.getByLabel("Especialidade").click();
 		await page.getByRole("option", { name: "Cardiologia" }).click();
-		await page.getByLabel("Número de registro").fill(`CRM-${uniqueSuffix()}`);
+		await page
+			.getByLabel("Número de registro")
+			.fill(`CRM/CE ${String(Date.now()).slice(-6)}`);
 		await page.getByRole("button", { name: "Enviar solicitação" }).click();
 		await expect(
 			page.getByText("Solicitação enviada com sucesso!"),
@@ -217,12 +225,22 @@ test.describe("Procedimentos", () => {
 			.fill(localDateTime(5, 15).slice(0, 16));
 		await form.getByRole("button", { name: "Confirmar agendamento" }).click();
 		await expect(page.getByText("Procedimento agendado!")).toBeVisible();
-		const mine = await apiJson<{ scheduledAt?: string }[]>(
+		const patientToken = await tokenFor(person);
+		const [mine] = await apiJson<{ status: string; appointmentId: string }[]>(
 			"GET",
 			"/procedure-requests/mine",
 			undefined,
-			await tokenFor(person),
+			patientToken,
 		);
-		expect(JSON.stringify(mine)).toContain(localDateTime(5, 15).slice(0, 16));
+		expect(mine.status).toBe("SCHEDULED");
+		const appointment = await apiJson<{ scheduledAt: string }>(
+			"GET",
+			`/appointments/${mine.appointmentId}`,
+			undefined,
+			patientToken,
+		);
+		expect(appointment.scheduledAt).toContain(
+			localDateTime(5, 15).slice(0, 16),
+		);
 	});
 });

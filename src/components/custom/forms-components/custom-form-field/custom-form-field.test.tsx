@@ -202,7 +202,7 @@ describe("CustomFormField", () => {
 		).toBeInTheDocument();
 	});
 
-	it("não renderiza o label para fieldType CHECKBOX", () => {
+	it("renderiza um checkbox com o label para fieldType CHECKBOX", () => {
 		render(
 			<Harness
 				name="agree"
@@ -210,7 +210,9 @@ describe("CustomFormField", () => {
 				label="Aceito"
 			/>,
 		);
-		expect(screen.queryByText("Aceito")).not.toBeInTheDocument();
+		expect(
+			screen.getByRole("checkbox", { name: "Aceito" }),
+		).toBeInTheDocument();
 	});
 
 	it("desabilita o campo quando disabled é true", () => {
