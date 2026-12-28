@@ -15,7 +15,11 @@ vi.mock("@daily-co/daily-react", () => ({
 	useLocalSessionId: mockUseLocalSessionId,
 	useParticipantIds: mockUseParticipantIds,
 	DailyAudio: () => null,
-	DailyVideo: () => null,
+	DailyVideo: ({ sessionId }: { sessionId: string }) => (
+		<video data-session={sessionId}>
+			<track kind="captions" />
+		</video>
+	),
 }));
 
 vi.mock("@/env", () => ({
