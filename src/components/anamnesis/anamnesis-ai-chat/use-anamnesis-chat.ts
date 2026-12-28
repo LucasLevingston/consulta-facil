@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 import { api } from "@/config/api";
 import { env } from "@/env";
 import type { AnamnesisInput } from "@/lib/schemas/anamnesis/anamnesis.schema";
@@ -52,6 +53,12 @@ export function useAnamnesisChat() {
 					body: JSON.stringify({ messages: toApiMessages(nextMessages) }),
 				},
 			);
+
+			// Em erro o corpo é o JSON da API, não a resposta do assistente.
+			if (!response.ok) {
+				toast.error("Não foi possível falar com o assistente.");
+				return;
+			}
 
 			const reader = response.body?.getReader();
 			if (!reader) return;
