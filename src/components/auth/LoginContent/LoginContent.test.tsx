@@ -126,17 +126,16 @@ describe("LoginContent", () => {
 		expect(screen.getByRole("button", { name: /Entrar/i })).toBeInTheDocument();
 	});
 
-	it("renderiza link para recuperar senha", () => {
+	it("não repete o link de recuperar senha que o formulário já traz", () => {
 		mockUseLogin.mockReturnValue({
 			mutateAsync: mockLogin,
 			isPending: false,
 		});
 
 		render(<LoginContent />);
-		const forgotLink = screen.getByRole("link", {
-			name: /Esqueceu sua senha/i,
-		});
-		expect(forgotLink).toHaveAttribute("href", "/auth/forgot-password");
+		expect(
+			screen.queryByRole("link", { name: /Esqueceu sua senha/i }),
+		).not.toBeInTheDocument();
 	});
 
 	it("renderiza link para registrar", () => {

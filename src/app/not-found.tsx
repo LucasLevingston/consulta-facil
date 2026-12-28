@@ -11,12 +11,18 @@ export default function NotFound() {
 					<h1 className="text-9xl md:text-[12rem] font-black glitch-text select-none text-transparent">
 						404
 					</h1>
-					<h1 className="absolute inset-0 text-9xl md:text-[12rem] font-black glitch-text-shadow select-none text-slate-100">
+					<div
+						aria-hidden="true"
+						className="absolute inset-0 text-9xl md:text-[12rem] font-black glitch-text-shadow select-none text-foreground"
+					>
 						404
-					</h1>
-					<h1 className="absolute inset-0 text-9xl md:text-[12rem] font-black glitch-text-shadow-2 select-none text-neutral-900">
+					</div>
+					<div
+						aria-hidden="true"
+						className="absolute inset-0 text-9xl md:text-[12rem] font-black glitch-text-shadow-2 select-none text-foreground"
+					>
 						404
-					</h1>
+					</div>
 				</div>
 
 				<div className="space-y-4">

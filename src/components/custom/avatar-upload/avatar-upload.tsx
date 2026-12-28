@@ -72,6 +72,7 @@ export function AvatarUpload({ size = "md" }: AvatarUploadProps) {
 				type="button"
 				onClick={() => fileInputRef.current?.click()}
 				disabled={uploading}
+				aria-label="Alterar foto"
 				className={`absolute -bottom-1 -right-1 flex ${s.button} items-center justify-center rounded-full border-2 border-card bg-primary text-primary-foreground shadow hover:opacity-90 transition-opacity disabled:opacity-50`}
 			>
 				<Camera className={s.icon} />
