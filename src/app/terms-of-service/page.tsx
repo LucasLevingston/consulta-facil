@@ -1,91 +1,95 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { LegalContact } from "@/components/legal/LegalContact";
+import { LegalSection } from "@/components/legal/LegalSection";
+import { getFeatureFlags } from "@/config/features";
+import { getLegalInfo } from "@/config/legal";
 
 export const metadata: Metadata = {
-	title: "Termos de Uso | ConsultaFácil",
-	description: "Termos e condições de uso da plataforma ConsultaFácil.",
+	title: "Termos de Uso",
+	description: "Termos e condições de uso da plataforma Saúde Fácil.",
 };
 
 export default function TermsOfServicePage() {
+	const info = getLegalInfo();
+	const features = getFeatureFlags();
+
 	return (
 		<main className="mx-auto max-w-3xl px-4 py-16">
 			<h1 className="text-3xl font-black tracking-tight">Termos de Uso</h1>
-			<p className="mt-2 text-sm text-muted-foreground">
-				Atualizado em 14 de dezembro de 2024
-			</p>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">1. Serviço</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					A ConsultaFácil é uma plataforma digital que conecta pacientes a
-					profissionais de saúde, oferecendo agendamento online, prontuário
-					eletrônico, telemedicina e gestão de clínicas. O serviço é prestado
-					pela ConsultaFácil Tecnologia Ltda.
+			<LegalSection title="1. Serviço">
+				<p>
+					A Saúde Fácil é uma plataforma digital para agendamento, prontuário
+					eletrônico e gestão de atendimentos de saúde
+					{features.video ? ", com atendimento por vídeo" : ""}. É operada por{" "}
+					{info.companyName}, CPF/CNPJ {info.cnpj}.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">2. Elegibilidade</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Podem utilizar o serviço: pacientes maiores de 18 anos ou menores
-					assistidos por responsável legal; profissionais de saúde com registro
-					ativo no respectivo conselho profissional (CRM, CRO, CRP etc.). Ao
-					criar uma conta, você declara que as informações são verdadeiras.
+			<LegalSection title="2. Elegibilidade">
+				<p>
+					Podem utilizar o serviço pacientes maiores de 18 anos ou menores
+					assistidos por responsável legal, e profissionais de saúde com
+					registro ativo no respectivo conselho. Ao criar uma conta, você
+					declara que as informações são verdadeiras.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">3. Responsabilidades</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					A ConsultaFácil é uma plataforma intermediária e não presta serviços
-					médicos. As consultas e diagnósticos são de responsabilidade exclusiva
-					dos profissionais. Profissionais são responsáveis pela veracidade de
-					seus registros e pela qualidade do atendimento.
+			<LegalSection title="3. Responsabilidades">
+				<p>
+					A plataforma é intermediária e não presta serviços médicos. Consultas
+					e diagnósticos são de responsabilidade dos profissionais, que também
+					respondem pela veracidade dos seus registros. Em emergência, procure
+					um serviço de urgência ou ligue 192.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">4. Assinatura e pagamentos</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Planos pagos incluem 14 dias de teste grátis sem cobrança. Após o
-					período de teste, a assinatura é renovada automaticamente. O
-					cancelamento pode ser feito a qualquer momento nas configurações da
-					conta. Pagamentos são processados pelo Mercado Pago.
+			<LegalSection title="4. Assinatura e pagamentos">
+				<p>
+					Os valores, limites e períodos de teste de cada plano são os
+					informados na página de planos no momento da contratação. Pagamentos
+					são processados pelo Mercado Pago. O cancelamento pode ser solicitado
+					a qualquer momento pelo canal de contato abaixo. O direito de
+					arrependimento do Código de Defesa do Consumidor é respeitado.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">5. Conduta proibida</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					É vedado: usar a plataforma para fins ilegais, compartilhar
+			<LegalSection title="5. Conduta proibida">
+				<p>
+					É vedado usar a plataforma para fins ilegais, compartilhar
 					credenciais, publicar informações falsas, praticar assédio ou tentar
-					comprometer a segurança do sistema. Violações resultam em suspensão ou
-					encerramento da conta.
+					comprometer a segurança do sistema. Violações podem resultar em
+					suspensão ou encerramento da conta.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">6. Limitação de responsabilidade</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					A ConsultaFácil não se responsabiliza por danos decorrentes de
-					indisponibilidade temporária, atos de terceiros ou uso inadequado da
-					plataforma. Nossa responsabilidade máxima está limitada ao valor pago
-					nos últimos 3 meses de assinatura.
+			<LegalSection title="6. Privacidade">
+				<p>
+					O tratamento de dados pessoais segue a{" "}
+					<Link href="/privacy-policy" className="text-primary hover:underline">
+						Política de Privacidade
+					</Link>
+					.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">7. Foro e lei aplicável</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+			<LegalSection title="7. Limitação de responsabilidade">
+				<p>
+					Nos limites permitidos por lei, não há responsabilidade por danos
+					decorrentes de indisponibilidade temporária, atos de terceiros ou uso
+					inadequado. A responsabilidade máxima é limitada ao valor pago nos
+					últimos 3 meses de assinatura.
+				</p>
+			</LegalSection>
+
+			<LegalSection title="8. Lei e foro">
+				<p>
 					Estes Termos são regidos pela lei brasileira. Fica eleito o foro da
-					Comarca de São Paulo/SP. Dúvidas:{" "}
-					<a
-						href="mailto:suporte@consultafacil.com.br"
-						className="text-primary underline-offset-4 hover:underline"
-					>
-						suporte@consultafacil.com.br
-					</a>
+					Comarca de {info.forum}, sem prejuízo do foro do domicílio do
+					consumidor. Dúvidas: <LegalContact email={info.contactEmail} />
 				</p>
-			</section>
+			</LegalSection>
 		</main>
 	);
 }

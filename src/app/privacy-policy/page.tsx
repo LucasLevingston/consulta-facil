@@ -1,97 +1,132 @@
 import type { Metadata } from "next";
+import { LegalContact } from "@/components/legal/LegalContact";
+import { LegalSection } from "@/components/legal/LegalSection";
+import { getFeatureFlags } from "@/config/features";
+import { getLegalInfo } from "@/config/legal";
 
 export const metadata: Metadata = {
-	title: "Política de Privacidade | ConsultaFácil",
-	description:
-		"Como coletamos, usamos e protegemos seus dados conforme a LGPD.",
+	title: "Política de Privacidade",
+	description: "Como os dados pessoais são tratados na plataforma, pela LGPD.",
 };
 
 export default function PrivacyPolicyPage() {
+	const info = getLegalInfo();
+	const features = getFeatureFlags();
+
 	return (
 		<main className="mx-auto max-w-3xl px-4 py-16">
 			<h1 className="text-3xl font-black tracking-tight">
 				Política de Privacidade
 			</h1>
-			<p className="mt-2 text-sm text-muted-foreground">
-				Atualizado em 14 de dezembro de 2024
-			</p>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">1. Dados coletados</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Coletamos: nome completo, e-mail, CPF, data de nascimento, telefone,
-					dados de saúde inseridos voluntariamente (histórico médico,
-					anamneses), dados de pagamento (processados pelo Mercado Pago) e dados
-					de uso (logs de acesso, agendamentos).
+			<LegalSection title="1. Quem é o responsável">
+				<p>
+					A plataforma Saúde Fácil é operada por {info.companyName}, CPF/CNPJ{" "}
+					{info.cnpj}. Os profissionais e clínicas que atendem você também são
+					responsáveis pelos dados clínicos que registram.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">2. Finalidade e base legal</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Os dados são tratados com base no consentimento (Art. 7º, I da LGPD),
-					execução de contrato (Art. 7º, V) e tutela da saúde (Art. 11, II, f).
-					Usamos seus dados para: prestação do serviço de agendamento e
-					prontuário eletrônico, processamento de pagamentos, comunicações
-					transacionais e melhoria da plataforma.
+			<LegalSection title="2. Dados tratados">
+				<p>
+					Cadastro: nome, e-mail, CPF, data de nascimento, gênero, telefone e
+					foto. Saúde (dado sensível): informações de saúde, anamneses,
+					prontuário, vacinas, exames, receitas e documentos enviados. Uso:
+					agendamentos, mensagens e registros de acesso. Pagamentos: valores e
+					situação da cobrança. Os dados de cartão são informados ao Mercado
+					Pago.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">3. Compartilhamento</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Compartilhamos dados somente com: Mercado Pago S.A. (pagamentos),
-					Amazon Web Services (armazenamento), e profissionais de saúde
-					vinculados às suas consultas. Não vendemos seus dados.
+			<LegalSection title="3. Finalidades e bases legais">
+				<p>
+					Criar e manter a conta, agendar e registrar atendimentos e cobrar
+					(execução de contrato, art. 7º, V da LGPD); guardar registros exigidos
+					por lei (art. 7º, II); tratar dados de saúde para o atendimento (art.
+					11, II, f) ou com o seu consentimento (art. 11, I).
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">4. Retenção</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Dados são mantidos pelo tempo necessário à prestação do serviço e por
-					até 5 anos após o encerramento da conta para fins legais e fiscais.
-					Prontuários médicos seguem os prazos do CFM (mínimo 20 anos).
+			<LegalSection title="4. Com quem os dados são compartilhados">
+				<p>Não vendemos dados. Eles passam por estes fornecedores:</p>
+				<ul className="list-disc space-y-1 pl-5">
+					<li>
+						{info.hostingProvider}: servidor da aplicação e banco de dados.
+					</li>
+					<li>
+						Cloudflare R2: armazenamento de fotos, exames e documentos, fora do
+						Brasil.
+					</li>
+					<li>{info.emailProvider}: envio de e-mails por SMTP.</li>
+					<li>Mercado Pago: processamento de pagamentos.</li>
+					<li>Google: login com conta Google e links de Google Meet.</li>
+					{features.video && <li>Daily.co: chamadas de vídeo.</li>}
+					{features.ai && (
+						<li>
+							Anthropic: assistente de IA que processa o que você informa.
+						</li>
+					)}
+					{features.whatsapp && <li>Twilio: mensagens por WhatsApp.</li>}
+					{features.monitoring && (
+						<li>Grafana Cloud: monitoramento de erros e desempenho.</li>
+					)}
+				</ul>
+				<p>
+					Os profissionais ligados às suas consultas também acessam os dados.
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">5. Seus direitos (LGPD)</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Você pode solicitar: confirmação e acesso aos seus dados, correção de
-					dados incorretos, anonimização ou exclusão, portabilidade e revogação
-					de consentimento. Acesse suas configurações ou envie e-mail para{" "}
-					<a
-						href="mailto:privacidade@consultafacil.com.br"
-						className="text-primary underline-offset-4 hover:underline"
-					>
-						privacidade@consultafacil.com.br
-					</a>
-					.
+			<LegalSection title="5. Transferência internacional">
+				<p>
+					Parte desses fornecedores trata dados fora do Brasil, o que envolve
+					transferência internacional (art. 33 da LGPD).
 				</p>
-			</section>
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">6. Segurança</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Adotamos criptografia em trânsito (TLS 1.2+) e em repouso, controle de
-					acesso por papéis, monitoramento de incidentes e backups regulares. Em
-					caso de incidente, notificaremos a ANPD e os titulares afetados
-					conforme exige a LGPD.
+			<LegalSection title="6. Cookies e armazenamento no navegador">
+				<p>
+					Usamos o necessário para o funcionamento: cookie e armazenamento local
+					para manter você conectado e um cookie que guarda o estado do menu
+					lateral. Não usamos cookies de publicidade.
 				</p>
-			</section>
+				{features.monitoring && (
+					<p>
+						O monitoramento registra dados técnicos da sua navegação para
+						identificar falhas.
+					</p>
+				)}
+			</LegalSection>
 
-			<section className="mt-8">
-				<h2 className="text-xl font-bold">7. Contato (DPO)</h2>
-				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-					<a
-						href="mailto:privacidade@consultafacil.com.br"
-						className="text-primary underline-offset-4 hover:underline"
-					>
-						privacidade@consultafacil.com.br
-					</a>
+			<LegalSection title="7. Por quanto tempo guardamos">
+				<p>
+					Enquanto a conta existir e, depois, pelos prazos que a lei exigir.
+					Prontuários são guardados por no mínimo 20 anos (Lei nº 13.787/2018).
 				</p>
-			</section>
+			</LegalSection>
+
+			<LegalSection title="8. Seus direitos">
+				<p>
+					Você pode pedir confirmação, acesso, correção, anonimização, exclusão,
+					portabilidade, informação sobre compartilhamento e revogação do
+					consentimento (art. 18 da LGPD). Pedidos:{" "}
+					<LegalContact email={info.privacyEmail} />. Também é possível reclamar
+					à ANPD.
+				</p>
+			</LegalSection>
+
+			<LegalSection title="9. Segurança">
+				<p>
+					Senhas são armazenadas em formato de hash e o acesso aos dados é
+					restrito por perfil. Incidentes com risco relevante são comunicados à
+					ANPD e aos titulares, como exige a LGPD.
+				</p>
+			</LegalSection>
+
+			<LegalSection title="10. Encarregado e contato">
+				<p>
+					<LegalContact email={info.privacyEmail} />
+				</p>
+			</LegalSection>
 		</main>
 	);
 }
