@@ -47,4 +47,20 @@ describe("PatientsGrid", () => {
 		render(<PatientsGrid patients={patients} />);
 		expect(screen.getByText(/20\/03\/2024/)).toBeInTheDocument();
 	});
+
+	it("usa o userId no link quando a lista (admin) o envia", () => {
+		const patients = [makePatient({ id: "profile-1", userId: "user-1" })];
+		render(<PatientsGrid patients={patients} />);
+		const link = screen.getByText("Ver perfil").closest("a");
+		expect(link).toHaveAttribute("href", "/dashboard/patients/user-1");
+	});
+
+	it("não mostra data quando o paciente não tem consultas", () => {
+		const patients = [
+			makePatient({ lastAppointment: null, totalAppointments: 0 }),
+		];
+		render(<PatientsGrid patients={patients} />);
+		expect(screen.getByText(/nenhuma consulta/)).toBeInTheDocument();
+		expect(screen.queryByText(/19(69|70)/)).not.toBeInTheDocument();
+	});
 });
