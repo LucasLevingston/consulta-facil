@@ -9,7 +9,7 @@ export function ProfessionalHeroSubtitle() {
 	return (
 		<p className="mt-1 text-sm text-muted-foreground">
 			{SPECIALTY_LABELS[data.specialty] ?? data.specialty}
-			{data.licenseNumber ? ` · CRM ${data.licenseNumber}` : ""}
+			{data.licenseNumber ? ` · Registro ${data.licenseNumber}` : ""}
 		</p>
 	);
 }

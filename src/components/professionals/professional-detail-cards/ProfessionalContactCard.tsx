@@ -38,7 +38,7 @@ export function ProfessionalContactCard({ professional }: Props) {
 							<Separator />
 							<ProfessionalInfoRow
 								icon={FileCheck}
-								label="Registro CRM"
+								label="Registro profissional"
 								value={professional.licenseNumber}
 							/>
 						</>

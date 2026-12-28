@@ -101,7 +101,7 @@ describe("ClinicsPageView", () => {
 
 		expect(
 			screen.getByText(
-				"Encontre clínicas e centros médicos cadastrados na plataforma.",
+				"Encontre clínicas e centros de saúde cadastrados na plataforma.",
 			),
 		).toBeInTheDocument();
 	});

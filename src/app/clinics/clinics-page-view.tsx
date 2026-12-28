@@ -23,7 +23,7 @@ function ClinicsPageContent() {
 		<>
 			<PageHeader
 				title="Clínicas"
-				description="Encontre clínicas e centros médicos cadastrados na plataforma."
+				description="Encontre clínicas e centros de saúde cadastrados na plataforma."
 				icon={<Building2 className="h-6 w-6" />}
 				count={displayed.length}
 				countLabel="clínica"

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { CONTACT_EMAIL } from "@/lib/constants/site";
 import { cn } from "@/lib/utils/cn";
 import { PricingCard } from "./PricingCard";
 import { professionalPlans } from "./pricing.data";
@@ -59,7 +60,7 @@ export function PricingPlans() {
 				<p className="mt-8 text-center text-sm text-muted-foreground">
 					Precisa de mais?{" "}
 					<a
-						href="mailto:contato@consultafacil.com.br"
+						href={`mailto:${CONTACT_EMAIL}`}
 						className="text-primary underline-offset-4 hover:underline"
 					>
 						Fale conosco

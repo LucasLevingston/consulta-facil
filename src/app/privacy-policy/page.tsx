@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
+import { PRIVACY_EMAIL } from "@/lib/constants/site";
 
 export const metadata: Metadata = {
-	title: "Política de Privacidade | ConsultaFácil",
+	title: "Política de Privacidade | Saúde Fácil",
 	description:
 		"Como coletamos, usamos e protegemos seus dados conforme a LGPD.",
 };
@@ -20,7 +21,7 @@ export default function PrivacyPolicyPage() {
 				<h2 className="text-xl font-bold">1. Dados coletados</h2>
 				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 					Coletamos: nome completo, e-mail, CPF, data de nascimento, telefone,
-					dados de saúde inseridos voluntariamente (histórico médico,
+					dados de saúde inseridos voluntariamente (histórico de saúde,
 					anamneses), dados de pagamento (processados pelo Mercado Pago) e dados
 					de uso (logs de acesso, agendamentos).
 				</p>
@@ -51,7 +52,8 @@ export default function PrivacyPolicyPage() {
 				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 					Dados são mantidos pelo tempo necessário à prestação do serviço e por
 					até 5 anos após o encerramento da conta para fins legais e fiscais.
-					Prontuários médicos seguem os prazos do CFM (mínimo 20 anos).
+					Prontuários seguem os prazos legais de guarda (mínimo de 20 anos, Lei
+					nº 13.787/2018).
 				</p>
 			</section>
 
@@ -62,10 +64,10 @@ export default function PrivacyPolicyPage() {
 					dados incorretos, anonimização ou exclusão, portabilidade e revogação
 					de consentimento. Acesse suas configurações ou envie e-mail para{" "}
 					<a
-						href="mailto:privacidade@consultafacil.com.br"
+						href={`mailto:${PRIVACY_EMAIL}`}
 						className="text-primary underline-offset-4 hover:underline"
 					>
-						privacidade@consultafacil.com.br
+						{PRIVACY_EMAIL}
 					</a>
 					.
 				</p>
@@ -85,10 +87,10 @@ export default function PrivacyPolicyPage() {
 				<h2 className="text-xl font-bold">7. Contato (DPO)</h2>
 				<p className="mt-2 text-sm leading-relaxed text-muted-foreground">
 					<a
-						href="mailto:privacidade@consultafacil.com.br"
+						href={`mailto:${PRIVACY_EMAIL}`}
 						className="text-primary underline-offset-4 hover:underline"
 					>
-						privacidade@consultafacil.com.br
+						{PRIVACY_EMAIL}
 					</a>
 				</p>
 			</section>

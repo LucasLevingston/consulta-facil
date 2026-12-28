@@ -74,7 +74,9 @@ describe("ProfessionalContactCard", () => {
 
 	it("renders license number when present", () => {
 		render(<ProfessionalContactCard professional={baseProfessional} />);
-		expect(screen.getByText(/Registro CRM.*123456\/SP/)).toBeInTheDocument();
+		expect(
+			screen.getByText(/Registro profissional.*123456\/SP/),
+		).toBeInTheDocument();
 	});
 
 	it("renders bio section when bio is present", () => {

@@ -104,7 +104,7 @@ describe("SubscriptionsTable", () => {
 
 		expect(screen.getByText("user@example.com")).toBeInTheDocument();
 		expect(screen.getByText("Professional")).toBeInTheDocument();
-		expect(screen.getByText("Médico")).toBeInTheDocument();
+		expect(screen.getByText("Profissional")).toBeInTheDocument();
 	});
 
 	it("renders multiple subscription rows", () => {

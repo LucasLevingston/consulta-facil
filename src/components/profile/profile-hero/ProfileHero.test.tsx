@@ -63,7 +63,7 @@ describe("ProfileHero", () => {
 			/>,
 		);
 		expect(screen.getByText("Cardiologia")).toBeInTheDocument();
-		expect(screen.getByText("CRM 12345")).toBeInTheDocument();
+		expect(screen.getByText("Registro 12345")).toBeInTheDocument();
 	});
 
 	it("não exibe especialidade quando é profissional sem professionalData", () => {
@@ -74,7 +74,7 @@ describe("ProfileHero", () => {
 				professionalData={null}
 			/>,
 		);
-		expect(screen.queryByText(/CRM/)).not.toBeInTheDocument();
+		expect(screen.queryByText(/Registro/)).not.toBeInTheDocument();
 	});
 
 	it("renderiza os links de editar perfil e configurações", () => {

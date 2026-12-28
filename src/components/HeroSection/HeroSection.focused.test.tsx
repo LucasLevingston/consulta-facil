@@ -43,7 +43,9 @@ describe("HeroSection Header Content", () => {
 
 	it("renders main headline", () => {
 		render(<HeroSection />);
-		expect(screen.getByText(/Agende consultas médicas/)).toBeInTheDocument();
+		expect(
+			screen.getByText(/Agende atendimentos de saúde/),
+		).toBeInTheDocument();
 	});
 
 	it("renders gradient text in headline", () => {

@@ -1,4 +1,4 @@
-# ConsultaFácil — Levantamento de Custos Operacionais
+# Saúde Fácil — Levantamento de Custos Operacionais
 
 **Última atualização:** 2026-12-22  
 **Responsável:** Lucas Levingston  
@@ -8,7 +8,7 @@
 
 ## Visão geral executiva
 
-ConsultaFácil opera com arquitetura monorepo distribuída entre:
+Saúde Fácil opera com arquitetura monorepo distribuída entre:
 - **Backend:** Java 17 + Spring Boot 3.2.0 no Railway (hospedagem + PostgreSQL + Redis)
 - **Frontend:** Next.js 14 + TypeScript no Vercel (gratuito)
 - **Serviços externos:** 9+ integrações de terceiros para pagamentos, e-mail, telemedicina, IA e observabilidade
@@ -145,9 +145,9 @@ Estas env vars estão configuradas no código mas **não setadas no perfil Railw
 
 ---
 
-## Planos de assinatura — Receita ConsultaFácil
+## Planos de assinatura — Receita Saúde Fácil
 
-Estes são os planos que o sistema **cobra de seus clientes** (médicos/clínicas):
+Estes são os planos que o sistema **cobra de seus clientes** (profissionais/clínicas):
 
 | Plano | Preço | Funcionalidades |
 |-------|-------|---|
@@ -182,7 +182,7 @@ Estes são os planos que o sistema **cobra de seus clientes** (médicos/clínica
   - [ ] Railway: budget alarm > $50/mês
   - [ ] AWS: billing alert > $10/mês
 - [ ] **Domínio configurado:**
-  - [ ] Vercel: custom domain (ex: app.consulta-facil.com)
+  - [ ] Vercel: custom domain (ex: app.example.com)
   - [ ] Railway API: custom domain ou Railway-provided URL (ex: api.railway.app)
 - [ ] **SSL/HTTPS ativo em ambos**
 - [ ] **Logs centralizados:** verificar que Grafana Faro está recebendo traces do frontend

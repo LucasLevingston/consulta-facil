@@ -7,7 +7,7 @@ export function PatientMedicalSection({ form }: PatientMedicalSectionProps) {
 	return (
 		<section className="space-y-6">
 			<div className="mb-9 space-y-1">
-				<h2 className="sub-header">Informações Médicas</h2>
+				<h2 className="sub-header">Informações de Saúde</h2>
 			</div>
 
 			<div className="flex flex-col gap-6 xl:flex-row">
@@ -32,14 +32,14 @@ export function PatientMedicalSection({ form }: PatientMedicalSectionProps) {
 					form={form}
 					fieldType={FormFieldType.TEXTAREA}
 					name="familyMedicalHistory"
-					label="Histórico Médico Familiar (se relevante)"
+					label="Histórico de Saúde Familiar (se relevante)"
 					placeholder="Mãe teve câncer cerebral, Pai tem hipertensão"
 				/>
 				<CustomFormField
 					form={form}
 					fieldType={FormFieldType.TEXTAREA}
 					name="pastMedicalHistory"
-					label="Histórico Médico Anterior"
+					label="Histórico de Saúde Anterior"
 					placeholder="Apendicectomia em 2015, Diagnóstico de asma na infância"
 				/>
 			</div>

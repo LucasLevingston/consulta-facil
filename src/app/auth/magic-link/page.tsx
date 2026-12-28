@@ -3,7 +3,7 @@ import MagicLinkRequestContent from "@/components/auth/MagicLinkRequestContent";
 
 export const metadata: Metadata = {
 	title: "Acesso por link mágico",
-	description: "Entre na sua conta ConsultaFácil sem senha.",
+	description: "Entre na sua conta Saúde Fácil sem senha.",
 };
 
 export default function MagicLinkPage() {

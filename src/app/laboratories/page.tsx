@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 	description:
 		"Busque laboratórios de análises clínicas próximos a você. Agende exames com rapidez e praticidade.",
 	openGraph: {
-		title: "Encontre Laboratórios | ConsultaFácil",
+		title: "Encontre Laboratórios | Saúde Fácil",
 		description: "Busque laboratórios próximos e agende seus exames online.",
 	},
 };

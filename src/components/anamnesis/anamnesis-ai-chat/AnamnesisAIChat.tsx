@@ -33,8 +33,8 @@ export function AnamnesisAIChat({ onSave, onClose }: AnamnesisAIChatProps) {
 				<ShieldAlert className="h-4 w-4 text-amber-500" />
 				<AlertDescription className="text-xs text-amber-700 dark:text-amber-400">
 					Este assistente de IA é apenas um auxiliar para coletar informações.
-					Não substitui avaliação médica. Não compartilhe dados sensíveis além
-					do solicitado.
+					Não substitui avaliação de um profissional de saúde. Não compartilhe
+					dados sensíveis além do solicitado.
 				</AlertDescription>
 			</Alert>
 			<ScrollArea className="h-72 rounded-xl border border-border bg-muted/20 p-3">

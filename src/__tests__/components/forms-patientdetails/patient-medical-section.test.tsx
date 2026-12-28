@@ -34,17 +34,17 @@ function Harness() {
 describe("PatientMedicalSection", () => {
 	it("renderiza o título da seção de informações médicas", () => {
 		render(<Harness />);
-		expect(screen.getByText("Informações Médicas")).toBeInTheDocument();
+		expect(screen.getByText("Informações de Saúde")).toBeInTheDocument();
 	});
 
-	it("renderiza os rótulos dos quatro campos de histórico médico", () => {
+	it("renderiza os rótulos dos quatro campos de histórico de saúde", () => {
 		render(<Harness />);
 		expect(screen.getByText("Alergias (se houver)")).toBeInTheDocument();
 		expect(screen.getByText("Medicações Atuais")).toBeInTheDocument();
 		expect(
-			screen.getByText("Histórico Médico Familiar (se relevante)"),
+			screen.getByText("Histórico de Saúde Familiar (se relevante)"),
 		).toBeInTheDocument();
-		expect(screen.getByText("Histórico Médico Anterior")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de Saúde Anterior")).toBeInTheDocument();
 	});
 
 	it("renderiza os placeholders esperados em cada textarea", () => {

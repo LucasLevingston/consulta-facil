@@ -41,8 +41,8 @@ describe("subscriptions-table.constants", () => {
 	});
 
 	describe("OWNER_LABELS", () => {
-		it("mapeia PROFESSIONAL para Médico", () => {
-			expect(OWNER_LABELS.PROFESSIONAL).toBe("Médico");
+		it("mapeia PROFESSIONAL para Profissional", () => {
+			expect(OWNER_LABELS.PROFESSIONAL).toBe("Profissional");
 		});
 
 		it("mapeia CLINIC para Clínica", () => {
