@@ -9,27 +9,27 @@ vi.mock("@/components/ui/dropdown-menu", () => ({
 
 describe("HeaderDropdownLinks", () => {
 	it("renders Perfil link", () => {
-		render(<HeaderDropdownLinks role="PATIENT" />);
+		render(<HeaderDropdownLinks {...{ role: "PATIENT" }} />);
 		expect(screen.getByText("Perfil")).toBeInTheDocument();
 	});
 
 	it("renders Configurações link", () => {
-		render(<HeaderDropdownLinks role="PATIENT" />);
+		render(<HeaderDropdownLinks {...{ role: "PATIENT" }} />);
 		expect(screen.getByText("Configurações")).toBeInTheDocument();
 	});
 
 	it("renders Painel Admin for ADMIN role", () => {
-		render(<HeaderDropdownLinks role="ADMIN" />);
+		render(<HeaderDropdownLinks {...{ role: "ADMIN" }} />);
 		expect(screen.getByText("Painel Admin")).toBeInTheDocument();
 	});
 
 	it("hides Painel Admin for non-admin role", () => {
-		render(<HeaderDropdownLinks role="PATIENT" />);
+		render(<HeaderDropdownLinks {...{ role: "PATIENT" }} />);
 		expect(screen.queryByText("Painel Admin")).not.toBeInTheDocument();
 	});
 
 	it("renders professional links for PROFESSIONAL role", () => {
-		render(<HeaderDropdownLinks role="PROFESSIONAL" />);
+		render(<HeaderDropdownLinks {...{ role: "PROFESSIONAL" }} />);
 		expect(screen.getByText("Meu Perfil Profissional")).toBeInTheDocument();
 		expect(screen.getByText("Horários de Atendimento")).toBeInTheDocument();
 	});

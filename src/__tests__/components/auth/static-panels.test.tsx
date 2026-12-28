@@ -27,16 +27,11 @@ describe("AuthLeftPanel", () => {
 		expect(screen.getByText(/Saúde conectada,/)).toBeInTheDocument();
 	});
 
-	it("renderiza as estatísticas de destaque", () => {
+	it("não renderiza estatísticas inventadas", () => {
 		render(<AuthLeftPanel />);
-		expect(screen.getByText("10k+")).toBeInTheDocument();
-		expect(screen.getByText("Consultas")).toBeInTheDocument();
-		expect(screen.getByText("500+")).toBeInTheDocument();
-		expect(screen.getByText("Profissionais")).toBeInTheDocument();
-		expect(screen.getByText("98%")).toBeInTheDocument();
-		expect(screen.getByText("Satisfação")).toBeInTheDocument();
+		expect(screen.queryByText("10k+")).not.toBeInTheDocument();
+		expect(screen.queryByText("98%")).not.toBeInTheDocument();
 	});
-
 	it("renderiza a citação no rodapé do painel", () => {
 		render(<AuthLeftPanel />);
 		expect(

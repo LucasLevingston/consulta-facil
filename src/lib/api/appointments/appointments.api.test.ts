@@ -5,6 +5,7 @@ vi.mock("@/config/api", () => ({
 }));
 
 import { api } from "@/config/api";
+import { toLocalDateTime } from "@/lib/utils/to-local-date-time";
 import { appointmentsCrudApi } from "./appointments.api";
 
 const mockGet = vi.mocked(api.get);
@@ -114,7 +115,7 @@ describe("appointmentsCrudApi", () => {
 		expect(mockPut).toHaveBeenCalledWith(
 			"/appointments/a-1/reschedule",
 			expect.objectContaining({
-				scheduledAt: newDate.toISOString(),
+				scheduledAt: toLocalDateTime(newDate),
 				reason: "Mudança de agenda",
 			}),
 		);

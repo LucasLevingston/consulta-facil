@@ -42,7 +42,7 @@ export const navByRole: Record<string, NavItem[]> = {
 			url: "/dashboard/procedure-requests",
 			icon: CalendarClock,
 		},
-		{ title: "Horários", url: "/dashboard/schedule", icon: Clock },
+		{ title: "Horários", url: "/settings/schedule", icon: Clock },
 	],
 	RECEPTIONIST: [
 		{ title: "Início", url: "/dashboard", icon: Home },

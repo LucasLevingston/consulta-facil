@@ -18,7 +18,7 @@ vi.mock("@daily-co/daily-react", () => ({
 
 vi.mock("@/env", () => ({
 	env: {
-		NEXT_PUBLIC_DAILY_API_KEY: "test-daily-key",
+		NEXT_PUBLIC_DAILY_ENABLED: true,
 		NEXT_PUBLIC_API_URL: "http://localhost:8080/v1",
 	},
 }));

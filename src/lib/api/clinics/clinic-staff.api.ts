@@ -1,6 +1,7 @@
 import { api } from "@/config/api";
 import type { InviteReceptionistInput } from "@/lib/schemas/clinic/invite-receptionist.schema";
 import type { ReceptionistResponse } from "@/lib/schemas/clinic/receptionist-response.schema";
+import type { NotificationResponse } from "@/lib/schemas/notification/notification.schema";
 
 export const clinicStaffApi = {
 	getReceptionists: async (
@@ -12,11 +13,12 @@ export const clinicStaffApi = {
 		return response.data;
 	},
 
+	// 202: the invite is a pending RECEPTIONIST_INVITE notification until the user accepts.
 	inviteReceptionist: async (
 		clinicId: string,
 		data: InviteReceptionistInput,
-	): Promise<ReceptionistResponse> => {
-		const response = await api.post<ReceptionistResponse>(
+	): Promise<NotificationResponse> => {
+		const response = await api.post<NotificationResponse>(
 			`/clinics/${clinicId}/receptionists`,
 			data,
 		);

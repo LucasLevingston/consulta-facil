@@ -18,6 +18,8 @@ describe("notificationSchema — enums type e status", () => {
 	it("aceita todos os tipos válidos", () => {
 		const types = [
 			"CLINIC_INVITE",
+			"RECEPTIONIST_INVITE",
+			"NEW_MESSAGE",
 			"GENERAL",
 			"APPOINTMENT_SCHEDULED",
 			"APPOINTMENT_CONFIRMED",

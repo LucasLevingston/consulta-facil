@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import type { ProfessionalResponse } from "@/features/professionals";
 import type { AppointmentFormValues } from "@/lib/schemas/appointment/appointment-form.schema";
 import type { AppointmentResponse } from "@/lib/schemas/appointment/appointment-response.schema";
+import { toLocalDateTime } from "@/lib/utils/to-local-date-time";
 import { useCancelAppointment } from "./use-cancel-appointment";
 import { useScheduleAppointment } from "./use-schedule-appointment";
 
@@ -36,7 +37,7 @@ export function useAppointmentSubmit({
 			if (type === "create" || type === "schedule") {
 				const created = await scheduleAppointment.mutateAsync({
 					professionalId: selectedProfessional?.id ?? values.professionalId,
-					scheduledAt: (values.scheduledAt as Date).toISOString(),
+					scheduledAt: toLocalDateTime(values.scheduledAt as Date),
 					reason: values.reason ?? undefined,
 					notes: values.notes ?? undefined,
 					modality: values.modality,

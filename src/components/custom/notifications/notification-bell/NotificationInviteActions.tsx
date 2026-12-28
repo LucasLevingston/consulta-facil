@@ -3,6 +3,7 @@
 import { Check, X } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
+import { getInviteAcceptedMessage } from "@/lib/utils/get-invite-accepted-message";
 import { useAcceptInvite } from "./use-accept-invite";
 import { useDeclineInvite } from "./use-decline-invite";
 
@@ -12,6 +13,8 @@ interface Props {
 	status: string;
 }
 
+const INVITE_TYPES = ["CLINIC_INVITE", "RECEPTIONIST_INVITE"];
+
 export function NotificationInviteActions({
 	notificationId,
 	type,
@@ -20,7 +23,7 @@ export function NotificationInviteActions({
 	const accept = useAcceptInvite();
 	const decline = useDeclineInvite();
 
-	if (type !== "CLINIC_INVITE") return null;
+	if (!INVITE_TYPES.includes(type)) return null;
 
 	return (
 		<>
@@ -32,7 +35,7 @@ export function NotificationInviteActions({
 						disabled={accept.isPending || decline.isPending}
 						onClick={() =>
 							accept.mutate(notificationId, {
-								onSuccess: () => toast.success("Você entrou na clínica!"),
+								onSuccess: () => toast.success(getInviteAcceptedMessage(type)),
 								onError: () => toast.error("Erro ao aceitar convite."),
 							})
 						}

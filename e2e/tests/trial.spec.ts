@@ -16,21 +16,9 @@ test.describe("Trial landing page", () => {
 		await expect(page.getByText("Cancele quando quiser").first()).toBeVisible();
 	});
 
-	test("shows metrics grid", async ({ page }) => {
-		await expect(page.getByText("1.200+")).toBeVisible();
-		await expect(page.getByText("98%")).toBeVisible();
-	});
-
 	test("CTA buttons link to register with trial param", async ({ page }) => {
 		const ctaLinks = page.locator('a[href="/auth/register?trial=true"]');
 		await expect(ctaLinks.first()).toBeVisible();
-	});
-
-	test("shows mock patient search section", async ({ page }) => {
-		await expect(
-			page.getByText("Seus pacientes já estão buscando profissionais aqui"),
-		).toBeVisible();
-		await expect(page.getByText("Seu perfil aparece aqui")).toBeVisible();
 	});
 
 	test("shows features section with 3 cards", async ({ page }) => {

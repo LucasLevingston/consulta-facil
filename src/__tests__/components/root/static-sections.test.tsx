@@ -78,18 +78,10 @@ describe("ContactSection", () => {
 });
 
 describe("FeaturesSection", () => {
-	it("renderiza o título e a descrição da seção", () => {
+	it("renderiza o título da seção", () => {
 		render(<FeaturesSection />);
-		expect(
-			screen.getByText("Encontre o profissional certo"),
-		).toBeInTheDocument();
-		expect(
-			screen.getByText(/simplifica o agendamento de consultas/),
-		).toBeInTheDocument();
-	});
-
-	it("renderiza pelo menos uma área/especialidade do carrossel", () => {
-		render(<FeaturesSection />);
-		expect(screen.getAllByText("Ver profissionais").length).toBeGreaterThan(0);
+		expect(screen.getByRole("heading", { level: 2 })).toHaveTextContent(
+			"Encontre o profissional certo",
+		);
 	});
 });

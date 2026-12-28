@@ -273,7 +273,7 @@ describe("SidebarUserDropdown", () => {
 		);
 		expect(screen.getByText("Plano Clínica").closest("a")).toHaveAttribute(
 			"href",
-			"/settings/billing/clinic",
+			"/settings/billing",
 		);
 	});
 

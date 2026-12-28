@@ -6,6 +6,7 @@ import type { ClinicResponse } from "@/lib/schemas/clinic/clinic-response.schema
 import type { CreateClinicInput } from "@/lib/schemas/clinic/create-clinic.schema";
 import type { InviteReceptionistInput } from "@/lib/schemas/clinic/invite-receptionist.schema";
 import type { ReceptionistResponse } from "@/lib/schemas/clinic/receptionist-response.schema";
+import type { NotificationResponse } from "@/lib/schemas/notification/notification.schema";
 
 export const clinicsRepository = {
 	getAll: (): Promise<ClinicResponse[]> => clinicsCrudApi.getAll(),
@@ -41,7 +42,7 @@ export const clinicsRepository = {
 	inviteReceptionist: (
 		clinicId: string,
 		data: InviteReceptionistInput,
-	): Promise<ReceptionistResponse> =>
+	): Promise<NotificationResponse> =>
 		clinicStaffApi.inviteReceptionist(clinicId, data),
 
 	removeReceptionist: (

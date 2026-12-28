@@ -54,14 +54,16 @@ describe("TrialPage", () => {
 		expect(screen.getAllByText(/Sem cartão de crédito/)).toHaveLength(3);
 	});
 
-	it("renders metrics section (1.200+)", () => {
+	it("does not render invented metrics (1.200+)", () => {
 		render(<TrialPage />);
-		expect(screen.getByText("1.200+")).toBeInTheDocument();
+		expect(screen.queryByText("1.200+")).not.toBeInTheDocument();
 	});
 
-	it("renders 'Seu perfil aparece aqui' patient search mock", () => {
+	it("does not render fake profile cards", () => {
 		render(<TrialPage />);
-		expect(screen.getByText("Seu perfil aparece aqui")).toBeInTheDocument();
+		expect(
+			screen.queryByText("Seu perfil aparece aqui"),
+		).not.toBeInTheDocument();
 	});
 
 	it("renders features section (Agenda inteligente)", () => {

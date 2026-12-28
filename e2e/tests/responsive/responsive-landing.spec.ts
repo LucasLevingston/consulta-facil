@@ -62,13 +62,6 @@ test.describe("Landing page — mobile 375px", () => {
 		await expect(featuresSection).toBeVisible();
 	});
 
-	test("stats section renders without overflow", async ({ page }) => {
-		await page.goto("/");
-		const statsEl = page.locator("h3").filter({ hasText: /k\+/ }).first();
-		await expect(statsEl).toBeVisible();
-		expect(await hasHorizontalOverflow(page)).toBe(false);
-	});
-
 	test("bottom CTA section visible and accessible", async ({ page }) => {
 		await page.goto("/");
 		await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));

@@ -3,13 +3,14 @@
 import { setHours, setMinutes } from "date-fns";
 import { useMemo } from "react";
 import type { UseFormReturn } from "react-hook-form";
-import { useProfessionalAppointments } from "@/components/appointments/hooks";
 import type { ProfessionalScheduleResponse } from "@/features/schedule";
 import type { AppointmentFormValues } from "@/lib/schemas/appointment/appointment-form.schema";
 import type { DayOfWeek } from "@/lib/schemas/schedule/days-of-week.schema";
 import type { TimeSlot } from "@/lib/types/time-slot";
 import { computeSlots } from "@/lib/utils/compute-slots";
+import { getBusySlotLabels } from "@/lib/utils/get-busy-slot-labels";
 import { JS_DAY_TO_DOW } from "@/utils/constants/day-to-dow";
+import { useProfessionalBusySlots } from "./use-professional-busy-slots";
 
 interface UseAppointmentSlotsProps {
 	professionalId: string;
@@ -30,27 +31,15 @@ export function useAppointmentSlots({
 	form,
 	setSelectedTime,
 }: UseAppointmentSlotsProps) {
-	const { data: professionalAppointmentsPage } = useProfessionalAppointments(
+	const { data: busySlots = [] } = useProfessionalBusySlots(
 		professionalId,
-		0,
-		200,
+		selectedDate,
 	);
-	const bookedTimesForDate = useMemo<Set<string>>(() => {
-		if (!selectedDate || !professionalAppointmentsPage) return new Set();
-		const dateStr = selectedDate.toDateString();
-		return new Set(
-			(professionalAppointmentsPage.content ?? [])
-				.filter(
-					(a) =>
-						a.status !== "CANCELED" &&
-						new Date(a.scheduledAt).toDateString() === dateStr,
-				)
-				.map((a) => {
-					const d = new Date(a.scheduledAt);
-					return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
-				}),
-		);
-	}, [selectedDate, professionalAppointmentsPage]);
+	const daySchedule = useMemo<ProfessionalScheduleResponse | undefined>(() => {
+		if (!selectedDate) return undefined;
+		const dow = JS_DAY_TO_DOW[selectedDate.getDay()];
+		return scheduleList.find((s) => s.dayOfWeek === dow && s.isActive);
+	}, [selectedDate, scheduleList]);
 	const activeDaySet = useMemo<Set<DayOfWeek>>(
 		() =>
 			new Set(
@@ -61,14 +50,16 @@ export function useAppointmentSlots({
 		[scheduleList],
 	);
 	const availableSlots = useMemo<TimeSlot[]>(() => {
-		if (!selectedDate || scheduleList.length === 0) return [];
-		const dow = JS_DAY_TO_DOW[selectedDate.getDay()];
-		const daySchedule = scheduleList.find(
-			(s) => s.dayOfWeek === dow && s.isActive,
-		);
 		if (!daySchedule) return [];
 		return computeSlots(daySchedule, selectedService?.durationMinutes);
-	}, [selectedDate, scheduleList, selectedService]);
+	}, [daySchedule, selectedService]);
+	const bookedTimesForDate = useMemo<Set<string>>(() => {
+		const slotDuration =
+			selectedService?.durationMinutes ??
+			daySchedule?.consultationDurationMinutes ??
+			0;
+		return getBusySlotLabels(availableSlots, busySlots, slotDuration);
+	}, [availableSlots, busySlots, daySchedule, selectedService]);
 	const isQueueMode =
 		!!professionalId && !scheduleLoading && scheduleList.length === 0;
 	const isDayDisabled = (date: Date): boolean => {

@@ -19,23 +19,29 @@ interface Props {
 export function ReceptionistInviteForm({ form, onSubmit, onCancel }: Props) {
 	return (
 		<Form {...form}>
-			<form onSubmit={onSubmit} className="flex gap-2 items-end">
-				<div className="flex-1">
-					<CustomFormField
-						form={form}
-						name="email"
-						fieldType={FormFieldType.EMAIL}
-						label="E-mail do usuário"
-						placeholder="usuario@email.com"
-					/>
-				</div>
-				<CustomSubmitButton form={form} submittingText="Adicionando...">
-					Adicionar
-				</CustomSubmitButton>
-				<Button type="button" variant="ghost" size="sm" onClick={onCancel}>
-					Cancelar
-				</Button>
-			</form>
+			<div className="space-y-2">
+				<form onSubmit={onSubmit} className="flex gap-2 items-end">
+					<div className="flex-1">
+						<CustomFormField
+							form={form}
+							name="email"
+							fieldType={FormFieldType.EMAIL}
+							label="E-mail do usuário"
+							placeholder="usuario@email.com"
+						/>
+					</div>
+					<CustomSubmitButton form={form} submittingText="Adicionando...">
+						Adicionar
+					</CustomSubmitButton>
+					<Button type="button" variant="ghost" size="sm" onClick={onCancel}>
+						Cancelar
+					</Button>
+				</form>
+				<p className="text-xs text-muted-foreground">
+					O convite fica pendente até o usuário aceitar. Até lá, ele não tem
+					acesso à recepção e continua como paciente.
+				</p>
+			</div>
 		</Form>
 	);
 }

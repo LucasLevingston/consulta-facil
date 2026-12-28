@@ -1,14 +1,14 @@
 import { renderHook } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/appointments/hooks", () => ({
-	useProfessionalAppointments: vi.fn(),
+vi.mock("./use-professional-busy-slots", () => ({
+	useProfessionalBusySlots: vi.fn(),
 }));
 
-import { useProfessionalAppointments } from "@/components/appointments/hooks";
 import { useAppointmentSlots } from "./use-appointment-slots";
+import { useProfessionalBusySlots } from "./use-professional-busy-slots";
 
-const mockUseProfessionalAppointments = vi.mocked(useProfessionalAppointments);
+const mockUseProfessionalBusySlots = vi.mocked(useProfessionalBusySlots);
 
 function makeForm() {
 	return { setValue: vi.fn() } as never;
@@ -34,7 +34,7 @@ beforeEach(() => {
 	vi.clearAllMocks();
 	vi.useFakeTimers({ toFake: ["Date"] });
 	vi.setSystemTime(NOW);
-	mockUseProfessionalAppointments.mockReturnValue({ data: undefined } as never);
+	mockUseProfessionalBusySlots.mockReturnValue({ data: [] } as never);
 });
 
 afterEach(() => {
@@ -43,10 +43,8 @@ afterEach(() => {
 
 describe("useAppointmentSlots", () => {
 	it("retorna bookedTimesForDate vazio quando não há data selecionada", () => {
-		mockUseProfessionalAppointments.mockReturnValue({
-			data: {
-				content: [{ status: "SCHEDULED", scheduledAt: MONDAY.toISOString() }],
-			},
+		mockUseProfessionalBusySlots.mockReturnValue({
+			data: [{ scheduledAt: "2026-08-10T09:00:00", durationMinutes: 30 }],
 		} as never);
 
 		const { result } = renderHook(() =>
@@ -64,19 +62,9 @@ describe("useAppointmentSlots", () => {
 		expect(result.current.bookedTimesForDate.size).toBe(0);
 	});
 
-	it("calcula bookedTimesForDate a partir dos agendamentos não cancelados do dia", () => {
-		const bookedDate = new Date(MONDAY);
-		bookedDate.setHours(9, 0, 0, 0);
-		const canceledDate = new Date(MONDAY);
-		canceledDate.setHours(9, 30, 0, 0);
-
-		mockUseProfessionalAppointments.mockReturnValue({
-			data: {
-				content: [
-					{ status: "SCHEDULED", scheduledAt: bookedDate.toISOString() },
-					{ status: "CANCELED", scheduledAt: canceledDate.toISOString() },
-				],
-			},
+	it("marca como ocupados os horários sobrepostos pela duração dos agendamentos ocupados", () => {
+		mockUseProfessionalBusySlots.mockReturnValue({
+			data: [{ scheduledAt: "2026-08-10T09:00:00", durationMinutes: 30 }],
 		} as never);
 
 		const { result } = renderHook(() =>
@@ -84,7 +72,7 @@ describe("useAppointmentSlots", () => {
 				professionalId: "prof-1",
 				selectedDate: MONDAY,
 				selectedService: undefined,
-				scheduleList: [],
+				scheduleList: [activeMondaySchedule],
 				scheduleLoading: false,
 				form: makeForm(),
 				setSelectedTime: vi.fn(),
@@ -93,6 +81,29 @@ describe("useAppointmentSlots", () => {
 
 		expect(result.current.bookedTimesForDate.has("09:00")).toBe(true);
 		expect(result.current.bookedTimesForDate.has("09:30")).toBe(false);
+	});
+
+	it("marca como ocupado todo slot que se sobrepõe a um agendamento que não cai em hora cheia", () => {
+		mockUseProfessionalBusySlots.mockReturnValue({
+			data: [{ scheduledAt: "2026-08-10T08:45:00", durationMinutes: 30 }],
+		} as never);
+
+		const { result } = renderHook(() =>
+			useAppointmentSlots({
+				professionalId: "prof-1",
+				selectedDate: MONDAY,
+				selectedService: undefined,
+				scheduleList: [activeMondaySchedule],
+				scheduleLoading: false,
+				form: makeForm(),
+				setSelectedTime: vi.fn(),
+			}),
+		);
+
+		expect([...result.current.bookedTimesForDate].sort()).toEqual([
+			"08:30",
+			"09:00",
+		]);
 	});
 
 	it("retorna availableSlots vazio quando não há data selecionada", () => {

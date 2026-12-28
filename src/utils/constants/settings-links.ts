@@ -72,7 +72,7 @@ export const SETTINGS_LINKS: NavLink[] = [
 		roles: ["PATIENT", "PROFESSIONAL"],
 	},
 	{
-		href: "/settings/billing/clinic",
+		href: "/settings/billing",
 		label: "Plano da Clínica",
 		icon: BadgeCheck,
 		roles: ["PROFESSIONAL", "ADMIN"],

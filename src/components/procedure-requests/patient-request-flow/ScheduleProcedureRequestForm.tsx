@@ -10,6 +10,7 @@ import {
 	type ScheduleProcedureRequestInput,
 	scheduleProcedureRequestSchema,
 } from "@/features/procedure-requests";
+import { toLocalDateTime } from "@/lib/utils/to-local-date-time";
 import { ProcedureModalitySelect } from "./ProcedureModalitySelect";
 import type { ScheduleProcedureRequestFormProps } from "./ScheduleProcedureRequestForm.types";
 import { useScheduleProcedureRequest } from "./use-schedule-procedure-request";
@@ -52,7 +53,7 @@ export function ScheduleProcedureRequestForm({
 					{...form.register("scheduledAt")}
 					onChange={(e) => {
 						const iso = e.target.value
-							? new Date(e.target.value).toISOString()
+							? toLocalDateTime(new Date(e.target.value))
 							: "";
 						form.setValue("scheduledAt", iso);
 					}}

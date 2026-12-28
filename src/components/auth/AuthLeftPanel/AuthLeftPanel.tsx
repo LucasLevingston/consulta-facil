@@ -61,19 +61,6 @@ export default function AuthLeftPanel() {
 						rápido e intuitivo.
 					</p>
 				</div>
-
-				<div className="flex gap-8">
-					{[
-						{ value: "10k+", label: "Consultas" },
-						{ value: "500+", label: "Profissionais" },
-						{ value: "98%", label: "Satisfação" },
-					].map((stat) => (
-						<div key={stat.label} className="space-y-1">
-							<div className="text-white font-bold text-2xl">{stat.value}</div>
-							<div className="text-white/60 text-sm">{stat.label}</div>
-						</div>
-					))}
-				</div>
 			</div>
 
 			<div className="relative z-10">
