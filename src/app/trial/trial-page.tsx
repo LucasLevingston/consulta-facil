@@ -55,7 +55,6 @@ export function TrialPage() {
 		"Prescrições digitais",
 		...(ai ? ["Anamnese com IA"] : []),
 		"Lembretes automáticos",
-		"Relatórios avançados",
 	];
 
 	return (
