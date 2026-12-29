@@ -16,6 +16,9 @@ describe("getSafeRedirect", () => {
 		"/\\example.com",
 		"/\t/example.com",
 		"javascript:alert(1)",
+		"/..//example.com",
+		"/%2e%2e//example.com",
+		"/./\\example.com",
 	])("usa o padrão para %s", (value) => {
 		expect(getSafeRedirect(value, "/dashboard")).toBe("/dashboard");
 	});

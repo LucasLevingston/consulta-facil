@@ -5,6 +5,9 @@ export function getSafeRedirect(
 ): string {
 	if (!redirect?.startsWith("/")) return fallback;
 	const url = new URL(redirect, window.location.origin);
-	if (url.origin !== window.location.origin) return fallback;
+	// Normalizing "/..//host" leaves "//host", which the browser reads as another site.
+	if (url.origin !== window.location.origin || url.pathname.startsWith("//")) {
+		return fallback;
+	}
 	return `${url.pathname}${url.search}${url.hash}`;
 }
