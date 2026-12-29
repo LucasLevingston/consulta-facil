@@ -17,7 +17,7 @@ describe("BenefitsSection", () => {
 		render(<BenefitsSection />);
 		expect(
 			screen.getByText(
-				/Uma plataforma pensada para tornar o agendamento médico mais simples, rápido e seguro/i,
+				/Uma plataforma pensada para tornar o agendamento em saúde mais simples, rápido e seguro/i,
 			),
 		).toBeInTheDocument();
 	});
@@ -33,7 +33,7 @@ describe("BenefitsSection", () => {
 		render(<BenefitsSection />);
 		expect(
 			screen.getByText(
-				/Todos os profissionais passam por validação de CRM\/CFM/i,
+				/Todos os profissionais passam por validação do registro no conselho profissional/i,
 			),
 		).toBeInTheDocument();
 		expect(

@@ -48,7 +48,7 @@ describe("ProfilePatientMedicalInfo", () => {
 			/>,
 		);
 		expect(
-			screen.queryByText("Nenhuma informação médica registrada"),
+			screen.queryByText("Nenhuma informação de saúde registrada"),
 		).not.toBeInTheDocument();
 	});
 
@@ -60,7 +60,7 @@ describe("ProfilePatientMedicalInfo", () => {
 			/>,
 		);
 		expect(
-			screen.getByText("Nenhuma informação médica registrada"),
+			screen.getByText("Nenhuma informação de saúde registrada"),
 		).toBeInTheDocument();
 		expect(
 			screen.getByText("Adicionar informações").closest("a"),
@@ -75,7 +75,7 @@ describe("ProfilePatientMedicalInfo", () => {
 			/>,
 		);
 		expect(
-			screen.getByText("Nenhuma informação médica registrada"),
+			screen.getByText("Nenhuma informação de saúde registrada"),
 		).toBeInTheDocument();
 	});
 });

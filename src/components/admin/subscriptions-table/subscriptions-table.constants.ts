@@ -12,7 +12,7 @@ export const STATUS_CONFIG: Record<
 };
 
 export const OWNER_LABELS: Record<string, string> = {
-	PROFESSIONAL: "Médico",
+	PROFESSIONAL: "Profissional",
 	CLINIC: "Clínica",
 	LABORATORY: "Laboratório",
 };

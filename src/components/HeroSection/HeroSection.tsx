@@ -22,7 +22,7 @@ export function HeroSection() {
 
 				{/* Headline */}
 				<h1 className="mx-auto max-w-4xl text-5xl font-extrabold leading-[1.1] tracking-tight text-foreground sm:text-6xl md:text-7xl lg:text-8xl">
-					Agende consultas médicas{" "}
+					Agende atendimentos de saúde{" "}
 					<span
 						className="bg-clip-text text-transparent"
 						style={{

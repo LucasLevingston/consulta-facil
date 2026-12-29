@@ -2,7 +2,7 @@
 
 help:
 	@echo ""
-	@echo "  Consulta Fácil — Web (Next.js 16 / TypeScript / shadcn/ui)"
+	@echo "  Saúde Fácil — Web (Next.js 16 / TypeScript / shadcn/ui)"
 	@echo ""
 	@echo "  Desenvolvimento"
 	@echo "    make dev            Sobe o frontend em modo dev (porta 3000)"
@@ -57,10 +57,10 @@ api-sync: api-export api-generate
 # ── Docker ────────────────────────────────────────────────────────────────────
 
 docker-build:
-	docker build -t consulta-facil-web .
+	docker build -t saude-facil-web .
 
 docker-run:
-	docker run -p 3000:3000 --env-file .env consulta-facil-web
+	docker run -p 3000:3000 --env-file .env saude-facil-web
 
 up:
 	docker compose up -d

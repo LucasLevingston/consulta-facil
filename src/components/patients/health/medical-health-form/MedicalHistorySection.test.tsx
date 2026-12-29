@@ -95,14 +95,14 @@ describe("MedicalHistorySection", () => {
 		expect(screen.getByText("Medicações atuais")).toBeInTheDocument();
 	});
 
-	it("renderiza campo de histórico médico anterior", () => {
+	it("renderiza campo de histórico de saúde anterior", () => {
 		render(<Wrapper />);
-		expect(screen.getByText("Histórico médico anterior")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de saúde anterior")).toBeInTheDocument();
 	});
 
-	it("renderiza campo de histórico médico familiar", () => {
+	it("renderiza campo de histórico de saúde familiar", () => {
 		render(<Wrapper />);
-		expect(screen.getByText("Histórico médico familiar")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de saúde familiar")).toBeInTheDocument();
 	});
 
 	it("renderiza textarea para alergias", () => {

@@ -57,7 +57,7 @@ export function MedicalHistorySection({
 				name="pastMedicalHistory"
 				render={({ field }) => (
 					<FormItem>
-						<FormLabel>Histórico médico anterior</FormLabel>
+						<FormLabel>Histórico de saúde anterior</FormLabel>
 						<FormControl>
 							<Textarea
 								placeholder="Cirurgias, diagnósticos anteriores..."
@@ -74,7 +74,7 @@ export function MedicalHistorySection({
 				name="familyMedicalHistory"
 				render={({ field }) => (
 					<FormItem>
-						<FormLabel>Histórico médico familiar</FormLabel>
+						<FormLabel>Histórico de saúde familiar</FormLabel>
 						<FormControl>
 							<Textarea
 								placeholder="Doenças hereditárias..."

@@ -96,7 +96,7 @@ describe("AnamnesisEditForm", () => {
 		expect(screen.getByText("Queixa principal")).toBeInTheDocument();
 		expect(screen.getByText("Medicamentos em uso")).toBeInTheDocument();
 		expect(screen.getByText("Alergias")).toBeInTheDocument();
-		expect(screen.getByText("Histórico médico")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de saúde")).toBeInTheDocument();
 		expect(screen.getByText("Histórico familiar")).toBeInTheDocument();
 		expect(screen.getByText("Observações")).toBeInTheDocument();
 	});

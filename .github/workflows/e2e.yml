@@ -73,7 +73,7 @@ jobs:
         with:
           context: .api
           load: true
-          tags: consulta-facil-api:e2e
+          tags: saude-facil-api:e2e
           cache-from: type=gha,scope=e2e-api
           cache-to: type=gha,scope=e2e-api,mode=max
 
@@ -100,7 +100,7 @@ jobs:
             -e MANAGEMENT_ENDPOINT_HEALTH_PROBES_ENABLED=true \
             -e AUTH_RATE_LIMIT_LOGIN_REQUESTS_PER_MINUTE=10000 \
             -e AUTH_RATE_LIMIT_FORGOT_PASSWORD_REQUESTS_PER_15MIN=10000 \
-            consulta-facil-api:e2e
+            saude-facil-api:e2e
 
       # Readiness only turns UP after the seed runner has finished.
       - name: Wait for API and seed
