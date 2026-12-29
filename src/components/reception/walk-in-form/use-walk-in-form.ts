@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import { useUserStore } from "@/features/auth";
@@ -24,6 +25,13 @@ export function useWalkInForm() {
 		resolver: zodResolver(walkInFormSchema),
 		defaultValues: walkInDefaultValues(),
 	});
+
+	// The schema requires professionalId, so a signed-in professional's own id must be in the form before submit.
+	useEffect(() => {
+		if (isProfessional && own?.id) {
+			form.setValue("professionalId", own.id);
+		}
+	}, [isProfessional, own?.id, form]);
 
 	async function onSubmit(values: WalkInFormValues) {
 		const professionalId = isProfessional
