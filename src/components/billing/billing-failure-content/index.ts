@@ -1,0 +1,1 @@
+export { BillingFailureContent } from "./BillingFailureContent";

@@ -149,7 +149,7 @@ describe("CancelAppointmentForm", () => {
 		);
 
 		await waitFor(() =>
-			expect(toast.error).toHaveBeenCalledWith("Falha no servidor"),
+			expect(toast.error).toHaveBeenCalledWith("Erro ao cancelar consulta."),
 		);
 	});
 });

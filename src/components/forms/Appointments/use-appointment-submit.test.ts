@@ -240,10 +240,17 @@ describe("useAppointmentSubmit", () => {
 		expect(form.reset).not.toHaveBeenCalled();
 	});
 
-	it("mostra toast de erro com a mensagem da API quando o agendamento falha", async () => {
-		scheduleMutateAsync.mockRejectedValueOnce({
-			response: { data: { message: "Horário indisponível" } },
-		});
+	it("explica em português o motivo devolvido pela API", async () => {
+		scheduleMutateAsync.mockRejectedValueOnce(
+			Object.assign(new Error("Request failed with status code 400"), {
+				response: {
+					data: {
+						message:
+							"Professional already has an appointment scheduled at this time",
+					},
+				},
+			}),
+		);
 		const form = makeForm();
 		const { result } = renderHook(() =>
 			useAppointmentSubmit({
@@ -258,7 +265,9 @@ describe("useAppointmentSubmit", () => {
 			await result.current.onSubmit(baseValues as never);
 		});
 
-		expect(toast.error).toHaveBeenCalledWith("Horário indisponível");
+		expect(toast.error).toHaveBeenCalledWith(
+			"Este horário já foi reservado. Escolha outro.",
+		);
 	});
 
 	it("mostra toast de erro com mensagem padrão quando a exceção não é um Error", async () => {
