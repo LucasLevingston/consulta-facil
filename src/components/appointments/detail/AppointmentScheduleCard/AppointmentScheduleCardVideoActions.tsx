@@ -54,7 +54,7 @@ export function AppointmentScheduleCardVideoActions({
 					onClick={onGenerateMeetLink}
 				>
 					<Video className="h-3.5 w-3.5" />
-					{generatingLink ? "Gerando..." : "Gerar link Meet"}
+					{generatingLink ? "Gerando..." : "Gerar link da videochamada"}
 				</CustomButton>
 			)}
 			{isOnline &&

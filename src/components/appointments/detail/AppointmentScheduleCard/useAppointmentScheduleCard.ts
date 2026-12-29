@@ -11,7 +11,7 @@ export function useAppointmentScheduleCard(
 ) {
 	const [qrOpen, setQrOpen] = useState(false);
 	const [rescheduleOpen, setRescheduleOpen] = useState(false);
-	const { mutateAsync: generateMeetLink, isPending: generatingLink } =
+	const { mutate: generateMeetLink, isPending: generatingLink } =
 		useGenerateMeetLink();
 	const { mutateAsync: createRoom, isPending: creatingRoom } = useCreateRoom();
 

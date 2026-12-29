@@ -93,7 +93,7 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				onStartVideoRoom={vi.fn()}
 			/>,
 		);
-		expect(screen.getByText("Gerar link Meet")).toBeInTheDocument();
+		expect(screen.getByText("Gerar link da videochamada")).toBeInTheDocument();
 	});
 
 	it("shows loading state on generate meet link button", () => {
