@@ -47,7 +47,7 @@ export function usePatientsPage() {
 		queryParams,
 	);
 
-	const { data } = isAdmin ? adminQuery : professionalQuery;
+	const { data, isError, refetch } = isAdmin ? adminQuery : professionalQuery;
 
 	const patients = data?.content ?? [];
 	const totalPages = data?.totalPages ?? 0;
@@ -61,6 +61,8 @@ export function usePatientsPage() {
 		search,
 		sort,
 		isAdmin,
+		isError,
+		refetch,
 		updateParams,
 	};
 }

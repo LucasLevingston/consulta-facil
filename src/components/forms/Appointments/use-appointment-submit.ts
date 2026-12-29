@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import type { ProfessionalResponse } from "@/features/professionals";
 import type { AppointmentFormValues } from "@/lib/schemas/appointment/appointment-form.schema";
 import type { AppointmentResponse } from "@/lib/schemas/appointment/appointment-response.schema";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import { toLocalDateTime } from "@/lib/utils/to-local-date-time";
 import { useCancelAppointment } from "./use-cancel-appointment";
 import { useScheduleAppointment } from "./use-schedule-appointment";
@@ -65,10 +66,7 @@ export function useAppointmentSubmit({
 				form.reset();
 			}
 		} catch (error: unknown) {
-			toast.error(
-				(error instanceof Error ? error.message : null) ??
-					"Erro ao processar consulta.",
-			);
+			toast.error(getApiErrorMessage(error, "Erro ao processar consulta."));
 		}
 	};
 

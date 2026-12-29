@@ -240,10 +240,10 @@ describe("useAppointmentSubmit", () => {
 		expect(form.reset).not.toHaveBeenCalled();
 	});
 
-	it("mostra toast de erro com a mensagem da exceção quando o agendamento falha", async () => {
-		scheduleMutateAsync.mockRejectedValueOnce(
-			new Error("Horário indisponível"),
-		);
+	it("mostra toast de erro com a mensagem da API quando o agendamento falha", async () => {
+		scheduleMutateAsync.mockRejectedValueOnce({
+			response: { data: { message: "Horário indisponível" } },
+		});
 		const form = makeForm();
 		const { result } = renderHook(() =>
 			useAppointmentSubmit({
