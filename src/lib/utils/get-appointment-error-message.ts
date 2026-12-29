@@ -13,9 +13,18 @@ const MESSAGES: Record<string, string> = {
 		"Este serviço não está mais disponível.",
 };
 
+// The API already writes these in Portuguese, so the text is shown as it comes.
+const PASS_THROUGH: RegExp[] = [
+	/^Limite de \d+ consultas por mês do plano atingido\./,
+];
+
 export function getAppointmentErrorMessage(
 	error: unknown,
 	fallback: string,
 ): string {
-	return MESSAGES[getApiErrorMessage(error, "")] ?? fallback;
+	const message = getApiErrorMessage(error, "");
+	if (PASS_THROUGH.some((pattern) => pattern.test(message))) {
+		return message;
+	}
+	return MESSAGES[message] ?? fallback;
 }
