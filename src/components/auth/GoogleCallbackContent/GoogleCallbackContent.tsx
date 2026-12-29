@@ -16,7 +16,11 @@ export default function GoogleCallbackContent() {
 		if (attempted.current) return;
 		attempted.current = true;
 
-		const token = params.get("token");
+		// The API sends the token in the fragment; the query string is still read
+		// while the previous API version is live.
+		const fragment = new URLSearchParams(window.location.hash.slice(1));
+		const token = fragment.get("token") ?? params.get("token");
+		window.history.replaceState(null, "", window.location.pathname);
 
 		if (!token) {
 			toast.error("Erro ao entrar com Google.");
