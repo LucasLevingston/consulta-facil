@@ -3,6 +3,7 @@
 import { Banknote, CreditCard, Info } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FormField, FormItem, FormMessage } from "@/components/ui/form";
+import { env } from "@/env";
 import type { PaymentMethod } from "@/features/professionals";
 import { PAYMENT_METHOD_LABELS } from "@/features/professionals";
 import { isPaymentMethodAvailable } from "@/utils/constants/available-payment-methods";
@@ -27,8 +28,8 @@ export function PaymentStep({
 					</AlertDescription>
 				</Alert>
 			)}
-			{selectedProfessional.paymentTiming === "AT_SCHEDULING" &&
-				methods.includes("MERCADOPAGO") && (
+			{env.NEXT_PUBLIC_ONLINE_PAYMENTS_ENABLED &&
+				selectedProfessional.paymentTiming === "AT_SCHEDULING" && (
 					<Alert className="rounded-xl border-amber-500/20 bg-amber-500/5">
 						<CreditCard className="h-4 w-4 text-amber-500" />
 						<AlertDescription className="text-xs text-amber-700 dark:text-amber-400">
