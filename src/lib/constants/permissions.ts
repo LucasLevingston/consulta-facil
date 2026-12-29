@@ -48,6 +48,8 @@ export const PERMISSIONS = {
 	// ownership: ownerId = note.authorId, userId = current user
 	"clinical-note:edit:own": allowOwn("PROFESSIONAL", "ADMIN"),
 	"clinical-note:view:own": allowOwn("PATIENT", "PROFESSIONAL", "ADMIN"),
+	// Mirrors the API rule (AdminPolicy.canIssuePrescription): PROFESSIONAL only.
+	"prescription:issue": allow("PROFESSIONAL"),
 
 	// ── Clinic ───────────────────────────────────────────────────────────
 	"clinic:manage": allow("PROFESSIONAL", "ADMIN"),

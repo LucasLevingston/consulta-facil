@@ -34,6 +34,7 @@ describe("PERMISSIONS — role matrix", () => {
 		allowed("appointment:queue", "PROFESSIONAL", "ADMIN", "RECEPTIONIST");
 		allowed("appointment:anamnesis:save", "PATIENT", "PROFESSIONAL", "ADMIN");
 		allowed("appointment:clinical_note:save", "PROFESSIONAL", "ADMIN");
+		allowed("prescription:issue", "PROFESSIONAL");
 	});
 	describe("clinic", () => {
 		allowed("clinic:manage", "PROFESSIONAL", "ADMIN");
