@@ -24,4 +24,15 @@ export const usersApi = {
 		);
 		return response.data;
 	},
+
+	exportMyData: async (): Promise<Record<string, unknown>> => {
+		const response = await api.get<Record<string, unknown>>(
+			"/users/me/data-export",
+		);
+		return response.data;
+	},
+
+	deleteMyAccount: async (): Promise<void> => {
+		await api.delete("/users/me");
+	},
 };
