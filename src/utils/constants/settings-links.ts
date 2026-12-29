@@ -76,7 +76,8 @@ const ALL_SETTINGS_LINKS: NavLink[] = [
 		href: "/settings/billing",
 		label: "Plano da Clínica",
 		icon: BadgeCheck,
-		roles: ["PROFESSIONAL", "ADMIN"],
+		// Professionals already get "Assinatura", which opens the same page.
+		roles: ["ADMIN"],
 	},
 ];
 
