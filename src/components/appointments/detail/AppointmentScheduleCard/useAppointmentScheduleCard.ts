@@ -15,6 +15,14 @@ export function useAppointmentScheduleCard(
 		useGenerateMeetLink();
 	const { mutateAsync: createRoom, isPending: creatingRoom } = useCreateRoom();
 
+	async function handleGenerateMeetLink() {
+		try {
+			await generateMeetLink(appointmentId);
+		} catch {
+			toast.error("Não foi possível gerar o link da videochamada.");
+		}
+	}
+
 	async function handleStartVideoRoom() {
 		try {
 			await createRoom(appointmentId);
@@ -31,7 +39,7 @@ export function useAppointmentScheduleCard(
 		setRescheduleOpen,
 		generatingLink,
 		creatingRoom,
-		onGenerateMeetLink: () => generateMeetLink(appointmentId),
+		onGenerateMeetLink: handleGenerateMeetLink,
 		handleStartVideoRoom,
 	};
 }

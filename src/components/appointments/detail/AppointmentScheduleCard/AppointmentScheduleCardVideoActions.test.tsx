@@ -23,7 +23,6 @@ vi.mock("@/components/custom/custom-button", () => ({
 }));
 
 import type { AppointmentResponse } from "@/features/appointments";
-import type { VideoRoom } from "@/features/video";
 import { AppointmentScheduleCardVideoActions } from "./AppointmentScheduleCardVideoActions";
 
 describe("AppointmentScheduleCardVideoActions", () => {
@@ -33,11 +32,6 @@ describe("AppointmentScheduleCardVideoActions", () => {
 		meetLink: "https://meet.google.com/abc",
 	};
 
-	const baseVideoRoom: VideoRoom = {
-		id: "room-1",
-		url: "https://video.example.com",
-	} as unknown as VideoRoom;
-
 	it("renders meet link button when online and meetLink exists", () => {
 		render(
 			<AppointmentScheduleCardVideoActions
@@ -45,7 +39,6 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				isOnline={true}
 				isPatient={true}
 				isProfessional={false}
-				videoRoom={undefined}
 				onVideoStart={vi.fn()}
 				generatingLink={false}
 				creatingRoom={false}
@@ -63,7 +56,6 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				isOnline={false}
 				isPatient={true}
 				isProfessional={false}
-				videoRoom={undefined}
 				onVideoStart={vi.fn()}
 				generatingLink={false}
 				creatingRoom={false}
@@ -85,7 +77,6 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				isOnline={true}
 				isPatient={false}
 				isProfessional={true}
-				videoRoom={undefined}
 				onVideoStart={vi.fn()}
 				generatingLink={false}
 				creatingRoom={false}
@@ -107,7 +98,6 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				isOnline={true}
 				isPatient={false}
 				isProfessional={true}
-				videoRoom={undefined}
 				onVideoStart={vi.fn()}
 				generatingLink={true}
 				creatingRoom={false}
@@ -125,7 +115,6 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				isOnline={true}
 				isPatient={false}
 				isProfessional={true}
-				videoRoom={undefined}
 				onVideoStart={vi.fn()}
 				generatingLink={false}
 				creatingRoom={false}
@@ -147,7 +136,6 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				isOnline={true}
 				isPatient={true}
 				isProfessional={false}
-				videoRoom={baseVideoRoom}
 				onVideoStart={vi.fn()}
 				generatingLink={false}
 				creatingRoom={false}
@@ -162,5 +150,26 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				btn.textContent?.includes("Entrar na consulta"),
 		);
 		expect(consultButton).toBeInTheDocument();
+	});
+
+	it("paciente pode entrar na teleconsulta antes de existir sala carregada", () => {
+		const onVideoStart = vi.fn();
+		render(
+			<AppointmentScheduleCardVideoActions
+				appointment={
+					{ ...baseAppointment, meetLink: undefined } as AppointmentResponse
+				}
+				isOnline={true}
+				isPatient={true}
+				isProfessional={false}
+				onVideoStart={onVideoStart}
+				generatingLink={false}
+				creatingRoom={false}
+				onGenerateMeetLink={vi.fn()}
+				onStartVideoRoom={vi.fn()}
+			/>,
+		);
+		screen.getByRole("button", { name: "Entrar na consulta" }).click();
+		expect(onVideoStart).toHaveBeenCalledWith("appt-1");
 	});
 });

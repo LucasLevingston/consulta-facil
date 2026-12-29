@@ -11,6 +11,7 @@ import CustomFormField, {
 import { CustomSubmitButton } from "@/components/custom/forms-components/custom-submit-button";
 import { Form } from "@/components/ui/form";
 import { cancelAppointmentSchema } from "@/features/appointments";
+import { getAppointmentErrorMessage } from "@/lib/utils/get-appointment-error-message";
 import type { CancelAppointmentFormProps } from "./CancelAppointmentForm.types";
 import { useCancelAppointment } from "./use-cancel-appointment";
 
@@ -35,8 +36,7 @@ export function CancelAppointmentForm({
 			form.reset();
 		} catch (error: unknown) {
 			toast.error(
-				(error instanceof Error ? error.message : null) ??
-					"Erro ao cancelar consulta.",
+				getAppointmentErrorMessage(error, "Erro ao cancelar consulta."),
 			);
 		}
 	};
