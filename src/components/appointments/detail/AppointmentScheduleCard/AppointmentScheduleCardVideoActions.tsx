@@ -14,6 +14,8 @@ interface Props {
 	onVideoStart: (appointmentId: string) => void;
 	generatingLink: boolean;
 	creatingRoom: boolean;
+	/** A private room already exists, so there is no link left to generate. */
+	roomReady?: boolean;
 	onGenerateMeetLink: () => void;
 	onStartVideoRoom: () => void;
 }
@@ -27,6 +29,7 @@ export function AppointmentScheduleCardVideoActions({
 	onVideoStart,
 	generatingLink,
 	creatingRoom,
+	roomReady,
 	onGenerateMeetLink,
 	onStartVideoRoom,
 }: Props) {
@@ -45,7 +48,7 @@ export function AppointmentScheduleCardVideoActions({
 					</a>
 				</CustomButton>
 			)}
-			{isOnline && !appointment.meetLink && isProfessional && (
+			{isOnline && !appointment.meetLink && !roomReady && isProfessional && (
 				<CustomButton
 					variant="outline"
 					size="sm"

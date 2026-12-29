@@ -13,7 +13,7 @@ import {
 import type { AppointmentScheduleCardProps } from "./AppointmentScheduleCard.types";
 import { AppointmentScheduleCardBookingActions } from "./AppointmentScheduleCardBookingActions";
 import { AppointmentScheduleCardInfo } from "./AppointmentScheduleCardInfo";
-import { AppointmentScheduleCardVideoActions } from "./AppointmentScheduleCardVideoActions";
+import { AppointmentScheduleCardVideoEntry } from "./AppointmentScheduleCardVideoEntry";
 import { QrCodeDialog } from "./QrCodeDialog";
 import { useAppointmentScheduleCard } from "./useAppointmentScheduleCard";
 
@@ -39,7 +39,7 @@ export function AppointmentScheduleCard({
 							Agendamento
 						</CardTitle>
 						<div className="flex flex-wrap gap-2">
-							<AppointmentScheduleCardVideoActions
+							<AppointmentScheduleCardVideoEntry
 								appointment={appointment}
 								isOnline={isOnline}
 								isPatient={isPatient}
