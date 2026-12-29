@@ -211,7 +211,10 @@ Conectar o repositório no painel da Vercel. Definir `NEXT_PUBLIC_API_URL` apont
 
 ### Docker
 
+Imagem do site (as `NEXT_PUBLIC_*` ficam gravadas no build, então passe-as com `--build-arg`):
+
 ```bash
-docker build -t saude-facil-web .
-cd ../web && docker compose up -d
+docker build -t saude-facil-web --build-arg NEXT_PUBLIC_API_URL=https://seu-dominio/v1 .
 ```
+
+Produção em VPS (site, API, Caddy, Postgres e Redis juntos) está em [`consulta-facil-api/deploy/README.md`](https://github.com/LucasLevingston/consulta-facil-api/tree/master/deploy). O `docker-compose.yml` deste repositório é só de desenvolvimento.
