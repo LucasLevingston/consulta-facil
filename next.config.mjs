@@ -19,7 +19,7 @@ const nextConfig = {
 			},
 			{
 				source: "/planos",
-				destination: "/pricing",
+				destination: "/settings/billing",
 				permanent: false,
 			},
 			{

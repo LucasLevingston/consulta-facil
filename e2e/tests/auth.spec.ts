@@ -145,9 +145,7 @@ test.describe("Cadastro", () => {
 });
 
 test.describe("Recuperação de acesso", () => {
-	test("esqueci minha senha confirma o envio (e-mail desativado na CI)", async ({
-		page,
-	}) => {
+	test("esqueci minha senha confirma o envio", async ({ page }) => {
 		await page.goto("/auth/forgot-password");
 		await page
 			.locator('[data-testid="forgot-form"][data-hydrated="true"]')

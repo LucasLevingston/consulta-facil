@@ -293,7 +293,7 @@ test.describe("Prontuário, anamnese e exames", () => {
 		as,
 		health,
 	}) => {
-		// No file storage in CI: the API answers 503 and the screen must say so.
+		// Storage outage, simulated: the screen must say the upload failed.
 		health.allow(/HTTP 503 .*\/exams\/[^/]+\/upload/);
 		const person = await createPatient("Exame");
 		const appointment = await book(person, professional, localDateTime(13, 9));
@@ -319,6 +319,15 @@ test.describe("Prontuário, anamnese e exames", () => {
 			page.getByRole("link", { name: /escolher laboratório/i }),
 		).toBeVisible();
 
+		await page.route("**/exams/*/upload", (route) =>
+			route.request().method() === "PUT"
+				? route.fulfill({
+						status: 503,
+						json: { message: "indisponível" },
+						headers: { "Access-Control-Allow-Origin": "*" },
+					})
+				: route.continue(),
+		);
 		await page.locator('input[type="file"]').setInputFiles({
 			name: "resultado.pdf",
 			mimeType: "application/pdf",
