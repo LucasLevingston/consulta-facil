@@ -49,13 +49,12 @@ export function TrialPage() {
 	const { video, ai } = getFeatureFlags();
 	const features = video ? [...baseFeatures, videoFeature] : baseFeatures;
 	const trialFeatures = [
-		"Agenda online sem limites",
+		"Agenda online",
 		"Prontuário eletrônico completo",
 		...(video ? ["Telemedicina (vídeo integrado)"] : []),
 		"Prescrições digitais",
 		...(ai ? ["Anamnese com IA"] : []),
 		"Lembretes automáticos",
-		"Relatórios avançados",
 	];
 
 	return (
