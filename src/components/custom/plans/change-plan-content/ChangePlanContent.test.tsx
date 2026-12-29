@@ -2,42 +2,54 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
-const { mockCheckoutMutate, mockToast, mockSubscription, mockPlans } =
-	vi.hoisted(() => ({
-		mockPlans: [
-			{
-				id: "plan-1",
-				slug: "basic",
-				name: "Básico",
-				description: "Para profissionais individuais",
-				price: 100,
-				billingPeriod: "MONTHLY",
-			},
-			{
-				id: "plan-2",
-				slug: "pro",
-				name: "Pro",
-				description: "Para clínicas pequenas",
-				price: 300,
-				billingPeriod: "MONTHLY",
-			},
-			{
-				id: "plan-3",
-				slug: "enterprise",
-				name: "Enterprise",
-				description: "Para grandes redes",
-				price: 1000,
-				billingPeriod: "MONTHLY",
-			},
-		],
-		mockSubscription: {
-			planId: "basic",
-			status: "ACTIVE",
-			cancelAtPeriodEnd: false,
+const {
+	mockCheckoutMutate,
+	mockToast,
+	mockSubscription,
+	mockPlans,
+	mockCredit,
+} = vi.hoisted(() => ({
+	mockCredit: {
+		current: null as null | {
+			creditValue: number;
+			creditDays: number;
+			firstChargeAt: string;
 		},
-		mockCheckoutMutate: vi.fn(),
-		mockToast: vi.fn(),
-	}));
+	},
+	mockPlans: [
+		{
+			id: "plan-1",
+			slug: "basic",
+			name: "Básico",
+			description: "Para profissionais individuais",
+			price: 100,
+			billingPeriod: "MONTHLY",
+		},
+		{
+			id: "plan-2",
+			slug: "pro",
+			name: "Pro",
+			description: "Para clínicas pequenas",
+			price: 300,
+			billingPeriod: "MONTHLY",
+		},
+		{
+			id: "plan-3",
+			slug: "enterprise",
+			name: "Enterprise",
+			description: "Para grandes redes",
+			price: 1000,
+			billingPeriod: "MONTHLY",
+		},
+	],
+	mockSubscription: {
+		planId: "basic",
+		status: "ACTIVE",
+		cancelAtPeriodEnd: false,
+	},
+	mockCheckoutMutate: vi.fn(),
+	mockToast: vi.fn(),
+}));
 
 vi.mock("sonner", () => ({
 	toast: {
@@ -106,6 +118,7 @@ vi.mock("@/components/custom/plans/hooks", () => ({
 		isPending: false,
 	}),
 	useMySubscription: () => ({ data: mockSubscription }),
+	usePlanCredit: () => ({ data: mockCredit.current }),
 }));
 
 vi.mock("@/components/custom/plans/plan-period.constants", () => ({
@@ -200,6 +213,7 @@ describe("ChangePlanContent", () => {
 			name: "Selecionar",
 		});
 		await user.click(selectButtons[0]);
+		await user.click(screen.getByRole("button", { name: "Confirmar troca" }));
 
 		expect(mockCheckoutMutate).toHaveBeenCalledWith(
 			"plan-2",
@@ -221,8 +235,45 @@ describe("ChangePlanContent", () => {
 			name: "Selecionar",
 		});
 		await user.click(selectButtons[0]);
+		await user.click(screen.getByRole("button", { name: "Confirmar troca" }));
 
 		expect(mockToast).toHaveBeenCalledWith("Erro ao iniciar checkout.");
+	});
+
+	it("does not checkout before the user confirms the plan change", async () => {
+		const user = userEvent.setup();
+		render(<ChangePlanContent />);
+		await user.click(screen.getAllByRole("button", { name: "Selecionar" })[0]);
+		expect(mockCheckoutMutate).not.toHaveBeenCalled();
+		await user.click(screen.getByRole("button", { name: "Cancelar" }));
+		expect(
+			screen.queryByRole("button", { name: "Confirmar troca" }),
+		).not.toBeInTheDocument();
+	});
+
+	it("shows the plan credit before confirming the change", async () => {
+		mockCredit.current = {
+			creditValue: 50,
+			creditDays: 10,
+			firstChargeAt: "2027-01-15T00:00:00.000Z",
+		};
+		const user = userEvent.setup();
+		render(<ChangePlanContent />);
+		await user.click(screen.getAllByRole("button", { name: "Selecionar" })[0]);
+		expect(screen.getByText(/Crédito de R\$ 0\.50/)).toBeInTheDocument();
+		expect(screen.getByText(/10\s+dias/)).toBeInTheDocument();
+		mockCredit.current = null;
+	});
+
+	it("shows nothing about credit when there is none", async () => {
+		mockCredit.current = null;
+		const user = userEvent.setup();
+		render(<ChangePlanContent />);
+		await user.click(screen.getAllByRole("button", { name: "Selecionar" })[0]);
+		expect(screen.queryByText(/Crédito/)).not.toBeInTheDocument();
+		expect(
+			screen.getByRole("button", { name: "Confirmar troca" }),
+		).toBeInTheDocument();
 	});
 
 	it("does not call checkout when selecting current plan", async () => {
@@ -273,6 +324,7 @@ describe("ChangePlanContent", () => {
 			name: "Selecionar",
 		});
 		await user.click(selectButtons[1]);
+		await user.click(screen.getByRole("button", { name: "Confirmar troca" }));
 
 		expect(mockCheckoutMutate).toHaveBeenCalledWith(
 			"plan-3",
@@ -306,6 +358,7 @@ describe("ChangePlanContent", () => {
 		expect(screen.getByTestId("badge")).toHaveTextContent("Atual");
 
 		await user.click(screen.getAllByRole("button", { name: "Selecionar" })[0]);
+		await user.click(screen.getByRole("button", { name: "Confirmar troca" }));
 
 		expect(mockCheckoutMutate).toHaveBeenCalledWith(
 			"plan-1",

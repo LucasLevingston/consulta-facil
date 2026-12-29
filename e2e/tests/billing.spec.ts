@@ -49,6 +49,7 @@ test.describe("Assinatura", () => {
 			r.url().includes("/subscriptions/checkout"),
 		);
 		await page.getByRole("button", { name: "Selecionar" }).first().click();
+		await page.getByRole("button", { name: "Confirmar troca" }).click();
 		const response = await answered;
 		expect(response.status(), await response.text()).not.toBe(500);
 		expect(response.ok(), "sem credenciais não pode haver checkout").toBe(
