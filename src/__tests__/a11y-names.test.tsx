@@ -82,3 +82,14 @@ describe("contraste", () => {
 		);
 	});
 });
+
+describe("alternância entre lista e mapa", () => {
+	it.each([
+		"src/components/custom/professionals-content/ProfessionalsToolbar.tsx",
+		"src/components/clinics/ClinicsFilters/ClinicsLocationViewControls.tsx",
+	])("%s nomeia os dois botões", (path) => {
+		const source = readFileSync(path, "utf8");
+		expect(source).toContain('aria-label="Ver em lista"');
+		expect(source).toContain('aria-label="Ver no mapa"');
+	});
+});
