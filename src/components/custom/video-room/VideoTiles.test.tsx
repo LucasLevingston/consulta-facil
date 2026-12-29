@@ -4,6 +4,12 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("@daily-co/daily-react", () => ({
 	useLocalSessionId: vi.fn(),
 	useParticipantIds: vi.fn(),
+	DailyAudio: () => <span data-testid="daily-audio" />,
+	DailyVideo: ({ sessionId }: { sessionId: string }) => (
+		<video data-session={sessionId}>
+			<track kind="captions" />
+		</video>
+	),
 }));
 
 import { useLocalSessionId, useParticipantIds } from "@daily-co/daily-react";
@@ -67,5 +73,16 @@ describe("VideoTiles", () => {
 		const { container } = render(<VideoTiles />);
 		const grid = container.querySelector(".flex-1.grid.gap-2");
 		expect(grid).toBeInTheDocument();
+	});
+
+	it("liga cada vídeo ao participante e toca o áudio remoto", () => {
+		mockUseLocalSessionId.mockReturnValue("local-id");
+		mockUseParticipantIds.mockReturnValue(["remote-id"]);
+
+		const { container } = render(<VideoTiles />);
+		expect(
+			container.querySelector('video[data-session="remote-id"]'),
+		).toBeInTheDocument();
+		expect(screen.getByTestId("daily-audio")).toBeInTheDocument();
 	});
 });

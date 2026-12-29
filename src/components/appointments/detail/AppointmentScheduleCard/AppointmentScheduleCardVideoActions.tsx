@@ -3,14 +3,12 @@
 import { ExternalLink, Video } from "lucide-react";
 import { CustomButton } from "@/components/custom/custom-button";
 import type { AppointmentResponse } from "@/features/appointments";
-import type { VideoRoom } from "@/features/video";
 
 interface Props {
 	appointment: AppointmentResponse;
 	isOnline: boolean;
 	isPatient: boolean;
 	isProfessional: boolean;
-	videoRoom: VideoRoom | undefined;
 	onVideoStart: (appointmentId: string) => void;
 	generatingLink: boolean;
 	creatingRoom: boolean;
@@ -23,7 +21,6 @@ export function AppointmentScheduleCardVideoActions({
 	isOnline,
 	isPatient,
 	isProfessional,
-	videoRoom,
 	onVideoStart,
 	generatingLink,
 	creatingRoom,
@@ -71,16 +68,20 @@ export function AppointmentScheduleCardVideoActions({
 						{creatingRoom ? "Iniciando..." : "Iniciar teleconsulta"}
 					</CustomButton>
 				)}
-			{isOnline && isPatient && videoRoom && (
-				<CustomButton
-					size="sm"
-					className="gap-2"
-					onClick={() => onVideoStart(appointment.id)}
-				>
-					<Video className="h-3.5 w-3.5" />
-					Entrar na consulta
-				</CustomButton>
-			)}
+			{isOnline &&
+				isPatient &&
+				!appointment.meetLink &&
+				(appointment.status === "CONFIRMED" ||
+					appointment.status === "PENDING") && (
+					<CustomButton
+						size="sm"
+						className="gap-2"
+						onClick={() => onVideoStart(appointment.id)}
+					>
+						<Video className="h-3.5 w-3.5" />
+						Entrar na consulta
+					</CustomButton>
+				)}
 		</>
 	);
 }

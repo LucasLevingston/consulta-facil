@@ -23,7 +23,6 @@ export function AppointmentScheduleCard({
 	isProfessional,
 	userId,
 	canReschedule,
-	videoRoom,
 	onVideoStart,
 }: AppointmentScheduleCardProps) {
 	const card = useAppointmentScheduleCard(appointment.id, onVideoStart);
@@ -44,7 +43,6 @@ export function AppointmentScheduleCard({
 								isOnline={isOnline}
 								isPatient={isPatient}
 								isProfessional={isProfessional}
-								videoRoom={videoRoom}
 								onVideoStart={onVideoStart}
 								generatingLink={card.generatingLink}
 								creatingRoom={card.creatingRoom}
