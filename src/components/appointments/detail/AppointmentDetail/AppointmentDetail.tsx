@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { usePermission } from "@/components/auth/hooks";
-import { VideoRoom } from "@/components/custom/video-room";
 import { ExamsSection } from "@/components/forms/Appointments/ExamsSection";
 import { useUserStore } from "@/features/auth";
 import { AnamnesisSection } from "../AnamnesisSection";
@@ -14,6 +13,7 @@ import { AppointmentCancellationCard } from "./AppointmentCancellationCard";
 import type { AppointmentDetailProps } from "./AppointmentDetail.types";
 import { AppointmentHeader } from "./AppointmentHeader";
 import { AppointmentProfessionalCard } from "./AppointmentProfessionalCard";
+import { AppointmentVideoPanel } from "./AppointmentVideoPanel";
 import { useRoomToken } from "./use-room-token";
 
 export function AppointmentDetail({ appointment }: AppointmentDetailProps) {
@@ -23,7 +23,8 @@ export function AppointmentDetail({ appointment }: AppointmentDetailProps) {
 	const [videoAppointmentId, setVideoAppointmentId] = useState<string | null>(
 		null,
 	);
-	const { data: videoRoom } = useRoomToken(videoAppointmentId);
+	const { data: videoRoom, isError: videoFailed } =
+		useRoomToken(videoAppointmentId);
 
 	const role = user?.role ?? "PATIENT";
 	const isPatient = role === "PATIENT";
@@ -50,12 +51,12 @@ export function AppointmentDetail({ appointment }: AppointmentDetailProps) {
 				isProfessional={isProfessional}
 				userId={user?.id}
 				canReschedule={canReschedule}
-				videoRoom={videoRoom}
 				onVideoStart={handleVideoStart}
 			/>
-			{videoActive && videoRoom && (
-				<VideoRoom
+			{videoActive && (
+				<AppointmentVideoPanel
 					room={videoRoom}
+					failed={videoFailed}
 					isProfessional={isProfessional}
 					onEnd={() => setVideoActive(false)}
 				/>

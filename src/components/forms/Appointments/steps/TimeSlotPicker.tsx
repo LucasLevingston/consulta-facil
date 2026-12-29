@@ -49,7 +49,7 @@ export function TimeSlotPicker({
 								type="button"
 								disabled={booked}
 								onClick={() => !booked && onTimeSelect(slot)}
-								title={booked ? "Horário já reservado" : undefined}
+								title={booked ? "Horário indisponível" : undefined}
 								className={cn(
 									"rounded-xl border py-2.5 text-sm font-medium transition-all duration-150",
 									booked
