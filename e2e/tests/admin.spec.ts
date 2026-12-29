@@ -81,6 +81,18 @@ test.describe("Painel admin", () => {
 		await expect(page.getByText(key)).toBeVisible();
 	});
 
+	test("admin abre a carteira de um usuário pelo id", async ({
+		adminPage: page,
+	}) => {
+		const user = await createPatient("Carteira");
+		await open(page, `/admin/billing/wallets/${user.userId}`);
+		await expect(
+			page.getByRole("heading", { name: "Carteira do Usuário" }),
+		).toBeVisible();
+		await expect(page.getByText(`ID: ${user.userId}`)).toBeVisible();
+		await expect(page.getByText("Histórico")).toBeVisible();
+	});
+
 	for (const role of ["patient", "professional"] as const) {
 		test(`${role} não acessa o painel admin nem a API admin`, async ({
 			as,
