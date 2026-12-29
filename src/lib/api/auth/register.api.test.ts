@@ -75,7 +75,10 @@ describe("registerApi", () => {
 
 		const result = await registerApi(baseInput);
 
-		expect(mockPost).toHaveBeenCalledWith("/auth/register", baseInput);
+		expect(mockPost).toHaveBeenCalledWith("/auth/register", {
+			...baseInput,
+			acceptedTermsVersion: "2",
+		});
 		expect(result).toEqual(responseData);
 	});
 

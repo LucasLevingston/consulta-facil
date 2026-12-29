@@ -18,13 +18,30 @@ describe("TermsOfServicePage", () => {
 		vi.stubEnv("NEXT_PUBLIC_CONTACT_EMAIL", "contato@example.com");
 		render(<TermsOfServicePage />);
 		expect(document.body.textContent).toContain("Empresa Fictícia de Teste");
-		expect(
-			screen.getByRole("link", { name: "contato@example.com" }),
-		).toHaveAttribute("href", "mailto:contato@example.com");
+		for (const link of screen.getAllByRole("link", {
+			name: "contato@example.com",
+		})) {
+			expect(link).toHaveAttribute("href", "mailto:contato@example.com");
+		}
 	});
 
 	it("diz que o encerramento da conta mantém os registros", () => {
 		render(<TermsOfServicePage />);
 		expect(document.body.textContent).toContain("os registros são mantidos");
+	});
+
+	it("tem cláusula de tratamento de dados pela plataforma como operadora", () => {
+		render(<TermsOfServicePage />);
+		const text = document.body.textContent ?? "";
+		for (const term of [
+			"operadora",
+			"instruções",
+			"sigilo",
+			"segurança",
+			"incidente",
+			"exportação",
+		]) {
+			expect(text).toContain(term);
+		}
 	});
 });

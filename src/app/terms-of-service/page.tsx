@@ -77,7 +77,32 @@ export default function TermsOfServicePage() {
 				</p>
 			</LegalSection>
 
-			<LegalSection title="7. Limitação de responsabilidade">
+			<LegalSection title="7. Tratamento de dados dos pacientes">
+				<p>
+					Quanto ao prontuário e aos demais dados clínicos, a clínica ou o
+					profissional é o controlador e a plataforma é operadora. A plataforma
+					se compromete a:
+				</p>
+				<ul className="list-disc space-y-1 pl-5">
+					<li>
+						tratar os dados conforme as instruções do controlador e a lei;
+					</li>
+					<li>manter sigilo sobre eles;</li>
+					<li>adotar medidas de segurança para protegê-los;</li>
+					<li>
+						avisar o controlador de qualquer incidente de segurança sem demora,
+						para que a ANPD e os titulares sejam comunicados no prazo;
+					</li>
+					<li>
+						devolver os dados ou disponibilizá-los para exportação quando o
+						controlador pedir pelo canal{" "}
+						<LegalContact email={info.privacyEmail} />, respeitados os prazos
+						legais de guarda.
+					</li>
+				</ul>
+			</LegalSection>
+
+			<LegalSection title="8. Limitação de responsabilidade">
 				<p>
 					Nos limites permitidos por lei, não há responsabilidade por danos
 					decorrentes de indisponibilidade temporária, atos de terceiros ou uso
@@ -86,7 +111,7 @@ export default function TermsOfServicePage() {
 				</p>
 			</LegalSection>
 
-			<LegalSection title="8. Lei e foro">
+			<LegalSection title="9. Lei e foro">
 				<p>
 					Estes Termos são regidos pela lei brasileira. Fica eleito o foro da
 					Comarca de {info.forum}, sem prejuízo do foro do domicílio do
