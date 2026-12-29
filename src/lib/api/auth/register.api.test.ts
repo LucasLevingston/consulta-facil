@@ -79,6 +79,14 @@ describe("registerApi", () => {
 		expect(result).toEqual(responseData);
 	});
 
+	it("não envia o CPF quando ele fica em branco", async () => {
+		mockPost.mockResolvedValueOnce({ data: userResponse });
+
+		await registerApi({ ...baseInput, cpf: "" });
+
+		expect(mockPost.mock.calls[0][1]).not.toHaveProperty("cpf");
+	});
+
 	it("propaga o erro quando o e-mail já está em uso", async () => {
 		mockPost.mockRejectedValueOnce(new Error("Conflict"));
 

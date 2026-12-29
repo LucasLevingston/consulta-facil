@@ -1,11 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import { toast } from "sonner";
 import { api } from "@/config/api";
 import { env } from "@/env";
 import type { AnamnesisInput } from "@/lib/schemas/anamnesis/anamnesis.schema";
 import type { AnamnesisMessage } from "@/lib/types/ai";
 import { INITIAL_ANAMNESIS_MESSAGE } from "@/utils/constants/anamnesis-initial-message";
+import { toApiMessages } from "./to-api-messages";
 
 type ChatMessage = AnamnesisMessage & { id: string };
 
@@ -22,10 +24,6 @@ export function useAnamnesisChat() {
 	]);
 	const [isLoading, setIsLoading] = useState(false);
 	const [isSaving, setIsSaving] = useState(false);
-
-	function toApiMessages(msgs: ChatMessage[]): AnamnesisMessage[] {
-		return msgs.map(({ role, content }) => ({ role, content }));
-	}
 
 	async function sendMessage(input: string) {
 		const text = input.trim();
@@ -52,6 +50,11 @@ export function useAnamnesisChat() {
 					body: JSON.stringify({ messages: toApiMessages(nextMessages) }),
 				},
 			);
+
+			if (!response.ok) {
+				toast.error("Não foi possível falar com o assistente.");
+				return;
+			}
 
 			const reader = response.body?.getReader();
 			if (!reader) return;
