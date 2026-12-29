@@ -1,41 +1,50 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { Plan } from "@/components/custom/plans/types";
 import { PricingCard } from "./PricingCard";
 
-const plan: Plan = {
-	id: "pro",
-	title: "Pro",
-	monthlyEquiv: "149,90",
-	totalPrice: "149,90",
-	period: "/mês",
-	description: "",
+const baseProps = {
+	name: "Pro",
+	monthlyPrice: 9900,
+	annualPrice: 7900,
 	features: ["Feature A", "Feature B"],
-	highlight: false,
-	isFree: false,
-	icon: null,
-	maxAppointments: 200,
+	isAnnual: false,
+	tier: "PRO",
 };
 
 describe("PricingCard", () => {
-	it("renders name, price, period and features", () => {
-		render(<PricingCard plan={plan} />);
+	it("renders plan name", () => {
+		render(<PricingCard {...baseProps} />);
 		expect(screen.getByText("Pro")).toBeInTheDocument();
-		expect(screen.getByText("149,90")).toBeInTheDocument();
-		expect(screen.getByText("/mês")).toBeInTheDocument();
+	});
+
+	it("renders monthly price when not annual", () => {
+		render(<PricingCard {...baseProps} isAnnual={false} monthlyPrice={9900} />);
+		expect(screen.getByText("9900,00")).toBeInTheDocument();
+	});
+
+	it("renders Grátis for FREE tier", () => {
+		render(<PricingCard {...baseProps} tier="FREE" />);
+		expect(screen.getByText("Grátis")).toBeInTheDocument();
+	});
+
+	it("renders Mais popular badge when isPopular", () => {
+		render(<PricingCard {...baseProps} isPopular={true} />);
+		expect(screen.getByText("Mais popular")).toBeInTheDocument();
+	});
+
+	it("renders features list", () => {
+		render(<PricingCard {...baseProps} />);
 		expect(screen.getByText("Feature A")).toBeInTheDocument();
 		expect(screen.getByText("Feature B")).toBeInTheDocument();
+	});
+
+	it("renders Começar grátis CTA for FREE tier", () => {
+		render(<PricingCard {...baseProps} tier="FREE" />);
+		expect(screen.getByText("Começar grátis")).toBeInTheDocument();
+	});
+
+	it("renders 7 dias grátis CTA for paid tier", () => {
+		render(<PricingCard {...baseProps} />);
 		expect(screen.getByText("7 dias grátis")).toBeInTheDocument();
-	});
-
-	it("renders a free plan", () => {
-		render(<PricingCard plan={{ ...plan, isFree: true }} />);
-		expect(screen.getByText("Grátis")).toBeInTheDocument();
-		expect(screen.getByRole("link")).toHaveAttribute("href", "/auth/register");
-	});
-
-	it("renders Mais popular badge when highlighted", () => {
-		render(<PricingCard plan={{ ...plan, highlight: true }} />);
-		expect(screen.getByText("Mais popular")).toBeInTheDocument();
 	});
 });

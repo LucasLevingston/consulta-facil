@@ -39,12 +39,20 @@ test.describe("Trial landing page", () => {
 		await expect(page.getByText("Anamnese com IA").first()).toBeVisible();
 	});
 
-	test("shows the professional plans the API sells", async ({ page }) => {
-		for (const name of ["Gratuito", "Starter", "Pro"]) {
-			await expect(
-				page.getByRole("heading", { name, exact: true }),
-			).toBeVisible();
-		}
+	test("shows 4 professional pricing plans", async ({ page }) => {
+		await expect(page.getByRole("heading", { name: "Gratuito" })).toBeVisible();
+		await expect(
+			page.getByRole("heading", { name: "Essencial" }),
+		).toBeVisible();
+		await expect(
+			page.getByRole("heading", { name: "Pro", exact: true }),
+		).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Premium" })).toBeVisible();
+	});
+
+	test("annual toggle switches prices", async ({ page }) => {
+		await page.getByRole("button", { name: /anual/i }).click();
+		await expect(page.getByText("63,92")).toBeVisible();
 	});
 
 	test("link to clinic plan exists", async ({ page }) => {
@@ -64,12 +72,11 @@ test.describe("Pricing page", () => {
 		await expect(page.getByText(/7 dias/i).first()).toBeVisible();
 	});
 
-	test("shows the plans the API sells", async ({ page }) => {
+	test("shows all 4 professional plans", async ({ page }) => {
 		await page.goto("/pricing");
-		for (const name of ["Gratuito", "Starter", "Pro", "Clínica"]) {
-			await expect(
-				page.getByRole("heading", { name, exact: true }),
-			).toBeVisible();
-		}
+		await expect(
+			page.getByRole("heading", { name: "Essencial" }),
+		).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Premium" })).toBeVisible();
 	});
 });

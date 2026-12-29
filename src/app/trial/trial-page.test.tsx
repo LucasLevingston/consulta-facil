@@ -27,8 +27,18 @@ vi.mock("@/components/custom/custom-button", () => ({
 	),
 }));
 
-vi.mock("@/components/pricing/PublicPlans", () => ({
-	PublicPlans: () => <div data-testid="public-plans" />,
+vi.mock("@/components/pricing/PricingCard", () => ({
+	PricingCard: ({ name, tier }: { name: string; tier: string }) => (
+		<div data-testid={`pricing-card-${tier}`}>{name}</div>
+	),
+}));
+
+vi.mock("@/components/pricing/pricing.data", () => ({
+	professionalPlans: [
+		{ tier: "ESSENTIAL", name: "Essencial" },
+		{ tier: "PRO", name: "Pro" },
+		{ tier: "PREMIUM", name: "Premium" },
+	],
 }));
 
 import { TrialPage } from "./trial-page";

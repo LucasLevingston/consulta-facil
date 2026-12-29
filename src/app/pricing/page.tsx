@@ -8,7 +8,7 @@ export const metadata: Metadata = {
 	openGraph: {
 		title: "Planos e Preços | ConsultaFácil",
 		description:
-			"Planos para profissionais de saúde e clínicas. 7 dias grátis sem cartão.",
+			"Planos Gratuito, Essencial, Pro, Premium e Clínica. 7 dias grátis sem cartão.",
 		url: "https://consulta-facil-next.vercel.app/pricing",
 	},
 };
