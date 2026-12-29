@@ -6,8 +6,8 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 vi.mock("@/components/appointments/hooks", () => ({
 	usePatientAppointments: vi.fn(() => ({ data: undefined })),
 	useProfessionalAppointments: vi.fn(() => ({ data: undefined })),
-	useConfirmAppointment: vi.fn(() => ({ mutateAsync: vi.fn() })),
-	useCompleteAppointment: vi.fn(() => ({ mutateAsync: vi.fn() })),
+	useConfirmAppointment: vi.fn(() => ({ mutate: vi.fn() })),
+	useCompleteAppointment: vi.fn(() => ({ mutate: vi.fn() })),
 }));
 vi.mock("@/features/auth", () => ({
 	useUserStore: vi.fn(() => ({ user: { id: "u-1", name: "Test" } })),

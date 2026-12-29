@@ -58,11 +58,11 @@ describe("AppointmentActions", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
 		mockConfirm.mockReturnValue({
-			mutateAsync: vi.fn().mockResolvedValue(undefined),
+			mutate: vi.fn(),
 			isPending: false,
 		} as never);
 		mockComplete.mockReturnValue({
-			mutateAsync: vi.fn().mockResolvedValue(undefined),
+			mutate: vi.fn(),
 			isPending: false,
 		} as never);
 	});
@@ -81,13 +81,13 @@ describe("AppointmentActions", () => {
 		expect(screen.getByText("Confirmar")).toBeInTheDocument();
 	});
 
-	it("chama confirm.mutateAsync ao clicar em Confirmar", async () => {
-		const mutateAsync = vi.fn().mockResolvedValue(undefined);
-		mockConfirm.mockReturnValue({ mutateAsync, isPending: false } as never);
+	it("chama confirm.mutate ao clicar em Confirmar", async () => {
+		const mutate = vi.fn();
+		mockConfirm.mockReturnValue({ mutate, isPending: false } as never);
 		setupPermissions({ "appointment:confirm": true });
 		render(<AppointmentActions appointment={baseAppointment} />);
 		await userEvent.click(screen.getByText("Confirmar"));
-		expect(mutateAsync).toHaveBeenCalledWith("a-1");
+		expect(mutate).toHaveBeenCalledWith("a-1");
 	});
 
 	it("mostra o botão Concluir quando permitido e status é CONFIRMED", () => {
@@ -100,9 +100,9 @@ describe("AppointmentActions", () => {
 		expect(screen.getByText("Concluir")).toBeInTheDocument();
 	});
 
-	it("chama complete.mutateAsync ao clicar em Concluir", async () => {
-		const mutateAsync = vi.fn().mockResolvedValue(undefined);
-		mockComplete.mockReturnValue({ mutateAsync, isPending: false } as never);
+	it("chama complete.mutate ao clicar em Concluir", async () => {
+		const mutate = vi.fn();
+		mockComplete.mockReturnValue({ mutate, isPending: false } as never);
 		setupPermissions({ "appointment:complete": true });
 		render(
 			<AppointmentActions
@@ -110,7 +110,7 @@ describe("AppointmentActions", () => {
 			/>,
 		);
 		await userEvent.click(screen.getByText("Concluir"));
-		expect(mutateAsync).toHaveBeenCalledWith("a-1");
+		expect(mutate).toHaveBeenCalledWith("a-1");
 	});
 
 	it("renderiza AppointmentRateButton quando avaliação é permitida e consulta concluída sem nota", () => {

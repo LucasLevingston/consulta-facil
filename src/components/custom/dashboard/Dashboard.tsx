@@ -1,5 +1,6 @@
 "use client";
 
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import { adminCards } from "./admin-cards";
 import type { DashboardProps } from "./Dashboard.types";
 import { DashboardHero } from "./DashboardHero";
@@ -14,10 +15,8 @@ export function Dashboard({ firstName, userRole }: DashboardProps) {
 	const isProfessional = userRole === "PROFESSIONAL";
 	const isAdmin = userRole === "ADMIN";
 	const isPatient = userRole === "PATIENT";
-	const { stats, upcoming, confirm, complete } = useDashboardData(
-		isProfessional,
-		isPatient,
-	);
+	const { stats, upcoming, confirm, complete, isError, refetch } =
+		useDashboardData(isProfessional, isPatient);
 
 	const cards = isAdmin
 		? adminCards
@@ -39,7 +38,13 @@ export function Dashboard({ firstName, userRole }: DashboardProps) {
 				isPatient={isPatient}
 				isAdmin={isAdmin}
 			/>
-			{(isProfessional || isPatient) && (
+			{(isProfessional || isPatient) && isError && (
+				<ErrorState
+					message="Não foi possível carregar suas consultas."
+					onRetry={() => refetch()}
+				/>
+			)}
+			{(isProfessional || isPatient) && !isError && (
 				<DashboardStatsSection
 					stats={stats}
 					upcoming={upcoming}

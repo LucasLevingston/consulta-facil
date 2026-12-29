@@ -9,13 +9,17 @@ import { SubscriptionProgressBar } from "./SubscriptionProgressBar";
 import { SubscriptionStatusBadges } from "./SubscriptionStatusBadges";
 import type { SubscriptionBannerProps } from "./subscription-banner.types";
 
-export function SubscriptionBanner({ subscription }: SubscriptionBannerProps) {
+export function SubscriptionBanner({
+	subscription,
+	planName,
+}: SubscriptionBannerProps) {
 	function getDaysRemaining(expiresAt: string | null): number | null {
 		if (!expiresAt) return null;
 		return differenceInDays(parseISO(expiresAt), new Date());
 	}
 
-	const label = PLAN_LABELS[subscription.planId] ?? subscription.planId;
+	const label =
+		planName ?? PLAN_LABELS[subscription.planId] ?? subscription.planId;
 	const daysRemaining = getDaysRemaining(subscription.expiresAt);
 	const isActive = subscription.status === "ACTIVE";
 	const isExpiringSoon =

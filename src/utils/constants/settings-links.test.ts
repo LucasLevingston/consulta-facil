@@ -15,6 +15,15 @@ describe("SETTINGS_LINKS", () => {
 			expect(link.icon).toBeDefined();
 		}
 	});
+	it.each(["PATIENT", "PROFESSIONAL", "ADMIN"])(
+		"does not repeat a destination for %s",
+		(role) => {
+			const hrefs = SETTINGS_LINKS.filter(
+				(l) => !l.roles || l.roles.includes(role),
+			).map((l) => l.href);
+			expect(new Set(hrefs).size).toBe(hrefs.length);
+		},
+	);
 	it("schedule link is restricted to PROFESSIONAL role", () => {
 		const scheduleLink = SETTINGS_LINKS.find(
 			(l) => l.href === "/settings/schedule",

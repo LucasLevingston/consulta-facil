@@ -9,6 +9,7 @@ import {
 import type { PlanResponse } from "@/features/plans";
 import { usePlans } from "@/features/plans";
 import { PRO_PLAN_IDS } from "@/utils/constants/pro-plan-ids";
+import { PatientPlanNotice } from "../patient-plan-notice";
 import { PlanCard } from "../plan-card";
 import { SubscriptionBanner } from "../subscription-banner";
 import { apiPlanToUiPlan } from "./Plans.utils";
@@ -44,8 +45,12 @@ export default function Plans() {
 
 	return (
 		<>
+			<PatientPlanNotice />
 			{subscription && subscription.status !== "EXPIRED" && (
-				<SubscriptionBanner subscription={subscription} />
+				<SubscriptionBanner
+					subscription={subscription}
+					planName={plansData.find((p) => p.slug === subscription.planId)?.name}
+				/>
 			)}
 			<div className="space-y-6">
 				<div>
