@@ -116,8 +116,19 @@ describe("RegisterForm", () => {
 
 	it("renders login link", () => {
 		render(<RegisterForm onSubmit={mockOnSubmit} isPending={false} />);
-		const loginLink = screen.getByRole("link");
+		const loginLink = screen.getByRole("link", { name: "Entrar" });
 		expect(loginLink).toHaveAttribute("href", "/auth/login");
+	});
+
+	it("shows the terms and privacy policy before the account is created", () => {
+		render(<RegisterForm onSubmit={mockOnSubmit} isPending={false} />);
+		expect(screen.getByRole("link", { name: "Termos de Uso" })).toHaveAttribute(
+			"href",
+			"/terms-of-service",
+		);
+		expect(
+			screen.getByRole("link", { name: "Política de Privacidade" }),
+		).toHaveAttribute("href", "/privacy-policy");
 	});
 
 	it("displays login link text", () => {

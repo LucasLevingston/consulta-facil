@@ -7,12 +7,7 @@ export const SITE_URL =
 		? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
 		: "http://localhost:3000");
 
-// Os valores padrão são placeholders: configure as variáveis antes de publicar.
-export const PRIVACY_EMAIL =
-	process.env.NEXT_PUBLIC_PRIVACY_EMAIL || "privacidade@example.com";
-export const SUPPORT_EMAIL =
-	process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "suporte@example.com";
+// Placeholder: configure a variável antes de publicar. Os dados legais dos Termos
+// e da Privacidade ficam em src/config/legal.ts.
 export const CONTACT_EMAIL =
 	process.env.NEXT_PUBLIC_CONTACT_EMAIL || "contato@example.com";
-export const LEGAL_ENTITY_NAME =
-	process.env.NEXT_PUBLIC_LEGAL_ENTITY_NAME || SITE_NAME;
