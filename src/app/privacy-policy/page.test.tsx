@@ -34,7 +34,26 @@ describe("PrivacyPolicyPage", () => {
 		render(<PrivacyPolicyPage />);
 		const text = document.body.textContent ?? "";
 		expect(text).toContain("sessões e a foto de perfil são apagadas");
-		expect(text).toContain("mínimo de 20 anos, Lei nº 13.787/2018");
+		expect(text).toContain("(Lei nº 13.787/2018)");
 		expect(text).toContain("Sem registros clínicos");
+	});
+
+	it("usa tutela da saúde e obrigação legal, não consentimento, para dados de saúde", () => {
+		render(<PrivacyPolicyPage />);
+		const text = document.body.textContent ?? "";
+		expect(text).toContain("art. 11, II, f");
+		expect(text).toContain("art. 11, II, a");
+		expect(text).not.toMatch(/art\. 11, I\)/);
+	});
+
+	it("separa controlador e operadora e informa prazos", () => {
+		render(<PrivacyPolicyPage />);
+		const text = document.body.textContent ?? "";
+		expect(text).toContain("a plataforma é operadora");
+		expect(text).toContain("20 anos a partir do último registro");
+		expect(text).toContain("até 15 dias");
+		expect(text).toContain("até 3 dias úteis");
+		expect(text).toContain("Resolução CD/ANPD nº 15/2024");
+		expect(text).not.toMatch(/cláusulas-padrão/i);
 	});
 });

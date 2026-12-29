@@ -22,8 +22,12 @@ export default function PrivacyPolicyPage() {
 			<LegalSection title="1. Quem é o responsável">
 				<p>
 					A plataforma Saúde Fácil é operada por {info.companyName}, CPF/CNPJ{" "}
-					{info.cnpj}. Os profissionais e clínicas que atendem você também são
-					responsáveis pelos dados clínicos que registram.
+					{info.cnpj}. Ela é a controladora dos dados de conta e de assinatura.
+				</p>
+				<p>
+					Do prontuário e dos demais dados clínicos, a clínica ou o profissional
+					que atende você é o controlador, e a plataforma é operadora: trata
+					esses dados em nome dele e conforme as instruções dele.
 				</p>
 			</LegalSection>
 
@@ -40,10 +44,16 @@ export default function PrivacyPolicyPage() {
 
 			<LegalSection title="3. Finalidades e bases legais">
 				<p>
-					Criar e manter a conta, agendar e registrar atendimentos e cobrar
-					(execução de contrato, art. 7º, V da LGPD); guardar registros exigidos
-					por lei (art. 7º, II); tratar dados de saúde para o atendimento (art.
-					11, II, f) ou com o seu consentimento (art. 11, I).
+					Conta e assinatura: criar e manter a conta, agendar e cobrar (execução
+					de contrato, art. 7º, V da LGPD) e guardar registros exigidos por lei
+					(art. 7º, II).
+				</p>
+				<p>
+					Dados de saúde: tutela da saúde, em procedimento realizado por
+					profissionais e serviços de saúde (art. 11, II, f), e cumprimento de
+					obrigação legal, como a guarda do prontuário (art. 11, II, a). O
+					tratamento desses dados para o atendimento não depende de
+					consentimento.
 				</p>
 			</LegalSection>
 
@@ -78,8 +88,13 @@ export default function PrivacyPolicyPage() {
 
 			<LegalSection title="5. Transferência internacional">
 				<p>
-					Parte desses fornecedores trata dados fora do Brasil, o que envolve
-					transferência internacional (art. 33 da LGPD).
+					Estes fornecedores podem tratar dados fora do Brasil: Cloudflare,
+					Google
+					{features.video ? ", Daily.co" : ""}
+					{features.ai ? ", Anthropic" : ""}
+					{features.whatsapp ? ", Twilio" : ""}
+					{features.monitoring ? ", Grafana Cloud" : ""}. Isso é transferência
+					internacional de dados, regulada pelo art. 33 da LGPD.
 				</p>
 			</LegalSection>
 
@@ -99,38 +114,49 @@ export default function PrivacyPolicyPage() {
 
 			<LegalSection title="7. Encerramento da conta e guarda dos registros">
 				<p>
-					Ao encerrar a conta, o acesso fica bloqueado e as sessões e a foto de
-					perfil são apagadas. Se houver prontuário, ele e a identificação
-					ligada a ele são mantidos pelo prazo legal (mínimo de 20 anos, Lei nº
-					13.787/2018). Sem registros clínicos, os dados de identificação da
-					conta são anonimizados.
+					Prontuários e a identificação ligada a eles são guardados por no
+					mínimo 20 anos a partir do último registro (Lei nº 13.787/2018), mesmo
+					depois do encerramento da conta.
 				</p>
 				<p>
-					Nos dois casos os registros são mantidos, incluindo documentos, dados
-					de saúde, mensagens, endereço e atendimentos.
+					Ao encerrar a conta, o acesso fica bloqueado e as sessões e a foto de
+					perfil são apagadas. Sem registros clínicos, os dados de identificação
+					da conta são anonimizados. Nos dois casos os registros são mantidos,
+					incluindo documentos, dados de saúde, mensagens, endereço e
+					atendimentos.
 				</p>
 			</LegalSection>
 
 			<LegalSection title="8. Seus direitos">
 				<p>
-					Você pode pedir confirmação, acesso, correção, anonimização, exclusão,
-					portabilidade, informação sobre compartilhamento e revogação do
-					consentimento (art. 18 da LGPD). Pedidos:{" "}
-					<LegalContact email={info.privacyEmail} />. Também é possível reclamar
-					à ANPD.
+					Você pode pedir confirmação, acesso, correção, anonimização, bloqueio
+					ou exclusão (quando a lei permitir), portabilidade, informação sobre
+					compartilhamento e, quando o tratamento depender de consentimento, a
+					revogação dele (art. 18 da LGPD).
+				</p>
+				<p>
+					Os pedidos são feitos pelo canal do encarregado,{" "}
+					<LegalContact email={info.privacyEmail} />, e respondidos em até 15
+					dias, inclusive depois de encerrada a conta. Quando o pedido for sobre
+					o prontuário, ele é encaminhado à clínica ou ao profissional
+					controlador. Também é possível reclamar à ANPD.
 				</p>
 			</LegalSection>
 
-			<LegalSection title="9. Segurança">
+			<LegalSection title="9. Segurança e incidentes">
 				<p>
 					Senhas são armazenadas em formato de hash e o acesso aos dados é
-					restrito por perfil. Incidentes com risco relevante são comunicados à
-					ANPD e aos titulares, como exige a LGPD.
+					restrito por perfil. Incidentes que possam causar risco ou dano
+					relevante são comunicados à ANPD e aos titulares em até 3 dias úteis
+					(Resolução CD/ANPD nº 15/2024). Nos dados em que a plataforma é
+					operadora, ela avisa o controlador sem demora, para que o prazo possa
+					ser cumprido.
 				</p>
 			</LegalSection>
 
 			<LegalSection title="10. Encarregado e contato">
 				<p>
+					Canal do encarregado pelo tratamento de dados:{" "}
 					<LegalContact email={info.privacyEmail} />
 				</p>
 			</LegalSection>
