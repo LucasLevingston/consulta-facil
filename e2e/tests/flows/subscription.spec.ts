@@ -25,9 +25,13 @@ test.describe("Assinatura até o Mercado Pago", () => {
 		as,
 		baseURL,
 	}) => {
-		const paid = (await apiJson<Plan[]>("GET", "/subscriptions/plans")).filter(
-			(p) => Number(p.price) > 0,
+		const plans = await apiJson<Plan[]>(
+			"GET",
+			"/subscriptions/plans",
+			undefined,
+			await tokenFor(professional),
 		);
+		const paid = plans.filter((p) => Number(p.price) > 0);
 		const page = await as(professional);
 		const checkoutUrl = `${baseURL}/settings/billing/pending?checkout=e2e`;
 		// Only the call that needs Mercado Pago is replaced.
@@ -52,7 +56,12 @@ test.describe("Assinatura até o Mercado Pago", () => {
 
 	test("a API responde sem erro 500 quando não há como cobrar", async () => {
 		const token = await tokenFor(await createPatient("Checkout"));
-		const plans = await apiJson<Plan[]>("GET", "/subscriptions/plans");
+		const plans = await apiJson<Plan[]>(
+			"GET",
+			"/subscriptions/plans",
+			undefined,
+			token,
+		);
 		const free = plans.find((p) => Number(p.price) <= 0);
 		const paid = plans.find((p) => Number(p.price) > 0);
 		const checkout = (planId: string) =>
