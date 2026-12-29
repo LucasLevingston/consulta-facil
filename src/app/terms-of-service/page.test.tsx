@@ -22,4 +22,9 @@ describe("TermsOfServicePage", () => {
 			screen.getByRole("link", { name: "contato@example.com" }),
 		).toHaveAttribute("href", "mailto:contato@example.com");
 	});
+
+	it("diz que o encerramento da conta mantém os registros", () => {
+		render(<TermsOfServicePage />);
+		expect(document.body.textContent).toContain("os registros são mantidos");
+	});
 });
