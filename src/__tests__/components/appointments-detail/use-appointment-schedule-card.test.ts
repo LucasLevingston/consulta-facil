@@ -31,7 +31,7 @@ describe("useAppointmentScheduleCard", () => {
 			opts?.generateMeetLink ?? vi.fn().mockResolvedValue(undefined);
 		const createRoom = opts?.createRoom ?? vi.fn().mockResolvedValue(undefined);
 		vi.mocked(useGenerateMeetLink).mockReturnValue({
-			mutateAsync: generateMeetLink,
+			mutate: generateMeetLink,
 			isPending: false,
 		} as never);
 		vi.mocked(useCreateRoom).mockReturnValue({

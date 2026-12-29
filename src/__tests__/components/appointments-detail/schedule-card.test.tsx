@@ -153,12 +153,12 @@ describe("AppointmentScheduleCardVideoActions", () => {
 		expect(screen.getByText("Entrar na consulta")).toBeInTheDocument();
 	});
 
-	it('mostra "Gerar link Meet" quando não há meetLink e isProfessional=true', () => {
+	it('mostra "Gerar link da videochamada" quando não há meetLink e isProfessional=true', () => {
 		render(<AppointmentScheduleCardVideoActions {...baseProps} />);
-		expect(screen.getByText("Gerar link Meet")).toBeInTheDocument();
+		expect(screen.getByText("Gerar link da videochamada")).toBeInTheDocument();
 	});
 
-	it("chama onGenerateMeetLink ao clicar em Gerar link Meet", async () => {
+	it("chama onGenerateMeetLink ao clicar em Gerar link da videochamada", async () => {
 		const onGenerateMeetLink = vi.fn();
 		render(
 			<AppointmentScheduleCardVideoActions
@@ -166,7 +166,7 @@ describe("AppointmentScheduleCardVideoActions", () => {
 				onGenerateMeetLink={onGenerateMeetLink}
 			/>,
 		);
-		await userEvent.click(screen.getByText("Gerar link Meet"));
+		await userEvent.click(screen.getByText("Gerar link da videochamada"));
 		expect(onGenerateMeetLink).toHaveBeenCalled();
 	});
 
@@ -206,7 +206,9 @@ describe("AppointmentScheduleCardVideoActions", () => {
 		render(
 			<AppointmentScheduleCardVideoActions {...baseProps} isOnline={false} />,
 		);
-		expect(screen.queryByText("Gerar link Meet")).not.toBeInTheDocument();
+		expect(
+			screen.queryByText("Gerar link da videochamada"),
+		).not.toBeInTheDocument();
 		expect(screen.queryByText("Iniciar teleconsulta")).not.toBeInTheDocument();
 	});
 });
