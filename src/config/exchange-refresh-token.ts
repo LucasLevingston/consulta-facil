@@ -24,6 +24,7 @@ export async function exchangeRefreshToken(): Promise<string> {
 
 	localStorage.setItem("authToken", data.token);
 	Cookies.set("token", data.token);
+	Cookies.set("auth_token", data.token, { expires: 1 });
 	setStoredRefreshToken(data.refreshToken);
 	return data.token;
 }
