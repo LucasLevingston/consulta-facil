@@ -18,6 +18,12 @@ describe("getAppointmentErrorMessage", () => {
 		).toBe("Este horário já foi reservado. Escolha outro.");
 	});
 
+	it("mostra o limite mensal do plano, que a API já envia em português", () => {
+		const message =
+			"Limite de 20 consultas por mês do plano atingido. Novas consultas poderão ser criadas no próximo mês ou com upgrade de plano.";
+		expect(getAppointmentErrorMessage(apiError(message), "Erro")).toBe(message);
+	});
+
 	it.each([apiError("Other"), new Error("Network Error"), undefined])(
 		"não mostra texto técnico",
 		(error) => {
