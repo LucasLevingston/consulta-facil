@@ -28,12 +28,12 @@ export function DeleteAccountDialog() {
 					<AlertDialogDescription>
 						Sua conta será encerrada e você perderá o acesso. As sessões e a
 						foto de perfil são apagadas. Se houver prontuário, ele e a
-						identificação ligada a ele são mantidos pelo prazo legal (mínimo de
-						20 anos, Lei nº 13.787/2018). Sem registros clínicos, os dados de
-						identificação da conta são anonimizados. Os registros são mantidos,
-						incluindo documentos, mensagens e endereço. Se você tem uma
-						assinatura, peça o cancelamento antes. Essa ação não pode ser
-						desfeita.
+						identificação ligada a ele são guardados por no mínimo 20 anos a
+						partir do último registro (Lei nº 13.787/2018). Sem registros
+						clínicos, os dados de identificação da conta são anonimizados. Os
+						registros são mantidos, incluindo documentos, mensagens e endereço.
+						Se você tem uma assinatura, peça o cancelamento antes. Essa ação não
+						pode ser desfeita.
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>

@@ -99,7 +99,7 @@ describe("DataPrivacyCard", () => {
 		);
 		const text = (await screen.findByRole("alertdialog")).textContent ?? "";
 		expect(text).toContain("sessões e a foto de perfil são apagadas");
-		expect(text).toContain("mínimo de 20 anos, Lei nº 13.787/2018");
+		expect(text).toContain("20 anos a partir do último registro");
 		expect(text).toContain("Sem registros clínicos");
 	});
 });
