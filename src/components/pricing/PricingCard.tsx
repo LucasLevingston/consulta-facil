@@ -6,24 +6,17 @@ import { cn } from "@/lib/utils/cn";
 type Props = {
 	name: string;
 	monthlyPrice: number;
-	annualPrice: number;
 	features: string[];
 	isPopular?: boolean;
-	isAnnual: boolean;
-	tier: string;
 };
 
 export function PricingCard({
 	name,
 	monthlyPrice,
-	annualPrice,
 	features,
 	isPopular,
-	isAnnual,
-	tier,
 }: Props) {
-	const price = isAnnual ? annualPrice : monthlyPrice;
-	const isFree = tier === "FREE";
+	const isFree = monthlyPrice <= 0;
 
 	return (
 		<div
@@ -47,17 +40,12 @@ export function PricingCard({
 					<>
 						<span className="text-sm text-muted-foreground">R$</span>
 						<span className="text-4xl font-extrabold">
-							{price.toFixed(2).replace(".", ",")}
+							{monthlyPrice.toFixed(2).replace(".", ",")}
 						</span>
 						<span className="mb-1 text-sm text-muted-foreground">/mês</span>
 					</>
 				)}
 			</div>
-			{isAnnual && !isFree && (
-				<p className="mt-1 text-xs text-green-600 dark:text-green-400">
-					Cobrado anualmente · economize 20%
-				</p>
-			)}
 			<ul className="mt-6 flex flex-1 flex-col gap-2.5">
 				{features.map((feature) => (
 					<li key={feature} className="flex items-start gap-2 text-sm">

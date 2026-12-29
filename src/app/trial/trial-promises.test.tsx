@@ -1,8 +1,8 @@
 import { render } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
-vi.mock("@/components/pricing/PricingCard", () => ({
-	PricingCard: () => <div />,
+vi.mock("@/components/pricing/PublicPlanCards", () => ({
+	PublicPlanCards: () => <div />,
 }));
 
 import { TrialPage } from "./trial-page";

@@ -41,20 +41,12 @@ test.describe("Trial landing page", () => {
 		).toBeVisible();
 	});
 
-	test("shows 4 professional pricing plans", async ({ page }) => {
+	test("shows the plans registered in the API", async ({ page }) => {
 		await expect(page.getByRole("heading", { name: "Gratuito" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Starter" })).toBeVisible();
 		await expect(
-			page.getByRole("heading", { name: "Essencial" }),
+			page.getByRole("heading", { name: "Clínica" }).first(),
 		).toBeVisible();
-		await expect(
-			page.getByRole("heading", { name: "Pro", exact: true }),
-		).toBeVisible();
-		await expect(page.getByRole("heading", { name: "Premium" })).toBeVisible();
-	});
-
-	test("annual toggle switches prices", async ({ page }) => {
-		await page.getByRole("button", { name: /anual/i }).click();
-		await expect(page.getByText("63,92")).toBeVisible();
 	});
 
 	test("link to clinic plan exists", async ({ page }) => {
@@ -74,11 +66,8 @@ test.describe("Pricing page", () => {
 		await expect(page.getByText(/14 dias/i).first()).toBeVisible();
 	});
 
-	test("shows all 4 professional plans", async ({ page }) => {
+	test("shows the plans registered in the API", async ({ page }) => {
 		await page.goto("/pricing");
-		await expect(
-			page.getByRole("heading", { name: "Essencial" }),
-		).toBeVisible();
-		await expect(page.getByRole("heading", { name: "Premium" })).toBeVisible();
+		await expect(page.getByRole("heading", { name: "Starter" })).toBeVisible();
 	});
 });
