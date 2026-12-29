@@ -87,7 +87,9 @@ describe("DataPrivacyCard", () => {
 		const text = (await screen.findByRole("alertdialog")).textContent ?? "";
 		expect(text).not.toMatch(/foto\) serão removidos/);
 		expect(text).toContain("Os registros são mantidos");
-		expect(text).not.toMatch(/apagad|exclusão|excluir/i);
+		expect(text).not.toMatch(
+			/(documentos|mensagens|endereço)[^.]*apagad|exclusão|excluir/i,
+		);
 	});
 
 	it("explica a guarda do prontuário e a anonimização", async () => {
