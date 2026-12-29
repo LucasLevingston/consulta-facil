@@ -69,11 +69,11 @@ describe("DataPrivacyCard", () => {
 		deleteMyAccount.mockResolvedValue(undefined);
 		renderCard();
 		await userEvent.click(
-			screen.getByRole("button", { name: "Excluir minha conta" }),
+			screen.getByRole("button", { name: "Encerrar minha conta" }),
 		);
 		expect(deleteMyAccount).not.toHaveBeenCalled();
 		await userEvent.click(
-			await screen.findByRole("button", { name: "Confirmar exclusão" }),
+			await screen.findByRole("button", { name: "Confirmar encerramento" }),
 		);
 		await waitFor(() => expect(push).toHaveBeenCalledWith("/"));
 		expect(logout).toHaveBeenCalled();
@@ -82,10 +82,11 @@ describe("DataPrivacyCard", () => {
 	it("não promete apagar o que a API mantém", async () => {
 		renderCard();
 		await userEvent.click(
-			screen.getByRole("button", { name: "Excluir minha conta" }),
+			screen.getByRole("button", { name: "Encerrar minha conta" }),
 		);
 		const text = (await screen.findByRole("alertdialog")).textContent ?? "";
 		expect(text).not.toMatch(/foto\) serão removidos/);
-		expect(text).toContain("arquivos enviados não são apagados");
+		expect(text).toContain("Os registros são mantidos");
+		expect(text).not.toMatch(/apagad|exclusão|excluir/i);
 	});
 });

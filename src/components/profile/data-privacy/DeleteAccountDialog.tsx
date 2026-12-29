@@ -19,26 +19,25 @@ export function DeleteAccountDialog() {
 		<AlertDialog>
 			<AlertDialogTrigger asChild>
 				<Button variant="destructive" disabled={isPending}>
-					Excluir minha conta
+					Encerrar minha conta
 				</Button>
 			</AlertDialogTrigger>
 			<AlertDialogContent>
 				<AlertDialogHeader>
-					<AlertDialogTitle>Excluir sua conta?</AlertDialogTitle>
+					<AlertDialogTitle>Encerrar sua conta?</AlertDialogTitle>
 					<AlertDialogDescription>
-						Nome, e-mail, CPF, telefone, data de nascimento e gênero saem do
-						cadastro da conta, a foto deixa de aparecer e você perde o acesso.
-						Prontuários, registros de atendimento, dados de perfil e arquivos
-						enviados não são apagados automaticamente. Para pedir a exclusão
-						deles, use o contato da Política de Privacidade; alguns são mantidos
-						pelos prazos legais. Se você tem uma assinatura, peça o cancelamento
-						antes. Essa ação não pode ser desfeita.
+						Sua conta será encerrada e você perderá o acesso. Nome, e-mail, CPF,
+						telefone, data de nascimento e gênero saem do cadastro da conta, e a
+						foto deixa de aparecer. Os registros são mantidos, incluindo
+						documentos, dados de saúde, mensagens e endereço. Se você tem uma
+						assinatura, peça o cancelamento antes. Essa ação não pode ser
+						desfeita.
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel>Cancelar</AlertDialogCancel>
 					<AlertDialogAction onClick={() => mutate()}>
-						Confirmar exclusão
+						Confirmar encerramento
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

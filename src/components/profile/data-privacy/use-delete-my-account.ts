@@ -12,11 +12,11 @@ export function useDeleteMyAccount() {
 		mutationFn: () => usersRepository.deleteMyAccount(),
 		onSuccess: () => {
 			logout();
-			toast.success("Sua conta foi excluída.");
+			toast.success("Sua conta foi encerrada.");
 			router.push("/");
 		},
 		onError: () => {
-			toast.error("Não foi possível excluir sua conta. Tente novamente.");
+			toast.error("Não foi possível encerrar sua conta. Tente novamente.");
 		},
 	});
 }
