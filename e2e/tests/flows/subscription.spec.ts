@@ -49,6 +49,7 @@ test.describe("Assinatura até o Mercado Pago", () => {
 				r.url().endsWith("/subscriptions/checkout") && r.method() === "POST",
 		);
 		await page.getByRole("button", { name: "Selecionar" }).first().click();
+		await page.getByRole("button", { name: "Confirmar troca" }).click();
 		const body = (await sent).postDataJSON() as { planId: string };
 		expect(paid.flatMap((p) => [p.id, p.slug])).toContain(body.planId);
 		await expect(page).toHaveURL(checkoutUrl);
