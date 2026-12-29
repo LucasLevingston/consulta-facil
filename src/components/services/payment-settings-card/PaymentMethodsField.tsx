@@ -14,6 +14,7 @@ import type {
 	UpdatePaymentSettingsInput,
 } from "@/features/professionals";
 import { PAYMENT_METHOD_LABELS } from "@/features/professionals";
+import { isPaymentMethodAvailable } from "@/utils/constants/available-payment-methods";
 import { ALL_METHODS } from "@/utils/constants/payment-methods";
 
 interface Props {
@@ -29,7 +30,7 @@ export function PaymentMethodsField({ control }: Props) {
 				<FormItem>
 					<FormLabel className="text-sm font-medium">Métodos aceitos</FormLabel>
 					<div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-						{ALL_METHODS.map((method) => (
+						{ALL_METHODS.filter(isPaymentMethodAvailable).map((method) => (
 							<FormField
 								key={method}
 								control={control}

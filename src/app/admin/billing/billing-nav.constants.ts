@@ -10,8 +10,9 @@ import {
 	Users,
 	Wallet,
 } from "lucide-react";
+import { env } from "@/env";
 
-export const BILLING_NAV_SECTIONS = [
+const ALL_SECTIONS = [
 	{
 		href: "/admin/billing/plans",
 		icon: Layers,
@@ -79,3 +80,11 @@ export const BILLING_NAV_SECTIONS = [
 		description: "Carteiras financeiras dos usuários",
 	},
 ];
+
+const GATEWAY_SECTIONS = ["/admin/billing/payments", "/admin/billing/wallets"];
+
+export const BILLING_NAV_SECTIONS = ALL_SECTIONS.filter(
+	(section) =>
+		env.NEXT_PUBLIC_BILLING_WALLET_ENABLED ||
+		!GATEWAY_SECTIONS.includes(section.href),
+);

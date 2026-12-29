@@ -17,6 +17,10 @@ export const subscriptionsRepository = {
 		return res.data;
 	},
 
+	cancel: async (): Promise<void> => {
+		await api.post("/subscriptions/cancel");
+	},
+
 	adminListAll: async (): Promise<AdminSubscriptionResponse[]> => {
 		const res = await api.get<AdminSubscriptionResponse[]>(
 			"/admin/subscriptions",
