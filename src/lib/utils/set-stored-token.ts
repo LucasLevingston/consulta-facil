@@ -1,5 +1,6 @@
 import Cookies from "js-cookie";
 import { api } from "@/config/api";
+import { setStoredRefreshToken } from "./set-stored-refresh-token";
 
 export function setStoredToken(token: string | null): void {
 	if (typeof window === "undefined") return;
@@ -12,6 +13,7 @@ export function setStoredToken(token: string | null): void {
 	}
 
 	localStorage.removeItem("authToken");
+	setStoredRefreshToken(null);
 	Cookies.remove("token");
 	delete api.defaults.headers.common.Authorization;
 }
