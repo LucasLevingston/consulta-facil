@@ -13,7 +13,7 @@ import {
 import type { AppointmentScheduleCardProps } from "./AppointmentScheduleCard.types";
 import { AppointmentScheduleCardBookingActions } from "./AppointmentScheduleCardBookingActions";
 import { AppointmentScheduleCardInfo } from "./AppointmentScheduleCardInfo";
-import { AppointmentScheduleCardVideoActions } from "./AppointmentScheduleCardVideoActions";
+import { AppointmentScheduleCardVideoEntry } from "./AppointmentScheduleCardVideoEntry";
 import { QrCodeDialog } from "./QrCodeDialog";
 import { useAppointmentScheduleCard } from "./useAppointmentScheduleCard";
 
@@ -23,7 +23,6 @@ export function AppointmentScheduleCard({
 	isProfessional,
 	userId,
 	canReschedule,
-	videoRoom,
 	onVideoStart,
 }: AppointmentScheduleCardProps) {
 	const card = useAppointmentScheduleCard(appointment.id, onVideoStart);
@@ -39,12 +38,11 @@ export function AppointmentScheduleCard({
 							Agendamento
 						</CardTitle>
 						<div className="flex flex-wrap gap-2">
-							<AppointmentScheduleCardVideoActions
+							<AppointmentScheduleCardVideoEntry
 								appointment={appointment}
 								isOnline={isOnline}
 								isPatient={isPatient}
 								isProfessional={isProfessional}
-								videoRoom={videoRoom}
 								onVideoStart={onVideoStart}
 								generatingLink={card.generatingLink}
 								creatingRoom={card.creatingRoom}
