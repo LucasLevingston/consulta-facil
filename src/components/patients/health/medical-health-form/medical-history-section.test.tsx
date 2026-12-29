@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
-// Testes de MedicalHistorySection: campos de histórico médico e
+// Testes de MedicalHistorySection: campos de histórico de saúde e
 // estado do botão de salvar.
 
 vi.mock("@/components/ui/form", () => ({
@@ -53,8 +53,8 @@ describe("MedicalHistorySection", () => {
 		render(<MedicalHistorySection control={{} as never} isPending={false} />);
 		expect(screen.getByText("Alergias")).toBeInTheDocument();
 		expect(screen.getByText("Medicações atuais")).toBeInTheDocument();
-		expect(screen.getByText("Histórico médico anterior")).toBeInTheDocument();
-		expect(screen.getByText("Histórico médico familiar")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de saúde anterior")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de saúde familiar")).toBeInTheDocument();
 	});
 
 	it("renderiza o botão 'Salvar' quando isPending=false", () => {

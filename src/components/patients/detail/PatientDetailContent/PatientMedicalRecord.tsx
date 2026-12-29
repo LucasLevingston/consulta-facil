@@ -13,7 +13,7 @@ export function PatientMedicalRecord({
 			<CardHeader>
 				<CardTitle className="text-base flex items-center gap-2">
 					<FileText className="h-4 w-4" />
-					Prontuário médico
+					Prontuário
 				</CardTitle>
 			</CardHeader>
 			<CardContent className="space-y-4">
@@ -46,7 +46,7 @@ export function PatientMedicalRecord({
 						<Separator />
 						<div>
 							<p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1">
-								Histórico médico
+								Histórico de saúde
 							</p>
 							<p className="text-sm text-foreground">
 								{medicalRecord.pastMedicalHistory}

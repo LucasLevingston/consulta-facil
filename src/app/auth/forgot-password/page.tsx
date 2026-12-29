@@ -3,7 +3,7 @@ import ForgotPasswordContent from "@/components/auth/ForgotPasswordContent";
 
 export const metadata: Metadata = {
 	title: "Recuperar senha",
-	description: "Redefina a senha da sua conta ConsultaFácil.",
+	description: "Redefina a senha da sua conta Saúde Fácil.",
 };
 
 export default function ForgotPasswordPage() {

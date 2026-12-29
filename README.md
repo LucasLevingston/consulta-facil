@@ -1,6 +1,6 @@
-# Consulta Fácil — Web
+# Saúde Fácil — Web
 
-Frontend da plataforma de saúde para agendamento de consultas médicas. Interface adaptada por role: paciente, profissional, recepcionista e admin.
+Frontend da plataforma de saúde para agendamento de consultas e atendimentos de saúde. Interface adaptada por role: paciente, profissional, recepcionista e admin.
 
 ## Stack
 
@@ -212,6 +212,6 @@ Conectar o repositório no painel da Vercel. Definir `NEXT_PUBLIC_API_URL` apont
 ### Docker
 
 ```bash
-docker build -t consulta-facil-web .
+docker build -t saude-facil-web .
 cd ../web && docker compose up -d
 ```

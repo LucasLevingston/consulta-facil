@@ -1,7 +1,7 @@
 export const IdentificationTypes = [
 	"Certidão de Nascimento",
 	"Carteira de Motorista",
-	"Cartão/Apólice de Seguro Médico",
+	"Cartão/Apólice de Seguro Saúde",
 	"Carteira de Identidade Militar",
 	"Carteira de Identidade Nacional",
 	"Passaporte",

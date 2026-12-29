@@ -56,7 +56,7 @@ export function CouncilForm({ professional }: CouncilFormProps) {
 			<CardHeader>
 				<CardTitle className="text-base">Conselho profissional</CardTitle>
 				<CardDescription>
-					Seu conselho de classe (ex: CRM 12345/SP).
+					Seu conselho de classe (ex: CRP, CRN, CRM ou CREFITO).
 				</CardDescription>
 			</CardHeader>
 			<CardContent>

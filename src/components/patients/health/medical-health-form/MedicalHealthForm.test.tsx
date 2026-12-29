@@ -84,7 +84,7 @@ describe("MedicalHealthForm", () => {
 	it("renderiza descrição correta", () => {
 		render(<MedicalHealthForm userId="user-1" />);
 		expect(screen.getByTestId("card-description")).toHaveTextContent(
-			"Tipo sanguíneo, altura, peso e histórico médico.",
+			"Tipo sanguíneo, altura, peso e histórico de saúde.",
 		);
 	});
 

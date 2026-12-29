@@ -68,7 +68,7 @@ describe("CouncilForm", () => {
 	it("renderiza descrição correta", () => {
 		render(<CouncilForm professional={mockProfessional as never} />);
 		expect(screen.getByTestId("card-description")).toHaveTextContent(
-			"Seu conselho de classe (ex: CRM 12345/SP).",
+			"Seu conselho de classe (ex: CRP, CRN, CRM ou CREFITO).",
 		);
 	});
 

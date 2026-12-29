@@ -4,7 +4,7 @@ import LoginContent from "@/components/auth/LoginContent";
 
 export const metadata: Metadata = {
 	title: "Entrar",
-	description: "Entre na sua conta ConsultaFácil.",
+	description: "Entre na sua conta Saúde Fácil.",
 };
 
 export default function LoginPage() {

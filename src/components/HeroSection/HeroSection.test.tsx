@@ -32,7 +32,7 @@ describe("HeroSection", () => {
 	it("renders the main headline with branding gradient", () => {
 		render(<HeroSection />);
 		const heading = screen.getByRole("heading", { level: 1 });
-		expect(heading).toHaveTextContent("Agende consultas médicas");
+		expect(heading).toHaveTextContent("Agende atendimentos de saúde");
 		expect(heading).toHaveTextContent("em poucos segundos");
 	});
 

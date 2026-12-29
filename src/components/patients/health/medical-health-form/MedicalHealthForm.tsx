@@ -22,7 +22,7 @@ export function MedicalHealthForm({ userId }: MedicalHealthFormProps) {
 			<CardHeader>
 				<CardTitle className="text-base">Dados de saúde</CardTitle>
 				<CardDescription>
-					Tipo sanguíneo, altura, peso e histórico médico.
+					Tipo sanguíneo, altura, peso e histórico de saúde.
 				</CardDescription>
 				<p className="text-xs text-muted-foreground">
 					Campos deixados em branco mantêm o que já está salvo.

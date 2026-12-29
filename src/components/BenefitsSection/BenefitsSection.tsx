@@ -4,7 +4,7 @@ const benefits = [
 	{
 		icon: Stethoscope,
 		title: "Especialistas verificados",
-		desc: "Todos os profissionais passam por validação de CRM/CFM antes de serem listados na plataforma.",
+		desc: "Todos os profissionais passam por validação do registro no conselho profissional antes de serem listados na plataforma.",
 		color: "from-blue-500/10 to-cyan-400/10",
 		iconColor: "text-blue-500",
 		iconBg: "bg-blue-500/10",
@@ -48,7 +48,7 @@ export function BenefitsSection() {
 						</span>
 					</h2>
 					<p className="mt-5 text-lg text-muted-foreground">
-						Uma plataforma pensada para tornar o agendamento médico mais
+						Uma plataforma pensada para tornar o agendamento em saúde mais
 						simples, rápido e seguro.
 					</p>
 				</div>
