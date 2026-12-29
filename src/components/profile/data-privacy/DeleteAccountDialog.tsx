@@ -26,11 +26,13 @@ export function DeleteAccountDialog() {
 				<AlertDialogHeader>
 					<AlertDialogTitle>Excluir sua conta?</AlertDialogTitle>
 					<AlertDialogDescription>
-						Os dados de identificação da conta (nome, e-mail, CPF, telefone e
-						foto) serão removidos e você perderá o acesso. Prontuários e
-						registros de atendimento podem ser mantidos pelos prazos legais. Se
-						você tem uma assinatura, peça o cancelamento antes. Essa ação não
-						pode ser desfeita.
+						Nome, e-mail, CPF, telefone, data de nascimento e gênero saem do
+						cadastro da conta, a foto deixa de aparecer e você perde o acesso.
+						Prontuários, registros de atendimento, dados de perfil e arquivos
+						enviados não são apagados automaticamente. Para pedir a exclusão
+						deles, use o contato da Política de Privacidade; alguns são mantidos
+						pelos prazos legais. Se você tem uma assinatura, peça o cancelamento
+						antes. Essa ação não pode ser desfeita.
 					</AlertDialogDescription>
 				</AlertDialogHeader>
 				<AlertDialogFooter>

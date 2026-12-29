@@ -78,4 +78,14 @@ describe("DataPrivacyCard", () => {
 		await waitFor(() => expect(push).toHaveBeenCalledWith("/"));
 		expect(logout).toHaveBeenCalled();
 	});
+
+	it("não promete apagar o que a API mantém", async () => {
+		renderCard();
+		await userEvent.click(
+			screen.getByRole("button", { name: "Excluir minha conta" }),
+		);
+		const text = (await screen.findByRole("alertdialog")).textContent ?? "";
+		expect(text).not.toMatch(/foto\) serão removidos/);
+		expect(text).toContain("arquivos enviados não são apagados");
+	});
 });
