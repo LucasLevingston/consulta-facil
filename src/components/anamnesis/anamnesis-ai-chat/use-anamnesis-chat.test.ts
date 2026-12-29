@@ -1,10 +1,15 @@
 import { act, renderHook, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
+vi.mock("sonner", () => ({
+	toast: { error: vi.fn() },
+}));
+
 vi.mock("@/config/api", () => ({
 	api: { get: vi.fn(), post: vi.fn(), put: vi.fn(), delete: vi.fn() },
 }));
 
+import { toast } from "sonner";
 import { api } from "@/config/api";
 import { useAnamnesisChat } from "./use-anamnesis-chat";
 
@@ -23,6 +28,7 @@ function createStreamingResponse(chunks: string[]) {
 		return Promise.resolve({ done: true, value: undefined });
 	});
 	return {
+		ok: true,
 		body: {
 			getReader: () => ({ read }),
 		},
@@ -80,6 +86,25 @@ describe("useAnamnesisChat", () => {
 			role: "assistant",
 			content: "Olá tudo bem?",
 		});
+		expect(result.current.isLoading).toBe(false);
+	});
+
+	it("não mostra o erro da API como resposta do assistente", async () => {
+		const errorResponse = createStreamingResponse(['{"statusCode":403}']);
+		(global.fetch as ReturnType<typeof vi.fn>).mockResolvedValueOnce({
+			...errorResponse,
+			body: errorResponse.body,
+			ok: false,
+		});
+
+		const { result } = renderHook(() => useAnamnesisChat());
+
+		await act(async () => {
+			await result.current.sendMessage("Oi");
+		});
+
+		expect(result.current.messages).toHaveLength(2);
+		expect(toast.error).toHaveBeenCalled();
 		expect(result.current.isLoading).toBe(false);
 	});
 
