@@ -79,4 +79,17 @@ describe("GoogleCallbackContent", () => {
 		const iconContainer = container.querySelector(".bg-primary\\/10");
 		expect(iconContainer).toBeInTheDocument();
 	});
+
+	it("reads the token from the fragment and removes it from the address", () => {
+		window.history.replaceState(
+			null,
+			"",
+			"/auth/google-callback#token=fragment-token",
+		);
+
+		render(<GoogleCallbackContent />);
+
+		expect(mockSetAuth).toHaveBeenCalledWith("fragment-token");
+		expect(window.location.hash).toBe("");
+	});
 });
