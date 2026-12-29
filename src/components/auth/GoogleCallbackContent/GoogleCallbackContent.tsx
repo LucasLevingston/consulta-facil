@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useAuthStore } from "@/features/auth";
+import { setStoredRefreshToken } from "@/lib/utils/set-stored-refresh-token";
 
 export default function GoogleCallbackContent() {
 	const router = useRouter();
@@ -20,6 +21,7 @@ export default function GoogleCallbackContent() {
 		// while the previous API version is live.
 		const fragment = new URLSearchParams(window.location.hash.slice(1));
 		const token = fragment.get("token") ?? params.get("token");
+		const refreshToken = fragment.get("refreshToken");
 		window.history.replaceState(null, "", window.location.pathname);
 
 		if (!token) {
@@ -29,6 +31,7 @@ export default function GoogleCallbackContent() {
 		}
 
 		setAuth(token);
+		setStoredRefreshToken(refreshToken);
 		Cookies.set("auth_token", token, { expires: 1 });
 
 		toast.success("Login com Google feito com sucesso!");
