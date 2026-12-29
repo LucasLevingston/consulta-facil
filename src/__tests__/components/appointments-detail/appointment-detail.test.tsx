@@ -34,6 +34,9 @@ vi.mock(
 		),
 	}),
 );
+vi.mock("@/components/appointments/detail/PrescriptionSection", () => ({
+	PrescriptionSection: () => <div>mock-prescription-section</div>,
+}));
 vi.mock("@/components/appointments/detail/AppointmentPaymentSection", () => ({
 	AppointmentPaymentSection: () => <div>mock-payment-section</div>,
 }));

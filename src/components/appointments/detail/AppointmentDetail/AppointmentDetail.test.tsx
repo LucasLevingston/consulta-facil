@@ -67,6 +67,14 @@ vi.mock("../AppointmentScheduleCard", () => ({
 	),
 }));
 
+vi.mock("../PrescriptionSection", () => ({
+	PrescriptionSection: ({ appointmentId }: unknown) => (
+		<div data-testid="prescription-section">
+			PrescriptionSection - {appointmentId}
+		</div>
+	),
+}));
+
 vi.mock("../ProntuarioSection", () => ({
 	ProntuarioSection: ({ appointmentId, _canEdit }: unknown) => (
 		<div data-testid="prontuario-section">

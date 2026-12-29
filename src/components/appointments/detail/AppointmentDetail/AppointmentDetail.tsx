@@ -8,6 +8,7 @@ import { AnamnesisSection } from "../AnamnesisSection";
 import { AppointmentPaymentSection } from "../AppointmentPaymentSection";
 import { AppointmentRatingSection } from "../AppointmentRatingSection";
 import { AppointmentScheduleCard } from "../AppointmentScheduleCard";
+import { PrescriptionSection } from "../PrescriptionSection";
 import { ProntuarioSection } from "../ProntuarioSection";
 import { AppointmentCancellationCard } from "./AppointmentCancellationCard";
 import type { AppointmentDetailProps } from "./AppointmentDetail.types";
@@ -74,6 +75,10 @@ export function AppointmentDetail({ appointment }: AppointmentDetailProps) {
 			<ProntuarioSection
 				appointmentId={appointment.id}
 				canEdit={can("clinical-note:edit:own")}
+			/>
+			<PrescriptionSection
+				appointmentId={appointment.id}
+				canIssue={can("prescription:issue")}
 			/>
 			{appointment.status === "CANCELED" && appointment.cancellationReason && (
 				<AppointmentCancellationCard reason={appointment.cancellationReason} />
