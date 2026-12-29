@@ -32,16 +32,14 @@ describe("BenefitsSection", () => {
 	it("should render all three benefit card descriptions", () => {
 		render(<BenefitsSection />);
 		expect(
-			screen.getByText(
-				/Todos os profissionais passam por validação do registro no conselho profissional/i,
-			),
+			screen.getByText(/cadastros de profissionais passam por análise/i),
 		).toBeInTheDocument();
 		expect(
 			screen.getByText(/Marque consultas a qualquer hora e em qualquer lugar/i),
 		).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				/Seus dados de saúde protegidos em conformidade com a LGPD/i,
+				/Seus dados de saúde tratados conforme a nossa Política/i,
 			),
 		).toBeInTheDocument();
 	});

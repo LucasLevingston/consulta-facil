@@ -44,9 +44,9 @@ vi.mock("@/components/pricing/pricing.data", () => ({
 import { TrialPage } from "./trial-page";
 
 describe("TrialPage", () => {
-	it("renders '7 dias grátis' headline", () => {
+	it("renders '14 dias grátis' headline", () => {
 		render(<TrialPage />);
-		expect(screen.getByText(/7 dias grátis/)).toBeInTheDocument();
+		expect(screen.getByText(/14 dias grátis/)).toBeInTheDocument();
 	});
 
 	it("renders trust badges (Sem cartão de crédito)", () => {
@@ -71,9 +71,9 @@ describe("TrialPage", () => {
 		expect(screen.getByText("Agenda inteligente")).toBeInTheDocument();
 	});
 
-	it("renders trial offer (7 dias para testar tudo)", () => {
+	it("renders trial offer (14 dias para testar tudo)", () => {
 		render(<TrialPage />);
-		expect(screen.getByText(/7 dias para testar tudo/)).toBeInTheDocument();
+		expect(screen.getByText(/14 dias para testar tudo/)).toBeInTheDocument();
 	});
 
 	it("renders pricing section (after trial)", () => {

@@ -4,7 +4,7 @@ const benefits = [
 	{
 		icon: Stethoscope,
 		title: "Especialistas verificados",
-		desc: "Todos os profissionais passam por validação do registro no conselho profissional antes de serem listados na plataforma.",
+		desc: "Os cadastros de profissionais passam por análise antes de serem listados na plataforma.",
 		color: "from-blue-500/10 to-cyan-400/10",
 		iconColor: "text-blue-500",
 		iconBg: "bg-blue-500/10",
@@ -20,7 +20,7 @@ const benefits = [
 	{
 		icon: Shield,
 		title: "Segurança garantida",
-		desc: "Seus dados de saúde protegidos em conformidade com a LGPD e com total privacidade.",
+		desc: "Seus dados de saúde tratados conforme a nossa Política de Privacidade.",
 		color: "from-indigo-500/10 to-violet-400/10",
 		iconColor: "text-indigo-500",
 		iconBg: "bg-indigo-500/10",

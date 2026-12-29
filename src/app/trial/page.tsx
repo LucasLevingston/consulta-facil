@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
+import { getFeatureFlags } from "@/config/features";
 import { SITE_URL } from "@/lib/constants/site";
 import { TrialPage } from "./trial-page";
 
+const video = getFeatureFlags().video ? "telemedicina, " : "";
+
 export const metadata: Metadata = {
-	title: "7 dias grátis — sem cartão de crédito",
-	description:
-		"Teste o Saúde Fácil gratuitamente por 7 dias. Agenda inteligente, prontuário eletrônico, telemedicina integrada e muito mais. Sem cartão de crédito.",
+	title: "14 dias grátis — sem cartão de crédito",
+	description: `Teste o Saúde Fácil gratuitamente por 14 dias. Agenda inteligente, prontuário eletrônico, ${video}gestão e muito mais. Sem cartão de crédito.`,
 	openGraph: {
-		title: "7 dias grátis no Saúde Fácil — sem cartão de crédito",
-		description:
-			"Comece a usar hoje. Agenda online, prontuário, telemedicina e gestão completa para profissionais de saúde. Gratuito por 7 dias.",
+		title: "14 dias grátis no Saúde Fácil — sem cartão de crédito",
+		description: `Comece a usar hoje. Agenda online, prontuário, ${video}gestão completa para profissionais de saúde. Gratuito por 14 dias.`,
 		url: `${SITE_URL}/trial`,
 		images: [
 			{
@@ -22,9 +23,8 @@ export const metadata: Metadata = {
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "7 dias grátis no Saúde Fácil",
-		description:
-			"Agenda online, prontuário, telemedicina. Sem cartão de crédito.",
+		title: "14 dias grátis no Saúde Fácil",
+		description: `Agenda online, prontuário, ${video}gestão. Sem cartão de crédito.`,
 		images: ["/assets/images/onboarding-img.png"],
 	},
 };

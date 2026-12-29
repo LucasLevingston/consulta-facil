@@ -5,9 +5,9 @@ test.describe("Trial landing page", () => {
 		await page.goto("/trial");
 	});
 
-	test("renders hero with 7-day trial headline", async ({ page }) => {
+	test("renders hero with 14-day trial headline", async ({ page }) => {
 		await expect(page.getByRole("heading", { level: 1 })).toContainText(
-			"7 dias grátis",
+			"14 dias grátis",
 		);
 	});
 
@@ -21,7 +21,7 @@ test.describe("Trial landing page", () => {
 		await expect(ctaLinks.first()).toBeVisible();
 	});
 
-	test("shows features section with 3 cards", async ({ page }) => {
+	test("shows only the features that are configured", async ({ page }) => {
 		await expect(
 			page.getByRole("heading", { name: "Agenda inteligente" }),
 		).toBeVisible();
@@ -30,13 +30,15 @@ test.describe("Trial landing page", () => {
 		).toBeVisible();
 		await expect(
 			page.getByRole("heading", { name: "Telemedicina" }),
-		).toBeVisible();
+		).toHaveCount(0);
 	});
 
 	test("shows trial offer box with all Pro features", async ({ page }) => {
-		await expect(page.getByText("7 dias para testar tudo")).toBeVisible();
+		await expect(page.getByText("14 dias para testar tudo")).toBeVisible();
 		await expect(page.getByText("Prescrições digitais").first()).toBeVisible();
-		await expect(page.getByText("Anamnese com IA").first()).toBeVisible();
+		await expect(
+			page.getByText("Lembretes automáticos").first(),
+		).toBeVisible();
 	});
 
 	test("shows 4 professional pricing plans", async ({ page }) => {
@@ -67,9 +69,9 @@ test.describe("Trial landing page", () => {
 });
 
 test.describe("Pricing page", () => {
-	test("shows updated 7-day copy", async ({ page }) => {
+	test("shows 14-day trial copy", async ({ page }) => {
 		await page.goto("/pricing");
-		await expect(page.getByText(/7 dias/i).first()).toBeVisible();
+		await expect(page.getByText(/14 dias/i).first()).toBeVisible();
 	});
 
 	test("shows all 4 professional plans", async ({ page }) => {
