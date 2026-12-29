@@ -1,6 +1,10 @@
 import { api } from "@/config/api";
 import type { CheckoutResponse } from "@/lib/api/subscriptions/create-checkout.api.types";
 import type { SubscriptionResponse } from "@/lib/api/subscriptions/get-my-subscription.api.types";
+import {
+	getPlanCreditApi,
+	type PlanCredit,
+} from "@/lib/api/subscriptions/get-plan-credit.api";
 import type { AdminSubscriptionResponse } from "@/lib/api/subscriptions/subscriptions.api.types";
 
 export const subscriptionsRepository = {
@@ -16,6 +20,9 @@ export const subscriptionsRepository = {
 		});
 		return res.data;
 	},
+
+	getCredit: (planId: string): Promise<PlanCredit | null> =>
+		getPlanCreditApi(planId),
 
 	cancel: async (): Promise<void> => {
 		await api.post("/subscriptions/cancel");
