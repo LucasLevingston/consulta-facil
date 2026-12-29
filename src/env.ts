@@ -16,18 +16,18 @@ export const env = z
 		// Optional: enables Daily.co video telemedicine. A boolean flag only: the Daily key
 		// stays on the server, so no secret can end up in the client bundle.
 		NEXT_PUBLIC_DAILY_ENABLED: z
-			.enum(["true", "false"])
+			.enum(["true", "false", ""])
 			.optional()
 			.transform((v) => v === "true"),
 		// Optional: online payment of appointments. Keep in step with the API variable
 		// MERCADOPAGO_APPOINTMENT_PAYMENTS_ENABLED.
 		NEXT_PUBLIC_ONLINE_PAYMENTS_ENABLED: z
-			.enum(["true", "false"])
+			.enum(["true", "false", ""])
 			.optional()
 			.transform((v) => v === "true"),
 		// Optional: shows billing payments and wallets, which need a payment gateway on the API.
 		NEXT_PUBLIC_BILLING_WALLET_ENABLED: z
-			.enum(["true", "false"])
+			.enum(["true", "false", ""])
 			.optional()
 			.transform((v) => v === "true"),
 	})
