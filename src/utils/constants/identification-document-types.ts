@@ -5,5 +5,5 @@ export const IDENTIFICATION_DOCUMENT_TYPES: Record<string, DocumentType> = {
 	"Carteira de Motorista": "CNH",
 	"Carteira de Identidade Nacional": "RG",
 	"Carteira de Identidade Estadual": "RG",
-	"Cartão/Apólice de Seguro Médico": "INSURANCE_CARD",
+	"Cartão/Apólice de Seguro Saúde": "INSURANCE_CARD",
 };

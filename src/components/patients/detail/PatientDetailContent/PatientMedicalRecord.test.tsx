@@ -53,7 +53,7 @@ describe("PatientMedicalRecord", () => {
 
 	it("renders the title with FileText icon text", () => {
 		render(<PatientMedicalRecord medicalRecord={baseMedicalRecord} />);
-		expect(screen.getByText("Prontuário médico")).toBeInTheDocument();
+		expect(screen.getByText("Prontuário")).toBeInTheDocument();
 	});
 
 	it("renders allergies section when present", () => {
@@ -70,7 +70,7 @@ describe("PatientMedicalRecord", () => {
 
 	it("renders past medical history and family history sections", () => {
 		render(<PatientMedicalRecord medicalRecord={baseMedicalRecord} />);
-		expect(screen.getByText("Histórico médico")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de saúde")).toBeInTheDocument();
 		expect(
 			screen.getByText("Cirurgia de apêndice em 2020"),
 		).toBeInTheDocument();

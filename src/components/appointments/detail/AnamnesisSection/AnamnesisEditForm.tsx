@@ -37,7 +37,7 @@ export function AnamnesisEditForm({
 				onChange={(v) => onChange("allergies", v)}
 			/>
 			<MedicalRecordField
-				label="Histórico médico"
+				label="Histórico de saúde"
 				value={form.medicalHistory ?? ""}
 				onChange={(v) => onChange("medicalHistory", v)}
 			/>

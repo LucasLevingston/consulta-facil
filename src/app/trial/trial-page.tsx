@@ -85,7 +85,7 @@ export function TrialPage() {
 
 					<p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
 						Crie sua conta, configure sua agenda e comece a receber agendamentos
-						com o ConsultaFácil.
+						com o Saúde Fácil.
 					</p>
 
 					<div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">

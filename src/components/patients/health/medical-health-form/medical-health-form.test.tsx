@@ -59,7 +59,7 @@ describe("MedicalHealthForm", () => {
 	it("renderiza a descrição do card", () => {
 		render(<MedicalHealthForm userId="u-1" />);
 		expect(
-			screen.getByText("Tipo sanguíneo, altura, peso e histórico médico."),
+			screen.getByText("Tipo sanguíneo, altura, peso e histórico de saúde."),
 		).toBeInTheDocument();
 	});
 

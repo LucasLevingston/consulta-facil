@@ -8,7 +8,7 @@ export function AnamnesisReadView({ anamnesis }: AnamnesisReadViewProps) {
 		["Queixa principal", anamnesis.chiefComplaint],
 		["Medicamentos em uso", anamnesis.currentMedications],
 		["Alergias", anamnesis.allergies],
-		["Histórico médico", anamnesis.medicalHistory],
+		["Histórico de saúde", anamnesis.medicalHistory],
 		["Histórico familiar", anamnesis.familyHistory],
 		["Observações", anamnesis.observations],
 	];

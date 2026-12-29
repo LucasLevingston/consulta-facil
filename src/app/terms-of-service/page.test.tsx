@@ -14,7 +14,7 @@ describe("TermsOfServicePage", () => {
 	});
 
 	it("usa os dados legais das variáveis de ambiente", () => {
-		vi.stubEnv("NEXT_PUBLIC_COMPANY_NAME", "Empresa Fictícia de Teste");
+		vi.stubEnv("NEXT_PUBLIC_LEGAL_ENTITY_NAME", "Empresa Fictícia de Teste");
 		vi.stubEnv("NEXT_PUBLIC_CONTACT_EMAIL", "contato@example.com");
 		render(<TermsOfServicePage />);
 		expect(document.body.textContent).toContain("Empresa Fictícia de Teste");

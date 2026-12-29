@@ -71,7 +71,7 @@ export function ProfileHero({
 									: ""}
 							</Badge>
 							<Badge variant="outline" className="gap-1.5 font-mono text-xs">
-								CRM {professionalData.licenseNumber}
+								Registro {professionalData.licenseNumber}
 							</Badge>
 						</div>
 					)}

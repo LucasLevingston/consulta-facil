@@ -1,4 +1,4 @@
-# Consulta Facil — Product & UX Documentation
+# Saúde Fácil — Product & UX Documentation
 
 Issue: #265 | Generated: 2026-12-07
 

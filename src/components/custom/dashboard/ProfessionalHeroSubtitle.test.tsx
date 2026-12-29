@@ -34,7 +34,9 @@ describe("ProfessionalHeroSubtitle", () => {
 			data: { specialty: "PEDIATRIA", licenseNumber: "12345-SP" },
 		} as never);
 		render(<ProfessionalHeroSubtitle />);
-		expect(screen.getByText("Pediatria · CRM 12345-SP")).toBeInTheDocument();
+		expect(
+			screen.getByText("Pediatria · Registro 12345-SP"),
+		).toBeInTheDocument();
 	});
 
 	it("não renderiza o número do conselho quando licenseNumber é ausente", () => {
@@ -42,7 +44,7 @@ describe("ProfessionalHeroSubtitle", () => {
 			data: { specialty: "PEDIATRIA", licenseNumber: null },
 		} as never);
 		render(<ProfessionalHeroSubtitle />);
-		expect(screen.queryByText(/CRM/)).not.toBeInTheDocument();
+		expect(screen.queryByText(/Registro/)).not.toBeInTheDocument();
 	});
 
 	it("usa a especialidade bruta quando não há rótulo mapeado", () => {

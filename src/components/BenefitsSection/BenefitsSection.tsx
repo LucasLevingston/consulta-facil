@@ -48,7 +48,7 @@ export function BenefitsSection() {
 						</span>
 					</h2>
 					<p className="mt-5 text-lg text-muted-foreground">
-						Uma plataforma pensada para tornar o agendamento médico mais
+						Uma plataforma pensada para tornar o agendamento em saúde mais
 						simples, rápido e seguro.
 					</p>
 				</div>

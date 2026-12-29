@@ -8,6 +8,10 @@ import { toast } from "sonner";
 import { useCreateProfessional } from "@/components/professionals/hooks";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+	DEFAULT_LICENSE_HINT,
+	LICENSE_HINTS,
+} from "@/utils/constants/license-hints";
+import {
 	PROFESSION_SPECIALTIES,
 	SPECIALTY_LABELS,
 } from "@/utils/constants/profession-specialties";
@@ -51,18 +55,7 @@ export function BecomeProfessionalForm() {
 		}
 	}
 
-	const licenseHint =
-		selectedProfession === "MEDICO"
-			? "Ex: CRM/SP 123456"
-			: selectedProfession === "NUTRICIONISTA"
-				? "Ex: CRN/SP 1234"
-				: selectedProfession === "FISIOTERAPEUTA"
-					? "Ex: CREFITO/SP 12345"
-					: selectedProfession === "PSICOLOGO"
-						? "Ex: CRP/SP 123456"
-						: selectedProfession === "DENTISTA"
-							? "Ex: CRO/SP 123456"
-							: "Ex: CRM/CRN/CRP/CREFITO 123456";
+	const licenseHint = LICENSE_HINTS[selectedProfession] ?? DEFAULT_LICENSE_HINT;
 
 	return (
 		<Card>

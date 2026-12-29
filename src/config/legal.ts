@@ -7,7 +7,7 @@ export function getLegalInfo() {
 
 	return {
 		companyName:
-			read(process.env.NEXT_PUBLIC_COMPANY_NAME) ??
+			read(process.env.NEXT_PUBLIC_LEGAL_ENTITY_NAME) ??
 			pending("NOME DO RESPONSÁVEL"),
 		cnpj: read(process.env.NEXT_PUBLIC_COMPANY_CNPJ) ?? pending("CPF/CNPJ"),
 		forum: read(process.env.NEXT_PUBLIC_LEGAL_FORUM) ?? pending("COMARCA"),
@@ -17,7 +17,9 @@ export function getLegalInfo() {
 		emailProvider:
 			read(process.env.NEXT_PUBLIC_EMAIL_PROVIDER) ??
 			pending("PROVEDOR DE E-MAIL"),
-		contactEmail: read(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
+		contactEmail:
+			read(process.env.NEXT_PUBLIC_SUPPORT_EMAIL) ??
+			read(process.env.NEXT_PUBLIC_CONTACT_EMAIL),
 		privacyEmail:
 			read(process.env.NEXT_PUBLIC_PRIVACY_EMAIL) ??
 			read(process.env.NEXT_PUBLIC_CONTACT_EMAIL),

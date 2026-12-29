@@ -17,7 +17,7 @@ describe("BenefitsSection", () => {
 		render(<BenefitsSection />);
 		expect(
 			screen.getByText(
-				/Uma plataforma pensada para tornar o agendamento médico mais simples, rápido e seguro/i,
+				/Uma plataforma pensada para tornar o agendamento em saúde mais simples, rápido e seguro/i,
 			),
 		).toBeInTheDocument();
 	});

@@ -31,17 +31,18 @@ export default function TermsOfServicePage() {
 				<p>
 					Podem utilizar o serviço pacientes maiores de 18 anos ou menores
 					assistidos por responsável legal, e profissionais de saúde com
-					registro ativo no respectivo conselho. Ao criar uma conta, você
-					declara que as informações são verdadeiras.
+					registro ativo no respectivo conselho (CRM, CRP, CRN, CRO, CREFITO
+					etc.). Ao criar uma conta, você declara que as informações são
+					verdadeiras.
 				</p>
 			</LegalSection>
 
 			<LegalSection title="3. Responsabilidades">
 				<p>
-					A plataforma é intermediária e não presta serviços médicos. Consultas
-					e diagnósticos são de responsabilidade dos profissionais, que também
-					respondem pela veracidade dos seus registros. Em emergência, procure
-					um serviço de urgência ou ligue 192.
+					A plataforma é intermediária e não presta serviços de saúde.
+					Atendimentos, consultas e diagnósticos são de responsabilidade dos
+					profissionais, que também respondem pela veracidade dos seus
+					registros. Em emergência, procure um serviço de urgência ou ligue 192.
 				</p>
 			</LegalSection>
 

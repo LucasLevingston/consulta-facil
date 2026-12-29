@@ -60,7 +60,7 @@ describe("PatientAppointmentHistory", () => {
 });
 
 describe("PatientMedicalRecord", () => {
-	it("renderiza alergias, medicação, histórico médico e familiar", () => {
+	it("renderiza alergias, medicação, histórico de saúde e familiar", () => {
 		const medicalRecord: MedicalRecord = {
 			allergies: "Dipirona",
 			currentMedication: "Losartana 50mg",
@@ -68,12 +68,12 @@ describe("PatientMedicalRecord", () => {
 			familyMedicalHistory: "Diabetes na família",
 		};
 		render(<PatientMedicalRecord medicalRecord={medicalRecord} />);
-		expect(screen.getByText("Prontuário médico")).toBeInTheDocument();
+		expect(screen.getByText("Prontuário")).toBeInTheDocument();
 		expect(screen.getByText("Alergias")).toBeInTheDocument();
 		expect(screen.getByText("Dipirona")).toBeInTheDocument();
 		expect(screen.getByText("Medicação atual")).toBeInTheDocument();
 		expect(screen.getByText("Losartana 50mg")).toBeInTheDocument();
-		expect(screen.getByText("Histórico médico")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de saúde")).toBeInTheDocument();
 		expect(screen.getByText("Hipertensão")).toBeInTheDocument();
 		expect(screen.getByText("Histórico familiar")).toBeInTheDocument();
 		expect(screen.getByText("Diabetes na família")).toBeInTheDocument();
@@ -84,7 +84,7 @@ describe("PatientMedicalRecord", () => {
 		render(<PatientMedicalRecord medicalRecord={medicalRecord} />);
 		expect(screen.queryByText("Alergias")).not.toBeInTheDocument();
 		expect(screen.queryByText("Medicação atual")).not.toBeInTheDocument();
-		expect(screen.queryByText("Histórico médico")).not.toBeInTheDocument();
+		expect(screen.queryByText("Histórico de saúde")).not.toBeInTheDocument();
 		expect(screen.queryByText("Histórico familiar")).not.toBeInTheDocument();
 	});
 

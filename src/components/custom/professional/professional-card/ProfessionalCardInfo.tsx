@@ -40,7 +40,7 @@ export function ProfessionalCardInfo({ professional }: Props) {
 			{professional.licenseNumber && (
 				<div className="flex items-center gap-2 text-sm text-muted-foreground">
 					<FileCheck className="size-3.5 shrink-0" />
-					<span>CRM: {professional.licenseNumber}</span>
+					<span>Registro: {professional.licenseNumber}</span>
 				</div>
 			)}
 		</CardContent>

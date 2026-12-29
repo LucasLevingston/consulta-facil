@@ -48,14 +48,14 @@ describe("ProfessionalCardInfo", () => {
 		expect(screen.getByText("doc@test.com")).toBeInTheDocument();
 	});
 
-	it("renders CRM license number with prefix", () => {
+	it("renders license number with prefix", () => {
 		render(<ProfessionalCardInfo professional={baseProfessional as never} />);
-		expect(screen.getByText("CRM: CRM-12345")).toBeInTheDocument();
+		expect(screen.getByText("Registro: CRM-12345")).toBeInTheDocument();
 	});
 
 	it("does not render license when absent", () => {
 		const doc = { ...baseProfessional, licenseNumber: null };
 		render(<ProfessionalCardInfo professional={doc as never} />);
-		expect(screen.queryByText(/CRM:/)).not.toBeInTheDocument();
+		expect(screen.queryByText(/Registro:/)).not.toBeInTheDocument();
 	});
 });

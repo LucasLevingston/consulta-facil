@@ -5,16 +5,17 @@ import { FeaturesSection } from "@/components/FeaturesSection";
 import { HeroSection } from "@/components/HeroSection";
 import { HowItWorksSection } from "@/components/HowItWorksSection";
 import { getFeatureFlags } from "@/config/features";
+import { SITE_URL } from "@/lib/constants/site";
 
 const video = getFeatureFlags().video ? "telemedicina, " : "";
 
 export const metadata: Metadata = {
-	title: "ConsultaFácil — Plataforma para Profissionais de Saúde",
+	title: "Saúde Fácil — Plataforma para Profissionais de Saúde",
 	description: `Agenda online, prontuário eletrônico, ${video}gestão completa para profissionais e clínicas de saúde. 14 dias de teste para profissionais, sem cartão de crédito.`,
 	openGraph: {
-		title: "ConsultaFácil — Plataforma para Profissionais de Saúde",
+		title: "Saúde Fácil — Plataforma para Profissionais de Saúde",
 		description: `Agenda, prontuário, ${video}gestão para profissionais de saúde. 14 dias de teste.`,
-		url: "https://consulta-facil-next.vercel.app",
+		url: SITE_URL,
 	},
 };
 
