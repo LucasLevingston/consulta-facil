@@ -27,7 +27,7 @@ test.describe("Assinatura até o Mercado Pago", () => {
 	}) => {
 		const plans = await apiJson<Plan[]>(
 			"GET",
-			"/subscriptions/plans",
+			"/plans",
 			undefined,
 			await tokenFor(professional),
 		);
@@ -56,12 +56,7 @@ test.describe("Assinatura até o Mercado Pago", () => {
 
 	test("a API responde sem erro 500 quando não há como cobrar", async () => {
 		const token = await tokenFor(await createPatient("Checkout"));
-		const plans = await apiJson<Plan[]>(
-			"GET",
-			"/subscriptions/plans",
-			undefined,
-			token,
-		);
+		const plans = await apiJson<Plan[]>("GET", "/plans", undefined, token);
 		const free = plans.find((p) => Number(p.price) <= 0);
 		const paid = plans.find((p) => Number(p.price) > 0);
 		const checkout = (planId: string) =>
