@@ -66,6 +66,23 @@ describe("useAuthStore", () => {
 		expect(isAuthenticated).toBe(false);
 	});
 
+	it("logout asks the API to invalidate the session with the current token", () => {
+		useAuthStore.setState({ token: "t", isAuthenticated: true });
+		useAuthStore.getState().logout();
+		expect(mockPost).toHaveBeenCalledWith("/auth/logout", null, {
+			headers: { Authorization: "Bearer t" },
+		});
+	});
+
+	it("logout still signs out locally when the API call fails", async () => {
+		mockPost.mockRejectedValueOnce(new Error("offline"));
+		useAuthStore.setState({ token: "t", isAuthenticated: true });
+		useAuthStore.getState().logout();
+		await new Promise((resolve) => setTimeout(resolve, 0));
+		expect(useAuthStore.getState().token).toBeNull();
+		expect(localStorage.getItem("authToken")).toBeNull();
+	});
+
 	it("logout removes token from localStorage", () => {
 		localStorage.setItem("authToken", "t");
 		useAuthStore.getState().logout();
