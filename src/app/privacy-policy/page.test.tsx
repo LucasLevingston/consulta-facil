@@ -22,4 +22,11 @@ describe("PrivacyPolicyPage", () => {
 		render(<PrivacyPolicyPage />);
 		expect(document.body.textContent).toMatch(/Daily\.co.*Anthropic.*Twilio/s);
 	});
+
+	it("diz que o encerramento da conta mantém os registros", () => {
+		render(<PrivacyPolicyPage />);
+		const text = document.body.textContent ?? "";
+		expect(text).toContain("os registros são mantidos");
+		expect(text).not.toContain("Enquanto a conta existir");
+	});
 });

@@ -97,9 +97,11 @@ export default function PrivacyPolicyPage() {
 				)}
 			</LegalSection>
 
-			<LegalSection title="7. Por quanto tempo guardamos">
+			<LegalSection title="7. Encerramento da conta e guarda dos registros">
 				<p>
-					Enquanto a conta existir e, depois, pelos prazos que a lei exigir.
+					Ao encerrar a conta, você perde o acesso e os dados de identificação
+					do cadastro são removidos. Já os registros são mantidos, incluindo
+					documentos, dados de saúde, mensagens, endereço e atendimentos.
 					Prontuários são guardados por no mínimo 20 anos (Lei nº 13.787/2018).
 				</p>
 			</LegalSection>
