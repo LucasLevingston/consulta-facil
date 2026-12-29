@@ -228,4 +228,28 @@ describe("DependentsView", () => {
 
 		expect(screen.getByTestId("suspense-boundary")).toBeInTheDocument();
 	});
+
+	it("só exclui o dependente depois da confirmação", async () => {
+		const handleDelete = vi.fn();
+		mockUseMyDependents.mockReturnValue({
+			data: [{ id: "d-1", name: "Ana Teste" }],
+		} as never);
+		mockUseDependentsPage.mockReturnValue({
+			dialogOpen: false,
+			setDialogOpen: vi.fn(),
+			editing: null,
+			openCreate: vi.fn(),
+			openEdit: vi.fn(),
+			handleDelete,
+			deleting: false,
+		} as never);
+		const user = userEvent.setup();
+		render(<DependentsView />);
+
+		await user.click(screen.getByTestId("delete-btn-d-1"));
+		expect(handleDelete).not.toHaveBeenCalled();
+
+		await user.click(screen.getByRole("button", { name: "Excluir" }));
+		expect(handleDelete).toHaveBeenCalledWith("d-1");
+	});
 });

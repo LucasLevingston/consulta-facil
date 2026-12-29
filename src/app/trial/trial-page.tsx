@@ -198,7 +198,7 @@ export function TrialPage() {
 							href="/auth/register?trial=true"
 							className="mt-10 inline-block"
 						>
-							<CustomButton className="gap-2 px-10 py-6 text-base">
+							<CustomButton className="gap-2 px-6 py-6 sm:px-10 text-base">
 								Começar meu teste grátis
 								<ArrowRight className="h-5 w-5" />
 							</CustomButton>
@@ -309,7 +309,7 @@ export function TrialPage() {
 					</p>
 					<div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
 						<Link href="/auth/register?trial=true">
-							<CustomButton className="gap-2 px-10 py-6 text-base">
+							<CustomButton className="gap-2 px-6 py-6 sm:px-10 text-base">
 								Começar meu teste grátis
 								<ArrowRight className="h-5 w-5" />
 							</CustomButton>

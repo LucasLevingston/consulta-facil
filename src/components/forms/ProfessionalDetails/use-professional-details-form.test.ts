@@ -41,6 +41,7 @@ function wrapper() {
 }
 
 const defaultData = {
+	id: "prof-9",
 	name: "Dra. Ana",
 	email: "ana@teste.com",
 	profession: "MEDICO",
@@ -89,7 +90,7 @@ describe("useProfessionalDetailsForm", () => {
 		});
 	});
 
-	it("inicializa o form com dados de defaultData quando fornecido", () => {
+	it("inicializa o form com o perfil quando fornecido", () => {
 		const { result } = renderHook(
 			() =>
 				useProfessionalDetailsForm({
@@ -100,23 +101,9 @@ describe("useProfessionalDetailsForm", () => {
 				}),
 			{ wrapper: wrapper() },
 		);
-		expect(result.current.form.getValues("name")).toBe("Dra. Ana");
+		expect(result.current.form.getValues("licenseNumber")).toBe("12345");
 		expect(result.current.form.getValues("profession")).toBe("MEDICO");
 		expect(result.current.selectedProfession).toBe("MEDICO");
-	});
-
-	it("usa userEmail como email padrão quando defaultData não define email", () => {
-		const { result } = renderHook(
-			() =>
-				useProfessionalDetailsForm({
-					userId: "u-1",
-					userEmail: "fallback@teste.com",
-					type: "create",
-					defaultData: undefined,
-				}),
-			{ wrapper: wrapper() },
-		);
-		expect(result.current.form.getValues("email")).toBe("fallback@teste.com");
 	});
 
 	it("calcula specialtyOptions com base na profissão selecionada", () => {
@@ -204,13 +191,13 @@ describe("useProfessionalDetailsForm", () => {
 			} as never);
 		});
 		expect(createMutateAsync).toHaveBeenCalledWith(
-			expect.objectContaining({ name: "Dra. Ana", profession: "MEDICO" }),
+			expect.objectContaining({ profession: "MEDICO" }),
 		);
 		expect(toast.success).toHaveBeenCalledWith("Dados salvos com sucesso!");
 		expect(pushMock).toHaveBeenCalledWith("/");
 	});
 
-	it("onSubmit chama updateProfessional com professionalId quando type é edit", async () => {
+	it("onSubmit atualiza pelo id do perfil, não pelo id do usuário", async () => {
 		const { result } = renderHook(
 			() =>
 				useProfessionalDetailsForm({
@@ -229,8 +216,8 @@ describe("useProfessionalDetailsForm", () => {
 		});
 		expect(updateMutateAsync).toHaveBeenCalledWith(
 			expect.objectContaining({
-				professionalId: "u-42",
-				data: expect.objectContaining({ name: "Dra. Ana" }),
+				professionalId: "prof-9",
+				data: expect.objectContaining({ licenseNumber: "12345" }),
 			}),
 		);
 		expect(toast.success).toHaveBeenCalledWith("Dados salvos com sucesso!");

@@ -14,6 +14,12 @@ vi.mock("@daily-co/daily-react", () => ({
 	useDaily: mockUseDaily,
 	useLocalSessionId: mockUseLocalSessionId,
 	useParticipantIds: mockUseParticipantIds,
+	DailyAudio: () => null,
+	DailyVideo: ({ sessionId }: { sessionId: string }) => (
+		<video data-session={sessionId}>
+			<track kind="captions" />
+		</video>
+	),
 }));
 
 vi.mock("@/env", () => ({
@@ -104,7 +110,10 @@ describe("VideoRoomInner", () => {
 	});
 
 	it("renderiza os tiles e os controles de vídeo", () => {
-		mockUseDaily.mockReturnValue({ leave: vi.fn() });
+		mockUseDaily.mockReturnValue({
+			join: vi.fn().mockResolvedValue({}),
+			destroy: vi.fn(),
+		});
 		render(<VideoRoomInner onEnd={vi.fn()} />);
 		expect(screen.getByText("Encerrar consulta")).toBeInTheDocument();
 		expect(
@@ -112,19 +121,25 @@ describe("VideoRoomInner", () => {
 		).toBeInTheDocument();
 	});
 
-	it("chama daily.leave() ao desmontar o componente", () => {
-		const leave = vi.fn();
-		mockUseDaily.mockReturnValue({ leave });
+	it("destrói a chamada ao desmontar, para a próxima usar a sala certa", () => {
+		const destroy = vi.fn();
+		mockUseDaily.mockReturnValue({
+			join: vi.fn().mockResolvedValue({}),
+			destroy,
+		});
 		const { unmount } = render(<VideoRoomInner onEnd={vi.fn()} />);
 		unmount();
-		expect(leave).toHaveBeenCalledTimes(1);
+		expect(destroy).toHaveBeenCalledTimes(1);
 	});
 });
 
 describe("VideoRoom", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
-		mockUseDaily.mockReturnValue({ leave: vi.fn() });
+		mockUseDaily.mockReturnValue({
+			join: vi.fn().mockResolvedValue({}),
+			destroy: vi.fn(),
+		});
 		mockUseLocalSessionId.mockReturnValue("local-1");
 		mockUseParticipantIds.mockReturnValue([]);
 	});

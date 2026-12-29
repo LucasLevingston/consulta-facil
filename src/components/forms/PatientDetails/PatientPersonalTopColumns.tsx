@@ -19,7 +19,7 @@ interface Props {
 
 export function PatientPersonalTopColumns({ form }: Props) {
 	return (
-		<div className="flex w-full items-start gap-6">
+		<div className="flex w-full flex-col items-stretch gap-6 sm:flex-row sm:items-start">
 			<div className="flex min-w-[50%] flex-col gap-6">
 				<CustomFormField
 					form={form}

@@ -23,7 +23,10 @@ export function ProfessionalFiltersSelects({ filters }: Props) {
 				value={filters.profession || ALL}
 				onValueChange={filters.handleProfessionChange}
 			>
-				<SelectTrigger className="w-[175px] rounded-xl">
+				<SelectTrigger
+					aria-label="Profissão"
+					className="w-auto min-w-[175px] max-w-full rounded-xl"
+				>
 					<div className="flex items-center gap-2">
 						<SlidersHorizontal className="h-4 w-4 text-muted-foreground shrink-0" />
 						<SelectValue placeholder="Profissão" />
@@ -42,7 +45,10 @@ export function ProfessionalFiltersSelects({ filters }: Props) {
 				value={filters.specialty || ALL}
 				onValueChange={(v) => filters.setSpecialty(v === ALL ? "" : v)}
 			>
-				<SelectTrigger className="w-[200px] rounded-xl">
+				<SelectTrigger
+					aria-label="Especialidade"
+					className="w-auto min-w-[200px] max-w-full rounded-xl"
+				>
 					<div className="flex items-center gap-2">
 						<SlidersHorizontal className="h-4 w-4 text-muted-foreground shrink-0" />
 						<SelectValue placeholder="Especialidade" />
