@@ -1,14 +1,17 @@
 "use client";
 
-import { ArrowLeft, UserRound } from "lucide-react";
+import { ArrowLeft } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { usePatientAppointments } from "@/components/appointments/hooks";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import { useMedicalRecords } from "@/components/patients/hooks";
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
+import { isNotFound } from "@/utils/is-not-found";
 import type { PatientDetailContentProps } from "./PatientDetailContent.types";
+import { PatientDetailSkeleton } from "./PatientDetailSkeleton";
 import { PatientDetailTabs } from "./PatientDetailTabs";
+import { PatientNotFound } from "./PatientNotFound";
 import { PatientProfileCard } from "./PatientProfileCard";
 import { PatientScoreCard } from "./PatientScoreCard";
 import { usePatientProfile } from "./use-patient-profile";
@@ -22,39 +25,34 @@ export function PatientDetailContent({ id }: PatientDetailContentProps) {
 	const tab = searchParams.get("tab");
 	const activeTab: Tab = TABS.includes(tab as Tab) ? (tab as Tab) : "info";
 
-	const { data: patient, isLoading: loadingProfile } = usePatientProfile(id);
-	const { data: appointmentsPage, isLoading: loadingApps } =
-		usePatientAppointments(id);
-	const { data: medicalRecord, isLoading: loadingMedical } =
-		useMedicalRecords(id);
+	const profileQuery = usePatientProfile(id);
+	const appointmentsQuery = usePatientAppointments(id);
+	const medicalQuery = useMedicalRecords(id);
+	const { data: patient, isLoading: loadingProfile } = profileQuery;
+	const { data: appointmentsPage, isLoading: loadingApps } = appointmentsQuery;
+	const { data: medicalRecord, isLoading: loadingMedical } = medicalQuery;
 
 	const isLoading = loadingProfile || loadingApps || loadingMedical;
 
-	if (isLoading) {
+	if (isLoading) return <PatientDetailSkeleton />;
+
+	// An empty record on a failed request would read as "no history".
+	const failed = [profileQuery, appointmentsQuery, medicalQuery].filter(
+		(query) => query.isError && !isNotFound(query.error),
+	);
+
+	if (failed.length > 0) {
 		return (
-			<div className="max-w-3xl mx-auto space-y-6">
-				<Skeleton className="h-10 w-32" />
-				<Skeleton className="h-48 w-full rounded-3xl" />
-				<Skeleton className="h-40 w-full rounded-2xl" />
-				<Skeleton className="h-64 w-full rounded-2xl" />
-			</div>
+			<ErrorState
+				message="Não foi possível carregar os dados do paciente."
+				onRetry={() => {
+					for (const query of failed) query.refetch();
+				}}
+			/>
 		);
 	}
 
-	if (!patient) {
-		return (
-			<div className="flex flex-col items-center justify-center py-24 text-center gap-4">
-				<UserRound className="h-12 w-12 text-muted-foreground/40" />
-				<h2 className="text-xl font-semibold">Paciente não encontrado</h2>
-				<p className="text-muted-foreground text-sm">
-					O paciente que você está procurando não existe ou foi removido.
-				</p>
-				<Button variant="outline" asChild>
-					<Link href="/dashboard/patients">Ver todos os pacientes</Link>
-				</Button>
-			</div>
-		);
-	}
+	if (!patient) return <PatientNotFound />;
 
 	const initials = patient.name
 		? patient.name

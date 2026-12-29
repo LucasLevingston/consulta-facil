@@ -246,9 +246,7 @@ describe("AdminPaymentsContent", () => {
 
 		render(<AdminPaymentsContent />);
 
-		expect(
-			screen.getByText("Total recebido na plataforma"),
-		).toBeInTheDocument();
+		expect(screen.getByText("Total recebido nesta página")).toBeInTheDocument();
 	});
 
 	it("hides total paid when no paid appointments", () => {
@@ -275,7 +273,7 @@ describe("AdminPaymentsContent", () => {
 		render(<AdminPaymentsContent />);
 
 		expect(
-			screen.queryByText("Total recebido na plataforma"),
+			screen.queryByText("Total recebido nesta página"),
 		).not.toBeInTheDocument();
 	});
 
