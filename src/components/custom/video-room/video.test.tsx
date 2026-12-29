@@ -112,7 +112,7 @@ describe("VideoRoomInner", () => {
 	it("renderiza os tiles e os controles de vídeo", () => {
 		mockUseDaily.mockReturnValue({
 			join: vi.fn().mockResolvedValue({}),
-			leave: vi.fn(),
+			destroy: vi.fn(),
 		});
 		render(<VideoRoomInner onEnd={vi.fn()} />);
 		expect(screen.getByText("Encerrar consulta")).toBeInTheDocument();
@@ -121,15 +121,15 @@ describe("VideoRoomInner", () => {
 		).toBeInTheDocument();
 	});
 
-	it("chama daily.leave() ao desmontar o componente", () => {
-		const leave = vi.fn();
+	it("destrói a chamada ao desmontar, para a próxima usar a sala certa", () => {
+		const destroy = vi.fn();
 		mockUseDaily.mockReturnValue({
 			join: vi.fn().mockResolvedValue({}),
-			leave,
+			destroy,
 		});
 		const { unmount } = render(<VideoRoomInner onEnd={vi.fn()} />);
 		unmount();
-		expect(leave).toHaveBeenCalledTimes(1);
+		expect(destroy).toHaveBeenCalledTimes(1);
 	});
 });
 
@@ -138,7 +138,7 @@ describe("VideoRoom", () => {
 		vi.clearAllMocks();
 		mockUseDaily.mockReturnValue({
 			join: vi.fn().mockResolvedValue({}),
-			leave: vi.fn(),
+			destroy: vi.fn(),
 		});
 		mockUseLocalSessionId.mockReturnValue("local-1");
 		mockUseParticipantIds.mockReturnValue([]);

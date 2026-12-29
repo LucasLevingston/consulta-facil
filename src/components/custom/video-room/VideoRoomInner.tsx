@@ -19,7 +19,8 @@ export function VideoRoomInner({ onEnd }: Props) {
 			toast.error("Não foi possível entrar na videochamada.");
 		});
 		return () => {
-			daily?.leave();
+			// Leaving is not enough: daily-react reuses a live call object, still set to this room.
+			daily?.destroy();
 		};
 	}, [daily]);
 

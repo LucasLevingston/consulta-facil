@@ -28,7 +28,7 @@ const mockUseDaily = vi.mocked(useDaily);
 
 describe("VideoRoomInner", () => {
 	it("renders video tiles and controls", () => {
-		const mockDaily = { join: vi.fn().mockResolvedValue({}), leave: vi.fn() };
+		const mockDaily = { join: vi.fn().mockResolvedValue({}), destroy: vi.fn() };
 		mockUseDaily.mockReturnValue(mockDaily as never);
 
 		const { getByTestId } = render(<VideoRoomInner onEnd={() => {}} />);
@@ -36,18 +36,21 @@ describe("VideoRoomInner", () => {
 		expect(getByTestId("video-controls")).toBeInTheDocument();
 	});
 
-	it("calls daily.leave on unmount", () => {
-		const mockLeave = vi.fn();
-		const mockDaily = { join: vi.fn().mockResolvedValue({}), leave: mockLeave };
+	it("destroys the call object on unmount", () => {
+		const mockDestroy = vi.fn();
+		const mockDaily = {
+			join: vi.fn().mockResolvedValue({}),
+			destroy: mockDestroy,
+		};
 		mockUseDaily.mockReturnValue(mockDaily as never);
 
 		const { unmount } = render(<VideoRoomInner onEnd={() => {}} />);
 		unmount();
-		expect(mockLeave).toHaveBeenCalled();
+		expect(mockDestroy).toHaveBeenCalled();
 	});
 
 	it("renders container with proper styling classes", () => {
-		const mockDaily = { join: vi.fn().mockResolvedValue({}), leave: vi.fn() };
+		const mockDaily = { join: vi.fn().mockResolvedValue({}), destroy: vi.fn() };
 		mockUseDaily.mockReturnValue(mockDaily as never);
 
 		const { container } = render(<VideoRoomInner onEnd={() => {}} />);
@@ -62,7 +65,7 @@ describe("VideoRoomInner", () => {
 	});
 
 	it("passes onEnd callback to VideoControls", () => {
-		const mockDaily = { join: vi.fn().mockResolvedValue({}), leave: vi.fn() };
+		const mockDaily = { join: vi.fn().mockResolvedValue({}), destroy: vi.fn() };
 		mockUseDaily.mockReturnValue(mockDaily as never);
 		const onEnd = vi.fn();
 
@@ -82,7 +85,7 @@ describe("VideoRoomInner", () => {
 
 	it("entra na chamada ao montar", () => {
 		const join = vi.fn().mockResolvedValue({});
-		mockUseDaily.mockReturnValue({ join, leave: vi.fn() } as never);
+		mockUseDaily.mockReturnValue({ join, destroy: vi.fn() } as never);
 
 		render(<VideoRoomInner onEnd={() => {}} />);
 		expect(join).toHaveBeenCalled();
