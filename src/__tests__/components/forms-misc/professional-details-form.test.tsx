@@ -64,7 +64,6 @@ vi.mock("@/components/custom/forms-components/custom-submit-button", () => ({
 }));
 
 import ProfessionalDetailsForm from "@/components/forms/ProfessionalDetails/ProfessionalDetailsForm";
-import { ProfessionalPersonalFields } from "@/components/forms/ProfessionalDetails/ProfessionalPersonalFields";
 import { useProfessionalDetailsForm } from "@/components/forms/ProfessionalDetails/use-professional-details-form";
 
 const mockUseProfessionalDetailsForm = vi.mocked(useProfessionalDetailsForm);
@@ -93,23 +92,8 @@ function makeHookReturn(
 	} as ReturnType<typeof useProfessionalDetailsForm>;
 }
 
-describe("ProfessionalPersonalFields", () => {
-	it("renderiza o título e todos os campos pessoais", () => {
-		render(<ProfessionalPersonalFields form={baseForm} />);
-
-		expect(screen.getByText("Informações Pessoais")).toBeInTheDocument();
-		expect(screen.getByTestId("field-name")).toBeInTheDocument();
-		expect(screen.getByTestId("field-email")).toBeInTheDocument();
-		expect(screen.getByTestId("field-phone")).toBeInTheDocument();
-		expect(screen.getByTestId("field-gender")).toBeInTheDocument();
-		expect(screen.getByTestId("field-birthDate")).toBeInTheDocument();
-		expect(screen.getByTestId("field-cpf")).toBeInTheDocument();
-		expect(screen.getByTestId("field-address")).toBeInTheDocument();
-	});
-});
-
 describe("ProfessionalDetailsForm", () => {
-	it("renderiza as seções pessoal e profissional com seus campos", () => {
+	it("renderiza a seção profissional com os campos que a API grava", () => {
 		mockUseProfessionalDetailsForm.mockReturnValue(makeHookReturn());
 		render(
 			<ProfessionalDetailsForm
@@ -119,7 +103,6 @@ describe("ProfessionalDetailsForm", () => {
 			/>,
 		);
 
-		expect(screen.getByText("Informações Pessoais")).toBeInTheDocument();
 		expect(screen.getByText("Informações Profissionais")).toBeInTheDocument();
 		expect(screen.getByTestId("field-profession")).toBeInTheDocument();
 		expect(screen.getByTestId("field-specialty")).toBeInTheDocument();

@@ -1,11 +1,22 @@
 "use client";
 
 import { Plus, Users } from "lucide-react";
+import { useState } from "react";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { DependentCard } from "@/components/dependents/DependentCard";
 import { DependentFormDialog } from "@/components/dependents/DependentFormDialog";
 import { useMyDependents } from "@/components/dependents/hooks";
+import {
+	AlertDialog,
+	AlertDialogAction,
+	AlertDialogCancel,
+	AlertDialogContent,
+	AlertDialogDescription,
+	AlertDialogFooter,
+	AlertDialogHeader,
+	AlertDialogTitle,
+} from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import type { DependentResponse } from "@/features/dependents";
 import { useDependentsPage } from "./use-dependents-page";
@@ -61,6 +72,7 @@ export function DependentsView() {
 		handleDelete,
 		deleting,
 	} = useDependentsPage();
+	const [pendingDelete, setPendingDelete] = useState<string | null>(null);
 
 	return (
 		<div className="space-y-6">
@@ -79,7 +91,7 @@ export function DependentsView() {
 			<SuspenseBoundary>
 				<DependentsList
 					openEdit={openEdit}
-					onDelete={handleDelete}
+					onDelete={setPendingDelete}
 					deleting={deleting}
 					onAddFirst={openCreate}
 				/>
@@ -90,6 +102,28 @@ export function DependentsView() {
 				onClose={() => setDialogOpen(false)}
 				editing={editing}
 			/>
+
+			<AlertDialog
+				open={pendingDelete !== null}
+				onOpenChange={(open) => !open && setPendingDelete(null)}
+			>
+				<AlertDialogContent>
+					<AlertDialogHeader>
+						<AlertDialogTitle>Excluir dependente?</AlertDialogTitle>
+						<AlertDialogDescription>
+							Essa ação não pode ser desfeita.
+						</AlertDialogDescription>
+					</AlertDialogHeader>
+					<AlertDialogFooter>
+						<AlertDialogCancel>Cancelar</AlertDialogCancel>
+						<AlertDialogAction
+							onClick={() => pendingDelete && handleDelete(pendingDelete)}
+						>
+							Excluir
+						</AlertDialogAction>
+					</AlertDialogFooter>
+				</AlertDialogContent>
+			</AlertDialog>
 		</div>
 	);
 }

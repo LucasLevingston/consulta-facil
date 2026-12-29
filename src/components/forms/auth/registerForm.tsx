@@ -33,7 +33,7 @@ export function RegisterForm({ onSubmit, isPending }: RegisterFormProps) {
 				noValidate
 				data-testid="register-form"
 			>
-				<div className="grid grid-cols-2 gap-3">
+				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 					<CustomFormField
 						form={form}
 						fieldType={FormFieldType.INPUT}

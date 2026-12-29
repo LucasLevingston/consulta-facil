@@ -27,7 +27,7 @@ export const FileUploader = ({
 			{...getRootProps()}
 			className={`font-regular flex cursor-pointer flex-col  items-center justify-center gap-3 rounded-md text-[12px] ${files && files?.length > 0 && !imageProfile && "border border-dashed"} border-dark-500 p-5 dark:bg-dark-400`}
 		>
-			<input {...getInputProps()} />
+			<input {...getInputProps({ "aria-label": "Enviar arquivo" })} />
 			{files && files?.length > 0 ? (
 				imageProfile ? (
 					<Image
@@ -58,7 +58,9 @@ export const FileUploader = ({
 					/>
 					<div className="file-upload_label">
 						<p className="text-14-regular ">
-							<span className="text-green-500">Clique pra fazer o upload </span>
+							<span className="text-green-700 dark:text-green-500">
+								Clique pra fazer o upload{" "}
+							</span>
 							ou arraste o arquivo
 						</p>
 						<p className="text-12-regular">

@@ -21,9 +21,12 @@ export function ProfessionalSettingsFields({
 		<>
 			<div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8">
 				<ProfessionalDetailsForm
+					// Remonta quando o perfil chega, para preencher os campos.
+					key={profile?.id ?? "new"}
 					userId={userId}
 					userEmail={userEmail}
-					type="edit"
+					type={profile ? "edit" : "create"}
+					defaultData={profile}
 				/>
 			</div>
 			{profile && <BioForm professional={profile} />}

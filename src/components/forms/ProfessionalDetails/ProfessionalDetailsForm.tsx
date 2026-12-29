@@ -6,7 +6,6 @@ import CustomFormField, {
 import { CustomSubmitButton } from "@/components/custom/forms-components/custom-submit-button";
 import { Form } from "@/components/ui/form";
 import type { ProfessionalDetailsProps } from "./ProfessionalDetailsForm.types";
-import { ProfessionalPersonalFields } from "./ProfessionalPersonalFields";
 import { useProfessionalDetailsForm } from "./use-professional-details-form";
 
 function ProfessionalDetailsForm(props: ProfessionalDetailsProps) {
@@ -25,8 +24,6 @@ function ProfessionalDetailsForm(props: ProfessionalDetailsProps) {
 				onSubmit={form.handleSubmit(onSubmit)}
 				className="flex-1 space-y-12"
 			>
-				<ProfessionalPersonalFields form={form} />
-
 				<h2 className="sub-header">Informações Profissionais</h2>
 
 				<div className="flex flex-col gap-6 xl:flex-row">
@@ -58,6 +55,7 @@ function ProfessionalDetailsForm(props: ProfessionalDetailsProps) {
 					form={form}
 					name="licenseNumber"
 					fieldType={FormFieldType.INPUT}
+					label="Número do registro profissional"
 				/>
 
 				<CustomSubmitButton form={form}>

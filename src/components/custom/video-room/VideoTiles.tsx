@@ -1,6 +1,11 @@
 "use client";
 
-import { useLocalSessionId, useParticipantIds } from "@daily-co/daily-react";
+import {
+	DailyAudio,
+	DailyVideo,
+	useLocalSessionId,
+	useParticipantIds,
+} from "@daily-co/daily-react";
 
 export function VideoTiles() {
 	const localId = useLocalSessionId();
@@ -18,14 +23,11 @@ export function VideoTiles() {
 					key={id}
 					className="relative rounded-lg overflow-hidden bg-zinc-900 aspect-video"
 				>
-					<video
-						autoPlay
-						playsInline
-						muted={id === localId}
+					<DailyVideo
+						sessionId={id as string}
+						type="video"
+						mirror={id === localId}
 						className="w-full h-full object-cover"
-						ref={(el) => {
-							if (!el || !id) return;
-						}}
 					/>
 					{id === localId && (
 						<span className="absolute bottom-2 left-2 text-xs text-white/80 bg-black/40 px-1.5 py-0.5 rounded">
@@ -34,6 +36,7 @@ export function VideoTiles() {
 					)}
 				</div>
 			))}
+			<DailyAudio />
 		</div>
 	);
 }

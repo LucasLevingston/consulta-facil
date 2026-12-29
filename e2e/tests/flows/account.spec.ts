@@ -26,8 +26,8 @@ test.describe("Conta do paciente", () => {
 		await dialog.getByRole("button", { name: "Salvar" }).click();
 		await expect(page.getByText("Filha E2E")).toBeVisible();
 
-		page.on("dialog", (d) => d.accept());
 		await page.getByRole("button", { name: "Excluir dependente" }).click();
+		await page.getByRole("button", { name: "Excluir", exact: true }).click();
 		await expect(page.getByText("Filha E2E")).toHaveCount(0);
 	});
 

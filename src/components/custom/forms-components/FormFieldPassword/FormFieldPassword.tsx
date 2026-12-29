@@ -38,6 +38,7 @@ export function FormFieldPassword({ field, placeholder, disabled }: Props) {
 			<button
 				type="button"
 				onClick={() => setShowPassword(!showPassword)}
+				aria-label={showPassword ? "Ocultar senha" : "Mostrar senha"}
 				className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground transition hover:text-foreground"
 			>
 				{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}

@@ -9,6 +9,7 @@ import type { DayOfWeek } from "@/lib/schemas/schedule/days-of-week.schema";
 import type { TimeSlot } from "@/lib/types/time-slot";
 import { computeSlots } from "@/lib/utils/compute-slots";
 import { getBusySlotLabels } from "@/lib/utils/get-busy-slot-labels";
+import { getPastSlotLabels } from "@/lib/utils/get-past-slot-labels";
 import { JS_DAY_TO_DOW } from "@/utils/constants/day-to-dow";
 import { useProfessionalBusySlots } from "./use-professional-busy-slots";
 
@@ -58,8 +59,11 @@ export function useAppointmentSlots({
 			selectedService?.durationMinutes ??
 			daySchedule?.consultationDurationMinutes ??
 			0;
-		return getBusySlotLabels(availableSlots, busySlots, slotDuration);
-	}, [availableSlots, busySlots, daySchedule, selectedService]);
+		return new Set([
+			...getBusySlotLabels(availableSlots, busySlots, slotDuration),
+			...getPastSlotLabels(availableSlots, selectedDate),
+		]);
+	}, [availableSlots, busySlots, daySchedule, selectedService, selectedDate]);
 	const isQueueMode =
 		!!professionalId && !scheduleLoading && scheduleList.length === 0;
 	const isDayDisabled = (date: Date): boolean => {

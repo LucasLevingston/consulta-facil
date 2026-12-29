@@ -13,6 +13,7 @@ vi.mock("@/lib/api/professionals/professional-profile.api", () => ({
 	},
 }));
 
+import { applicationKeys } from "@/components/professionals/hooks";
 import { professionalProfileApi } from "@/lib/api/professionals/professional-profile.api";
 import { useUpdateProfessional } from "./use-update-professional";
 
@@ -44,5 +45,26 @@ describe("useUpdateProfessional", () => {
 		});
 		await waitFor(() => expect(result.current.isSuccess).toBe(true));
 		expect(mockUpdate).toHaveBeenCalledWith("prof-1", data);
+	});
+
+	it("invalida o perfil que preenche o formulário das configurações", async () => {
+		mockUpdate.mockResolvedValueOnce(professional as never);
+		const qc = new QueryClient();
+		qc.setQueryData(applicationKeys.status(), professional);
+		const { result } = renderHook(() => useUpdateProfessional(), {
+			wrapper: ({ children }: { children: React.ReactNode }) =>
+				createElement(QueryClientProvider, { client: qc }, children),
+		});
+
+		await act(async () => {
+			await result.current.mutateAsync({
+				professionalId: "prof-1",
+				data: {} as never,
+			});
+		});
+
+		expect(qc.getQueryState(applicationKeys.status())?.isInvalidated).toBe(
+			true,
+		);
 	});
 });

@@ -53,7 +53,10 @@ function PatientsContent() {
 				</div>
 
 				<Select value={sort} onValueChange={(v) => updateParams({ sort: v })}>
-					<SelectTrigger className="w-full rounded-xl sm:w-[180px]">
+					<SelectTrigger
+						aria-label="Ordenar pacientes"
+						className="w-full rounded-xl sm:w-[180px]"
+					>
 						<SelectValue placeholder="Ordenar por" />
 					</SelectTrigger>
 					<SelectContent>

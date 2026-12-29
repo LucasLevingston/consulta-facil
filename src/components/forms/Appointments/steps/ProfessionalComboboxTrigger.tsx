@@ -24,6 +24,9 @@ export function ProfessionalComboboxTrigger({
 			variant="outline"
 			role="combobox"
 			aria-expanded={open}
+			aria-label={
+				selected ? `Profissional: ${selected.name}` : "Buscar profissional"
+			}
 			disabled={disabled}
 			className={cn(
 				"w-full justify-between rounded-xl border-border h-auto py-3 px-4",

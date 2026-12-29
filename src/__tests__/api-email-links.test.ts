@@ -7,14 +7,27 @@ import nextConfig from "../../next.config.mjs";
 const EMAIL_PATHS = ["/reset-password", "/planos", "/auth/magic-link/verify"];
 
 describe("links dos e-mails da API", () => {
+	it("tem uma regra só por endereço, e /planos abre a assinatura", async () => {
+		const redirects = (await nextConfig.redirects?.()) ?? [];
+		const sources = redirects.map((redirect) => redirect.source);
+
+		expect(new Set(sources).size).toBe(sources.length);
+		expect(redirects.find((r) => r.source === "/planos")?.destination).toBe(
+			"/settings/billing",
+		);
+	});
+
 	it.each(EMAIL_PATHS)("%s leva a uma página existente", async (emailPath) => {
 		const redirects = (await nextConfig.redirects?.()) ?? [];
 		const target =
 			redirects.find((redirect) => redirect.source === emailPath)
 				?.destination ?? emailPath;
 
-		expect(existsSync(path.resolve("src/app", `.${target}`, "page.tsx"))).toBe(
-			true,
+		// Grupos de rota como (protected) não aparecem no endereço.
+		const exists = ["src/app", "src/app/(protected)"].some((root) =>
+			existsSync(path.resolve(root, `.${target}`, "page.tsx")),
 		);
+
+		expect(exists).toBe(true);
 	});
 });

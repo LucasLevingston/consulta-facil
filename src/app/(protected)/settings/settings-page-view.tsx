@@ -5,6 +5,7 @@ import { usePermission } from "@/components/auth/hooks";
 import { AvatarUpload } from "@/components/custom/avatar-upload";
 import PageHeader from "@/components/custom/page-header";
 import { useApplicationStatus } from "@/components/professionals/hooks";
+import { DataPrivacyCard } from "@/components/profile/data-privacy";
 import { NotificationPreferencesCard } from "@/components/profile/notification-preferences";
 import {
 	Card,
@@ -64,6 +65,7 @@ export function SettingsPageView() {
 					/>
 				)
 			)}
+			<DataPrivacyCard />
 		</div>
 	);
 }

@@ -8,6 +8,7 @@ import LoginForm from "@/components/forms/auth/LoginForm";
 import SocialAuthButtons from "@/components/forms/auth/SocialAuthButtons";
 import { env } from "@/env";
 import type { LoginInput } from "@/features/auth";
+import { getSafeRedirect } from "@/lib/utils/get-safe-redirect";
 import AuthMobileLogo from "../AuthMobileLogo";
 import { useLogin } from "../hooks";
 
@@ -24,8 +25,7 @@ export default function LoginContent() {
 		try {
 			await login.mutateAsync(values);
 			toast.success("Login feito com sucesso!");
-			const redirect = searchParams.get("redirect");
-			router.push(redirect ?? "/dashboard");
+			router.push(getSafeRedirect(searchParams.get("redirect"), "/dashboard"));
 		} catch {
 			toast.error("E-mail ou senha incorretos.");
 		}
@@ -62,15 +62,6 @@ export default function LoginContent() {
 				</div>
 
 				<LoginForm onSubmit={handleLoginSubmit} isPending={login.isPending} />
-
-				<div className="text-right -mt-4">
-					<Link
-						href="/auth/forgot-password"
-						className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-					>
-						Esqueceu sua senha?
-					</Link>
-				</div>
 
 				<p className="text-center text-sm text-muted-foreground">
 					Não tem uma conta?{" "}

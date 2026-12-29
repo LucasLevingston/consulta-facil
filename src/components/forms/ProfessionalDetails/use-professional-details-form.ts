@@ -15,8 +15,6 @@ import {
 import { useUpdateProfessional } from "./use-update-professional";
 
 export function useProfessionalDetailsForm({
-	userId,
-	userEmail,
 	type,
 	defaultData,
 }: ProfessionalDetailsProps) {
@@ -27,19 +25,9 @@ export function useProfessionalDetailsForm({
 	const form = useForm<z.infer<typeof ProfessionalFormValidation>>({
 		resolver: zodResolver(ProfessionalFormValidation),
 		defaultValues: {
-			name: defaultData?.name ?? "",
-			email: defaultData?.email ?? userEmail,
-			phone: defaultData?.phone ?? "",
-			gender: "",
-			birthDate: new Date(),
-			cpf: "",
-			address: "",
 			profession: defaultData?.profession ?? "",
 			specialty: defaultData?.specialty ?? "",
 			licenseNumber: defaultData?.licenseNumber ?? "",
-			identificationDocumentType: "",
-			identificationDocument: undefined,
-			privacyConsent: false,
 		},
 	});
 
@@ -58,24 +46,16 @@ export function useProfessionalDetailsForm({
 	const onSubmit = async (
 		values: z.infer<typeof ProfessionalFormValidation>,
 	) => {
-		const payload = {
-			name: values.name,
-			email: values.email,
-			profession: values.profession,
-			specialty: values.specialty,
-			licenseNumber: values.licenseNumber,
-			phone: values.phone,
-		};
-
 		try {
 			if (type === "create") {
-				await createProfessional.mutateAsync(payload);
+				await createProfessional.mutateAsync(values);
 				toast.success("Dados salvos com sucesso!");
 				router.push("/");
 			} else {
+				// A rota identifica o perfil profissional, não o usuário.
 				await updateProfessional.mutateAsync({
-					professionalId: userId,
-					data: payload,
+					professionalId: defaultData?.id ?? "",
+					data: values,
 				});
 				toast.success("Dados salvos com sucesso!");
 			}

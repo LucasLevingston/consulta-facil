@@ -70,6 +70,8 @@ export function ClinicsLocationViewControls({ hook }: ClinicsFiltersProps) {
 					variant={fs.viewMode === "list" ? "default" : "ghost"}
 					size="sm"
 					onClick={() => actions.setViewMode("list")}
+					aria-label="Ver em lista"
+					aria-pressed={fs.viewMode === "list"}
 					className="rounded-none"
 				>
 					<LayoutList className="h-4 w-4" />
@@ -78,6 +80,8 @@ export function ClinicsLocationViewControls({ hook }: ClinicsFiltersProps) {
 					variant={fs.viewMode === "map" ? "default" : "ghost"}
 					size="sm"
 					onClick={() => actions.setViewMode("map")}
+					aria-label="Ver no mapa"
+					aria-pressed={fs.viewMode === "map"}
 					className="rounded-none"
 				>
 					<MapIcon className="h-4 w-4" />
