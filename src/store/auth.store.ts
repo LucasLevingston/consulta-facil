@@ -2,6 +2,7 @@ import { create } from "zustand";
 
 import { api } from "@/config/api";
 import { getStoredToken, setStoredToken } from "@/lib/utils/token-storage";
+import { revokeSession } from "./revoke-session";
 import { useUserStore } from "./useUserStore";
 
 interface AuthState {
@@ -89,19 +90,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 	logout: () => {
 		const { clearUser } = useUserStore.getState();
 		const token = get().token;
-		if (token) {
-			// Tells the API to blacklist this JWT. The header is explicit because the token is cleared below,
-			// before axios' request interceptor would read it. A failure must not block the local sign-out.
-			void (async () => {
-				try {
-					await api.post("/auth/logout", null, {
-						headers: { Authorization: `Bearer ${token}` },
-					});
-				} catch {
-					// Already expired or offline: the local sign-out still happens.
-				}
-			})();
-		}
+		if (token) void revokeSession(token);
 		set({ token: null, isAuthenticated: false });
 		clearUser();
 		setStoredToken(null);
