@@ -72,8 +72,8 @@ export default function TermsOfServicePage() {
 					<Link href="/privacy-policy" className="text-primary hover:underline">
 						Política de Privacidade
 					</Link>
-					. Ao encerrar a conta, o acesso é encerrado e os registros são
-					mantidos.
+					. Ao encerrar a conta, o acesso é bloqueado e os registros são
+					mantidos, como descrito nela.
 				</p>
 			</LegalSection>
 

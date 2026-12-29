@@ -99,10 +99,15 @@ export default function PrivacyPolicyPage() {
 
 			<LegalSection title="7. Encerramento da conta e guarda dos registros">
 				<p>
-					Ao encerrar a conta, você perde o acesso e os dados de identificação
-					do cadastro são removidos. Já os registros são mantidos, incluindo
-					documentos, dados de saúde, mensagens, endereço e atendimentos.
-					Prontuários são guardados por no mínimo 20 anos (Lei nº 13.787/2018).
+					Ao encerrar a conta, o acesso fica bloqueado e as sessões e a foto de
+					perfil são apagadas. Se houver prontuário, ele e a identificação
+					ligada a ele são mantidos pelo prazo legal (mínimo de 20 anos, Lei nº
+					13.787/2018). Sem registros clínicos, os dados de identificação da
+					conta são anonimizados.
+				</p>
+				<p>
+					Nos dois casos os registros são mantidos, incluindo documentos, dados
+					de saúde, mensagens, endereço e atendimentos.
 				</p>
 			</LegalSection>
 
