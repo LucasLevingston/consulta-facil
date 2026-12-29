@@ -89,4 +89,15 @@ describe("DataPrivacyCard", () => {
 		expect(text).toContain("Os registros são mantidos");
 		expect(text).not.toMatch(/apagad|exclusão|excluir/i);
 	});
+
+	it("explica a guarda do prontuário e a anonimização", async () => {
+		renderCard();
+		await userEvent.click(
+			screen.getByRole("button", { name: "Encerrar minha conta" }),
+		);
+		const text = (await screen.findByRole("alertdialog")).textContent ?? "";
+		expect(text).toContain("sessões e a foto de perfil são apagadas");
+		expect(text).toContain("mínimo de 20 anos, Lei nº 13.787/2018");
+		expect(text).toContain("Sem registros clínicos");
+	});
 });

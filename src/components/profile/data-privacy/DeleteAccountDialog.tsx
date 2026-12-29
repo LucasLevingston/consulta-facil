@@ -26,10 +26,12 @@ export function DeleteAccountDialog() {
 				<AlertDialogHeader>
 					<AlertDialogTitle>Encerrar sua conta?</AlertDialogTitle>
 					<AlertDialogDescription>
-						Sua conta será encerrada e você perderá o acesso. Nome, e-mail, CPF,
-						telefone, data de nascimento e gênero saem do cadastro da conta, e a
-						foto deixa de aparecer. Os registros são mantidos, incluindo
-						documentos, dados de saúde, mensagens e endereço. Se você tem uma
+						Sua conta será encerrada e você perderá o acesso. As sessões e a
+						foto de perfil são apagadas. Se houver prontuário, ele e a
+						identificação ligada a ele são mantidos pelo prazo legal (mínimo de
+						20 anos, Lei nº 13.787/2018). Sem registros clínicos, os dados de
+						identificação da conta são anonimizados. Os registros são mantidos,
+						incluindo documentos, mensagens e endereço. Se você tem uma
 						assinatura, peça o cancelamento antes. Essa ação não pode ser
 						desfeita.
 					</AlertDialogDescription>
