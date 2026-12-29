@@ -29,4 +29,12 @@ describe("PrivacyPolicyPage", () => {
 		expect(text).toContain("os registros são mantidos");
 		expect(text).not.toContain("Enquanto a conta existir");
 	});
+
+	it("explica a guarda do prontuário e a anonimização", () => {
+		render(<PrivacyPolicyPage />);
+		const text = document.body.textContent ?? "";
+		expect(text).toContain("sessões e a foto de perfil são apagadas");
+		expect(text).toContain("mínimo de 20 anos, Lei nº 13.787/2018");
+		expect(text).toContain("Sem registros clínicos");
+	});
 });
