@@ -1,8 +1,8 @@
 export const dynamic = "force-dynamic";
 
 import { CreditCard } from "lucide-react";
-
 import PageHeader from "@/components/custom/page-header";
+import { CancelSubscription } from "@/components/custom/plans/cancel-subscription/cancel-subscription";
 import Plans from "@/components/custom/plans/Plans";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 
@@ -17,6 +17,7 @@ export default function BillingPage() {
 			<SuspenseBoundary>
 				<Plans />
 			</SuspenseBoundary>
+			<CancelSubscription />
 		</div>
 	);
 }
