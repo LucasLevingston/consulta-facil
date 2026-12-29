@@ -13,6 +13,11 @@ export default defineConfig({
 		environment: "jsdom",
 		globals: true,
 		setupFiles: "./src/__tests__/setup.ts",
+		// Component tests exercise the payment screens; the off state is tested with a mocked env.
+		env: {
+			NEXT_PUBLIC_ONLINE_PAYMENTS_ENABLED: "true",
+			NEXT_PUBLIC_BILLING_WALLET_ENABLED: "true",
+		},
 		execArgv: nodeHasWebStorage ? ["--no-experimental-webstorage"] : [],
 		// Dialog/form tests driven by userEvent take several seconds once v8
 		// coverage instrumentation is on and the machine is busy (pre-push, CI);

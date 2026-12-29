@@ -4,6 +4,7 @@ import { CreditCard } from "lucide-react";
 import { toast } from "sonner";
 import { CustomButton } from "@/components/custom/custom-button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { env } from "@/env";
 import type { AppointmentPaymentSectionProps } from "./AppointmentPaymentSection.types";
 import { useCreatePayment } from "./use-create-payment";
 
@@ -32,7 +33,10 @@ export function AppointmentPaymentSection({
 		);
 	}
 
-	if (appointment.status === "CANCELED") {
+	if (
+		appointment.status === "CANCELED" ||
+		!env.NEXT_PUBLIC_ONLINE_PAYMENTS_ENABLED
+	) {
 		return null;
 	}
 

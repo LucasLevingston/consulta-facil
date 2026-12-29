@@ -10,6 +10,7 @@ import {
 	User,
 	Wallet,
 } from "lucide-react";
+import { env } from "@/env";
 
 type NavLink = {
 	href: string;
@@ -18,7 +19,7 @@ type NavLink = {
 	roles?: string[];
 };
 
-export const SETTINGS_LINKS: NavLink[] = [
+const ALL_SETTINGS_LINKS: NavLink[] = [
 	{
 		href: "/settings",
 		label: "Meu perfil",
@@ -78,3 +79,8 @@ export const SETTINGS_LINKS: NavLink[] = [
 		roles: ["PROFESSIONAL", "ADMIN"],
 	},
 ];
+
+export const SETTINGS_LINKS = ALL_SETTINGS_LINKS.filter(
+	(link) =>
+		env.NEXT_PUBLIC_BILLING_WALLET_ENABLED || link.href !== "/settings/wallet",
+);
