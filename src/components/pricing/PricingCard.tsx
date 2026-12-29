@@ -74,7 +74,7 @@ export function PricingCard({
 					className="w-full"
 					variant={isPopular ? "default" : "outline"}
 				>
-					{isFree ? "Começar grátis" : "7 dias grátis"}
+					{isFree ? "Começar grátis" : "14 dias grátis"}
 				</CustomButton>
 			</Link>
 		</div>

@@ -69,9 +69,9 @@ test.describe("Trial landing page", () => {
 });
 
 test.describe("Pricing page", () => {
-	test("shows updated 7-day copy", async ({ page }) => {
+	test("shows 14-day trial copy", async ({ page }) => {
 		await page.goto("/pricing");
-		await expect(page.getByText(/7 dias/i).first()).toBeVisible();
+		await expect(page.getByText(/14 dias/i).first()).toBeVisible();
 	});
 
 	test("shows all 4 professional plans", async ({ page }) => {

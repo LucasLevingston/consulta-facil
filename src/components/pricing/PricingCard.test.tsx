@@ -43,8 +43,8 @@ describe("PricingCard", () => {
 		expect(screen.getByText("Começar grátis")).toBeInTheDocument();
 	});
 
-	it("renders 7 dias grátis CTA for paid tier", () => {
+	it("renders 14 dias grátis CTA for paid tier", () => {
 		render(<PricingCard {...baseProps} />);
-		expect(screen.getByText("7 dias grátis")).toBeInTheDocument();
+		expect(screen.getByText("14 dias grátis")).toBeInTheDocument();
 	});
 });
