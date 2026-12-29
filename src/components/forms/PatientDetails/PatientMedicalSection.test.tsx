@@ -29,7 +29,7 @@ const mockForm = {
 describe("PatientMedicalSection", () => {
 	it("renders section with correct title", () => {
 		render(<PatientMedicalSection form={mockForm} />);
-		expect(screen.getByText("Informações Médicas")).toBeInTheDocument();
+		expect(screen.getByText("Informações de Saúde")).toBeInTheDocument();
 	});
 
 	it("renders allergies field", () => {
@@ -50,14 +50,14 @@ describe("PatientMedicalSection", () => {
 			screen.getByTestId("field-familyMedicalHistory"),
 		).toBeInTheDocument();
 		expect(
-			screen.getByText("Histórico Médico Familiar (se relevante)"),
+			screen.getByText("Histórico de Saúde Familiar (se relevante)"),
 		).toBeInTheDocument();
 	});
 
 	it("renders past medical history field", () => {
 		render(<PatientMedicalSection form={mockForm} />);
 		expect(screen.getByTestId("field-pastMedicalHistory")).toBeInTheDocument();
-		expect(screen.getByText("Histórico Médico Anterior")).toBeInTheDocument();
+		expect(screen.getByText("Histórico de Saúde Anterior")).toBeInTheDocument();
 	});
 
 	it("passes correct placeholders to all fields", () => {

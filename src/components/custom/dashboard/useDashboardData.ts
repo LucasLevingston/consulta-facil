@@ -22,8 +22,8 @@ export function useDashboardData(isProfessional: boolean, isPatient: boolean) {
 	const professionalQuery = useProfessionalAppointments(
 		isProfessional ? professionalId : "",
 	);
-	const { mutateAsync: confirm } = useConfirmAppointment();
-	const { mutateAsync: complete } = useCompleteAppointment();
+	const { mutate: confirm } = useConfirmAppointment();
+	const { mutate: complete } = useCompleteAppointment();
 
 	const appointments = isProfessional
 		? (professionalQuery.data?.content ?? [])
@@ -55,5 +55,9 @@ export function useDashboardData(isProfessional: boolean, isPatient: boolean) {
 			.slice(0, isProfessional ? 5 : 3);
 	}, [appointments, isProfessional]);
 
-	return { user, stats, upcoming, confirm, complete };
+	const { isError, refetch } = isProfessional
+		? professionalQuery
+		: patientQuery;
+
+	return { user, stats, upcoming, confirm, complete, isError, refetch };
 }

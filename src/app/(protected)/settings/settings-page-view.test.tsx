@@ -28,6 +28,9 @@ vi.mock("@/components/profile/notification-preferences", () => ({
 		<div data-testid="notification-preferences">Notification Preferences</div>
 	),
 }));
+vi.mock("@/components/profile/data-privacy", () => ({
+	DataPrivacyCard: () => <div data-testid="data-privacy">Data Privacy</div>,
+}));
 vi.mock("./patient-settings-fields", () => ({
 	PatientSettingsFields: ({ userId }: { userId: string }) => (
 		<div data-testid="patient-settings">Patient Settings ({userId})</div>

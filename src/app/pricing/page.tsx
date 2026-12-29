@@ -1,15 +1,16 @@
 import type { Metadata } from "next";
 import { PricingPlans } from "@/components/pricing/PricingPlans";
+import { SITE_URL } from "@/lib/constants/site";
 
 export const metadata: Metadata = {
 	title: "Planos e Preços",
 	description:
-		"Planos para profissionais de saúde autônomos e clínicas. A partir de R$ 0. Teste grátis por 7 dias.",
+		"Planos para profissionais de saúde autônomos e clínicas. A partir de R$ 0. 14 dias de teste para profissionais.",
 	openGraph: {
-		title: "Planos e Preços | ConsultaFácil",
+		title: "Planos e Preços | Saúde Fácil",
 		description:
-			"Planos para profissionais de saúde e clínicas. 7 dias grátis sem cartão.",
-		url: "https://consulta-facil-next.vercel.app/pricing",
+			"Planos Gratuito, Essencial, Pro, Premium e Clínica. 14 dias de teste sem cartão.",
+		url: `${SITE_URL}/pricing`,
 	},
 };
 

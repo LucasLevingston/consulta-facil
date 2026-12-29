@@ -22,7 +22,7 @@ export function getLabelByFormName(name: string): string {
 		allergies: "Alergias",
 		currentMedication: "Medicamentos Atuais",
 		familyMedicalHistory: "Histórico Familiar",
-		pastMedicalHistory: "Histórico Médico",
+		pastMedicalHistory: "Histórico de Saúde",
 		identificationDocumentType: "Tipo de Documento",
 		identificationDocument: "Documento",
 	};

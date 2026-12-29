@@ -1,6 +1,5 @@
 "use client";
 
-import { toast } from "sonner";
 import {
 	useCompleteAppointment,
 	useConfirmAppointment,
@@ -33,22 +32,6 @@ export function AppointmentActions({ appointment }: AppointmentActionsProps) {
 
 	if (!canCancel && !canConfirm && !canComplete && !canRate) return null;
 
-	const handleConfirm = async () => {
-		try {
-			await confirm.mutateAsync(appointment.id);
-		} catch {
-			toast.error("Erro ao confirmar consulta.");
-		}
-	};
-
-	const handleComplete = async () => {
-		try {
-			await complete.mutateAsync(appointment.id);
-		} catch {
-			toast.error("Erro ao concluir consulta.");
-		}
-	};
-
 	return (
 		<div className="flex gap-1">
 			{canConfirm && (
@@ -57,7 +40,7 @@ export function AppointmentActions({ appointment }: AppointmentActionsProps) {
 					size="sm"
 					className="text-green-500 hover:text-green-400"
 					disabled={confirm.isPending}
-					onClick={handleConfirm}
+					onClick={() => confirm.mutate(appointment.id)}
 				>
 					{confirm.isPending ? "..." : "Confirmar"}
 				</Button>
@@ -68,7 +51,7 @@ export function AppointmentActions({ appointment }: AppointmentActionsProps) {
 					size="sm"
 					className="text-blue-500 hover:text-blue-400"
 					disabled={complete.isPending}
-					onClick={handleComplete}
+					onClick={() => complete.mutate(appointment.id)}
 				>
 					{complete.isPending ? "..." : "Concluir"}
 				</Button>

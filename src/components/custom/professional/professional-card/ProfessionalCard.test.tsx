@@ -48,9 +48,9 @@ describe("ProfessionalCard", () => {
 		expect(screen.getByText("4,8")).toBeInTheDocument();
 	});
 
-	it("renders CRM license number", () => {
+	it("renders license number", () => {
 		render(<ProfessionalCard professional={professional} />);
-		expect(screen.getByText(/CRM: CRM-12345/)).toBeInTheDocument();
+		expect(screen.getByText(/Registro: CRM-12345/)).toBeInTheDocument();
 	});
 
 	it("renders appointment button by default", () => {

@@ -87,7 +87,7 @@ describe("initFaro", () => {
 		expect(initializeFaro).toHaveBeenCalledWith(
 			expect.objectContaining({
 				url: "https://faro.example.com/collect",
-				app: expect.objectContaining({ name: "consulta-facil-web" }),
+				app: expect.objectContaining({ name: "saude-facil-web" }),
 			}),
 		);
 		expect(faroState.instance).toBe(fakeInstance);

@@ -5,6 +5,7 @@ import { useDeferredValue } from "react";
 import { useAllAdminAppointments } from "@/components/appointments/hooks";
 import { AppointmentPaymentCard } from "@/components/custom/appointment/AppointmentPaymentCard";
 import { CustomPagination } from "@/components/custom/custom-pagination";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import PageHeader from "@/components/custom/page-header";
 import { Input } from "@/components/ui/input";
 import {
@@ -23,7 +24,7 @@ export function AdminPaymentsContent() {
 	const statusFilter = get("status");
 	const debouncedSearch = useDeferredValue(search);
 
-	const { data } = useAllAdminAppointments(page, PAGE_SIZE);
+	const { data, isError, refetch } = useAllAdminAppointments(page, PAGE_SIZE);
 
 	const allAppointments = data?.content ?? [];
 
@@ -56,7 +57,7 @@ export function AdminPaymentsContent() {
 			{totalPaid > 0 && (
 				<div className="rounded-2xl border border-border bg-card p-4">
 					<p className="text-sm text-muted-foreground">
-						Total recebido na plataforma
+						Total recebido nesta página
 					</p>
 					<p className="text-2xl font-bold text-foreground">
 						{totalPaid.toLocaleString("pt-BR", {
@@ -98,7 +99,12 @@ export function AdminPaymentsContent() {
 				</Select>
 			</div>
 
-			{appointments.length === 0 ? (
+			{isError ? (
+				<ErrorState
+					message="Não foi possível carregar os pagamentos."
+					onRetry={() => refetch()}
+				/>
+			) : appointments.length === 0 ? (
 				<div className="flex h-48 items-center justify-center rounded-2xl border border-dashed border-border">
 					<p className="text-sm text-muted-foreground">
 						Nenhum pagamento encontrado.

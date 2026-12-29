@@ -127,7 +127,7 @@ describe("FileUploader", () => {
 		);
 
 		const greenText = screen.getByText("Clique pra fazer o upload");
-		expect(greenText).toHaveClass("text-green-500");
+		expect(greenText).toHaveClass("text-green-700");
 	});
 
 	it("renders file input", () => {

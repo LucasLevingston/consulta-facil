@@ -7,9 +7,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
 	title: "Encontre Profissionais de Saúde",
 	description:
-		"Busque médicos, dentistas, psicólogos e outros profissionais de saúde próximos a você. Agende consultas online com facilidade.",
+		"Busque psicólogos, nutricionistas, médicos, dentistas, fisioterapeutas e outros profissionais de saúde próximos a você. Agende consultas online com facilidade.",
 	openGraph: {
-		title: "Encontre Profissionais de Saúde | ConsultaFácil",
+		title: "Encontre Profissionais de Saúde | Saúde Fácil",
 		description:
 			"Busque profissionais de saúde próximos e agende consultas online.",
 	},

@@ -28,8 +28,8 @@ describe("PricingCard", () => {
 		expect(screen.getByText("Mais popular")).toBeInTheDocument();
 	});
 
-	it("renders 7 dias grátis CTA for a paid plan", () => {
+	it("renders 14 dias grátis CTA for a paid plan", () => {
 		render(<PricingCard {...baseProps} />);
-		expect(screen.getByText("7 dias grátis")).toBeInTheDocument();
+		expect(screen.getByText("14 dias grátis")).toBeInTheDocument();
 	});
 });

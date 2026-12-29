@@ -12,7 +12,7 @@ describe("PricingPlans", () => {
 		expect(screen.getByText(/Planos simples/)).toBeInTheDocument();
 		expect(
 			screen.getByText(
-				"7 dias de teste grátis em qualquer plano. Sem cartão de crédito.",
+				"14 dias de teste para profissionais. Sem cartão de crédito.",
 			),
 		).toBeInTheDocument();
 		expect(screen.getByTestId("public-plan-cards")).toBeInTheDocument();

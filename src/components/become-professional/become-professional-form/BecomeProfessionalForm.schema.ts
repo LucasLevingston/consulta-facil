@@ -13,7 +13,7 @@ export const becomeProfessionalSchema = z.object({
 		.max(50, "Número de registro muito longo")
 		.regex(
 			/^[A-Za-z]+\/[A-Z]{2}\s\d+$/,
-			"Formato inválido. Use o padrão: CONSELHO/UF 123456 (ex: CRM/SP 123456)",
+			"Formato inválido. Use o padrão: CONSELHO/UF 123456 (ex: CRP/SP 123456)",
 		),
 });
 

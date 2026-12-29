@@ -213,3 +213,14 @@
 		transform: translateY(10px);
 	}
 }
+
+@media (prefers-reduced-motion: reduce) {
+	.glitch-text,
+	.glitch-text-shadow,
+	.glitch-text-shadow-2,
+	.glitch-message,
+	.glitch-subtitle,
+	.glitch-line {
+		animation: none;
+	}
+}

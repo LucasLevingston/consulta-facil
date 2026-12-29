@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { Inter } from "next/font/google";
+import { getFeatureFlags } from "@/config/features";
+import { SITE_URL } from "@/lib/constants/site";
 import Providers from "@/providers";
 
 const inter = Inter({
@@ -8,27 +10,27 @@ const inter = Inter({
 	subsets: ["latin"],
 });
 
+const video = getFeatureFlags().video ? "telemedicina, " : "";
+const description = `Agenda online, prontuário eletrônico, ${video}gestão completa para profissionais e clínicas de saúde. 14 dias de teste para profissionais.`;
+
 export const metadata: Metadata = {
-	metadataBase: new URL("https://consulta-facil-next.vercel.app"),
+	metadataBase: new URL(SITE_URL),
 	title: {
-		default: "ConsultaFácil — Plataforma para Profissionais de Saúde",
-		template: "%s | ConsultaFácil",
+		default: "Saúde Fácil — Plataforma para Profissionais de Saúde",
+		template: "%s | Saúde Fácil",
 	},
-	description:
-		"Agenda online, prontuário eletrônico, telemedicina e gestão completa para profissionais e clínicas de saúde. Experimente grátis por 7 dias.",
+	description,
 	openGraph: {
 		type: "website",
 		locale: "pt_BR",
-		siteName: "ConsultaFácil",
-		title: "ConsultaFácil — Plataforma para Profissionais de Saúde",
-		description:
-			"Agenda online, prontuário eletrônico, telemedicina e gestão completa para profissionais e clínicas de saúde. Experimente grátis por 7 dias.",
+		siteName: "Saúde Fácil",
+		title: "Saúde Fácil — Plataforma para Profissionais de Saúde",
+		description,
 	},
 	twitter: {
 		card: "summary_large_image",
-		title: "ConsultaFácil — Plataforma para Profissionais de Saúde",
-		description:
-			"Agenda online, prontuário eletrônico, telemedicina e gestão completa para profissionais e clínicas de saúde. Experimente grátis por 7 dias.",
+		title: "Saúde Fácil — Plataforma para Profissionais de Saúde",
+		description,
 	},
 };
 

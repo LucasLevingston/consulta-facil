@@ -1,11 +1,11 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "Consulta Fácil API",
-    "description": "API para agendamento de consultas médicas com autenticação JWT",
+    "title": "Saúde Fácil API",
+    "description": "API para agendamento de consultas e atendimentos de saúde com autenticação JWT",
     "contact": {
-      "name": "Consulta Fácil Team",
-      "email": "support@consultafacil.com"
+      "name": "Saúde Fácil Team",
+      "email": "suporte@example.com"
     },
     "version": "1.0.0"
   },
@@ -15,7 +15,7 @@
       "description": "Local Development Server"
     },
     {
-      "url": "https://api.consultafacil.com/api/v1",
+      "url": "/v1",
       "description": "Production Server"
     }
   ],

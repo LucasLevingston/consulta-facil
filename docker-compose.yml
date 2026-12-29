@@ -3,7 +3,7 @@ version: "3.8"
 services:
   db:
     image: postgres:16-alpine
-    container_name: consulta_facil_db
+    container_name: saude_facil_db
     restart: always
     ports:
       - "5432:5432"
@@ -23,7 +23,7 @@ services:
     build:
       context: ../api
       dockerfile: Dockerfile
-    container_name: consulta_facil_api
+    container_name: saude_facil_api
     restart: always
     ports:
       - "8080:8080"
@@ -46,7 +46,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: consulta_facil_web
+    container_name: saude_facil_web
     restart: always
     ports:
       - "3000:3000"

@@ -31,7 +31,12 @@ export const CustomButton = ({
 	...props
 }: CustomButtonProps) => {
 	return (
-		<Button {...props} className={cn(baseStyles, variants[variant], className)}>
+		<Button
+			{...props}
+			// Without this, a ghost button keeps the default blue background of Button.
+			variant={variant === "ghost" ? "ghost" : "default"}
+			className={cn(baseStyles, variants[variant], className)}
+		>
 			{children}
 		</Button>
 	);

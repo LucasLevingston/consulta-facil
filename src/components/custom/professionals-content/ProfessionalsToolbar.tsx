@@ -46,6 +46,8 @@ export function ProfessionalsToolbar({
 						variant={viewMode === "list" ? "default" : "ghost"}
 						size="sm"
 						onClick={() => onSetViewMode("list")}
+						aria-label="Ver em lista"
+						aria-pressed={viewMode === "list"}
 						className="rounded-none"
 					>
 						<LayoutList className="h-4 w-4" />
@@ -54,6 +56,8 @@ export function ProfessionalsToolbar({
 						variant={viewMode === "map" ? "default" : "ghost"}
 						size="sm"
 						onClick={() => onSetViewMode("map")}
+						aria-label="Ver no mapa"
+						aria-pressed={viewMode === "map"}
 						className="rounded-none"
 					>
 						<MapIcon className="h-4 w-4" />

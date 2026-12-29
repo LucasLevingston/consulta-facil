@@ -7,7 +7,7 @@ Source: `src/lib/constants/permissions.ts`, `src/utils/constants/settings-links.
 | Role | Description | How assigned |
 |------|-------------|--------------|
 | `PATIENT` | Default role for new registrations | Assigned on register |
-| `PROFESSIONAL` | Healthcare provider (doctor, specialist, etc.) | ADMIN approves a professional application; role set on backend |
+| `PROFESSIONAL` | Healthcare provider (psychologist, nutritionist, physician, dentist, etc.) | ADMIN approves a professional application; role set on backend |
 | `ADMIN` | Platform superuser | Manual assignment |
 | `RECEPTIONIST` | Clinic front-desk staff with limited appointment access | Manual assignment |
 

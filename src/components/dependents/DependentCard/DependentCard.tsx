@@ -50,7 +50,7 @@ export function DependentCard({
 					</div>
 					<p className="text-xs text-muted-foreground">
 						{[
-							dep.cpf ?? "Sem CPF",
+							dep.cpf || "Sem CPF",
 							age != null ? `${age} anos` : null,
 							dep.gender ? GENDER_LABELS[dep.gender] : null,
 						]

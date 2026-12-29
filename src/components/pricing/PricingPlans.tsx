@@ -1,3 +1,4 @@
+import { CONTACT_EMAIL } from "@/lib/constants/site";
 import { PublicPlanCards } from "./PublicPlanCards";
 
 export function PricingPlans() {
@@ -12,14 +13,14 @@ export function PricingPlans() {
 						</span>
 					</h1>
 					<p className="mt-4 text-lg text-muted-foreground">
-						7 dias de teste grátis em qualquer plano. Sem cartão de crédito.
+						14 dias de teste para profissionais. Sem cartão de crédito.
 					</p>
 				</div>
 				<PublicPlanCards />
 				<p className="mt-8 text-center text-sm text-muted-foreground">
 					Precisa de mais?{" "}
 					<a
-						href="mailto:contato@consultafacil.com.br"
+						href={`mailto:${CONTACT_EMAIL}`}
 						className="text-primary underline-offset-4 hover:underline"
 					>
 						Fale conosco

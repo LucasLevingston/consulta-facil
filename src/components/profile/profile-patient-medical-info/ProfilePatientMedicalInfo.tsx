@@ -18,7 +18,7 @@ export function ProfilePatientMedicalInfo({
 			<CardHeader className="pb-3">
 				<CardTitle className="text-base flex items-center gap-2">
 					<FileText className="h-4 w-4 text-primary" />
-					Informações médicas
+					Informações de saúde
 				</CardTitle>
 			</CardHeader>
 			<CardContent className="space-y-4">
@@ -41,14 +41,14 @@ export function ProfilePatientMedicalInfo({
 						/>
 						<ProfileInfoRow
 							icon={FileText}
-							label="Histórico médico"
+							label="Histórico de saúde"
 							value={patientProfile?.pastMedicalHistory}
 						/>
 						{!patientProfile?.allergies &&
 							!patientProfile?.currentMedication && (
 								<div className="py-4 text-center space-y-2">
 									<p className="text-sm text-muted-foreground">
-										Nenhuma informação médica registrada
+										Nenhuma informação de saúde registrada
 									</p>
 									<Button
 										variant="outline"

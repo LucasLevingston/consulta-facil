@@ -2,6 +2,7 @@
 
 import { Search, UserRound } from "lucide-react";
 import { CustomPagination } from "@/components/custom/custom-pagination";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { PatientsGrid } from "@/components/patients/PatientsGrid";
@@ -24,6 +25,8 @@ function PatientsContent() {
 		search,
 		sort,
 		isAdmin,
+		isError,
+		refetch,
 		updateParams,
 	} = usePatientsPage();
 
@@ -53,7 +56,10 @@ function PatientsContent() {
 				</div>
 
 				<Select value={sort} onValueChange={(v) => updateParams({ sort: v })}>
-					<SelectTrigger className="w-full rounded-xl sm:w-[180px]">
+					<SelectTrigger
+						aria-label="Ordenar pacientes"
+						className="w-full rounded-xl sm:w-[180px]"
+					>
 						<SelectValue placeholder="Ordenar por" />
 					</SelectTrigger>
 					<SelectContent>
@@ -63,7 +69,14 @@ function PatientsContent() {
 				</Select>
 			</div>
 
-			<PatientsGrid patients={patients} />
+			{isError ? (
+				<ErrorState
+					message="Não foi possível carregar os pacientes."
+					onRetry={() => refetch()}
+				/>
+			) : (
+				<PatientsGrid patients={patients} />
+			)}
 
 			<CustomPagination
 				currentPage={page}

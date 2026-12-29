@@ -27,7 +27,7 @@ export function BottomNav() {
 							key={item.url}
 							href={item.url}
 							className={cn(
-								"flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-1 py-1.5 text-xs font-medium transition-colors",
+								"flex min-w-0 flex-1 flex-col items-center gap-1 rounded-xl px-0.5 py-1.5 text-[10px] font-medium sm:text-xs transition-colors",
 								active
 									? "text-primary"
 									: "text-muted-foreground hover:text-foreground",
@@ -39,7 +39,9 @@ export function BottomNav() {
 									active && "scale-110",
 								)}
 							/>
-							<span className="truncate leading-none">{item.title}</span>
+							<span className="max-w-full truncate leading-tight">
+								{item.title}
+							</span>
 						</Link>
 					);
 				})}

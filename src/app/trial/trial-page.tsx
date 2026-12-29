@@ -14,13 +14,15 @@ import {
 import Link from "next/link";
 import { CustomButton } from "@/components/custom/custom-button";
 import { PublicPlanCards } from "@/components/pricing/PublicPlanCards";
+import { getFeatureFlags } from "@/config/features";
+import { cn } from "@/lib/utils/cn";
 
-const features = [
+const baseFeatures = [
 	{
 		icon: Calendar,
 		title: "Agenda inteligente",
 		description:
-			"Gestão completa de horários com confirmações automáticas por SMS e email.",
+			"Gestão completa de horários com lembretes automáticos por e-mail.",
 	},
 	{
 		icon: FileText,
@@ -28,24 +30,14 @@ const features = [
 		description:
 			"Histórico completo do paciente acessível de qualquer lugar, com segurança.",
 	},
-	{
-		icon: Video,
-		title: "Telemedicina",
-		description:
-			"Consultas por vídeo integradas, sem necessidade de aplicativo extra.",
-	},
 ];
 
-const trialFeatures = [
-	"Agenda online sem limites",
-	"Prontuário eletrônico completo",
-	"Telemedicina (vídeo integrado)",
-	"Prescrições digitais",
-	"Anamnese com IA",
-	"Lembretes automáticos",
-	"Relatórios avançados",
-	"Suporte prioritário",
-];
+const videoFeature = {
+	icon: Video,
+	title: "Telemedicina",
+	description:
+		"Consultas por vídeo integradas, sem necessidade de aplicativo extra.",
+};
 
 const trustBadges = [
 	{ icon: ShieldCheck, label: "Sem cartão de crédito" },
@@ -54,6 +46,18 @@ const trustBadges = [
 ];
 
 export function TrialPage() {
+	const { video, ai } = getFeatureFlags();
+	const features = video ? [...baseFeatures, videoFeature] : baseFeatures;
+	const trialFeatures = [
+		"Agenda online sem limites",
+		"Prontuário eletrônico completo",
+		...(video ? ["Telemedicina (vídeo integrado)"] : []),
+		"Prescrições digitais",
+		...(ai ? ["Anamnese com IA"] : []),
+		"Lembretes automáticos",
+		"Relatórios avançados",
+	];
+
 	return (
 		<main className="overflow-x-hidden">
 			{/* Hero */}
@@ -69,7 +73,7 @@ export function TrialPage() {
 					</span>
 
 					<h1 className="mx-auto max-w-3xl text-4xl font-black tracking-tight sm:text-5xl md:text-6xl">
-						7 dias grátis.{" "}
+						14 dias grátis.{" "}
 						<span className="bg-gradient-to-r from-primary via-sky-400 to-secondary bg-clip-text text-transparent">
 							Sem cartão.
 						</span>{" "}
@@ -78,7 +82,7 @@ export function TrialPage() {
 
 					<p className="mx-auto mt-6 max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
 						Crie sua conta, configure sua agenda e comece a receber agendamentos
-						com o ConsultaFácil.
+						com o Saúde Fácil.
 					</p>
 
 					<div className="mt-10 flex flex-col items-center gap-4 sm:flex-row sm:justify-center">
@@ -146,7 +150,12 @@ export function TrialPage() {
 							Tudo que você precisa para crescer
 						</h2>
 					</div>
-					<div className="grid gap-8 sm:grid-cols-3">
+					<div
+						className={cn(
+							"grid gap-8",
+							video ? "sm:grid-cols-3" : "sm:grid-cols-2",
+						)}
+					>
 						{features.map(({ icon: Icon, title, description }) => (
 							<div
 								key={title}
@@ -173,7 +182,7 @@ export function TrialPage() {
 							Oferta especial
 						</span>
 						<h2 className="text-3xl font-black tracking-tight sm:text-4xl">
-							7 dias para testar tudo,{" "}
+							14 dias para testar tudo,{" "}
 							<span className="text-primary">sem compromisso</span>
 						</h2>
 						<p className="mt-3 text-muted-foreground">
@@ -193,7 +202,7 @@ export function TrialPage() {
 							href="/auth/register?trial=true"
 							className="mt-10 inline-block"
 						>
-							<CustomButton className="gap-2 px-10 py-6 text-base">
+							<CustomButton className="gap-2 px-6 py-6 sm:px-10 text-base">
 								Começar meu teste grátis
 								<ArrowRight className="h-5 w-5" />
 							</CustomButton>
@@ -262,7 +271,7 @@ export function TrialPage() {
 				<div className="container relative mx-auto px-4 text-center">
 					<h2 className="text-3xl font-black tracking-tight sm:text-4xl md:text-5xl">
 						Pronto para começar?{" "}
-						<span className="text-primary">E grátis por 7 dias.</span>
+						<span className="text-primary">E grátis por 14 dias.</span>
 					</h2>
 					<p className="mx-auto mt-4 max-w-md text-muted-foreground">
 						Sem burocracia. Configure seu perfil em minutos e comece a receber
@@ -270,7 +279,7 @@ export function TrialPage() {
 					</p>
 					<div className="mt-10 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
 						<Link href="/auth/register?trial=true">
-							<CustomButton className="gap-2 px-10 py-6 text-base">
+							<CustomButton className="gap-2 px-6 py-6 sm:px-10 text-base">
 								Começar meu teste grátis
 								<ArrowRight className="h-5 w-5" />
 							</CustomButton>

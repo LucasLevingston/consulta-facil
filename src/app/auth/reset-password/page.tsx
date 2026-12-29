@@ -4,7 +4,7 @@ import { ResetPasswordContent } from "@/components/auth/reset-password/ResetPass
 
 export const metadata: Metadata = {
 	title: "Redefinir senha",
-	description: "Crie uma nova senha para sua conta ConsultaFácil.",
+	description: "Crie uma nova senha para sua conta Saúde Fácil.",
 };
 
 export default function ResetPasswordPage() {

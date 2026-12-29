@@ -11,6 +11,17 @@ const nextConfig = {
 	},
 	async redirects() {
 		return [
+			// Endereços que a API escreve nos e-mails.
+			{
+				source: "/reset-password",
+				destination: "/auth/reset-password",
+				permanent: false,
+			},
+			{
+				source: "/planos",
+				destination: "/settings/billing",
+				permanent: false,
+			},
 			{
 				source: "/dashboard/schedule",
 				destination: "/settings/schedule",

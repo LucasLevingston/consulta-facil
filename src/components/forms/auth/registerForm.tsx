@@ -8,6 +8,7 @@ import CustomFormField, {
 	FormFieldType,
 } from "@/components/custom/forms-components/custom-form-field";
 import { CustomSubmitButton } from "@/components/custom/forms-components/custom-submit-button";
+import { RegisterTermsNotice } from "@/components/legal/RegisterTermsNotice";
 import { Form } from "@/components/ui/form";
 import { type RegisterInput, registerSchema } from "@/features/auth";
 import type { RegisterFormProps } from "./registerForm.types";
@@ -32,7 +33,7 @@ export function RegisterForm({ onSubmit, isPending }: RegisterFormProps) {
 				noValidate
 				data-testid="register-form"
 			>
-				<div className="grid grid-cols-2 gap-3">
+				<div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
 					<CustomFormField
 						form={form}
 						fieldType={FormFieldType.INPUT}
@@ -73,6 +74,8 @@ export function RegisterForm({ onSubmit, isPending }: RegisterFormProps) {
 				>
 					Criar conta
 				</CustomSubmitButton>
+
+				<RegisterTermsNotice />
 
 				<p className="text-center text-sm text-muted-foreground">
 					Já tem uma conta?{" "}

@@ -49,9 +49,7 @@ export function BottomCtaSection() {
 				</h2>
 
 				<p className="max-w-xl text-lg text-muted-foreground">
-					Junte-se a milhares de pacientes que já cuidam da saúde com mais
-					praticidade. Crie sua conta grátis e agende sua primeira consulta
-					hoje.
+					Crie sua conta grátis e agende sua próxima consulta com praticidade.
 				</p>
 
 				<div className="mt-2 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row">
@@ -72,7 +70,7 @@ export function BottomCtaSection() {
 				</div>
 
 				<p className="text-xs text-muted-foreground">
-					7 dias grátis · Sem cartão de crédito · Cancele quando quiser
+					Sem cartão de crédito · Cancele quando quiser
 				</p>
 			</div>
 		</section>

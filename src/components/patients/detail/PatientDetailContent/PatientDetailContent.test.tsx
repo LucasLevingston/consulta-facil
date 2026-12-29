@@ -223,3 +223,24 @@ describe("PatientDetailContent", () => {
 		expect(screen.getByTestId("patient-score-card")).toBeInTheDocument();
 	});
 });
+
+describe("PatientDetailContent when a request fails", () => {
+	it("says so instead of showing an empty record", () => {
+		vi.mocked(usePatientProfile).mockReturnValue({
+			data: { name: "Paciente Teste" },
+		} as never);
+		vi.mocked(usePatientAppointments).mockReturnValue({
+			data: undefined,
+		} as never);
+		vi.mocked(useMedicalRecords).mockReturnValue({
+			isError: true,
+			error: { response: { status: 500 } },
+			refetch: vi.fn(),
+		} as never);
+		render(<PatientDetailContent id="p-1" />);
+		expect(
+			screen.getByText("Não foi possível carregar os dados do paciente."),
+		).toBeInTheDocument();
+		expect(screen.queryByTestId("patient-detail-tabs")).toBeNull();
+	});
+});

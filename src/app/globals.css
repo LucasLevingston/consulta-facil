@@ -29,7 +29,7 @@
 	--secondary: #59a7be;
 	--secondary-foreground: oklch(1 0 0);
 	--muted: oklch(0.97 0 0);
-	--muted-foreground: oklch(0.556 0 0);
+	--muted-foreground: oklch(0.54 0 0);
 	--accent: oklch(0.97 0 0);
 	--accent-foreground: oklch(0.205 0 0);
 	--destructive: oklch(0.577 0.245 27.325);
@@ -135,6 +135,11 @@
 	--radius-2xl: calc(var(--radius) * 1.8);
 	--radius-3xl: calc(var(--radius) * 2.2);
 	--radius-4xl: calc(var(--radius) * 2.6);
+}
+
+/* The dark --primary is a button background; as text on dark surfaces it is unreadable. */
+.dark .text-primary {
+	color: var(--brand-blue);
 }
 
 @layer base {
