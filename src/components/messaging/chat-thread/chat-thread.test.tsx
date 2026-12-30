@@ -68,22 +68,28 @@ describe("ChatThread", () => {
 		setupChat();
 		mockUseConversationHistory.mockReturnValue({
 			data: {
-				content: [
+				pages: [
 					{
-						id: "m-2",
-						senderId: "u-2",
-						senderName: "Maria",
-						content: "Segunda mensagem",
-						sentAt: "2026-07-04T10:01:00Z",
-						isRead: true,
-					},
-					{
-						id: "m-1",
-						senderId: "u-1",
-						senderName: "Eu",
-						content: "Primeira mensagem",
-						sentAt: "2026-07-04T10:00:00Z",
-						isRead: true,
+						number: 0,
+						totalPages: 1,
+						content: [
+							{
+								id: "m-2",
+								senderId: "u-2",
+								senderName: "Maria",
+								content: "Segunda mensagem",
+								sentAt: "2026-07-04T10:01:00Z",
+								isRead: true,
+							},
+							{
+								id: "m-1",
+								senderId: "u-1",
+								senderName: "Eu",
+								content: "Primeira mensagem",
+								sentAt: "2026-07-04T10:00:00Z",
+								isRead: true,
+							},
+						],
 					},
 				],
 			},
@@ -140,5 +146,61 @@ describe("ChatThread", () => {
 		render(<ChatThread conversation={conversation} />);
 		expect(state.resetMessages).toHaveBeenCalled();
 		expect(markAsReadMutate).toHaveBeenCalledWith("c-1");
+	});
+
+	it("mostra mensagens antigas antes das já carregadas ao clicar em carregar anteriores", async () => {
+		setupChat();
+		const fetchNextPage = vi.fn();
+		mockUseConversationHistory.mockReturnValue({
+			data: {
+				pages: [
+					{
+						number: 0,
+						totalPages: 2,
+						content: [
+							{
+								id: "n-2",
+								senderId: "u-2",
+								senderName: "Maria",
+								content: "Mais nova",
+								sentAt: "2026-07-04T10:02:00Z",
+								isRead: true,
+							},
+						],
+					},
+				],
+			},
+			hasNextPage: true,
+			isFetchingNextPage: false,
+			fetchNextPage,
+		} as never);
+		render(<ChatThread conversation={conversation} />);
+
+		await userEvent.click(screen.getByText("Carregar mensagens anteriores"));
+		expect(fetchNextPage).toHaveBeenCalledTimes(1);
+	});
+
+	it("não mostra o botão de carregar anteriores sem páginas restantes", () => {
+		setupChat();
+		mockUseConversationHistory.mockReturnValue({
+			data: undefined,
+			hasNextPage: false,
+		} as never);
+		render(<ChatThread conversation={conversation} />);
+		expect(
+			screen.queryByText("Carregar mensagens anteriores"),
+		).not.toBeInTheDocument();
+	});
+
+	it("passa o refetch do histórico ao useChat para ressincronizar ao reconectar", () => {
+		setupChat();
+		const refetch = vi.fn();
+		mockUseConversationHistory.mockReturnValue({
+			data: undefined,
+			refetch,
+		} as never);
+		render(<ChatThread conversation={conversation} />);
+		const options = mockUseChat.mock.calls[0][1];
+		expect(options?.onReconnect).toBe(refetch);
 	});
 });

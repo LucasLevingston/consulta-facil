@@ -6,9 +6,10 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { useUserStore } from "@/features/auth";
-import type { MessageResponse } from "@/lib/schemas/messaging/message.schema";
 import { ChatMessageBubble } from "./ChatMessageBubble";
 import type { ChatThreadProps } from "./ChatThread.types";
+import { flattenHistoryPages } from "./flatten-history-pages";
+import { LoadOlderButton } from "./LoadOlderButton";
 import { mergeChatMessages } from "./merge-chat-messages";
 import { useChat } from "./use-chat";
 import { useConversationHistory } from "./use-conversation-history";
@@ -16,19 +17,17 @@ import { useMarkAsRead } from "./use-mark-as-read";
 
 export function ChatThread({ conversation }: ChatThreadProps) {
 	const user = useUserStore((s) => s.user);
-	const { data: historyPage } = useConversationHistory(conversation.id);
+	const history = useConversationHistory(conversation.id);
 	const markAsRead = useMarkAsRead();
 	const {
 		messages: liveMessages,
 		sendMessage,
 		resetMessages,
-	} = useChat(conversation.id);
+	} = useChat(conversation.id, { onReconnect: history.refetch });
 	const [input, setInput] = useState("");
 	const bottomRef = useRef<HTMLDivElement>(null);
 
-	const historicalMessages: MessageResponse[] = historyPage?.content
-		? [...historyPage.content].reverse()
-		: [];
+	const historicalMessages = flattenHistoryPages(history.data?.pages);
 
 	useEffect(() => {
 		resetMessages();
@@ -67,6 +66,11 @@ export function ChatThread({ conversation }: ChatThreadProps) {
 				<p className="text-sm font-medium">{conversation.otherUserName}</p>
 			</div>
 			<div className="flex-1 space-y-3 overflow-y-auto px-4 py-4">
+				<LoadOlderButton
+					hasMore={!!history.hasNextPage}
+					isLoading={history.isFetchingNextPage}
+					onLoadOlder={() => history.fetchNextPage()}
+				/>
 				{allMessages.map((msg, i) => (
 					<ChatMessageBubble
 						key={msg.id ?? `live-${i}`}

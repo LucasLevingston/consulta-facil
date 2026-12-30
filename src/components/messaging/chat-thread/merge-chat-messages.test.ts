@@ -32,4 +32,9 @@ describe("mergeChatMessages", () => {
 	it("returns an empty list when there are no messages", () => {
 		expect(mergeChatMessages([], [])).toEqual([]);
 	});
+
+	it("drops a message repeated inside the history itself", () => {
+		const result = mergeChatMessages([msg("a"), msg("b"), msg("a")], []);
+		expect(result.map((m) => m.id)).toEqual(["a", "b"]);
+	});
 });

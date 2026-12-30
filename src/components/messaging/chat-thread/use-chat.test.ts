@@ -186,4 +186,50 @@ describe("useChat", () => {
 		unmount();
 		expect(mockDeactivate).toHaveBeenCalledTimes(1);
 	});
+
+	it("não chama onReconnect na primeira conexão", () => {
+		const onReconnect = vi.fn();
+		renderHook(() => useChat("conv-1", { onReconnect }));
+		const config = mockClientCtor.mock.calls[0][0];
+
+		act(() => {
+			config.onConnect();
+		});
+
+		expect(onReconnect).not.toHaveBeenCalled();
+	});
+
+	it("chama onReconnect e reassina o tópico ao reconectar", () => {
+		const onReconnect = vi.fn();
+		renderHook(() => useChat("conv-1", { onReconnect }));
+		const config = mockClientCtor.mock.calls[0][0];
+
+		act(() => {
+			config.onConnect();
+			config.onConnect();
+		});
+
+		expect(onReconnect).toHaveBeenCalledTimes(1);
+		expect(mockSubscribe).toHaveBeenCalledTimes(2);
+	});
+
+	it("usa a versão mais recente do onReconnect sem reconectar o socket", () => {
+		const first = vi.fn();
+		const second = vi.fn();
+		const { rerender } = renderHook(
+			({ cb }: { cb: () => void }) => useChat("conv-1", { onReconnect: cb }),
+			{ initialProps: { cb: first } },
+		);
+		rerender({ cb: second });
+		const config = mockClientCtor.mock.calls[0][0];
+
+		act(() => {
+			config.onConnect();
+			config.onConnect();
+		});
+
+		expect(mockActivate).toHaveBeenCalledTimes(1);
+		expect(first).not.toHaveBeenCalled();
+		expect(second).toHaveBeenCalledTimes(1);
+	});
 });

@@ -8,14 +8,23 @@ import type { MessageResponse } from "@/lib/schemas/messaging/message.schema";
 import { getStoredToken } from "@/lib/utils/token-storage";
 import { useAuthStore } from "@/store/auth.store";
 
-export function useChat(conversationId: string | null) {
+export function useChat(
+	conversationId: string | null,
+	options?: { onReconnect?: () => void },
+) {
 	const [messages, setMessages] = useState<MessageResponse[]>([]);
 	const client = useRef<Client | null>(null);
 	const token = useAuthStore((s) => s.token);
+	const onReconnectRef = useRef(options?.onReconnect);
+
+	useEffect(() => {
+		onReconnectRef.current = options?.onReconnect;
+	});
 
 	useEffect(() => {
 		if (!conversationId || !token) return;
 
+		let connectedBefore = false;
 		const stompClient = new Client({
 			webSocketFactory: () =>
 				new SockJS(`${env.NEXT_PUBLIC_API_URL}/ws`) as WebSocket,
@@ -28,6 +37,10 @@ export function useChat(conversationId: string | null) {
 				};
 			},
 			onConnect: () => {
+				// Messages sent while the socket was down are not replayed: the caller
+				// refetches the history so they show up.
+				if (connectedBefore) onReconnectRef.current?.();
+				connectedBefore = true;
 				stompClient.subscribe(
 					`/topic/conversation.${conversationId}`,
 					(msg) => {
