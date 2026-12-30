@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import type { ClinicWorkingHoursItem } from "@/features/schedule";
@@ -24,8 +24,11 @@ export function ClinicHoursEditor({
 		),
 	);
 
+	// Edições do usuário não podem ser sobrescritas quando os horários salvos chegam ou são recarregados.
+	const editedRef = useRef(false);
+
 	useEffect(() => {
-		if (savedHours.length > 0) {
+		if (savedHours.length > 0 && !editedRef.current) {
 			setRows(
 				DAYS_OF_WEEK.map((day) =>
 					buildDefaultHoursRow(
@@ -41,6 +44,7 @@ export function ClinicHoursEditor({
 		useSaveClinicWorkingHours(clinicId);
 
 	function updateRow(day: DayOfWeek, patch: Partial<ClinicWorkingHoursItem>) {
+		editedRef.current = true;
 		setRows((prev) =>
 			prev.map((r) => (r.dayOfWeek === day ? { ...r, ...patch } : r)),
 		);

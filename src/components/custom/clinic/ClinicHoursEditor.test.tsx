@@ -127,4 +127,26 @@ describe("ClinicHoursEditor", () => {
 
 		expect(closeInput.value).toBe("17:00");
 	});
+
+	it("mantém a edição do usuário quando os horários salvos chegam depois", async () => {
+		const user = userEvent.setup();
+		const saved = [
+			{
+				dayOfWeek: "MONDAY",
+				isOpen: true,
+				openTime: "09:00",
+				closeTime: "17:00",
+			},
+		] as never;
+		const { rerender } = render(
+			<ClinicHoursEditor clinicId="clinic-1" savedHours={[]} />,
+		);
+
+		await user.click(screen.getByTestId("toggle-MONDAY"));
+		rerender(<ClinicHoursEditor clinicId="clinic-1" savedHours={saved} />);
+
+		expect(
+			(screen.getByTestId("toggle-MONDAY") as HTMLInputElement).checked,
+		).toBe(false);
+	});
 });

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 import { SCHEDULE_LIMITS } from "@/constants/schedule-limits";
 import {
@@ -25,8 +25,11 @@ export function useScheduleEditor(
 		),
 	);
 
+	// Edições do usuário não podem ser sobrescritas quando a agenda salva chega ou é recarregada.
+	const editedRef = useRef(false);
+
 	useEffect(() => {
-		if (savedSchedule.length > 0) {
+		if (savedSchedule.length > 0 && !editedRef.current) {
 			setRows(
 				DAYS_OF_WEEK.map((day) =>
 					buildDefaultRow(
@@ -41,6 +44,7 @@ export function useScheduleEditor(
 	const { mutateAsync: saveSchedule, isPending } = useSaveMySchedule();
 
 	function updateRow(day: DayOfWeek, patch: Partial<ProfessionalScheduleItem>) {
+		editedRef.current = true;
 		setRows((prev) =>
 			prev.map((r) => (r.dayOfWeek === day ? { ...r, ...patch } : r)),
 		);
@@ -75,6 +79,7 @@ export function useScheduleEditor(
 	}
 
 	function applyGlobalSettings(duration: number, breakTime: number) {
+		editedRef.current = true;
 		setRows((prev) =>
 			prev.map((r) => ({
 				...r,

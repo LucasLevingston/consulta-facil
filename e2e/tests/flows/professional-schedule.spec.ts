@@ -98,14 +98,21 @@ test.describe("Agenda semanal do profissional", () => {
 
 	test("sem nenhum dia ativo a API não é chamada", async ({ as }) => {
 		const page = await as(professional);
+		// Espera a resposta da agenda salva: o padrão de segunda a sexta já deixa "Segunda" marcada,
+		// então só o GET garante que os cliques não serão sobrescritos pelo carregamento.
+		const loaded = page.waitForResponse(
+			(r) =>
+				r.request().method() === "GET" &&
+				r.url().includes("/professionals/me/schedule"),
+		);
 		await open(page, "/settings/schedule");
+		await loaded;
 
 		const sent: string[] = [];
 		page.on("request", (request) => {
 			if (request.method() === "PUT" && request.url().includes("/me/schedule"))
 				sent.push(request.url());
 		});
-		// Espera a agenda salva carregar antes de desmarcar os dias (evita cliques antes da hidratação).
 		await expect(dayCard(page, "Segunda").getByRole("switch")).toBeChecked();
 
 		const days = [
