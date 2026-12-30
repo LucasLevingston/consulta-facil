@@ -65,6 +65,7 @@ export function DocumentPhotoGridList({ documents }: Props) {
 						<Button
 							size="icon"
 							variant="ghost"
+							aria-label="Excluir documento"
 							className="h-7 w-7 text-destructive hover:text-destructive"
 							onClick={() => doc.id && handleDelete(doc.id)}
 							disabled={deleteDoc.isPending}

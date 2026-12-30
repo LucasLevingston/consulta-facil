@@ -68,6 +68,7 @@ export function AnamnesisAIChat({ onSave, onClose }: AnamnesisAIChatProps) {
 				<Button
 					type="button"
 					size="icon"
+					aria-label="Enviar mensagem"
 					className="h-auto shrink-0 rounded-xl"
 					onClick={handleSend}
 					disabled={isLoading || !input.trim()}

@@ -28,6 +28,7 @@ export function ReceptionistList({ receptionists, onRemove }: Props) {
 						<Button
 							size="icon"
 							variant="ghost"
+							aria-label={`Remover recepcionista ${r.name}`}
 							className="text-destructive hover:text-destructive"
 							onClick={() => onRemove(r.id)}
 						>

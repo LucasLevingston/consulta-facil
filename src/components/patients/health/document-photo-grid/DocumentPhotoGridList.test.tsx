@@ -97,8 +97,8 @@ describe("DocumentPhotoGridList", () => {
 		];
 		render(<DocumentPhotoGridList documents={documents} />);
 		const deleteButtons = screen.getAllByRole("button", {
-			name: "",
-		} as unknown as { name: string });
+			name: "Excluir documento",
+		});
 		expect(deleteButtons.length).toBeGreaterThanOrEqual(2);
 	});
 });

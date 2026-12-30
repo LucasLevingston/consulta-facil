@@ -57,6 +57,7 @@ export function ClinicMemberCard({
 					<Button
 						variant="ghost"
 						size="icon"
+						aria-label="Remover membro"
 						className="h-8 w-8 shrink-0 text-destructive hover:text-destructive"
 						onClick={onRemove}
 						disabled={isRemoving}

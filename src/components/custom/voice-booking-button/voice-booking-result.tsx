@@ -19,6 +19,7 @@ export function VoiceBookingResultCard({ result, onReset, onUse }: Props) {
 					type="button"
 					variant="ghost"
 					size="icon"
+					aria-label="Fechar resultado"
 					className="h-6 w-6 shrink-0"
 					onClick={onReset}
 				>

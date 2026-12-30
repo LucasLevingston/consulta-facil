@@ -29,6 +29,7 @@ export function EducationListItem({ edu, onEdit, onDelete, deleting }: Props) {
 				<Button
 					size="icon"
 					variant="ghost"
+					aria-label="Editar formação"
 					className="h-7 w-7"
 					onClick={() => onEdit(edu)}
 				>
@@ -37,6 +38,7 @@ export function EducationListItem({ edu, onEdit, onDelete, deleting }: Props) {
 				<Button
 					size="icon"
 					variant="ghost"
+					aria-label="Excluir formação"
 					className="h-7 w-7 text-destructive hover:text-destructive"
 					onClick={() => edu.id && onDelete(edu.id)}
 					disabled={deleting}
