@@ -167,6 +167,20 @@ describe("useChat", () => {
 		expect(result.current.messages).toEqual([]);
 	});
 
+	it("usa o token renovado do localStorage ao reconectar", () => {
+		localStorage.setItem("authToken", "token-renovado");
+		renderHook(() => useChat("conv-1"));
+		const config = mockClientCtor.mock.calls[0][0];
+		const fakeClient = { connectHeaders: {} as Record<string, string> };
+
+		config.beforeConnect(fakeClient);
+
+		expect(fakeClient.connectHeaders).toEqual({
+			Authorization: "Bearer token-renovado",
+		});
+		localStorage.removeItem("authToken");
+	});
+
 	it("desativa o cliente STOMP ao desmontar", () => {
 		const { unmount } = renderHook(() => useChat("conv-1"));
 		unmount();

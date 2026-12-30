@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
 import { env } from "@/env";
 import type { MessageResponse } from "@/lib/schemas/messaging/message.schema";
+import { getStoredToken } from "@/lib/utils/token-storage";
 import { useAuthStore } from "@/store/auth.store";
 
 export function useChat(conversationId: string | null) {
@@ -19,6 +20,13 @@ export function useChat(conversationId: string | null) {
 			webSocketFactory: () =>
 				new SockJS(`${env.NEXT_PUBLIC_API_URL}/ws`) as WebSocket,
 			connectHeaders: { Authorization: `Bearer ${token}` },
+			// Runs before every (re)connect. The token is read again here because
+			// renewSession() only updates localStorage, not the auth store.
+			beforeConnect: (c) => {
+				c.connectHeaders = {
+					Authorization: `Bearer ${getStoredToken() ?? token}`,
+				};
+			},
 			onConnect: () => {
 				stompClient.subscribe(
 					`/topic/conversation.${conversationId}`,

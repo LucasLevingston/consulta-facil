@@ -9,6 +9,7 @@ import { useUserStore } from "@/features/auth";
 import type { MessageResponse } from "@/lib/schemas/messaging/message.schema";
 import { ChatMessageBubble } from "./ChatMessageBubble";
 import type { ChatThreadProps } from "./ChatThread.types";
+import { mergeChatMessages } from "./merge-chat-messages";
 import { useChat } from "./use-chat";
 import { useConversationHistory } from "./use-conversation-history";
 import { useMarkAsRead } from "./use-mark-as-read";
@@ -52,7 +53,7 @@ export function ChatThread({ conversation }: ChatThreadProps) {
 		if (e.key === "Enter") handleSend();
 	}
 
-	const allMessages = [...historicalMessages, ...liveMessages];
+	const allMessages = mergeChatMessages(historicalMessages, liveMessages);
 
 	return (
 		<div className="flex h-full flex-col">
