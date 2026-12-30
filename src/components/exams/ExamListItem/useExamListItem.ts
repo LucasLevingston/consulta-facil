@@ -20,6 +20,8 @@ export function useExamListItem(exam: ExamRequestResponse) {
 	async function handleUpload(e: React.ChangeEvent<HTMLInputElement>) {
 		const file = e.target.files?.[0];
 		if (!file) return;
+		// Limpa o input para que escolher o mesmo arquivo de novo dispare onChange (retry após erro).
+		e.target.value = "";
 		setUploading(true);
 		try {
 			await upload({ examId: exam.id, file });
