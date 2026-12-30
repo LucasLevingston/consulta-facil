@@ -12,6 +12,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { NotificationItem } from "./NotificationItem";
+import { useHasReadableUnread } from "./use-has-readable-unread";
 import { useMarkAllAsRead } from "./use-mark-all-as-read";
 import { useNotifications } from "./use-notifications";
 import { useUnreadCount } from "./use-unread-count";
@@ -21,7 +22,7 @@ export function NotificationBell() {
 	const { data: unreadCount = 0 } = useUnreadCount();
 	const { data: notifications = [] } = useNotifications();
 	const markAll = useMarkAllAsRead();
-
+	const hasReadableUnread = useHasReadableUnread();
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
 			<PopoverTrigger asChild>
@@ -51,7 +52,7 @@ export function NotificationBell() {
 							</span>
 						)}
 					</div>
-					{unreadCount > 0 && (
+					{hasReadableUnread && (
 						<Button
 							variant="ghost"
 							size="sm"

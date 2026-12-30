@@ -85,11 +85,41 @@ describe("NotificationBell interaction", () => {
 		expect(screen.getByText("Tudo em dia!")).toBeInTheDocument();
 	});
 
-	it("shows 'Marcar todas como lidas' when unreadCount > 0", async () => {
-		setup({ count: 2 });
+	it("shows 'Marcar todas como lidas' when there is a readable unread notification", async () => {
+		const notifications = [
+			{
+				id: "n-1",
+				title: "Consulta confirmada",
+				message: "Sua consulta foi confirmada.",
+				type: "APPOINTMENT_CONFIRMED",
+				status: "PENDING",
+				createdAt: new Date().toISOString(),
+			},
+		];
+		setup({ count: 1, notifications });
 		render(<NotificationBell />);
 		await userEvent.click(screen.getByRole("button"));
 		expect(screen.getByText("Marcar todas como lidas")).toBeInTheDocument();
+	});
+
+	it("hides 'Marcar todas como lidas' when only pending invites are unread", async () => {
+		const notifications = [
+			{
+				id: "n-2",
+				title: "Convite de clínica",
+				message: "Você foi convidado.",
+				type: "CLINIC_INVITE",
+				status: "PENDING",
+				createdAt: new Date().toISOString(),
+			},
+		];
+		setup({ count: 1, notifications });
+		render(<NotificationBell />);
+		await userEvent.click(screen.getByRole("button"));
+		expect(
+			screen.queryByText("Marcar todas como lidas"),
+		).not.toBeInTheDocument();
+		expect(screen.getByText("Aceitar")).toBeInTheDocument();
 	});
 
 	it("renders notification items", async () => {
