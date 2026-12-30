@@ -43,6 +43,10 @@ export function AppointmentsView() {
 			? professionalQuery
 			: patientQuery;
 	const appointments = query.data?.content ?? [];
+	// Admins also pass professional:manage, but their list does not use the professional profile
+	// (they have none, so GET /professionals/me answers 404): only a professional's list depends on it.
+	const profileError =
+		isProfessional && !isAdmin ? professionalProfileQuery.error : null;
 
 	const isLoading = isAdmin
 		? adminQuery.isLoading
@@ -64,10 +68,7 @@ export function AppointmentsView() {
 				countLabel="consulta"
 			/>
 
-			<QueryBoundary
-				isLoading={isLoading}
-				error={query.error ?? professionalProfileQuery.error}
-			>
+			<QueryBoundary isLoading={isLoading} error={query.error ?? profileError}>
 				<Suspense>
 					<AppointmentsDashboard appointments={appointments} />
 				</Suspense>

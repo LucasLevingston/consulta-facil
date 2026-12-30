@@ -230,6 +230,42 @@ describe("AppointmentsView", () => {
 		);
 	});
 
+	it("admin com perfil profissional inexistente vê a lista, sem erro", () => {
+		// Real admin permissions include professional:manage; /professionals/me answers 404 for them.
+		mockUseUserStore.mockReturnValue({ user: { id: "admin-123" } } as never);
+		mockUsePermission.mockReturnValue({
+			can: (permission) =>
+				permission === "admin:access" || permission === "professional:manage",
+		} as never);
+		mockUsePatientAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseProfessionalAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseAllAdminAppointments.mockReturnValue({
+			data: { content: [], totalElements: 5 },
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseMyProfessionalProfile.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: new Error("404"),
+		} as never);
+
+		render(<AppointmentsView />);
+
+		expect(
+			screen.getByText("Todas as consultas do sistema."),
+		).toBeInTheDocument();
+		expect(screen.queryByText("Error")).not.toBeInTheDocument();
+	});
+
 	it("mostra erro quando o perfil profissional falha, em vez de lista vazia", () => {
 		mockUseUserStore.mockReturnValue({ user: { id: "prof-123" } } as never);
 		mockUsePermission.mockReturnValue({
