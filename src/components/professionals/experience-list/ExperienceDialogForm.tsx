@@ -39,7 +39,7 @@ export function ExperienceDialogForm({
 							<FormLabel>Cargo</FormLabel>
 							<FormControl>
 								<Input
-									placeholder="Cardiologista, Clínico Geral..."
+									placeholder="Psicólogo Clínico, Nutricionista Esportivo..."
 									{...field}
 								/>
 							</FormControl>

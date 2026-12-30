@@ -95,7 +95,7 @@ describe("ExperienceDialogForm", () => {
 		render(<FormWrapper />);
 
 		const positionInput = screen.getByPlaceholderText(
-			"Cardiologista, Clínico Geral...",
+			"Psicólogo Clínico, Nutricionista Esportivo...",
 		);
 		const institutionInput = screen.getByPlaceholderText(
 			"Hospital das Clínicas...",
