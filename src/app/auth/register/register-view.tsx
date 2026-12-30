@@ -26,10 +26,9 @@ export function RegisterView() {
 	async function handleSubmit(data: RegisterInput) {
 		try {
 			await register.mutateAsync(data);
-		} catch (error) {
-			toast.error(
-				getApiErrorMessage(error, "Erro ao criar conta. Tente novamente."),
-			);
+		} catch {
+			// The API message (e.g. "User with email ... already exists") is in English: keep the pt-BR text.
+			toast.error("Erro ao criar conta. Tente novamente.");
 			return;
 		}
 		try {

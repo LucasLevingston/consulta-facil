@@ -166,13 +166,13 @@ describe("RegisterView", () => {
 		expect(mockClaim).not.toHaveBeenCalled();
 	});
 
-	it("shows the API message when registration itself fails", async () => {
+	it("shows the pt-BR fallback when registration itself fails", async () => {
 		const push = vi.fn();
 		const login = vi.fn();
 		mockUseRouter.mockReturnValue({ push });
 		mockUseRegister.mockReturnValue({
 			mutateAsync: vi.fn().mockRejectedValue({
-				response: { data: { message: "E-mail já cadastrado" } },
+				response: { data: { message: "User with email 'x' already exists" } },
 			}),
 			isPending: false,
 		});
@@ -180,7 +180,12 @@ describe("RegisterView", () => {
 		render(<RegisterView />);
 		fireEvent.submit(screen.getByTestId("register-form"));
 		await waitFor(() =>
-			expect(toast.error).toHaveBeenCalledWith("E-mail já cadastrado"),
+			expect(toast.error).toHaveBeenCalledWith(
+				"Erro ao criar conta. Tente novamente.",
+			),
+		);
+		expect(toast.error).not.toHaveBeenCalledWith(
+			"User with email 'x' already exists",
 		);
 		expect(login).not.toHaveBeenCalled();
 		expect(push).not.toHaveBeenCalled();
