@@ -12,7 +12,7 @@ export function useMagicLinkVerify() {
 	return useMutation({
 		mutationFn: (token: string) => authRepository.magicLinkVerify(token),
 		onSuccess: (data) => {
-			setAuth(data.token);
+			setAuth(data.token, data.expiresIn);
 			setStoredRefreshToken(data.refreshToken ?? null);
 			Cookies.set("auth_token", data.token, {
 				expires: sessionCookieDays(data.expiresIn),

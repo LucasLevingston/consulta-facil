@@ -17,8 +17,14 @@ export default function VerifyContent() {
 	const mutateAsync = verify.mutateAsync;
 
 	useEffect(() => {
-		if (attempted.current || !token) return;
+		if (attempted.current) return;
 		attempted.current = true;
+		if (!token) {
+			// Without a token there is nothing to verify; leave the spinner for the request page.
+			toast.error(MAGIC_LINK_INVALID_MESSAGE);
+			router.replace("/auth/magic-link");
+			return;
+		}
 		mutateAsync(token)
 			.then(() => {
 				toast.success("Login feito com sucesso!");

@@ -12,6 +12,7 @@ import type { LoginInput } from "@/features/auth";
 import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
 import { getLoginErrorMessage } from "@/lib/utils/get-login-error-message";
 import { getSafeRedirect } from "@/lib/utils/get-safe-redirect";
+import { savePostLoginRedirect } from "@/lib/utils/save-post-login-redirect";
 import AuthMobileLogo from "../AuthMobileLogo";
 import { useLogin } from "../hooks";
 
@@ -21,6 +22,7 @@ export default function LoginContent() {
 	const login = useLogin();
 
 	function signInWithGoogle() {
+		savePostLoginRedirect(searchParams.get("redirect"));
 		window.location.href = `${env.NEXT_PUBLIC_API_URL}/auth/google/redirect`;
 	}
 

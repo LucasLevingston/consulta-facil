@@ -1,6 +1,7 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
 import Cookies from "js-cookie";
 import { env } from "@/env";
+import { resetAuthState } from "@/lib/utils/reset-auth-state";
 import { renewSession } from "./renew-session";
 
 type RetryableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
@@ -29,6 +30,7 @@ function clearSession(): void {
 	Cookies.remove("auth_token");
 	Cookies.remove("token");
 	delete api.defaults.headers.common.Authorization;
+	resetAuthState();
 }
 
 api.interceptors.response.use(

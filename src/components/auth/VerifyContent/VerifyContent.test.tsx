@@ -1,4 +1,5 @@
 import { render, screen, waitFor } from "@testing-library/react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -96,6 +97,31 @@ describe("VerifyContent", () => {
 			expect(toast.error).not.toHaveBeenCalledWith(
 				"Link inválido ou expirado.",
 			);
+		});
+	});
+
+	describe("sem token na URL", () => {
+		it("não fica carregando: avisa e volta para pedir um novo link", async () => {
+			const mutateAsync = vi.fn().mockResolvedValue({});
+			const replace = vi.fn();
+			mockVerify.mockReturnValue({
+				mutateAsync,
+				isPending: false,
+				isError: false,
+				isSuccess: false,
+			} as never);
+			vi.mocked(useSearchParams).mockReturnValueOnce({
+				get: vi.fn(() => null),
+			} as never);
+			vi.mocked(useRouter).mockReturnValueOnce({ replace } as never);
+
+			render(<VerifyContent />);
+
+			await waitFor(() =>
+				expect(replace).toHaveBeenCalledWith("/auth/magic-link"),
+			);
+			expect(mutateAsync).not.toHaveBeenCalled();
+			expect(toast.error).toHaveBeenCalled();
 		});
 	});
 });

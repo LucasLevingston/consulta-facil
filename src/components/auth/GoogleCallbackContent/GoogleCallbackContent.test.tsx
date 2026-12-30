@@ -155,4 +155,11 @@ describe("GoogleCallbackContent", () => {
 			expect(localStorage.getItem("refreshToken")).toBeNull();
 		});
 	});
+
+	it("volta para o caminho salvo antes do login com Google", () => {
+		sessionStorage.setItem("postLoginRedirect", "/agenda");
+		render(<GoogleCallbackContent />);
+		expect(mockReplace).toHaveBeenCalledWith("/agenda");
+		expect(sessionStorage.getItem("postLoginRedirect")).toBeNull();
+	});
 });

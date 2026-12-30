@@ -13,7 +13,7 @@ export function useLogin() {
 	return useMutation({
 		mutationFn: (data: LoginInput) => authRepository.login(data),
 		onSuccess: (data) => {
-			setAuth(data.token);
+			setAuth(data.token, data.expiresIn);
 			setStoredRefreshToken(data.refreshToken ?? null);
 			Cookies.set("auth_token", data.token, {
 				expires: sessionCookieDays(data.expiresIn),

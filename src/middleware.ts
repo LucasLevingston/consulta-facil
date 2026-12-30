@@ -7,6 +7,13 @@ import {
 	publicRoutes,
 } from "./constants/routes";
 
+// Flows that must finish even when the browser already holds a session.
+const sessionFlowRoutes = [
+	"/auth/reset-password",
+	"/auth/magic-link/verify",
+	"/auth/google-callback",
+];
+
 export function middleware(request: NextRequest) {
 	const { nextUrl, cookies } = request;
 	const pathname = nextUrl.pathname;
@@ -21,8 +28,11 @@ export function middleware(request: NextRequest) {
 
 	// Onboarding lives under /auth but is meant for the freshly signed-in user.
 	const isOnboarding = pathname === "/auth/complete-profile";
+	const isSessionFlow = sessionFlowRoutes.some(
+		(route) => pathname === route || pathname.startsWith(`${route}/`),
+	);
 
-	if (isAuthRoute && isLoggedIn && !isOnboarding) {
+	if (isAuthRoute && isLoggedIn && !isOnboarding && !isSessionFlow) {
 		return NextResponse.redirect(new URL(DEFAULT_LOGIN_REDIRECT, nextUrl));
 	}
 

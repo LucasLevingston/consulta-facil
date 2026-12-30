@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { useAuthStore } from "@/features/auth";
 import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
 import { setStoredRefreshToken } from "@/lib/utils/set-stored-refresh-token";
+import { takePostLoginRedirect } from "@/lib/utils/take-post-login-redirect";
 
 export default function GoogleCallbackContent() {
 	const router = useRouter();
@@ -37,7 +38,7 @@ export default function GoogleCallbackContent() {
 		void claimPendingReferral();
 
 		toast.success("Login com Google feito com sucesso!");
-		router.replace("/dashboard");
+		router.replace(takePostLoginRedirect());
 	}, [params, router, setAuth]);
 
 	return (

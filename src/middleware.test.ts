@@ -46,3 +46,21 @@ describe("middleware referral links", () => {
 		expect(response.headers.get("location")).toBeNull();
 	});
 });
+
+describe("middleware flows that finish for a signed-in browser", () => {
+	it.each([
+		"/auth/reset-password",
+		"/auth/magic-link/verify",
+		"/auth/google-callback",
+	])("does not send a signed-in user from %s to the dashboard", (path) => {
+		const response = middleware(request(path, true));
+		expect(response.headers.get("location")).toBeNull();
+	});
+
+	it("still sends a signed-in user from /auth/login to the dashboard", () => {
+		const response = middleware(request("/auth/login", true));
+		expect(new URL(response.headers.get("location") ?? "").pathname).toBe(
+			"/dashboard",
+		);
+	});
+});
