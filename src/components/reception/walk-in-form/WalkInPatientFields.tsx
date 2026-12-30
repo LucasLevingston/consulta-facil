@@ -1,6 +1,5 @@
 "use client";
 
-import { Checkbox } from "@/components/ui/checkbox";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import type { WalkInForm } from "./walk-in-form.types";
@@ -45,19 +44,22 @@ export function WalkInPatientFields({ form }: { form: WalkInForm }) {
 					{...form.register("patientPhone")}
 				/>
 			</div>
-			<div className="flex items-start gap-2 md:col-span-2">
-				<Checkbox
-					id="identityVerified"
-					checked={form.watch("identityVerified")}
-					onCheckedChange={(v) => form.setValue("identityVerified", v === true)}
+			<div className="space-y-1">
+				<Label htmlFor="patientBirthDate">Data de nascimento</Label>
+				<Input
+					id="patientBirthDate"
+					type="date"
+					{...form.register("patientBirthDate")}
 				/>
-				<Label
-					htmlFor="identityVerified"
-					className="cursor-pointer text-sm leading-snug"
-				>
-					Conferi o documento de identidade do paciente. Marque só depois de
-					conferir.
-				</Label>
+				{errors.patientBirthDate && (
+					<p className="text-xs text-destructive">
+						{errors.patientBirthDate.message}
+					</p>
+				)}
+				<p className="text-xs text-muted-foreground">
+					Preencha como consta no documento. Com ela, o atendimento vai para o
+					cadastro do paciente; sem ela, fica no cadastro de balcão.
+				</p>
 			</div>
 		</>
 	);

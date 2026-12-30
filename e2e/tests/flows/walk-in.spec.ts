@@ -15,6 +15,8 @@ test.describe("Atendimento avulso", () => {
 		await page.getByLabel(/Nome do paciente/).fill(name);
 		// Test data only: a generated CPF with valid check digits.
 		await page.getByLabel(/CPF/).fill(generateCpf());
+		// Test data only: a fictitious birth date the server compares with any linked account.
+		await page.getByLabel("Data de nascimento").fill("1990-05-20");
 		await page.getByLabel("Pagamento *", { exact: true }).selectOption("FREE");
 
 		const saved = page.waitForResponse(
@@ -23,7 +25,11 @@ test.describe("Atendimento avulso", () => {
 				r.request().method() === "POST",
 		);
 		await page.getByRole("button", { name: "Registrar atendimento" }).click();
-		expect((await saved).status()).toBe(201);
+		const response = await saved;
+		expect(response.status()).toBe(201);
+		const body = response.request().postDataJSON();
+		expect(body).toMatchObject({ patientBirthDate: "1990-05-20" });
+		expect(body).not.toHaveProperty("identityVerified");
 		await expect(
 			page.getByText(`Atendimento registrado: ${name}`),
 		).toBeVisible();

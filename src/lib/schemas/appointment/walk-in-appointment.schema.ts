@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { parseBrlAmount } from "./parse-brl-amount";
+import { isAcceptableBirthDate } from "./walk-in-birth-date";
 import { isValidCpf } from "./walk-in-cpf";
 
 export const walkInPaymentStatusSchema = z.enum([
@@ -23,7 +24,9 @@ export const walkInFormSchema = z
 		patientName: z.string().trim().min(2, "Informe o nome do paciente"),
 		patientCpf: z.string().refine(isValidCpf, "CPF inválido"),
 		patientPhone: z.string().optional(),
-		identityVerified: z.boolean(),
+		patientBirthDate: z
+			.string()
+			.refine(isAcceptableBirthDate, "Data de nascimento inválida"),
 		professionalId: z.string().min(1, "Escolha o profissional"),
 		performedAt: z
 			.string()

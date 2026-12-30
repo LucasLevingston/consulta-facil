@@ -11,7 +11,7 @@ export function toWalkInPayload(values: WalkInFormValues): WalkInPayload {
 		patientName: values.patientName,
 		patientCpf: values.patientCpf.replace(/\D/g, ""),
 		patientPhone: phone || undefined,
-		identityVerified: values.identityVerified,
+		patientBirthDate: values.patientBirthDate || undefined,
 		professionalId: values.professionalId,
 		// datetime-local gives minutes only; the API expects a full LocalDateTime.
 		performedAt: withSeconds(values.performedAt),

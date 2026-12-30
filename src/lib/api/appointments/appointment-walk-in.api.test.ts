@@ -26,7 +26,7 @@ describe("appointmentWalkInApi.register", () => {
 		const payload = {
 			patientName: "Paciente Fictício",
 			patientCpf: "52998224725",
-			identityVerified: false,
+			patientBirthDate: "1990-05-20",
 			professionalId: "pro-1",
 			performedAt: "2020-01-02T10:30:00",
 			paymentStatus: "UNPAID" as const,

@@ -49,14 +49,12 @@ describe("WalkInForm", () => {
 		).toBeDisabled();
 	});
 
-	it("marca identityVerified como falso por padrão", () => {
+	it("deixa a data de nascimento vazia por padrão", () => {
 		renderForm();
-		expect(
-			screen.getByRole("checkbox", { name: /Conferi o documento/ }),
-		).not.toBeChecked();
+		expect(screen.getByLabelText("Data de nascimento")).toHaveValue("");
 	});
 
-	it("envia o atendimento com CPF só em dígitos e a identidade conferida", async () => {
+	it("envia o atendimento com CPF só em dígitos e a data de nascimento informada", async () => {
 		renderForm();
 		await userEvent.type(
 			screen.getByLabelText(/Nome do paciente/),
@@ -68,8 +66,9 @@ describe("WalkInForm", () => {
 			"pro-1",
 		);
 		await userEvent.selectOptions(screen.getByLabelText(/Pagamento/), "FREE");
-		await userEvent.click(
-			screen.getByRole("checkbox", { name: /Conferi o documento/ }),
+		await userEvent.type(
+			screen.getByLabelText("Data de nascimento"),
+			"1990-05-20",
 		);
 		await userEvent.click(
 			screen.getByRole("button", { name: "Registrar atendimento" }),
@@ -80,7 +79,7 @@ describe("WalkInForm", () => {
 		expect(payload).toMatchObject({
 			patientName: "Paciente Fictício",
 			patientCpf: "52998224725",
-			identityVerified: true,
+			patientBirthDate: "1990-05-20",
 			professionalId: "pro-1",
 			paymentStatus: "FREE",
 		});

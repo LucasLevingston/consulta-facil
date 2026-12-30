@@ -5,7 +5,7 @@ import { toWalkInPayload } from "./walk-in-payload";
 const base = {
 	patientName: "Paciente Fictício",
 	patientCpf: "529.982.247-25",
-	identityVerified: false,
+	patientBirthDate: "1990-05-20",
 	professionalId: "pro-1",
 	performedAt: "2020-01-02T10:30",
 	paymentStatus: "PAID",
@@ -20,7 +20,7 @@ describe("toWalkInPayload", () => {
 			patientName: "Paciente Fictício",
 			patientCpf: "52998224725",
 			patientPhone: undefined,
-			identityVerified: false,
+			patientBirthDate: "1990-05-20",
 			professionalId: "pro-1",
 			performedAt: "2020-01-02T10:30:00",
 			reason: undefined,

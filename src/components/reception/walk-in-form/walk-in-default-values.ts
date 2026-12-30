@@ -6,7 +6,7 @@ export function walkInDefaultValues(): WalkInFormInput {
 		patientName: "",
 		patientCpf: "",
 		patientPhone: "",
-		identityVerified: false,
+		patientBirthDate: "",
 		professionalId: "",
 		performedAt: nowLocalMinutes(),
 		reason: "",
