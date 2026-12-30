@@ -87,6 +87,29 @@ describe("WalkInForm", () => {
 		expect(payload.paymentAmount).toBeUndefined();
 	});
 
+	it("limpa o profissional escolhido ao trocar a busca, e não envia com a seleção invisível", async () => {
+		renderForm();
+		await userEvent.selectOptions(
+			screen.getByRole("combobox", { name: "Profissional" }),
+			"pro-1",
+		);
+		expect(
+			screen.getByRole("button", { name: "Registrar atendimento" }),
+		).toBeEnabled();
+
+		await userEvent.type(
+			screen.getByLabelText("Buscar profissional pelo nome"),
+			"x",
+		);
+
+		expect(screen.getByRole("combobox", { name: "Profissional" })).toHaveValue(
+			"",
+		);
+		expect(
+			screen.getByRole("button", { name: "Registrar atendimento" }),
+		).toBeDisabled();
+	});
+
 	it("usa o próprio perfil quando o usuário é profissional", async () => {
 		mockUser.user = { role: "PROFESSIONAL" };
 		renderForm();

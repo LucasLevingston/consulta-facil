@@ -36,7 +36,10 @@ export function WalkInProfessionalField({
 						aria-label="Buscar profissional pelo nome"
 						placeholder="Buscar pelo nome (mínimo 3 letras)"
 						value={search}
-						onChange={(e) => setSearch(e.target.value)}
+						onChange={(e) => {
+							setSearch(e.target.value);
+							form.setValue("professionalId", "");
+						}}
 					/>
 					<NativeSelect
 						aria-label="Profissional"
