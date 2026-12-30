@@ -74,6 +74,24 @@ describe("useAuthStore", () => {
 		});
 	});
 
+	it("logout sends the stored refresh token so the API revokes this session's renewal", () => {
+		localStorage.setItem("refreshToken", "rt-1");
+		useAuthStore.setState({ token: "t", isAuthenticated: true });
+		useAuthStore.getState().logout();
+		expect(mockPost).toHaveBeenCalledWith(
+			"/auth/logout",
+			{ refreshToken: "rt-1" },
+			{ headers: { Authorization: "Bearer t" } },
+		);
+	});
+
+	it("logout clears the stored refresh token", () => {
+		localStorage.setItem("refreshToken", "rt-1");
+		useAuthStore.setState({ token: "t", isAuthenticated: true });
+		useAuthStore.getState().logout();
+		expect(localStorage.getItem("refreshToken")).toBeNull();
+	});
+
 	it("logout still signs out locally when the API call fails", async () => {
 		mockPost.mockRejectedValueOnce(new Error("offline"));
 		useAuthStore.setState({ token: "t", isAuthenticated: true });
