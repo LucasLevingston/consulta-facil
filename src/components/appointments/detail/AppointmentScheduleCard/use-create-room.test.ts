@@ -39,4 +39,17 @@ describe("useCreateRoom", () => {
 		expect(mockCreateRoom).toHaveBeenCalledWith("appt-1");
 		expect(invalidateSpy).toHaveBeenCalled();
 	});
+
+	it("invalida a query do token da sala para sair do estado indisponível", async () => {
+		const { qc, wrapper: w } = wrapper();
+		const invalidateSpy = vi.spyOn(qc, "invalidateQueries");
+		mockCreateRoom.mockResolvedValueOnce({ roomId: "r", url: "" } as never);
+		const { result } = renderHook(() => useCreateRoom(), { wrapper: w });
+		await act(async () => {
+			await result.current.mutateAsync("appt-1");
+		});
+		expect(invalidateSpy).toHaveBeenCalledWith({
+			queryKey: ["video-room", "appt-1"],
+		});
+	});
 });

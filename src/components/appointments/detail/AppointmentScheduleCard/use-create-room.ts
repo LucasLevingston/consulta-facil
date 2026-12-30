@@ -13,6 +13,10 @@ export function useCreateRoom() {
 			queryClient.invalidateQueries({
 				queryKey: appointmentKeys.detail(appointmentId),
 			});
+			// The cached room token may hold the "unavailable" state from before the room existed.
+			queryClient.invalidateQueries({
+				queryKey: ["video-room", appointmentId],
+			});
 		},
 	});
 }

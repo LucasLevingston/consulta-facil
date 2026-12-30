@@ -11,6 +11,7 @@ import type { ChatThreadProps } from "./ChatThread.types";
 import { flattenHistoryPages } from "./flatten-history-pages";
 import { LoadOlderButton } from "./LoadOlderButton";
 import { mergeChatMessages } from "./merge-chat-messages";
+import { restoreUnsent } from "./restore-unsent";
 import { useChat } from "./use-chat";
 import { useConversationHistory } from "./use-conversation-history";
 import { useMarkAsRead } from "./use-mark-as-read";
@@ -19,16 +20,17 @@ export function ChatThread({ conversation }: ChatThreadProps) {
 	const user = useUserStore((s) => s.user);
 	const history = useConversationHistory(conversation.id);
 	const markAsRead = useMarkAsRead();
+	const [input, setInput] = useState("");
 	const {
 		messages: liveMessages,
 		sendMessage,
 		resetMessages,
-	} = useChat(conversation.id, { onReconnect: history.refetch });
-	const [input, setInput] = useState("");
+	} = useChat(conversation.id, {
+		onReconnect: history.refetch,
+		onSendError: (text) => restoreUnsent(text, setInput),
+	});
 	const bottomRef = useRef<HTMLDivElement>(null);
-
 	const historicalMessages = flattenHistoryPages(history.data?.pages);
-
 	useEffect(() => {
 		resetMessages();
 		markAsRead.mutate(conversation.id);

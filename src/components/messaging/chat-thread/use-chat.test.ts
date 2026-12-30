@@ -232,4 +232,42 @@ describe("useChat", () => {
 		expect(first).not.toHaveBeenCalled();
 		expect(second).toHaveBeenCalledTimes(1);
 	});
+	it("devolve o texto ao chamar onSendError quando o servidor rejeita a mensagem", () => {
+		clientState.connected = true;
+		const onSendError = vi.fn();
+		const { result } = renderHook(() => useChat("conv-1", { onSendError }));
+		act(() => {
+			result.current.sendMessage("Oi, tudo bem?");
+		});
+
+		const config = mockClientCtor.mock.calls[0][0];
+		act(() => {
+			config.onStompError({ headers: { message: "recusada" } });
+		});
+
+		expect(onSendError).toHaveBeenCalledWith("Oi, tudo bem?");
+	});
+
+	it("não devolve o texto quando a mensagem foi ecoada pelo tópico", () => {
+		clientState.connected = true;
+		const onSendError = vi.fn();
+		const { result } = renderHook(() => useChat("conv-1", { onSendError }));
+		const config = mockClientCtor.mock.calls[0][0];
+		act(() => {
+			config.onConnect();
+			result.current.sendMessage("Oi");
+		});
+		const subscribeCallback = mockSubscribe.mock.calls[0][1];
+		act(() => {
+			subscribeCallback({
+				body: JSON.stringify({ ...message, content: "Oi" }),
+			});
+		});
+
+		act(() => {
+			config.onStompError({ headers: { message: "outro erro" } });
+		});
+
+		expect(onSendError).not.toHaveBeenCalled();
+	});
 });
