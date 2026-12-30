@@ -1,22 +1,32 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect } from "react";
 import { toast } from "sonner";
 
 import AuthMobileLogo from "@/components/auth/AuthMobileLogo";
 import { useLogin, useRegister } from "@/components/auth/hooks";
 import { RegisterForm } from "@/components/forms/auth/registerForm";
 import type { RegisterInput } from "@/features/auth";
+import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
+import { savePendingReferral } from "@/lib/utils/pending-referral";
 
 export function RegisterView() {
 	const router = useRouter();
+	const searchParams = useSearchParams();
 	const register = useRegister();
 	const login = useLogin();
+	const refCode = searchParams.get("ref");
+
+	useEffect(() => {
+		if (refCode) savePendingReferral(refCode);
+	}, [refCode]);
 
 	async function handleSubmit(data: RegisterInput) {
 		try {
 			await register.mutateAsync(data);
 			await login.mutateAsync({ email: data.email, password: data.password });
+			void claimPendingReferral();
 			toast.success("Conta criada com sucesso!");
 			router.push("/auth/complete-profile");
 		} catch {

@@ -1,12 +1,19 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 const mockUseRouter = vi.hoisted(() => vi.fn());
 const mockUseRegister = vi.hoisted(() => vi.fn());
 const mockUseLogin = vi.hoisted(() => vi.fn());
+const mockSearchGet = vi.hoisted(() => vi.fn());
+const mockClaim = vi.hoisted(() => vi.fn());
 
 vi.mock("next/navigation", () => ({
 	useRouter: mockUseRouter,
+	useSearchParams: () => ({ get: mockSearchGet }),
+}));
+
+vi.mock("@/lib/utils/claim-pending-referral", () => ({
+	claimPendingReferral: mockClaim,
 }));
 
 vi.mock("sonner", () => ({
@@ -47,6 +54,9 @@ import { RegisterView } from "./register-view";
 describe("RegisterView", () => {
 	beforeEach(() => {
 		vi.clearAllMocks();
+		localStorage.clear();
+		mockSearchGet.mockReturnValue(null);
+		mockClaim.mockResolvedValue(undefined);
 		mockUseRouter.mockReturnValue({ push: vi.fn() });
 		mockUseRegister.mockReturnValue({
 			mutateAsync: vi.fn(),
@@ -98,5 +108,37 @@ describe("RegisterView", () => {
 		const outer = container.querySelector(".flex");
 		expect(outer?.className).toMatch(/px-6/);
 		expect(outer?.className).toMatch(/py-12/);
+	});
+
+	it("stores the ref code from the URL for later registration", () => {
+		mockSearchGet.mockImplementation((key: string) =>
+			key === "ref" ? "ABC123" : null,
+		);
+		render(<RegisterView />);
+		expect(localStorage.getItem("pendingReferralCode")).toBe("ABC123");
+	});
+
+	it("does not store anything when there is no ref in the URL", () => {
+		render(<RegisterView />);
+		expect(localStorage.getItem("pendingReferralCode")).toBeNull();
+	});
+
+	it("claims the pending referral after a successful signup", async () => {
+		const push = vi.fn();
+		mockUseRouter.mockReturnValue({ push });
+		mockUseRegister.mockReturnValue({
+			mutateAsync: vi.fn().mockResolvedValue({}),
+			isPending: false,
+		});
+		mockUseLogin.mockReturnValue({
+			mutateAsync: vi.fn().mockResolvedValue({}),
+			isPending: false,
+		});
+		render(<RegisterView />);
+		fireEvent.submit(screen.getByTestId("register-form"));
+		await waitFor(() =>
+			expect(push).toHaveBeenCalledWith("/auth/complete-profile"),
+		);
+		expect(mockClaim).toHaveBeenCalledTimes(1);
 	});
 });

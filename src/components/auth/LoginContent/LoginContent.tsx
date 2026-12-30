@@ -8,6 +8,7 @@ import LoginForm from "@/components/forms/auth/LoginForm";
 import SocialAuthButtons from "@/components/forms/auth/SocialAuthButtons";
 import { env } from "@/env";
 import type { LoginInput } from "@/features/auth";
+import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
 import { getLoginErrorMessage } from "@/lib/utils/get-login-error-message";
 import { getSafeRedirect } from "@/lib/utils/get-safe-redirect";
 import AuthMobileLogo from "../AuthMobileLogo";
@@ -25,6 +26,7 @@ export default function LoginContent() {
 	async function handleLoginSubmit(values: LoginInput) {
 		try {
 			await login.mutateAsync(values);
+			void claimPendingReferral();
 			toast.success("Login feito com sucesso!");
 			router.push(getSafeRedirect(searchParams.get("redirect"), "/dashboard"));
 		} catch (error) {
