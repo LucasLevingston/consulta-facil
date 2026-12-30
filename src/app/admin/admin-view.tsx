@@ -9,6 +9,7 @@ import { PendingApplications } from "@/components/admin/pending-applications";
 import { useAllAdminAppointmentsList } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import PageHeader from "@/components/custom/page-header";
+import { loginRoute } from "@/constants/routes";
 import { useAuthStore, useUserStore } from "@/features/auth";
 import { QueryBoundary } from "@/providers/query-boundary";
 
@@ -23,7 +24,7 @@ export function AdminView() {
 
 	useEffect(() => {
 		if (isLoading) return;
-		if (!isAuthenticated || !can("admin:access")) router.push("/auth");
+		if (!isAuthenticated || !can("admin:access")) router.push(loginRoute);
 	}, [isAuthenticated, can, router, isLoading]);
 
 	return (

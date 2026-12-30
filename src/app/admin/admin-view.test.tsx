@@ -80,7 +80,7 @@ describe("AdminView", () => {
 
 		render(<AdminView />);
 
-		expect(mockPush).toHaveBeenCalledWith("/auth");
+		expect(mockPush).toHaveBeenCalledWith("/auth/login");
 	});
 
 	it("redirects to auth when no admin access permission", () => {
@@ -90,7 +90,7 @@ describe("AdminView", () => {
 
 		render(<AdminView />);
 
-		expect(mockPush).toHaveBeenCalledWith("/auth");
+		expect(mockPush).toHaveBeenCalledWith("/auth/login");
 	});
 
 	it("passes appointments to dashboard", () => {

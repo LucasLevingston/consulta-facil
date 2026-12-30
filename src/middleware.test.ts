@@ -26,6 +26,20 @@ describe("middleware /auth root", () => {
 	});
 });
 
+describe("middleware login page", () => {
+	it("keeps /auth/login reachable for a visitor without a session (no redirect loop)", () => {
+		const response = middleware(request("/auth/login"));
+		expect(response.headers.get("location")).toBeNull();
+	});
+
+	it("still sends a protected route without a session to the login page with a redirect param", () => {
+		const response = middleware(request("/dashboard"));
+		const location = new URL(response.headers.get("location") ?? "");
+		expect(location.pathname).toBe("/auth/login");
+		expect(location.searchParams.get("redirect")).toBe("/dashboard");
+	});
+});
+
 describe("middleware referral links", () => {
 	it("lets an anonymous visitor reach /ref/{code} without a login redirect", () => {
 		const response = middleware(request("/ref/ABC123"));

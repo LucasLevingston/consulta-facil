@@ -2,6 +2,7 @@ import { type NextRequest, NextResponse } from "next/server";
 import {
 	authRoutes,
 	DEFAULT_LOGIN_REDIRECT,
+	loginRoute,
 	publicRoutePrefixes,
 	publicRoutes,
 } from "./constants/routes";
@@ -27,11 +28,11 @@ export function middleware(request: NextRequest) {
 
 	// /auth has no page of its own; send visitors to the login screen.
 	if (pathname === authRoutes) {
-		return NextResponse.redirect(new URL("/auth/login", nextUrl));
+		return NextResponse.redirect(new URL(loginRoute, nextUrl));
 	}
 
 	if (!isLoggedIn && !isPublicRoute && !isAuthRoute) {
-		const loginUrl = new URL("/auth/login", nextUrl);
+		const loginUrl = new URL(loginRoute, nextUrl);
 		loginUrl.searchParams.set("redirect", pathname);
 		return NextResponse.redirect(loginUrl);
 	}
