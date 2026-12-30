@@ -4,7 +4,7 @@ import { ProfessionalContactCard } from "./ProfessionalContactCard";
 import { ProfessionalDetailCards } from "./ProfessionalDetailCards";
 
 describe("ProfessionalContactCard", () => {
-	it("renderiza e-mail, telefone e registro quando fornecidos", () => {
+	it("renderiza o registro, mas não e-mail nem telefone", () => {
 		render(
 			<ProfessionalContactCard
 				professional={
@@ -17,8 +17,8 @@ describe("ProfessionalContactCard", () => {
 				}
 			/>,
 		);
-		expect(screen.getByText("medico@email.com")).toBeInTheDocument();
-		expect(screen.getByText("(11) 99999-0000")).toBeInTheDocument();
+		expect(screen.queryByText("medico@email.com")).not.toBeInTheDocument();
+		expect(screen.queryByText("(11) 99999-0000")).not.toBeInTheDocument();
 		expect(screen.getByText("CRM-1234")).toBeInTheDocument();
 	});
 

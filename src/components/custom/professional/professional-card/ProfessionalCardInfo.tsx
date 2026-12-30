@@ -1,4 +1,4 @@
-import { FileCheck, Mail, Phone, Star } from "lucide-react";
+import { FileCheck, Star } from "lucide-react";
 import { CardContent } from "@/components/ui/card";
 import type { ProfessionalResponse } from "@/features/professionals";
 
@@ -23,18 +23,6 @@ export function ProfessionalCardInfo({ professional }: Props) {
 					<span className="text-muted-foreground">
 						· {consultationCount} consulta{consultationCount !== 1 ? "s" : ""}
 					</span>
-				</div>
-			)}
-			{professional.phone && (
-				<div className="flex items-center gap-2 text-sm text-muted-foreground">
-					<Phone className="size-3.5 shrink-0" />
-					<span className="truncate">{professional.phone}</span>
-				</div>
-			)}
-			{professional.email && (
-				<div className="flex items-center gap-2 text-sm text-muted-foreground">
-					<Mail className="size-3.5 shrink-0" />
-					<span className="truncate">{professional.email}</span>
 				</div>
 			)}
 			{professional.licenseNumber && (
