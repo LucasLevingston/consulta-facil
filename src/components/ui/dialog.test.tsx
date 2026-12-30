@@ -220,6 +220,20 @@ describe("Dialog components", () => {
 		expect(dialogContent).toHaveClass("custom-dialog");
 	});
 
+	it("keeps sm:max-w-md and data-open:animate-in as separate class tokens in DialogContent", () => {
+		const { container } = render(
+			<DialogContent showCloseButton={false}>Content</DialogContent>,
+		);
+
+		const dialogContent = container.querySelector(
+			'[data-slot="dialog-content"]',
+		) as HTMLElement;
+		const tokens = dialogContent.className.split(/\s+/);
+		expect(tokens).toContain("sm:max-w-md");
+		expect(tokens).toContain("data-open:animate-in");
+		expect(dialogContent.className).not.toContain("sm:max-w-mddata-open");
+	});
+
 	it("applies custom className to DialogHeader", () => {
 		const { container } = render(
 			<DialogHeader className="custom-header">
