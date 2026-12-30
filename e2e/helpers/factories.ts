@@ -18,6 +18,8 @@ export interface Appointment {
 	patientName: string;
 	professionalName: string;
 	cancellationReason?: string;
+	rating?: number | null;
+	ratingComment?: string | null;
 }
 
 const PASSWORD = "SenhaE2e!123";
