@@ -2,6 +2,7 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useTheme } from "next-themes";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
@@ -17,10 +18,19 @@ export function ThemeForm() {
 
 	const form = useForm<z.infer<typeof themeFormSchema>>({
 		resolver: zodResolver(themeFormSchema),
+		// next-themes só conhece o tema no cliente; usar o valor dele no
+		// defaultValues causa hydration mismatch. SSR e primeiro render usam
+		// "light" e o valor real é aplicado depois da hidratação.
 		defaultValues: {
-			theme: (theme as "light" | "dark") ?? "light",
+			theme: "light",
 		},
 	});
+
+	useEffect(() => {
+		if (theme === "light" || theme === "dark") {
+			form.setValue("theme", theme);
+		}
+	}, [theme, form]);
 
 	const onSubmit = form.handleSubmit(async (data) => {
 		setTheme(data.theme);
