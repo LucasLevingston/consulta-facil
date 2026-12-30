@@ -4,7 +4,7 @@ import { DollarSign } from "lucide-react";
 import { useState } from "react";
 import {
 	BILLING_STATUS_LABELS,
-	PAYMENT_METHOD_LABELS,
+	PAYMENT_TYPE_LABELS,
 	translateBreakdown,
 } from "@/components/analytics/breakdown-labels.constants";
 import { AnalyticsBarChart } from "@/components/analytics/charts/AnalyticsBarChart";
@@ -88,7 +88,7 @@ function FinancialAnalyticsContent({ period }: Props) {
 							<AnalyticsDonutChart
 								data={translateBreakdown(
 									data.paymentTypeBreakdown,
-									PAYMENT_METHOD_LABELS,
+									PAYMENT_TYPE_LABELS,
 								)}
 							/>
 						)}

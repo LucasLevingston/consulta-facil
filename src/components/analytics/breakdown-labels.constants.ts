@@ -26,6 +26,13 @@ export const PAYMENT_METHOD_LABELS: Record<string, string> = {
 	CASH: "Dinheiro",
 };
 
+export const PAYMENT_TYPE_LABELS: Record<string, string> = {
+	CONSULTATION: "Consulta",
+	PROCEDURE: "Procedimento",
+	EXAM: "Exame",
+	SUBSCRIPTION: "Assinatura",
+};
+
 export const SUBSCRIPTION_STATUS_LABELS: Record<string, string> = {
 	ACTIVE: "Ativo",
 	PENDING: "Pendente",
