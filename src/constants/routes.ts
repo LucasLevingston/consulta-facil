@@ -15,6 +15,7 @@ export const publicRoutePrefixes = [
 	"/professionals",
 	"/clinics",
 	"/laboratories",
+	"/ref/",
 ];
 
 export const protectedRoutes = "/dashboard";

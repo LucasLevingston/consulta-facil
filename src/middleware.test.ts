@@ -25,3 +25,10 @@ describe("middleware /auth root", () => {
 		);
 	});
 });
+
+describe("middleware referral links", () => {
+	it("lets an anonymous visitor reach /ref/{code} without a login redirect", () => {
+		const response = middleware(request("/ref/ABC123"));
+		expect(response.headers.get("location")).toBeNull();
+	});
+});
