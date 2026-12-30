@@ -107,6 +107,47 @@ describe("useDependentForm", () => {
 		expect(onClose).toHaveBeenCalled();
 	});
 
+	it("onSubmit omite o CPF vazio ao criar", async () => {
+		const mutateAsync = vi.fn().mockResolvedValue(undefined);
+		mockCreateDependent.mockReturnValue({
+			mutateAsync,
+			isPending: false,
+		} as never);
+		const { result } = renderHook(
+			() => useDependentForm({ editing: null, onClose }),
+			{ wrapper: wrapper() },
+		);
+		await act(async () => {
+			await result.current.onSubmit({
+				name: "Maria",
+				cpf: "",
+				relationship: "SPOUSE",
+			} as never);
+		});
+		const sent = mutateAsync.mock.calls[0]?.[0] as Record<string, unknown>;
+		expect(Object.keys(sent)).not.toContain("cpf");
+		expect(sent).toEqual({ name: "Maria", relationship: "SPOUSE" });
+	});
+
+	it("onSubmit envia CPF vazio na edição para limpar o valor salvo", async () => {
+		const mutateAsync = vi.fn().mockResolvedValue(undefined);
+		mockUpdateDependent.mockReturnValue({
+			mutateAsync,
+			isPending: false,
+		} as never);
+		const { result } = renderHook(
+			() => useDependentForm({ editing: editing as never, onClose }),
+			{ wrapper: wrapper() },
+		);
+		await act(async () => {
+			await result.current.onSubmit({ ...editing, cpf: "" } as never);
+		});
+		expect(mutateAsync).toHaveBeenCalledWith({
+			id: "d-1",
+			data: expect.objectContaining({ cpf: "" }),
+		});
+	});
+
 	it("onSubmit chama useUpdateDependent com id e mostra toast de sucesso quando é edição", async () => {
 		const mutateAsync = vi.fn().mockResolvedValue(undefined);
 		mockUpdateDependent.mockReturnValue({

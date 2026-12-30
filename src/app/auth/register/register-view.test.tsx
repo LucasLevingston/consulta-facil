@@ -1,4 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
 
 const mockUseRouter = vi.hoisted(() => vi.fn());
@@ -140,5 +141,52 @@ describe("RegisterView", () => {
 			expect(push).toHaveBeenCalledWith("/auth/complete-profile"),
 		);
 		expect(mockClaim).toHaveBeenCalledTimes(1);
+	});
+
+	it("reports a login failure after a successful registration as such", async () => {
+		const push = vi.fn();
+		mockUseRouter.mockReturnValue({ push });
+		mockUseRegister.mockReturnValue({
+			mutateAsync: vi.fn().mockResolvedValue({}),
+			isPending: false,
+		});
+		mockUseLogin.mockReturnValue({
+			mutateAsync: vi
+				.fn()
+				.mockRejectedValue({
+					response: { data: { message: "Credenciais inválidas" } },
+				}),
+			isPending: false,
+		});
+		render(<RegisterView />);
+		fireEvent.submit(screen.getByTestId("register-form"));
+		await waitFor(() => expect(push).toHaveBeenCalledWith("/auth/login"));
+		expect(toast.error).toHaveBeenCalledWith("Credenciais inválidas");
+		expect(toast.error).not.toHaveBeenCalledWith(
+			"Erro ao criar conta. Tente novamente.",
+		);
+		expect(mockClaim).not.toHaveBeenCalled();
+	});
+
+	it("shows the API message when registration itself fails", async () => {
+		const push = vi.fn();
+		const login = vi.fn();
+		mockUseRouter.mockReturnValue({ push });
+		mockUseRegister.mockReturnValue({
+			mutateAsync: vi
+				.fn()
+				.mockRejectedValue({
+					response: { data: { message: "E-mail já cadastrado" } },
+				}),
+			isPending: false,
+		});
+		mockUseLogin.mockReturnValue({ mutateAsync: login, isPending: false });
+		render(<RegisterView />);
+		fireEvent.submit(screen.getByTestId("register-form"));
+		await waitFor(() =>
+			expect(toast.error).toHaveBeenCalledWith("E-mail já cadastrado"),
+		);
+		expect(login).not.toHaveBeenCalled();
+		expect(push).not.toHaveBeenCalled();
 	});
 });

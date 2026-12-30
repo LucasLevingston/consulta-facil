@@ -43,7 +43,9 @@ export function useDependentForm({ editing, onClose }: UseDependentFormProps) {
 				await update.mutateAsync({ id: editing.id, data });
 				toast.success("Dependente atualizado.");
 			} else {
-				await create.mutateAsync(data);
+				// An empty CPF means "not informed": leave the key out instead of sending "".
+				const { cpf, ...rest } = data;
+				await create.mutateAsync(cpf ? data : rest);
 				toast.success("Dependente adicionado.");
 			}
 			form.reset();

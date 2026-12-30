@@ -3,7 +3,10 @@ import { z } from "zod";
 export const patientVaccineSchema = z.object({
 	id: z.string().optional(),
 	vaccineName: z.string().min(2),
-	doseNumber: z.string().optional(),
+	doseNumber: z
+		.string()
+		.max(20, "A dose deve ter no máximo 20 caracteres")
+		.optional(),
 	administeredAt: z.string().optional(),
 	notes: z.string().max(500).optional(),
 });

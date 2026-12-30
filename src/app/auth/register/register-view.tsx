@@ -9,6 +9,7 @@ import { useLogin, useRegister } from "@/components/auth/hooks";
 import { RegisterForm } from "@/components/forms/auth/registerForm";
 import type { RegisterInput } from "@/features/auth";
 import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import { savePendingReferral } from "@/lib/utils/save-pending-referral";
 
 export function RegisterView() {
@@ -25,13 +26,27 @@ export function RegisterView() {
 	async function handleSubmit(data: RegisterInput) {
 		try {
 			await register.mutateAsync(data);
-			await login.mutateAsync({ email: data.email, password: data.password });
-			void claimPendingReferral();
-			toast.success("Conta criada com sucesso!");
-			router.push("/auth/complete-profile");
-		} catch {
-			toast.error("Erro ao criar conta. Tente novamente.");
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(error, "Erro ao criar conta. Tente novamente."),
+			);
+			return;
 		}
+		try {
+			await login.mutateAsync({ email: data.email, password: data.password });
+		} catch (error) {
+			toast.error(
+				getApiErrorMessage(
+					error,
+					"Conta criada, mas não foi possível entrar. Faça login para continuar.",
+				),
+			);
+			router.push("/auth/login");
+			return;
+		}
+		void claimPendingReferral();
+		toast.success("Conta criada com sucesso!");
+		router.push("/auth/complete-profile");
 	}
 
 	return (

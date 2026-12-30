@@ -40,4 +40,9 @@ describe("toWalkInPayload", () => {
 		expect(payload.paymentAmount).toBeUndefined();
 		expect(payload.paymentMethod).toBeUndefined();
 	});
+
+	it("lê o valor em formato pt-BR com separador de milhar", () => {
+		const values = walkInFormSchema.parse({ ...base, paymentAmount: "1.500" });
+		expect(toWalkInPayload(values).paymentAmount).toBe(1500);
+	});
 });

@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { parseBrlAmount } from "./parse-brl-amount";
 import { isValidCpf } from "./walk-in-cpf";
 
 export const walkInPaymentStatusSchema = z.enum([
@@ -39,7 +40,7 @@ export const walkInFormSchema = z
 	})
 	.superRefine((values, ctx) => {
 		if (values.paymentStatus === "FREE") return;
-		const amount = Number((values.paymentAmount ?? "").replace(",", "."));
+		const amount = parseBrlAmount(values.paymentAmount ?? "");
 		if (!values.paymentAmount || Number.isNaN(amount) || amount <= 0) {
 			ctx.addIssue({
 				code: "custom",

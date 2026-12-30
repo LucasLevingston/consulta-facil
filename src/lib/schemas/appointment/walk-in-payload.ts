@@ -1,3 +1,4 @@
+import { parseBrlAmount } from "./parse-brl-amount";
 import type { WalkInFormValues } from "./walk-in-appointment.schema";
 import type { WalkInPayload } from "./walk-in-payload.types";
 import { withSeconds } from "./with-seconds";
@@ -18,7 +19,7 @@ export function toWalkInPayload(values: WalkInFormValues): WalkInPayload {
 		paymentStatus: values.paymentStatus,
 		paymentAmount: free
 			? undefined
-			: Number(values.paymentAmount?.replace(",", ".")),
+			: parseBrlAmount(values.paymentAmount ?? ""),
 		paymentMethod: free ? undefined : values.paymentMethod || undefined,
 	};
 }
