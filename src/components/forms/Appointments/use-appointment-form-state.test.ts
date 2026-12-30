@@ -119,6 +119,34 @@ describe("useAppointmentFormState", () => {
 		expect(result.current.selectedServiceId).toBe("service-42");
 	});
 
+	it("limpa o horário escolhido quando o serviço muda", () => {
+		const { result } = renderHook(() =>
+			useAppointmentFormState({
+				appointment: undefined,
+				professionalIdParam: null,
+				serviceIdParam: null,
+				userId: "user-1",
+			}),
+		);
+
+		act(() => {
+			result.current.form.setValue(
+				"scheduledAt",
+				new Date(2026, 0, 15, 10, 30),
+			);
+			result.current.setSelectedTime("10:30");
+		});
+		act(() => {
+			result.current.setSelectedServiceId("service-42");
+		});
+
+		expect(result.current.selectedServiceId).toBe("service-42");
+		expect(result.current.selectedTime).toBe("");
+		expect(result.current.form.getValues("scheduledAt")).toEqual(
+			new Date(2026, 0, 15),
+		);
+	});
+
 	it("aplica reason e modality do voicePreset ao formulário", () => {
 		const { result } = renderHook(() =>
 			useAppointmentFormState({

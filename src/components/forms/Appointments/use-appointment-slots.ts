@@ -1,6 +1,6 @@
 "use client";
 
-import { setHours, setMinutes } from "date-fns";
+import { format, setHours, setMinutes } from "date-fns";
 import { useMemo } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import type { ProfessionalScheduleResponse } from "@/features/schedule";
@@ -9,6 +9,7 @@ import type { DayOfWeek } from "@/lib/schemas/schedule/days-of-week.schema";
 import type { TimeSlot } from "@/lib/types/time-slot";
 import { computeSlots } from "@/lib/utils/compute-slots";
 import { getBusySlotLabels } from "@/lib/utils/get-busy-slot-labels";
+import { getFortalezaClock } from "@/lib/utils/get-fortaleza-clock";
 import { getPastSlotLabels } from "@/lib/utils/get-past-slot-labels";
 import { JS_DAY_TO_DOW } from "@/utils/constants/day-to-dow";
 import { useProfessionalBusySlots } from "./use-professional-busy-slots";
@@ -32,10 +33,11 @@ export function useAppointmentSlots({
 	form,
 	setSelectedTime,
 }: UseAppointmentSlotsProps) {
-	const { data: busySlots = [] } = useProfessionalBusySlots(
-		professionalId,
-		selectedDate,
-	);
+	const {
+		data: busySlots = [],
+		isLoading: busySlotsLoading,
+		isError: busySlotsError,
+	} = useProfessionalBusySlots(professionalId, selectedDate);
 	const daySchedule = useMemo<ProfessionalScheduleResponse | undefined>(() => {
 		if (!selectedDate) return undefined;
 		const dow = JS_DAY_TO_DOW[selectedDate.getDay()];
@@ -60,14 +62,19 @@ export function useAppointmentSlots({
 			daySchedule?.consultationDurationMinutes ??
 			0;
 		return new Set([
-			...getBusySlotLabels(availableSlots, busySlots, slotDuration),
+			...getBusySlotLabels(
+				availableSlots,
+				busySlots,
+				slotDuration,
+				daySchedule?.breakBetweenConsultationsMinutes ?? 0,
+			),
 			...getPastSlotLabels(availableSlots, selectedDate),
 		]);
 	}, [availableSlots, busySlots, daySchedule, selectedService, selectedDate]);
 	const isQueueMode =
 		!!professionalId && !scheduleLoading && scheduleList.length === 0;
 	const isDayDisabled = (date: Date): boolean => {
-		if (date < new Date(new Date().setHours(0, 0, 0, 0))) return true;
+		if (format(date, "yyyy-MM-dd") < getFortalezaClock().ymd) return true;
 		if (scheduleList.length === 0) return false;
 		const dow = JS_DAY_TO_DOW[date.getDay()];
 		return !activeDaySet.has(dow);
@@ -86,5 +93,7 @@ export function useAppointmentSlots({
 		isQueueMode,
 		isDayDisabled,
 		handleTimeSelect,
+		busySlotsLoading,
+		busySlotsError,
 	};
 }

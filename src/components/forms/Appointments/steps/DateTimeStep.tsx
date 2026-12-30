@@ -23,6 +23,8 @@ export function DateTimeStep({ hook, step = 3 }: DateTimeStepProps) {
 		selectedTime,
 		handleTimeSelect,
 		setSelectedTime,
+		busySlotsLoading,
+		busySlotsError,
 	} = hook;
 
 	return (
@@ -69,6 +71,8 @@ export function DateTimeStep({ hook, step = 3 }: DateTimeStepProps) {
 					selectedDate={selectedDate}
 					selectedTime={selectedTime}
 					onTimeSelect={handleTimeSelect}
+					busySlotsLoading={busySlotsLoading}
+					busySlotsError={busySlotsError}
 				/>
 			)}
 		</div>

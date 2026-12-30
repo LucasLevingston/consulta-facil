@@ -9,4 +9,6 @@ export interface TimeSlotPickerProps {
 	selectedDate: Date | undefined;
 	selectedTime: string;
 	onTimeSelect: (slot: TimeSlot) => void;
+	busySlotsLoading: boolean;
+	busySlotsError: boolean;
 }

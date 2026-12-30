@@ -15,7 +15,10 @@ export function TimeSlotPicker({
 	selectedDate,
 	selectedTime,
 	onTimeSelect,
+	busySlotsLoading,
+	busySlotsError,
 }: TimeSlotPickerProps) {
+	const slotsLocked = busySlotsLoading || busySlotsError;
 	return (
 		<div className="space-y-2">
 			<p className="text-xs font-medium text-muted-foreground flex items-center gap-1.5">
@@ -40,30 +43,42 @@ export function TimeSlotPicker({
 					Profissional não atende neste dia.
 				</p>
 			) : (
-				<div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
-					{availableSlots.map((slot) => {
-						const booked = bookedTimesForDate.has(slot.label);
-						return (
-							<button
-								key={slot.label}
-								type="button"
-								disabled={booked}
-								onClick={() => !booked && onTimeSelect(slot)}
-								title={booked ? "Horário indisponível" : undefined}
-								className={cn(
-									"rounded-xl border py-2.5 text-sm font-medium transition-all duration-150",
-									booked
-										? "cursor-not-allowed border-border/40 bg-muted/40 text-muted-foreground/40 line-through"
-										: selectedTime === slot.label
-											? "border-primary bg-primary text-primary-foreground shadow-sm"
-											: "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground",
-								)}
-							>
-								{slot.label}
-							</button>
-						);
-					})}
-				</div>
+				<>
+					{busySlotsError && (
+						<p role="alert" className="text-xs text-destructive py-2">
+							Não foi possível carregar a disponibilidade. Tente novamente.
+						</p>
+					)}
+					{busySlotsLoading && (
+						<p className="text-xs text-muted-foreground py-2">
+							Verificando disponibilidade...
+						</p>
+					)}
+					<div className="grid grid-cols-3 gap-2 sm:grid-cols-4 md:grid-cols-5">
+						{availableSlots.map((slot) => {
+							const booked = slotsLocked || bookedTimesForDate.has(slot.label);
+							return (
+								<button
+									key={slot.label}
+									type="button"
+									disabled={booked}
+									onClick={() => !booked && onTimeSelect(slot)}
+									title={booked ? "Horário indisponível" : undefined}
+									className={cn(
+										"rounded-xl border py-2.5 text-sm font-medium transition-all duration-150",
+										booked
+											? "cursor-not-allowed border-border/40 bg-muted/40 text-muted-foreground/40 line-through"
+											: selectedTime === slot.label
+												? "border-primary bg-primary text-primary-foreground shadow-sm"
+												: "border-border bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground",
+									)}
+								>
+									{slot.label}
+								</button>
+							);
+						})}
+					</div>
+				</>
 			)}
 
 			{selectedDate && selectedTime && (

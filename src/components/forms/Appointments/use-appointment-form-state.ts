@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { startOfDay } from "date-fns";
 import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import {
@@ -53,11 +54,19 @@ export function useAppointmentFormState({
 		}
 	}, [voicePreset, form]);
 
+	// A new service changes the slot length, so the time chosen for the old one no longer applies.
+	const changeServiceId = (serviceId: string | null) => {
+		setSelectedServiceId(serviceId);
+		setSelectedTime("");
+		const date = form.getValues("scheduledAt");
+		if (date) form.setValue("scheduledAt", startOfDay(date));
+	};
+
 	return {
 		form,
 		selectedTime,
 		setSelectedTime,
 		selectedServiceId,
-		setSelectedServiceId,
+		setSelectedServiceId: changeServiceId,
 	};
 }

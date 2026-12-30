@@ -51,6 +51,8 @@ export function useAppointmentFormSetup({
 		isQueueMode,
 		isDayDisabled,
 		handleTimeSelect,
+		busySlotsLoading,
+		busySlotsError,
 	} = useAppointmentSlots({
 		professionalId: selectedProfessional?.id ?? "",
 		selectedDate,
@@ -84,6 +86,8 @@ export function useAppointmentFormSetup({
 		scheduleLoading,
 		isDayDisabled,
 		handleTimeSelect,
+		busySlotsLoading,
+		busySlotsError,
 		onSubmit,
 		isPending,
 		professionalIdParam,

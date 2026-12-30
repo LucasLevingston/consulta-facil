@@ -34,4 +34,14 @@ describe("getBusySlotLabels", () => {
 			"08:30",
 		]);
 	});
+
+	it("considera o intervalo do novo agendamento após a consulta", () => {
+		// Com 30min de intervalo, o agendamento das 08:30 ocupa até 09:30 e invade a consulta das 09:00.
+		const busy = [{ scheduledAt: "2026-12-29T09:00:00", durationMinutes: 30 }];
+		expect([...getBusySlotLabels(slots, busy, 30, 30)].sort()).toEqual([
+			"08:30",
+			"09:00",
+		]);
+		expect([...getBusySlotLabels(slots, busy, 30, 0)]).toEqual(["09:00"]);
+	});
 });
