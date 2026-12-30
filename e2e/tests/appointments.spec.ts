@@ -358,11 +358,9 @@ test.describe("Prontuário, anamnese e exames", () => {
 });
 
 test.describe("Teleconsulta e pagamento sem serviços externos", () => {
-	test("iniciar teleconsulta sem Daily configurado avisa sem quebrar", async ({
+	test("sem Daily configurado, a teleconsulta não oferece botões de vídeo", async ({
 		as,
-		health,
 	}) => {
-		health.allow(/HTTP 503 .*video-room/);
 		const person = await createPatient("Video");
 		const appointment = await book(person, professional, localDateTime(15, 9), {
 			modality: "ONLINE",
@@ -370,17 +368,9 @@ test.describe("Teleconsulta e pagamento sem serviços externos", () => {
 		const doctor = await as(professional);
 		await open(doctor, `/dashboard/appointments/${appointment.id}`);
 		await expect(doctor.getByText("Teleconsulta").first()).toBeVisible();
-		const answered = doctor.waitForResponse(
-			(r) => r.url().includes("/video-room") && r.request().method() === "POST",
-		);
-		await doctor.getByRole("button", { name: "Iniciar teleconsulta" }).click();
-		const response = await answered;
-		expect(response.status(), await response.text()).not.toBe(500);
-		if (!response.ok()) {
-			await expect(
-				doctor.locator("[data-sonner-toast], .Toastify__toast").first(),
-			).toBeVisible();
-		}
+		await expect(
+			doctor.getByRole("button", { name: "Iniciar teleconsulta" }),
+		).toHaveCount(0);
 	});
 
 	test("pagar consulta sem Mercado Pago configurado avisa sem quebrar", async ({
