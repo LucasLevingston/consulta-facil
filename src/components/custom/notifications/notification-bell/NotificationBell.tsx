@@ -12,22 +12,17 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { NotificationItem } from "./NotificationItem";
+import { useHasReadableUnread } from "./use-has-readable-unread";
 import { useMarkAllAsRead } from "./use-mark-all-as-read";
 import { useNotifications } from "./use-notifications";
 import { useUnreadCount } from "./use-unread-count";
-
-// Invites stay pending until accepted or declined, so "mark all as read" never clears them (API rule).
-const INVITE_TYPES = ["CLINIC_INVITE", "RECEPTIONIST_INVITE"];
 
 export function NotificationBell() {
 	const [open, setOpen] = useState(false);
 	const { data: unreadCount = 0 } = useUnreadCount();
 	const { data: notifications = [] } = useNotifications();
 	const markAll = useMarkAllAsRead();
-	const hasReadableUnread = notifications.some(
-		(n) => n.status === "PENDING" && !INVITE_TYPES.includes(n.type),
-	);
-
+	const hasReadableUnread = useHasReadableUnread();
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
 			<PopoverTrigger asChild>
