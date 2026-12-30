@@ -27,7 +27,7 @@ function MessagesContent() {
 				)}
 			>
 				<div className="px-4 py-3 border-b">
-					<h2 className="font-semibold">Mensagens</h2>
+					<h1 className="font-semibold">Mensagens</h1>
 				</div>
 				<div className="flex-1 overflow-y-auto">
 					<ConversationList

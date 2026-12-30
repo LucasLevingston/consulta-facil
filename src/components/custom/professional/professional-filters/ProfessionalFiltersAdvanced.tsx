@@ -42,7 +42,7 @@ export function ProfessionalFiltersAdvanced({ filters }: Props) {
 						/>
 					</div>
 				</div>
-				<div className="w-[155px] space-y-1.5">
+				<div className="w-[155px] max-w-full min-w-0 space-y-1.5">
 					<label
 						htmlFor="filter-state-trigger"
 						className="text-xs font-medium text-muted-foreground flex items-center gap-1.5"
@@ -56,9 +56,12 @@ export function ProfessionalFiltersAdvanced({ filters }: Props) {
 					>
 						<SelectTrigger
 							id="filter-state-trigger"
-							className="h-9 rounded-xl text-sm"
+							className="h-9 w-full max-w-full min-w-0 overflow-hidden rounded-xl text-sm"
 						>
-							<SelectValue placeholder="Todos" />
+							<SelectValue
+								placeholder="Todos"
+								className="block min-w-0 truncate"
+							/>
 						</SelectTrigger>
 						<SelectContent className="rounded-xl">
 							<SelectItem value={ALL}>Todos os estados</SelectItem>
