@@ -177,4 +177,22 @@ describe("useAppointmentProfessionalData", () => {
 
 		expect(result.current.selectedService).toBeUndefined();
 	});
+
+	it("expõe scheduleError quando a agenda do profissional falha ao carregar", () => {
+		mockUseProfessionalSchedule.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			isError: true,
+		} as never);
+
+		const { result } = renderHook(() =>
+			useAppointmentProfessionalData({
+				selectedProfessionalId: "prof-1",
+				selectedServiceId: null,
+			}),
+		);
+
+		expect(result.current.scheduleError).toBe(true);
+		expect(result.current.scheduleList).toEqual([]);
+	});
 });

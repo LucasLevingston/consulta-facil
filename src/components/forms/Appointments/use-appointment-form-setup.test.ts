@@ -186,4 +186,30 @@ describe("useAppointmentFormSetup", () => {
 
 		expect(result.current.isPending).toBe(true);
 	});
+
+	it("não entra em modo fila quando a agenda falha, e expõe o erro", () => {
+		mockUseAppointmentProfessionalData.mockReturnValue({
+			professionals: [],
+			professionalsLoading: false,
+			selectedProfessional: { id: "prof-1" },
+			scheduleList: [],
+			scheduleLoading: false,
+			scheduleError: true,
+			selectedService: undefined,
+		} as never);
+		mockUseAppointmentSlots.mockReturnValue({
+			bookedTimesForDate: new Set(),
+			availableSlots: [],
+			isQueueMode: true,
+			isDayDisabled: vi.fn(() => false),
+			handleTimeSelect: vi.fn(),
+		} as never);
+
+		const { result } = renderHook(() =>
+			useAppointmentFormSetup({ type: "create" }),
+		);
+
+		expect(result.current.scheduleError).toBe(true);
+		expect(result.current.isQueueMode).toBe(false);
+	});
 });

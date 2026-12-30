@@ -40,6 +40,7 @@ export function useAppointmentFormSetup({
 		selectedProfessional,
 		scheduleList,
 		scheduleLoading,
+		scheduleError,
 		selectedService,
 	} = useAppointmentProfessionalData({
 		selectedProfessionalId,
@@ -48,7 +49,7 @@ export function useAppointmentFormSetup({
 	const {
 		bookedTimesForDate,
 		availableSlots,
-		isQueueMode,
+		isQueueMode: slotsQueueMode,
 		isDayDisabled,
 		handleTimeSelect,
 		busySlotsLoading,
@@ -62,6 +63,8 @@ export function useAppointmentFormSetup({
 		form,
 		setSelectedTime,
 	});
+	// Falha ao buscar a agenda não é fila: o passo mostra o erro e o envio fica bloqueado.
+	const isQueueMode = slotsQueueMode && !scheduleError;
 	const { onSubmit, isPending } = useAppointmentSubmit({
 		type,
 		appointment,
@@ -84,6 +87,7 @@ export function useAppointmentFormSetup({
 		bookedTimesForDate,
 		isQueueMode,
 		scheduleLoading,
+		scheduleError,
 		isDayDisabled,
 		handleTimeSelect,
 		busySlotsLoading,

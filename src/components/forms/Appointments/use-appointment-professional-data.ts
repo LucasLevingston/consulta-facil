@@ -22,8 +22,11 @@ export function useAppointmentProfessionalData({
 			d.id === selectedProfessionalId || d.userId === selectedProfessionalId,
 	);
 
-	const { data: scheduleList = [], isLoading: scheduleLoading } =
-		useProfessionalSchedule(selectedProfessional?.id ?? "");
+	const {
+		data: scheduleList = [],
+		isLoading: scheduleLoading,
+		isError: scheduleError,
+	} = useProfessionalSchedule(selectedProfessional?.id ?? "");
 
 	const { data: professionalServices = [] } = useGetProfessionalServices(
 		selectedProfessional?.id ?? "",
@@ -39,6 +42,7 @@ export function useAppointmentProfessionalData({
 		selectedProfessional,
 		scheduleList,
 		scheduleLoading,
+		scheduleError,
 		selectedService,
 	};
 }
