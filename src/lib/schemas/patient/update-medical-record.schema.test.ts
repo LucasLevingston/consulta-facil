@@ -15,6 +15,16 @@ describe("updateMedicalRecordSchema", () => {
 		expect(result.success).toBe(true);
 	});
 
+	it("aceita null para limpar textos clínicos", () => {
+		const result = updateMedicalRecordSchema.safeParse({
+			allergies: null,
+			currentMedication: null,
+			familyMedicalHistory: null,
+			pastMedicalHistory: null,
+		});
+		expect(result.success).toBe(true);
+	});
+
 	it("rejeita boolean passado como string", () => {
 		const result = updateMedicalRecordSchema.safeParse({
 			privacyConsent: "true",

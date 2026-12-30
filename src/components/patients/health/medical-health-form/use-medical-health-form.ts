@@ -18,6 +18,12 @@ import { useUpdateMedicalRecords } from "./use-update-medical-records";
 export { getBmiLabel, toNumber };
 
 const CLEARABLE_FIELDS = ["bloodType", "height", "weight"] as const;
+const CLEARABLE_TEXT_FIELDS = [
+	"allergies",
+	"currentMedication",
+	"familyMedicalHistory",
+	"pastMedicalHistory",
+] as const;
 
 export function useMedicalHealthForm(userId: string) {
 	// The medical-records route is for professionals: the patient reads /patients/me.
@@ -54,6 +60,13 @@ export function useMedicalHealthForm(userId: string) {
 		// Send explicit null only when a stored value is being cleared.
 		for (const field of CLEARABLE_FIELDS) {
 			if (data[field] === null && profile?.[field] != null) {
+				payload[field] = null;
+			}
+		}
+		// Text fields are dropped by omitEmpty when blank, so a cleared text would also never reach the API.
+		for (const field of CLEARABLE_TEXT_FIELDS) {
+			const stored = profile?.[field];
+			if (!data[field]?.trim() && stored?.trim()) {
 				payload[field] = null;
 			}
 		}
