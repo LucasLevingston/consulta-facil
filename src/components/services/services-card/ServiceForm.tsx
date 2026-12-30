@@ -10,6 +10,7 @@ import {
 	type CreateServiceInput,
 	createServiceSchema,
 } from "@/features/services";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import type { ServiceFormProps } from "./ServiceForm.types";
 import { ServiceFormCheckbox } from "./ServiceFormCheckbox";
 import { ServiceFormPriceGrid } from "./ServiceFormPriceGrid";
@@ -49,8 +50,8 @@ export function ServiceForm({ existing, onClose }: ServiceFormProps) {
 				toast.success("Serviço criado!");
 			}
 			onClose();
-		} catch {
-			toast.error("Erro ao salvar serviço.");
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, "Erro ao salvar serviço."));
 		}
 	}
 

@@ -151,6 +151,31 @@ describe("useDependentForm", () => {
 		expect(onClose).not.toHaveBeenCalled();
 	});
 
+	it("onSubmit mostra a mensagem da API quando ela existe", async () => {
+		const mutateAsync = vi.fn().mockRejectedValue({
+			response: { data: { message: "CPF já cadastrado" } },
+		});
+		mockCreateDependent.mockReturnValue({
+			mutateAsync,
+			isPending: false,
+		} as never);
+		const { result } = renderHook(
+			() => useDependentForm({ editing: null, onClose }),
+			{ wrapper: wrapper() },
+		);
+		await act(async () => {
+			await result.current.onSubmit({
+				name: "X",
+				cpf: "1",
+				birthDate: "2000-01-01",
+				gender: "MALE",
+				relationship: "CHILD",
+			} as never);
+		});
+		expect(toast.error).toHaveBeenCalledWith("CPF já cadastrado");
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
 	it("isPending reflete create.isPending ou update.isPending", () => {
 		mockCreateDependent.mockReturnValue({
 			mutateAsync: vi.fn(),

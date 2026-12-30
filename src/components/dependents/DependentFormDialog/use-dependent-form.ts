@@ -8,6 +8,7 @@ import {
 	createDependentSchema,
 } from "@/lib/schemas/dependent/create-dependent.schema";
 import type { DependentResponse } from "@/lib/schemas/dependent/dependent-response.schema";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import { useCreateDependent } from "./use-create-dependent";
 import { useUpdateDependent } from "./use-update-dependent";
 import { withDigitsCpf } from "./with-digits-cpf";
@@ -47,8 +48,8 @@ export function useDependentForm({ editing, onClose }: UseDependentFormProps) {
 			}
 			form.reset();
 			onClose();
-		} catch {
-			toast.error("Erro ao salvar dependente.");
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, "Erro ao salvar dependente."));
 		}
 	}
 
