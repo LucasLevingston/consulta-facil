@@ -1,44 +1,20 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
-import type {
-	ClinicWorkingHoursItem,
-	ClinicWorkingHoursResponse,
-} from "@/features/schedule";
+import type { ClinicWorkingHoursItem } from "@/features/schedule";
 import { DAYS_OF_WEEK, type DayOfWeek } from "@/features/schedule";
 import type { ClinicHoursEditorProps } from "./ClinicHoursEditor.types";
 import { ClinicHoursRow } from "./ClinicHoursRow";
+import { buildDefaultHoursRow } from "./clinic-hours-default-row";
+import { getClinicHoursError } from "./clinic-hours-validation";
 import { useSaveClinicWorkingHours } from "./use-save-clinic-working-hours";
 
 export function ClinicHoursEditor({
 	clinicId,
 	savedHours,
 }: ClinicHoursEditorProps) {
-	const buildDefaultHoursRow = useCallback(
-		(
-			day: DayOfWeek,
-			saved?: ClinicWorkingHoursResponse,
-		): ClinicWorkingHoursItem => {
-			if (saved)
-				return {
-					dayOfWeek: day,
-					openTime: saved.openTime,
-					closeTime: saved.closeTime,
-					isOpen: saved.isOpen,
-				};
-			const isWeekend = day === "SATURDAY" || day === "SUNDAY";
-			return {
-				dayOfWeek: day,
-				openTime: "08:00",
-				closeTime: "18:00",
-				isOpen: !isWeekend,
-			};
-		},
-		[],
-	);
-
 	const [rows, setRows] = useState<ClinicWorkingHoursItem[]>(() =>
 		DAYS_OF_WEEK.map((day) =>
 			buildDefaultHoursRow(
@@ -59,7 +35,7 @@ export function ClinicHoursEditor({
 				),
 			);
 		}
-	}, [savedHours, buildDefaultHoursRow]);
+	}, [savedHours]);
 
 	const { mutateAsync: saveHours, isPending } =
 		useSaveClinicWorkingHours(clinicId);
@@ -71,6 +47,11 @@ export function ClinicHoursEditor({
 	}
 
 	async function handleSave() {
+		const error = getClinicHoursError(rows);
+		if (error) {
+			toast.error(error);
+			return;
+		}
 		try {
 			await saveHours(rows);
 			toast.success("Horários salvos com sucesso!");

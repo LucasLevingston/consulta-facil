@@ -13,6 +13,7 @@ import {
 } from "@/components/ui/dialog";
 import { Form } from "@/components/ui/form";
 import { type UpdateCouponData, updateCouponSchema } from "@/features/billing";
+import { buildCouponUpdatePayload } from "./build-coupon-update-payload";
 import type { EditCouponDialogProps } from "./EditCouponDialog.types";
 import { EditCouponForm } from "./EditCouponForm";
 import { useAdminUpdateCoupon } from "./use-admin-update-coupon";
@@ -32,7 +33,11 @@ export function EditCouponDialog({ coupon }: EditCouponDialogProps) {
 	});
 
 	function onSubmit(data: UpdateCouponData) {
-		update.mutate({ id: coupon.id, data }, { onSuccess: () => setOpen(false) });
+		const payload = buildCouponUpdatePayload(data, coupon);
+		update.mutate(
+			{ id: coupon.id, data: payload },
+			{ onSuccess: () => setOpen(false) },
+		);
 	}
 
 	return (

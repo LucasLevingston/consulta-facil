@@ -38,6 +38,11 @@ export const updateCouponSchema = z.object({
 });
 export type UpdateCouponData = z.infer<typeof updateCouponSchema>;
 
+// Payload da API: expiresAt null limpa a data de expiração.
+export type UpdateCouponPayload = Omit<UpdateCouponData, "expiresAt"> & {
+	expiresAt?: string | null;
+};
+
 export const couponValidationResultSchema = z.object({
 	valid: z.boolean(),
 	discountAmount: z.number(),
