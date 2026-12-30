@@ -16,7 +16,8 @@ export default function CompleteProfilePage() {
 		if (!isAuthenticated) router.push("/auth/login");
 	}, [isAuthenticated, router]);
 
-	if (!user) return <Loading />;
+	// Never render the form for a signed-out visitor, even with a stale user in the store.
+	if (!isAuthenticated || !user) return <Loading />;
 
 	return (
 		<div className="flex min-h-screen flex-col items-center px-4 py-10">

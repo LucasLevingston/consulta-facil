@@ -1,6 +1,7 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { toast } from "sonner";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockPush = vi.fn();
 const mockGet = vi.fn();
@@ -161,6 +162,50 @@ describe("ResetPasswordContent", () => {
 		expect(mockResetPasswordMutate).toHaveBeenCalledWith({
 			token: "valid-token-123",
 			newPassword: "newPassword123",
+		});
+	});
+
+	describe("erro ao redefinir a senha", () => {
+		async function submitWith(error: unknown) {
+			mockResetPasswordMutate.mockRejectedValueOnce(error);
+			mockUseResetPassword.mockReturnValue({
+				mutateAsync: mockResetPasswordMutate,
+				isPending: false,
+			});
+			render(<ResetPasswordContent />);
+			await userEvent.click(screen.getByRole("button", { name: "Redefinir" }));
+			await waitFor(() => expect(toast.error).toHaveBeenCalled());
+		}
+
+		it("mostra link inválido para 400", async () => {
+			await submitWith({ response: { status: 400 } });
+			expect(toast.error).toHaveBeenCalledWith(
+				"Link inválido ou expirado. Solicite uma nova redefinição de senha.",
+			);
+		});
+
+		it("mostra limite de tentativas para 429, sem culpar o link", async () => {
+			await submitWith({ response: { status: 429 } });
+			expect(toast.error).toHaveBeenCalledWith(
+				expect.stringContaining("Muitas tentativas"),
+			);
+		});
+
+		it("não culpa o link quando o servidor falha (500)", async () => {
+			await submitWith({ response: { status: 500 } });
+			expect(toast.error).not.toHaveBeenCalledWith(
+				expect.stringContaining("Link inválido"),
+			);
+			expect(toast.error).toHaveBeenCalledWith(
+				expect.stringContaining("Não foi possível"),
+			);
+		});
+
+		it("não culpa o link quando não há resposta (rede)", async () => {
+			await submitWith(new Error("Network Error"));
+			expect(toast.error).not.toHaveBeenCalledWith(
+				expect.stringContaining("Link inválido"),
+			);
 		});
 	});
 });

@@ -8,6 +8,7 @@ import LoginForm from "@/components/forms/auth/LoginForm";
 import SocialAuthButtons from "@/components/forms/auth/SocialAuthButtons";
 import { env } from "@/env";
 import type { LoginInput } from "@/features/auth";
+import { getLoginErrorMessage } from "@/lib/utils/get-login-error-message";
 import { getSafeRedirect } from "@/lib/utils/get-safe-redirect";
 import AuthMobileLogo from "../AuthMobileLogo";
 import { useLogin } from "../hooks";
@@ -26,8 +27,8 @@ export default function LoginContent() {
 			await login.mutateAsync(values);
 			toast.success("Login feito com sucesso!");
 			router.push(getSafeRedirect(searchParams.get("redirect"), "/dashboard"));
-		} catch {
-			toast.error("E-mail ou senha incorretos.");
+		} catch (error) {
+			toast.error(getLoginErrorMessage(error));
 		}
 	}
 

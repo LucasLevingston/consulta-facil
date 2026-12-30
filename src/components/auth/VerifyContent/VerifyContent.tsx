@@ -3,6 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
+import { MAGIC_LINK_INVALID_MESSAGE } from "@/constants/token-flow-messages";
+import { getTokenErrorMessage } from "@/lib/utils/get-token-error-message";
 import { useMagicLinkVerify } from "./use-magic-link-verify";
 import { VerifyStatusIcon } from "./VerifyStatusIcon";
 
@@ -22,8 +24,8 @@ export default function VerifyContent() {
 				toast.success("Login feito com sucesso!");
 				router.replace("/dashboard");
 			})
-			.catch(() => {
-				toast.error("Link inválido ou expirado.");
+			.catch((error: unknown) => {
+				toast.error(getTokenErrorMessage(error, MAGIC_LINK_INVALID_MESSAGE));
 				router.replace("/auth/magic-link");
 			});
 	}, [token, mutateAsync, router]);

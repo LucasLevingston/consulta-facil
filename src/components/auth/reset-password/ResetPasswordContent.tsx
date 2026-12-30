@@ -4,6 +4,8 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { toast } from "sonner";
 import ResetPasswordForm from "@/components/forms/auth/ResetPasswordForm";
+import { RESET_PASSWORD_INVALID_LINK_MESSAGE } from "@/constants/token-flow-messages";
+import { getTokenErrorMessage } from "@/lib/utils/get-token-error-message";
 import { ResetPasswordInvalidLink } from "./ResetPasswordInvalidLink";
 import { ResetPasswordMobileLogo } from "./ResetPasswordMobileLogo";
 import { ResetPasswordSuccessView } from "./ResetPasswordSuccessView";
@@ -21,9 +23,9 @@ export function ResetPasswordContent() {
 		try {
 			await resetPassword.mutateAsync({ token, newPassword });
 			setDone(true);
-		} catch {
+		} catch (error) {
 			toast.error(
-				"Link inválido ou expirado. Solicite uma nova redefinição de senha.",
+				getTokenErrorMessage(error, RESET_PASSWORD_INVALID_LINK_MESSAGE),
 			);
 		}
 	}

@@ -121,9 +121,9 @@ describe("LoginContent", () => {
 
 	it("mostra toast de erro quando o login falha", async () => {
 		const user = userEvent.setup();
-		mockLoginMutateAsync.mockRejectedValueOnce(
-			new Error("credenciais inválidas"),
-		);
+		mockLoginMutateAsync.mockRejectedValueOnce({
+			response: { status: 401 },
+		});
 		render(<LoginContent />);
 
 		await user.type(screen.getByLabelText("E-mail"), "joao@teste.com");

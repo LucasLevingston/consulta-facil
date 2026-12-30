@@ -135,7 +135,9 @@ describe("ResetPasswordContent", () => {
 	it("mostra toast de erro quando a redefinição falha", async () => {
 		const user = userEvent.setup();
 		mockGet.mockReturnValue("token-valido");
-		mockResetPasswordMutateAsync.mockRejectedValueOnce(new Error("expirado"));
+		mockResetPasswordMutateAsync.mockRejectedValueOnce({
+			response: { status: 400 },
+		});
 		render(<ResetPasswordContent />);
 
 		await user.type(

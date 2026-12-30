@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
 
 const mockPush = vi.fn();
@@ -169,6 +170,58 @@ describe("LoginContent", () => {
 
 		render(<LoginContent />);
 		expect(screen.getByTestId("mobile-logo")).toBeInTheDocument();
+	});
+
+	describe("erro ao entrar", () => {
+		beforeEach(() => {
+			mockGet.mockReturnValue(null);
+		});
+
+		async function submitWith(error: unknown) {
+			mockUseLogin.mockReturnValue({
+				mutateAsync: vi.fn().mockRejectedValue(error),
+				isPending: false,
+			});
+			render(<LoginContent />);
+			fireEvent.submit(
+				screen
+					.getByRole("button", { name: /Entrar/i })
+					.closest("form") as HTMLFormElement,
+			);
+			await waitFor(() => expect(toast.error).toHaveBeenCalled());
+		}
+
+		it("mostra senha incorreta apenas para 401", async () => {
+			await submitWith({ response: { status: 401 } });
+			expect(toast.error).toHaveBeenCalledWith("E-mail ou senha incorretos.");
+		});
+
+		it("mostra limite de tentativas para 429", async () => {
+			await submitWith({ response: { status: 429 } });
+			expect(toast.error).toHaveBeenCalledWith(
+				expect.stringContaining("Muitas tentativas"),
+			);
+			expect(toast.error).not.toHaveBeenCalledWith(
+				"E-mail ou senha incorretos.",
+			);
+		});
+
+		it("não diz que a senha está errada em erro 500", async () => {
+			await submitWith({ response: { status: 500 } });
+			expect(toast.error).toHaveBeenCalledWith(
+				"Não foi possível entrar agora. Tente novamente em instantes.",
+			);
+			expect(toast.error).not.toHaveBeenCalledWith(
+				"E-mail ou senha incorretos.",
+			);
+		});
+
+		it("não diz que a senha está errada quando a rede falha", async () => {
+			await submitWith(new Error("Network Error"));
+			expect(toast.error).not.toHaveBeenCalledWith(
+				"E-mail ou senha incorretos.",
+			);
+		});
 	});
 
 	it("renderiza contêiner com classes flex", () => {
