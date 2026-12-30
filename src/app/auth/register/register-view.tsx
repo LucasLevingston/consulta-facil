@@ -9,7 +9,7 @@ import { useLogin, useRegister } from "@/components/auth/hooks";
 import { RegisterForm } from "@/components/forms/auth/registerForm";
 import type { RegisterInput } from "@/features/auth";
 import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
-import { savePendingReferral } from "@/lib/utils/pending-referral";
+import { savePendingReferral } from "@/lib/utils/save-pending-referral";
 
 export function RegisterView() {
 	const router = useRouter();

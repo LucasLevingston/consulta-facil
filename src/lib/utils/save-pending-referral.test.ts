@@ -1,11 +1,8 @@
 import { beforeEach, describe, expect, it } from "vitest";
-import {
-	clearPendingReferral,
-	getPendingReferral,
-	savePendingReferral,
-} from "./pending-referral";
+import { getPendingReferral } from "./get-pending-referral";
+import { savePendingReferral } from "./save-pending-referral";
 
-describe("pending referral storage", () => {
+describe("savePendingReferral", () => {
 	beforeEach(() => {
 		localStorage.clear();
 	});
@@ -20,16 +17,6 @@ describe("pending referral storage", () => {
 		expect(getPendingReferral()).toBe("XYZ");
 		savePendingReferral("   ");
 		expect(getPendingReferral()).toBe("XYZ");
-	});
-
-	it("clears the stored code", () => {
-		savePendingReferral("ABC123");
-		clearPendingReferral();
-		expect(getPendingReferral()).toBeNull();
-	});
-
-	it("returns null when nothing was stored", () => {
-		expect(getPendingReferral()).toBeNull();
 	});
 
 	it("does not throw when storage is unavailable", () => {

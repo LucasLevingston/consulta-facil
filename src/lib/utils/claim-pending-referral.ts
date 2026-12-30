@@ -1,5 +1,6 @@
 import { referralApi } from "@/lib/api/billing/referral.api";
-import { clearPendingReferral, getPendingReferral } from "./pending-referral";
+import { clearPendingReferral } from "./clear-pending-referral";
+import { getPendingReferral } from "./get-pending-referral";
 
 // Registers the stored referral code once the user is authenticated. Runs
 // after signup/login and never throws: a failed claim must not block access.

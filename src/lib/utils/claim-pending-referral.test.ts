@@ -7,7 +7,8 @@ vi.mock("@/lib/api/billing/referral.api", () => ({
 }));
 
 import { claimPendingReferral } from "./claim-pending-referral";
-import { getPendingReferral, savePendingReferral } from "./pending-referral";
+import { getPendingReferral } from "./get-pending-referral";
+import { savePendingReferral } from "./save-pending-referral";
 
 describe("claimPendingReferral", () => {
 	beforeEach(() => {

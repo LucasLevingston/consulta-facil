@@ -12,6 +12,7 @@ import { Form, FormField, FormItem, FormMessage } from "@/components/ui/form";
 import { RadioGroup } from "@/components/ui/radio-group";
 import { themeFormSchema } from "@/lib/schemas/theme/theme-form.schema";
 import { ThemeOption } from "./ThemeOption";
+import { ThemePreview } from "./ThemePreview";
 
 export function ThemeForm() {
 	const { theme, setTheme } = useTheme();
@@ -58,20 +59,7 @@ export function ThemeForm() {
 									label="Light"
 									currentValue={field.value}
 								>
-									<div className="space-y-2 rounded-sm bg-[#ecedef] p-2">
-										<div className="space-y-2 rounded-md bg-white p-2 shadow-sm">
-											<div className="h-2 w-[80px] rounded-lg bg-[#ecedef]" />
-											<div className="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
-										</div>
-										<div className="flex items-center space-x-2 rounded-md bg-white p-2 shadow-sm">
-											<div className="size-4 rounded-full bg-[#ecedef]" />
-											<div className="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
-										</div>
-										<div className="flex items-center space-x-2 rounded-md bg-white p-2 shadow-sm">
-											<div className="size-4 rounded-full bg-[#ecedef]" />
-											<div className="h-2 w-[100px] rounded-lg bg-[#ecedef]" />
-										</div>
-									</div>
+									<ThemePreview variant="light" />
 								</ThemeOption>
 
 								<ThemeOption
@@ -79,20 +67,7 @@ export function ThemeForm() {
 									label="Dark"
 									currentValue={field.value}
 								>
-									<div className="space-y-2 rounded-sm bg-slate-950 p-2">
-										<div className="space-y-2 rounded-md bg-slate-800 p-2 shadow-sm">
-											<div className="h-2 w-[80px] rounded-lg bg-slate-400" />
-											<div className="h-2 w-[100px] rounded-lg bg-slate-400" />
-										</div>
-										<div className="flex items-center space-x-2 rounded-md bg-slate-800 p-2 shadow-sm">
-											<div className="size-4 rounded-full bg-slate-400" />
-											<div className="h-2 w-[100px] rounded-lg bg-slate-400" />
-										</div>
-										<div className="flex items-center space-x-2 rounded-md bg-slate-800 p-2 shadow-sm">
-											<div className="size-4 rounded-full bg-slate-400" />
-											<div className="h-2 w-[100px] rounded-lg bg-slate-400" />
-										</div>
-									</div>
+									<ThemePreview variant="dark" />
 								</ThemeOption>
 							</RadioGroup>
 						</FormItem>
