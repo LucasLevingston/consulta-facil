@@ -31,7 +31,7 @@ async function saveHealth(page: Page) {
 }
 
 test.describe("Perfil do paciente", () => {
-	test("dados de saúde reabrem preenchidos e campo vazio não apaga", async ({
+	test("dados de saúde reabrem preenchidos; campo não tocado mantém e campo limpo apaga", async ({
 		as,
 	}) => {
 		const person = await createPatient("Saude");
@@ -49,13 +49,17 @@ test.describe("Perfil do paciente", () => {
 			"Penicilina",
 		);
 
+		// Saving with allergies untouched must not erase it.
+		await healthForm(page).getByLabel("Medicações atuais").fill("Losartana");
+		await saveHealth(page);
+		expect((await myProfile(person)).allergies).toBe("Penicilina");
+
+		// A cleared field is saved as cleared: the form and the API both show it empty.
 		await healthForm(page).getByLabel("Alergias").fill("");
 		await saveHealth(page);
 
-		await expect(healthForm(page).getByLabel("Alergias")).toHaveValue(
-			"Penicilina",
-		);
-		expect((await myProfile(person)).allergies).toBe("Penicilina");
+		await expect(healthForm(page).getByLabel("Alergias")).toHaveValue("");
+		expect((await myProfile(person)).allergies).toBeNull();
 	});
 
 	test("cadastro: exige consentimentos, não grava gênero e avisa falha de envio", async ({
