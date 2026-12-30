@@ -52,16 +52,18 @@ export function ExamListItemPatientActions({
 				className="hidden"
 				onChange={onUpload}
 			/>
-			<Button
-				size="sm"
-				variant="outline"
-				className="gap-2"
-				disabled={uploading}
-				onClick={() => fileInputRef.current?.click()}
-			>
-				<Upload className="h-3.5 w-3.5" />
-				{uploading ? "Enviando..." : "Enviar resultado"}
-			</Button>
+			{exam.status !== "REVIEWED" && (
+				<Button
+					size="sm"
+					variant="outline"
+					className="gap-2"
+					disabled={uploading}
+					onClick={() => fileInputRef.current?.click()}
+				>
+					<Upload className="h-3.5 w-3.5" />
+					{uploading ? "Enviando..." : "Enviar resultado"}
+				</Button>
+			)}
 		</div>
 	);
 }

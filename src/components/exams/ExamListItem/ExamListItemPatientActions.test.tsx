@@ -174,6 +174,20 @@ describe("ExamListItemPatientActions", () => {
 		expect(screen.getByText("Enviar resultado")).toBeInTheDocument();
 	});
 
+	it("não renderiza 'Enviar resultado' quando status é REVIEWED", () => {
+		render(
+			<ExamListItemPatientActions
+				{...defaultProps}
+				exam={{ ...mockExam, status: "REVIEWED" as const }}
+			/>,
+		);
+
+		expect(screen.queryByText("Enviar resultado")).not.toBeInTheDocument();
+		expect(
+			screen.queryByRole("button", { name: /Enviar resultado/i }),
+		).toBeNull();
+	});
+
 	it("desabilita botão enviar quando uploading é true", () => {
 		render(<ExamListItemPatientActions {...defaultProps} uploading={true} />);
 
