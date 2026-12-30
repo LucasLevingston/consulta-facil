@@ -17,6 +17,8 @@ import { useUpdateMedicalRecords } from "./use-update-medical-records";
 
 export { getBmiLabel, toNumber };
 
+const CLEARABLE_FIELDS = ["bloodType", "height", "weight"] as const;
+
 export function useMedicalHealthForm(userId: string) {
 	// The medical-records route is for professionals: the patient reads /patients/me.
 	const { data: profile, isError } = useMyPatientProfile();
@@ -47,7 +49,15 @@ export function useMedicalHealthForm(userId: string) {
 		height && weight && height > 0 ? weight / (height * height) : null;
 
 	function onSubmit(data: UpdateMedicalRecordInput) {
-		mutate(omitEmpty(data), {
+		const payload: Partial<UpdateMedicalRecordInput> = omitEmpty(data);
+		// omitEmpty drops nulls, so a cleared value would never reach the API.
+		// Send explicit null only when a stored value is being cleared.
+		for (const field of CLEARABLE_FIELDS) {
+			if (data[field] === null && profile?.[field] != null) {
+				payload[field] = null;
+			}
+		}
+		mutate(payload, {
 			onSuccess: (saved) => {
 				// Shows what is stored: a field left blank keeps its previous value.
 				form.reset(toHealthFormValues(saved ?? data));
