@@ -1,16 +1,22 @@
+import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
-import { useAllAdminAppointments } from "@/components/appointments/hooks";
 import { useAllUsers } from "@/components/custom/user/hooks";
+import { appointmentsRepository } from "@/features/appointments";
+import { fetchAllPages } from "@/lib/utils/fetch-all-pages";
 
 export function useUsageStats() {
-	const appointmentsQuery = useAllAdminAppointments(0, 1000);
+	const appointmentsQuery = useQuery({
+		queryKey: ["admin", "usage", "all-appointments"],
+		queryFn: () =>
+			fetchAllPages((page) => appointmentsRepository.getAll(page, 100)),
+	});
 	const { data: usersData } = useAllUsers(0, 1000);
 
-	const appointments = appointmentsQuery.data?.content ?? [];
+	const appointments = appointmentsQuery.data ?? [];
 	const totalUsers = usersData.totalElements;
 
 	const stats = useMemo(() => {
-		const totalAppointments = appointmentsQuery.data?.totalElements ?? 0;
+		const totalAppointments = appointments.length;
 		const completed = appointments.filter(
 			(a) => a.status === "COMPLETED",
 		).length;
@@ -43,7 +49,7 @@ export function useUsageStats() {
 			avgTicket,
 			professionals,
 		};
-	}, [appointments, appointmentsQuery.data?.totalElements]);
+	}, [appointments]);
 
 	return {
 		totalUsers,
