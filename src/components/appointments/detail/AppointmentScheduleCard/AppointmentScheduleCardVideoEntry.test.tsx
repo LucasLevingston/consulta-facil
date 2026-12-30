@@ -1,6 +1,12 @@
 import { render, screen } from "@testing-library/react";
 import type { ComponentProps } from "react";
 import { describe, expect, it, vi } from "vitest";
+
+const flags = vi.hoisted(() => ({ ai: true, video: true }));
+vi.mock("@/config/features", () => ({
+	getFeatureFlags: () => ({ ...flags, whatsapp: false, monitoring: false }),
+}));
+
 import { AppointmentScheduleCardVideoEntry } from "./AppointmentScheduleCardVideoEntry";
 
 function renderEntry(meetLink: string) {

@@ -2,6 +2,7 @@
 
 import { ErrorState } from "@/components/custom/error-state/error-state";
 import { Card, CardContent } from "@/components/ui/card";
+import { getFeatureFlags } from "@/config/features";
 import { AnamnesisAIChatDialog } from "./AnamnesisAIChatDialog";
 import { AnamnesisEditForm } from "./AnamnesisEditForm";
 import { AnamnesisReadView } from "./AnamnesisReadView";
@@ -45,7 +46,8 @@ export function AnamnesisSection({
 			<AnamnesisSectionHeader
 				canEdit={canEdit}
 				editing={editing}
-				showAiHelper={!!showAiHelper}
+				// Without ANTHROPIC_API_KEY on the API the helper could only answer with an error.
+				showAiHelper={!!showAiHelper && getFeatureFlags().ai}
 				hasAnamnesis={!!anamnesis}
 				onStartEdit={startEdit}
 				onOpenAi={() => setAiOpen(true)}

@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+const flags = vi.hoisted(() => ({ ai: true, video: true }));
+vi.mock("@/config/features", () => ({
+	getFeatureFlags: () => ({ ...flags, whatsapp: false, monitoring: false }),
+}));
+
 vi.mock("lucide-react", () => ({
 	ExternalLink: () => null,
 	Video: () => null,
@@ -171,5 +176,34 @@ describe("AppointmentScheduleCardVideoActions", () => {
 		);
 		screen.getByRole("button", { name: "Entrar na consulta" }).click();
 		expect(onVideoStart).toHaveBeenCalledWith("appt-1");
+	});
+
+	it("não oferece ação que depende do provedor de vídeo quando o vídeo está desligado", () => {
+		flags.video = false;
+		try {
+			render(
+				<AppointmentScheduleCardVideoActions
+					appointment={
+						{ id: "appt-1", status: "CONFIRMED" } as AppointmentResponse
+					}
+					isOnline={true}
+					isPatient={false}
+					isProfessional={true}
+					onVideoStart={vi.fn()}
+					generatingLink={false}
+					creatingRoom={false}
+					onGenerateMeetLink={vi.fn()}
+					onStartVideoRoom={vi.fn()}
+				/>,
+			);
+			expect(
+				screen.queryByText("Gerar link da videochamada"),
+			).not.toBeInTheDocument();
+			expect(
+				screen.queryByText("Iniciar teleconsulta"),
+			).not.toBeInTheDocument();
+		} finally {
+			flags.video = true;
+		}
 	});
 });

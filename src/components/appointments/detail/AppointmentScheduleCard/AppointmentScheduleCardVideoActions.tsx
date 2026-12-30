@@ -2,6 +2,7 @@
 
 import { ExternalLink, Video } from "lucide-react";
 import { CustomButton } from "@/components/custom/custom-button";
+import { getFeatureFlags } from "@/config/features";
 import type { AppointmentResponse } from "@/features/appointments";
 
 interface Props {
@@ -30,6 +31,9 @@ export function AppointmentScheduleCardVideoActions({
 	onGenerateMeetLink,
 	onStartVideoRoom,
 }: Props) {
+	// Room and link creation go through the video provider; without it they would only fail.
+	const videoEnabled = getFeatureFlags().video;
+
 	return (
 		<>
 			{isOnline && appointment.meetLink && (
@@ -45,19 +49,24 @@ export function AppointmentScheduleCardVideoActions({
 					</a>
 				</CustomButton>
 			)}
-			{isOnline && !appointment.meetLink && !roomReady && isProfessional && (
-				<CustomButton
-					variant="outline"
-					size="sm"
-					className="gap-2"
-					disabled={generatingLink}
-					onClick={onGenerateMeetLink}
-				>
-					<Video className="h-3.5 w-3.5" />
-					{generatingLink ? "Gerando..." : "Gerar link da videochamada"}
-				</CustomButton>
-			)}
-			{isOnline &&
+			{videoEnabled &&
+				isOnline &&
+				!appointment.meetLink &&
+				!roomReady &&
+				isProfessional && (
+					<CustomButton
+						variant="outline"
+						size="sm"
+						className="gap-2"
+						disabled={generatingLink}
+						onClick={onGenerateMeetLink}
+					>
+						<Video className="h-3.5 w-3.5" />
+						{generatingLink ? "Gerando..." : "Gerar link da videochamada"}
+					</CustomButton>
+				)}
+			{videoEnabled &&
+				isOnline &&
 				isProfessional &&
 				(appointment.status === "CONFIRMED" ||
 					appointment.status === "PENDING") && (
@@ -71,7 +80,8 @@ export function AppointmentScheduleCardVideoActions({
 						{creatingRoom ? "Iniciando..." : "Iniciar teleconsulta"}
 					</CustomButton>
 				)}
-			{isOnline &&
+			{videoEnabled &&
+				isOnline &&
 				isPatient &&
 				!appointment.meetLink &&
 				(appointment.status === "CONFIRMED" ||
