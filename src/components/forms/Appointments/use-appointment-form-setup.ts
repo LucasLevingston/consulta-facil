@@ -97,6 +97,4 @@ export function useAppointmentFormSetup({
 		professionalIdParam,
 	};
 }
-export type UseAppointmentFormSetupReturn = ReturnType<
-	typeof useAppointmentFormSetup
->;
+export type { UseAppointmentFormSetupReturn } from "./use-appointment-form-setup.types";
