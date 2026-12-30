@@ -16,11 +16,17 @@ import { useMarkAllAsRead } from "./use-mark-all-as-read";
 import { useNotifications } from "./use-notifications";
 import { useUnreadCount } from "./use-unread-count";
 
+// Invites stay pending until accepted or declined, so "mark all as read" never clears them (API rule).
+const INVITE_TYPES = ["CLINIC_INVITE", "RECEPTIONIST_INVITE"];
+
 export function NotificationBell() {
 	const [open, setOpen] = useState(false);
 	const { data: unreadCount = 0 } = useUnreadCount();
 	const { data: notifications = [] } = useNotifications();
 	const markAll = useMarkAllAsRead();
+	const hasReadableUnread = notifications.some(
+		(n) => n.status === "PENDING" && !INVITE_TYPES.includes(n.type),
+	);
 
 	return (
 		<Popover open={open} onOpenChange={setOpen}>
@@ -51,7 +57,7 @@ export function NotificationBell() {
 							</span>
 						)}
 					</div>
-					{unreadCount > 0 && (
+					{hasReadableUnread && (
 						<Button
 							variant="ghost"
 							size="sm"
