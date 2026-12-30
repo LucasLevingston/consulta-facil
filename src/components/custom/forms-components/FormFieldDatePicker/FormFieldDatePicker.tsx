@@ -12,6 +12,7 @@ import {
 	PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils/cn";
+import { parseDateOnly } from "@/lib/utils/parse-date-only";
 
 // biome-ignore lint/suspicious/noExplicitAny: shared field component works with any form schema
 type AnyField = ControllerRenderProps<any, string>;
@@ -23,6 +24,8 @@ interface Props {
 }
 
 export function FormFieldDatePicker({ field, placeholder, disabled }: Props) {
+	const selected =
+		typeof field.value === "string" ? parseDateOnly(field.value) : field.value;
 	return (
 		<FormControl>
 			<Popover>
@@ -40,7 +43,7 @@ export function FormFieldDatePicker({ field, placeholder, disabled }: Props) {
 					>
 						<CalendarIcon className="mr-2 h-4 w-4" />
 						{field.value ? (
-							format(new Date(field.value), "dd/MM/yyyy")
+							format(selected, "dd/MM/yyyy")
 						) : (
 							<span>{placeholder}</span>
 						)}
@@ -52,7 +55,7 @@ export function FormFieldDatePicker({ field, placeholder, disabled }: Props) {
 				>
 					<Calendar
 						mode="single"
-						selected={field.value ? new Date(field.value) : undefined}
+						selected={selected || undefined}
 						onSelect={field.onChange}
 					/>
 				</PopoverContent>

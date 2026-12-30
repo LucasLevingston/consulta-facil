@@ -4,6 +4,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { parseDateOnly } from "@/lib/utils/parse-date-only";
 import type { DependentCardProps } from "./DependentCard.types";
 
 const RELATIONSHIP_LABELS: Record<string, string> = {
@@ -28,7 +29,7 @@ export function DependentCard({
 }: DependentCardProps) {
 	function calcAge(birthDate?: string | null) {
 		if (!birthDate) return null;
-		const birth = new Date(birthDate);
+		const birth = parseDateOnly(birthDate);
 		const now = new Date();
 		const age = now.getFullYear() - birth.getFullYear();
 		const m = now.getMonth() - birth.getMonth();
