@@ -1,11 +1,7 @@
 import { create } from "zustand";
 
 import { api } from "@/config/api";
-import {
-	getStoredRefreshToken,
-	getStoredToken,
-	setStoredToken,
-} from "@/lib/utils/token-storage";
+import { getStoredToken, setStoredToken } from "@/lib/utils/token-storage";
 import { revokeSession } from "./revoke-session";
 import { useUserStore } from "./useUserStore";
 
@@ -94,7 +90,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 	logout: () => {
 		const { clearUser } = useUserStore.getState();
 		const token = get().token;
-		if (token) void revokeSession(token, getStoredRefreshToken());
+		if (token) void revokeSession(token);
 		set({ token: null, isAuthenticated: false });
 		clearUser();
 		setStoredToken(null);
