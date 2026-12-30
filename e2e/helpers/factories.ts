@@ -121,14 +121,26 @@ export function localDateTime(
 	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(hour)}:${pad(minute)}:00`;
 }
 
-/** A time still ahead of now but on today's date, whatever time CI runs. */
+/**
+ * Last start time today that still fits a 30-minute consultation before the all-day agenda
+ * closes at 23:59. Built on each call so it always follows the clock.
+ */
+function lastStartToday(): Date {
+	const d = new Date();
+	d.setHours(23, 25, 0, 0);
+	return d;
+}
+
+/** False once the last same-day start has passed (23:25 onwards): nothing "later today" can be booked. */
+export function canBookLaterToday(): boolean {
+	return Date.now() < lastStartToday().getTime();
+}
+
+/** A time still ahead of now but on today's date, whatever time CI runs. Check canBookLaterToday first. */
 export function laterToday(minutesAhead = 15): string {
 	const now = new Date();
-	const endOfDay = new Date(now);
-	// Leaves room for a 30-minute consultation before the agenda closes.
-	endOfDay.setHours(23, 25, 0, 0);
 	const d = new Date(
-		Math.min(now.getTime() + minutesAhead * 60_000, endOfDay.getTime()),
+		Math.min(now.getTime() + minutesAhead * 60_000, lastStartToday().getTime()),
 	);
 	return localDateTime(0, d.getHours(), d.getMinutes());
 }

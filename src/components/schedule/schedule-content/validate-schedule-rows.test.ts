@@ -67,3 +67,48 @@ describe("validateScheduleRows", () => {
 		expect(result).toEqual({ type: "invalid-time-range", day: "TUESDAY" });
 	});
 });
+
+describe("validateScheduleRows limits (mirror the API)", () => {
+	it("rejects a consultation duration below 5 minutes even on an inactive day", () => {
+		const rows = [
+			makeRow({ consultationDurationMinutes: 0 }),
+			makeRow({
+				dayOfWeek: "TUESDAY",
+				isActive: false,
+				consultationDurationMinutes: 0,
+			}),
+		];
+		expect(validateScheduleRows(rows)).toEqual({ type: "invalid-duration" });
+	});
+
+	it("rejects a consultation duration above 480 minutes", () => {
+		const rows = [makeRow({ consultationDurationMinutes: 500 })];
+		expect(validateScheduleRows(rows)).toEqual({ type: "invalid-duration" });
+	});
+
+	it("rejects a break above 120 minutes", () => {
+		const rows = [makeRow({ breakBetweenConsultationsMinutes: 121 })];
+		expect(validateScheduleRows(rows)).toEqual({ type: "invalid-break" });
+	});
+
+	it("rejects a negative break", () => {
+		const rows = [makeRow({ breakBetweenConsultationsMinutes: -5 })];
+		expect(validateScheduleRows(rows)).toEqual({ type: "invalid-break" });
+	});
+
+	it("accepts the boundary values 5, 480 and 0, 120", () => {
+		expect(
+			validateScheduleRows([
+				makeRow({
+					consultationDurationMinutes: 5,
+					breakBetweenConsultationsMinutes: 0,
+				}),
+				makeRow({
+					dayOfWeek: "TUESDAY",
+					consultationDurationMinutes: 480,
+					breakBetweenConsultationsMinutes: 120,
+				}),
+			]),
+		).toBeNull();
+	});
+});
