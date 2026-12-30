@@ -20,7 +20,7 @@ vi.mock("@/components/custom/forms-components/custom-submit-button", () => ({
 import { ReceptionistInviteForm } from "@/components/custom/clinic/ReceptionistInviteForm";
 
 function makeForm() {
-	return {} as never;
+	return { reset: vi.fn() } as never;
 }
 
 describe("ReceptionistInviteForm", () => {

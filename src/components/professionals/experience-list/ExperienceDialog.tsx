@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -36,6 +37,19 @@ export function ExperienceDialog({
 			description: editing?.description ?? "",
 		},
 	});
+
+	// The dialog stays mounted, so defaultValues only apply once. Refill on open.
+	useEffect(() => {
+		if (open) {
+			form.reset({
+				position: editing?.position ?? "",
+				institution: editing?.institution ?? "",
+				startYear: editing?.startYear ?? new Date().getFullYear(),
+				endYear: editing?.endYear ?? undefined,
+				description: editing?.description ?? "",
+			});
+		}
+	}, [open, editing, form]);
 
 	function onSubmit(data: ProfessionalExperienceInput) {
 		if (editing?.id) {

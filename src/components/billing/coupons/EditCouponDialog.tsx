@@ -22,15 +22,22 @@ export function EditCouponDialog({ coupon }: EditCouponDialogProps) {
 	const [open, setOpen] = useState(false);
 	const update = useAdminUpdateCoupon();
 
+	const defaults: UpdateCouponData = {
+		description: coupon.description ?? "",
+		status: coupon.status,
+		maxUses: coupon.maxUses ?? undefined,
+		expiresAt: coupon.expiresAt ? coupon.expiresAt.split("T")[0] : "",
+	};
 	const form = useForm<UpdateCouponData>({
 		resolver: zodResolver(updateCouponSchema),
-		defaultValues: {
-			description: coupon.description ?? "",
-			status: coupon.status,
-			maxUses: coupon.maxUses ?? undefined,
-			expiresAt: coupon.expiresAt ? coupon.expiresAt.split("T")[0] : "",
-		},
+		defaultValues: defaults,
 	});
+
+	// This component stays mounted across closes, so each open starts from the saved coupon.
+	function handleOpenChange(next: boolean) {
+		if (next) form.reset(defaults);
+		setOpen(next);
+	}
 
 	function onSubmit(data: UpdateCouponData) {
 		const payload = buildCouponUpdatePayload(data, coupon);
@@ -41,7 +48,7 @@ export function EditCouponDialog({ coupon }: EditCouponDialogProps) {
 	}
 
 	return (
-		<Dialog open={open} onOpenChange={setOpen}>
+		<Dialog open={open} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
 				<Button variant="ghost" size="sm">
 					Editar

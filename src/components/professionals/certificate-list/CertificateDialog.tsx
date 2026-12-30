@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -35,6 +36,18 @@ export function CertificateDialog({
 			certificateUrl: editing?.certificateUrl ?? "",
 		},
 	});
+
+	// The dialog stays mounted, so defaultValues only apply once. Refill on open.
+	useEffect(() => {
+		if (open) {
+			form.reset({
+				title: editing?.title ?? "",
+				issuingOrganization: editing?.issuingOrganization ?? "",
+				issueYear: editing?.issueYear ?? undefined,
+				certificateUrl: editing?.certificateUrl ?? "",
+			});
+		}
+	}, [open, editing, form]);
 
 	function onSubmit(data: ProfessionalCertificateInput) {
 		const clean = {
