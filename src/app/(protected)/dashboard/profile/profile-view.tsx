@@ -59,7 +59,11 @@ export function ProfileView() {
 	return (
 		<QueryBoundary
 			isLoading={patientQuery.isLoading || professionalQuery.isLoading}
-			error={patientQuery.error || professionalQuery.error}
+			error={
+				patientQuery.error ||
+				professionalQuery.error ||
+				professionalProfile.error
+			}
 		>
 			<div className="max-w-3xl mx-auto space-y-6">
 				<ProfileHero

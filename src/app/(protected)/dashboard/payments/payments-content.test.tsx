@@ -481,4 +481,22 @@ describe("PaymentsContent", () => {
 
 		expect(screen.getByText(/Page 1 of 5/)).toBeInTheDocument();
 	});
+
+	it("mostra erro quando o perfil profissional falha, em vez de lista vazia", () => {
+		mockUsePermission.mockReturnValue({ role: "PROFESSIONAL" });
+		mockUseMyProfessionalProfile.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: new Error("perfil indisponível"),
+		});
+		mockUseProfessionalAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		});
+
+		render(<PaymentsContent />);
+
+		expect(screen.getByText("Error")).toBeInTheDocument();
+	});
 });

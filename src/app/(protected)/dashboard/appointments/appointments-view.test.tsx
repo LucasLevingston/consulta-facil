@@ -229,4 +229,35 @@ describe("AppointmentsView", () => {
 			100,
 		);
 	});
+
+	it("mostra erro quando o perfil profissional falha, em vez de lista vazia", () => {
+		mockUseUserStore.mockReturnValue({ user: { id: "prof-123" } } as never);
+		mockUsePermission.mockReturnValue({
+			can: (permission) => permission === "professional:manage",
+		} as never);
+		mockUsePatientAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseProfessionalAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseAllAdminAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseMyProfessionalProfile.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: new Error("perfil indisponível"),
+		} as never);
+
+		render(<AppointmentsView />);
+
+		expect(screen.getByText("Error")).toBeInTheDocument();
+	});
 });

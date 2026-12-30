@@ -64,7 +64,10 @@ export function AppointmentsView() {
 				countLabel="consulta"
 			/>
 
-			<QueryBoundary isLoading={isLoading} error={query.error}>
+			<QueryBoundary
+				isLoading={isLoading}
+				error={query.error ?? professionalProfileQuery.error}
+			>
 				<Suspense>
 					<AppointmentsDashboard appointments={appointments} />
 				</Suspense>
