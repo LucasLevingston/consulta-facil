@@ -2,11 +2,12 @@
 
 import { Dashboard } from "@/components/custom/dashboard";
 import { useUserStore } from "@/features/auth";
+import { getFirstName } from "@/lib/utils/get-first-name";
 
 export default function DashboardPage() {
 	const { user } = useUserStore();
 	const role = user?.role ?? "PATIENT";
-	const firstName = user?.name?.split(" ")[0] ?? "usuário";
+	const firstName = getFirstName(user?.name) || "usuário";
 
 	return <Dashboard firstName={firstName} userRole={role} />;
 }
