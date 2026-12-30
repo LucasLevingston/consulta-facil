@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { format } from "date-fns";
@@ -17,7 +17,7 @@ import {
 	type RescheduleAppointmentInput,
 	rescheduleAppointmentSchema,
 } from "@/features/appointments";
-import { getAppointmentErrorMessage } from "@/lib/utils/get-appointment-error-message";
+import { getRescheduleErrorMessage } from "./get-reschedule-error-message";
 import type { RescheduleAppointmentFormProps } from "./RescheduleAppointmentForm.types";
 import { useRescheduleAppointment } from "./use-reschedule-appointment";
 
@@ -51,16 +51,7 @@ export function RescheduleAppointmentForm({
 			setOpen(false);
 			form.reset();
 		} catch (error: unknown) {
-			const status = (error as { response?: { status?: number } })?.response
-				?.status;
-			toast.error(
-				getAppointmentErrorMessage(
-					error,
-					status === 400 || status === 409
-						? "Horário indisponível para este profissional."
-						: "Erro ao remarcar consulta.",
-				),
-			);
+			toast.error(getRescheduleErrorMessage(error));
 		}
 	}
 
