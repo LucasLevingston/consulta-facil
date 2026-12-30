@@ -17,6 +17,7 @@ import {
 	type RescheduleAppointmentInput,
 	rescheduleAppointmentSchema,
 } from "@/features/appointments";
+import { getAppointmentErrorMessage } from "@/lib/utils/get-appointment-error-message";
 import type { RescheduleAppointmentFormProps } from "./RescheduleAppointmentForm.types";
 import { useRescheduleAppointment } from "./use-reschedule-appointment";
 
@@ -53,9 +54,12 @@ export function RescheduleAppointmentForm({
 			const status = (error as { response?: { status?: number } })?.response
 				?.status;
 			toast.error(
-				status === 400 || status === 409
-					? "Horário indisponível para este profissional."
-					: "Erro ao remarcar consulta.",
+				getAppointmentErrorMessage(
+					error,
+					status === 400 || status === 409
+						? "Horário indisponível para este profissional."
+						: "Erro ao remarcar consulta.",
+				),
 			);
 		}
 	}

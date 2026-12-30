@@ -217,4 +217,49 @@ describe("RescheduleAppointmentForm", () => {
 			),
 		);
 	});
+
+	it("mostra a regra da API quando a remarcação cai em data passada", async () => {
+		const user = userEvent.setup();
+		const mutateAsync = vi.fn().mockRejectedValue({
+			response: {
+				status: 400,
+				data: { message: "Appointment must be scheduled in the future" },
+			},
+		});
+		mockUseRescheduleAppointment.mockReturnValue({ mutateAsync } as never);
+
+		render(
+			<RescheduleAppointmentForm appointment={appointment} setOpen={vi.fn()} />,
+		);
+
+		await user.click(screen.getByRole("button", { name: "Nova data" }));
+		await user.click(
+			screen.getByRole("button", { name: "Confirmar remarcação" }),
+		);
+
+		await waitFor(() =>
+			expect(toast.error).toHaveBeenCalledWith("Escolha um horário futuro."),
+		);
+	});
+
+	it("mostra o texto genérico quando a API responde um erro sem mensagem conhecida", async () => {
+		const user = userEvent.setup();
+		const mutateAsync = vi.fn().mockRejectedValue({
+			response: { status: 500, data: { message: "Internal server error" } },
+		});
+		mockUseRescheduleAppointment.mockReturnValue({ mutateAsync } as never);
+
+		render(
+			<RescheduleAppointmentForm appointment={appointment} setOpen={vi.fn()} />,
+		);
+
+		await user.click(screen.getByRole("button", { name: "Nova data" }));
+		await user.click(
+			screen.getByRole("button", { name: "Confirmar remarcação" }),
+		);
+
+		await waitFor(() =>
+			expect(toast.error).toHaveBeenCalledWith("Erro ao remarcar consulta."),
+		);
+	});
 });
