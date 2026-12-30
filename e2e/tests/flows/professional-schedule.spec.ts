@@ -18,6 +18,17 @@ interface ScheduleItem {
 
 let professional: TestProfessional;
 
+/** Rótulo de cada dia na tela, na ordem da semana. */
+const DAY_LABEL: Record<string, string> = {
+	MONDAY: "Segunda",
+	TUESDAY: "Terça",
+	WEDNESDAY: "Quarta",
+	THURSDAY: "Quinta",
+	FRIDAY: "Sexta",
+	SATURDAY: "Sábado",
+	SUNDAY: "Domingo",
+};
+
 test.beforeAll(async () => {
 	professional = await createProfessional("Agenda");
 });
@@ -98,34 +109,35 @@ test.describe("Agenda semanal do profissional", () => {
 
 	test("sem nenhum dia ativo a API não é chamada", async ({ as }) => {
 		const page = await as(professional);
-		// Espera a resposta da agenda salva: o padrão de segunda a sexta já deixa "Segunda" marcada,
-		// então só o GET garante que os cliques não serão sobrescritos pelo carregamento.
-		const loaded = page.waitForResponse(
-			(r) =>
-				r.request().method() === "GET" &&
-				r.url().includes("/professionals/me/schedule"),
-		);
 		await open(page, "/settings/schedule");
-		await loaded;
+
+		// A tela só reflete a agenda salva depois que o React aplica os dados do GET.
+		// Espera isso antes de clicar: sem a espera, o clique pode ser sobrescrito pela carga
+		// ou ser feito sobre o padrão de tela (segunda a sexta), que não é a agenda salva.
+		const saved = await mySchedule();
+		for (const item of saved) {
+			const card = dayCard(page, DAY_LABEL[item.dayOfWeek]);
+			await expect(card.getByRole("switch")).toHaveAttribute(
+				"aria-checked",
+				String(item.isActive),
+			);
+			await expect(card.locator('input[type="time"]').nth(0)).toHaveValue(
+				item.startTime.slice(0, 5),
+			);
+		}
 
 		const sent: string[] = [];
 		page.on("request", (request) => {
 			if (request.method() === "PUT" && request.url().includes("/me/schedule"))
 				sent.push(request.url());
 		});
-		await expect(dayCard(page, "Segunda").getByRole("switch")).toBeChecked();
 
-		const days = [
-			"Segunda",
-			"Terça",
-			"Quarta",
-			"Quinta",
-			"Sexta",
-			"Sábado",
-			"Domingo",
-		];
-		for (const label of days) {
-			await dayCard(page, label).getByRole("switch").click();
+		// Desliga só os dias que estão ativos de fato. Alternar os sete cegamente depende
+		// do estado deixado pelos testes anteriores (ex.: quarta já fechada no primeiro teste).
+		for (const label of Object.values(DAY_LABEL)) {
+			const toggle = dayCard(page, label).getByRole("switch");
+			if (await toggle.isChecked()) await toggle.click();
+			await expect(toggle).not.toBeChecked();
 		}
 		await page.getByRole("button", { name: "Salvar horários" }).click();
 
