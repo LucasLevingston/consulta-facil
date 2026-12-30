@@ -407,6 +407,29 @@ describe("SlotPickerDialog", () => {
 		expect(onClose).not.toHaveBeenCalled();
 	});
 
+	it("limpa a data e o horário escolhidos após agendar com sucesso", async () => {
+		const user = userEvent.setup();
+		mutateAsync.mockResolvedValueOnce({});
+		render(
+			<SlotPickerDialog
+				lab={baseLab}
+				examRequestId="req-1"
+				open={true}
+				onClose={vi.fn()}
+			/>,
+		);
+		const dayButtons = screen
+			.getAllByRole("gridcell")
+			.map((cell) => cell.querySelector("button"))
+			.filter((btn): btn is HTMLButtonElement => !!btn && !btn.disabled);
+		await user.click(dayButtons[0]);
+		await user.click(screen.getByText("09:00"));
+		await user.click(screen.getByText("Confirmar agendamento"));
+
+		expect(screen.queryByText("Resumo do agendamento")).not.toBeInTheDocument();
+		expect(screen.queryByText("Confirmar agendamento")).not.toBeInTheDocument();
+	});
+
 	it("chama onClose ao fechar o dialog", async () => {
 		const user = userEvent.setup();
 		const onClose = vi.fn();

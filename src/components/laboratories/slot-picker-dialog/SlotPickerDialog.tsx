@@ -45,6 +45,8 @@ export function SlotPickerDialog({
 				scheduledTime: selectedTime,
 			});
 			toast.success("Exame agendado com sucesso!");
+			setSelectedDate(undefined);
+			setSelectedTime(null);
 			onClose();
 		} catch {
 			toast.error("Erro ao agendar exame. Tente novamente.");

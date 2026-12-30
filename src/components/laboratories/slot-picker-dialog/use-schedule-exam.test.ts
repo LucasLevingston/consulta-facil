@@ -19,6 +19,7 @@ vi.mock("@/lib/api/exam-labs/exam-labs.api", () => ({
 	},
 }));
 
+import { examLabKeys } from "@/components/exams/hooks";
 import { examLabApi } from "@/lib/api/exam-labs/exam-labs.api";
 import { useScheduleExam } from "./use-schedule-exam";
 
@@ -50,5 +51,32 @@ describe("useScheduleExam", () => {
 		});
 		await waitFor(() => expect(result.current.isSuccess).toBe(true));
 		expect(mockScheduleExam.mock.calls[0][0]).toEqual(data);
+	});
+});
+
+describe("useScheduleExam — invalidação de horários", () => {
+	beforeEach(() => vi.clearAllMocks());
+
+	it("invalida a query de horários do laboratório após agendar", async () => {
+		const qc = new QueryClient({
+			defaultOptions: { queries: { retry: false } },
+		});
+		const slotsKey = examLabKeys.slots("lab-1", "2026-01-10");
+		qc.setQueryData(slotsKey, ["10:00:00"]);
+		mockScheduleExam.mockResolvedValueOnce({ id: "sched-1" } as never);
+		const { result } = renderHook(() => useScheduleExam(), {
+			wrapper: ({ children }: { children: React.ReactNode }) =>
+				createElement(QueryClientProvider, { client: qc }, children),
+		});
+		await act(async () => {
+			result.current.mutate({
+				examRequestId: "req-1",
+				examLabId: "lab-1",
+				scheduledDate: "2026-01-10",
+				scheduledTime: "10:00",
+			} as never);
+		});
+		await waitFor(() => expect(result.current.isSuccess).toBe(true));
+		expect(qc.getQueryState(slotsKey)?.isInvalidated).toBe(true);
 	});
 });
