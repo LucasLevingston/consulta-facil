@@ -208,3 +208,49 @@ export async function createReceptionist(
 	forgetToken(user.email);
 	return user;
 }
+
+/** Local calendar date (YYYY-MM-DD), the format the API stores as LocalDate. */
+export function localDate(daysAhead: number): string {
+	const d = new Date(Date.now() + daysAhead * 86_400_000);
+	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export interface TestExamLab {
+	id: string;
+	name: string;
+}
+
+const EVERY_DAY = [
+	"MONDAY",
+	"TUESDAY",
+	"WEDNESDAY",
+	"THURSDAY",
+	"FRIDAY",
+	"SATURDAY",
+	"SUNDAY",
+];
+
+/** Exam lab created by the admin, open all week in 30-minute slots from 00:00. */
+export async function createExamLab(): Promise<TestExamLab> {
+	const name = `Laboratorio E2E ${uniqueSuffix()}`;
+	const adminToken = await tokenFor("admin");
+	const lab = await apiJson<TestExamLab>(
+		"POST",
+		"/exam-labs",
+		{ name, city: "Fortaleza", state: "CE", address: "Rua E2E, 1" },
+		adminToken,
+	);
+	await apiJson(
+		"PUT",
+		`/exam-labs/${lab.id}/hours`,
+		EVERY_DAY.map((dayOfWeek) => ({
+			dayOfWeek,
+			openTime: "00:00",
+			closeTime: "23:59",
+			slotDurationMinutes: 30,
+			isOpen: true,
+		})),
+		adminToken,
+	);
+	return { id: lab.id, name };
+}
