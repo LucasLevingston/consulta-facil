@@ -1,5 +1,8 @@
 import { describe, expect, it } from "vitest";
-import { OWNER_LABELS, STATUS_CONFIG } from "./subscriptions-table.constants";
+import {
+	STATUS_CONFIG,
+	USER_ROLE_LABELS,
+} from "./subscriptions-table.constants";
 
 describe("subscriptions-table.constants", () => {
 	describe("STATUS_CONFIG", () => {
@@ -40,21 +43,19 @@ describe("subscriptions-table.constants", () => {
 		});
 	});
 
-	describe("OWNER_LABELS", () => {
-		it("mapeia PROFESSIONAL para Profissional", () => {
-			expect(OWNER_LABELS.PROFESSIONAL).toBe("Profissional");
+	describe("USER_ROLE_LABELS", () => {
+		it("mapeia cada UserRole da API para um rótulo em português", () => {
+			expect(USER_ROLE_LABELS).toEqual({
+				PATIENT: "Paciente",
+				PROFESSIONAL: "Profissional",
+				ADMIN: "Administrador",
+				RECEPTIONIST: "Recepcionista",
+			});
 		});
 
-		it("mapeia CLINIC para Clínica", () => {
-			expect(OWNER_LABELS.CLINIC).toBe("Clínica");
-		});
-
-		it("mapeia LABORATORY para Laboratório", () => {
-			expect(OWNER_LABELS.LABORATORY).toBe("Laboratório");
-		});
-
-		it("contém exatamente 3 tipos de proprietário mapeados", () => {
-			expect(Object.keys(OWNER_LABELS)).toHaveLength(3);
+		it("não possui rótulo para valores fora de UserRole", () => {
+			expect(USER_ROLE_LABELS.CLINIC).toBeUndefined();
+			expect(USER_ROLE_LABELS.LABORATORY).toBeUndefined();
 		});
 	});
 });

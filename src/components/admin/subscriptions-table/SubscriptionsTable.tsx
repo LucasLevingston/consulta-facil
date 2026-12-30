@@ -12,7 +12,10 @@ import {
 	TableRow,
 } from "@/components/ui/table";
 import type { AdminSubscriptionResponse } from "@/features/subscriptions";
-import { OWNER_LABELS, STATUS_CONFIG } from "./subscriptions-table.constants";
+import {
+	STATUS_CONFIG,
+	USER_ROLE_LABELS,
+} from "./subscriptions-table.constants";
 
 interface Props {
 	subscriptions: AdminSubscriptionResponse[];
@@ -51,7 +54,7 @@ export function SubscriptionsTable({
 							</TableCell>
 							<TableCell>{sub.planName}</TableCell>
 							<TableCell>
-								{OWNER_LABELS[sub.ownerType] ?? sub.ownerType}
+								{USER_ROLE_LABELS[sub.ownerType] ?? sub.ownerType}
 							</TableCell>
 							<TableCell>
 								<Badge variant={cfg.variant}>{cfg.label}</Badge>

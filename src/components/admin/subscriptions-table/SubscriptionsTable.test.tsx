@@ -122,7 +122,7 @@ describe("SubscriptionsTable", () => {
 				id: "sub-2",
 				userEmail: "clinic@example.com",
 				planName: "Clinic",
-				ownerType: "CLINIC",
+				ownerType: "ADMIN",
 				status: "CANCELLED",
 				expiresAt: null,
 				createdAt: "2025-01-01",

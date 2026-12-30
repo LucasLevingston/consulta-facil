@@ -11,8 +11,9 @@ export const STATUS_CONFIG: Record<
 	EXPIRED: { label: "Expirada", variant: "outline" },
 };
 
-export const OWNER_LABELS: Record<string, string> = {
+export const USER_ROLE_LABELS: Record<string, string> = {
+	PATIENT: "Paciente",
 	PROFESSIONAL: "Profissional",
-	CLINIC: "Clínica",
-	LABORATORY: "Laboratório",
+	ADMIN: "Administrador",
+	RECEPTIONIST: "Recepcionista",
 };
