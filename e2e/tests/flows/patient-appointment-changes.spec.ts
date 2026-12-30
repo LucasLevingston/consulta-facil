@@ -48,7 +48,7 @@ test.describe("Paciente remarca e cancela a consulta", () => {
 		const dialog = page.getByRole("dialog");
 		await expect(dialog.getByText("Remarcar consulta")).toBeVisible();
 
-		await dialog.getByText("Selecione a nova data").click();
+		await dialog.getByRole("button", { name: "Selecione a nova data" }).click();
 		await pickDay(page, 6);
 		await dialog.locator("#reschedule-time").fill("11:00");
 
@@ -109,7 +109,8 @@ test.describe("Paciente remarca e cancela a consulta", () => {
 			{ cancellationReason: "" },
 			token,
 		);
-		expect(response.status).toBe(400);
+		// @NotBlank no CancelAppointmentDTO falha com 422 (Bean Validation), não 400.
+		expect(response.status).toBe(422);
 
 		const saved = await getAppointment(patient, appointment.id);
 		expect(saved.status).toBe("PENDING");

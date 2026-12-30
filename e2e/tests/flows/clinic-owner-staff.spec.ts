@@ -29,12 +29,37 @@ test.describe("Dono da clínica: horários e recepcionistas", () => {
 	}) => {
 		const owner = await createProfessional("Dona Horarios");
 		const clinic = await createClinic(owner);
+		// Clínica nova sem horários salvos deixa o sábado fechado; abre pela API
+		// para que o teste feche o sábado pela tela.
+		await apiJson(
+			"PUT",
+			`/clinics/${clinic.id}/working-hours`,
+			(
+				[
+					"MONDAY",
+					"TUESDAY",
+					"WEDNESDAY",
+					"THURSDAY",
+					"FRIDAY",
+					"SATURDAY",
+					"SUNDAY",
+				] as const
+			).map((dayOfWeek) => ({
+				dayOfWeek,
+				openTime: "08:00",
+				closeTime: "18:00",
+				isOpen: true,
+			})),
+			await tokenFor(owner),
+		);
 		const page = await as(owner);
 		await open(page, "/settings/my-clinic");
 
 		const monday = dayCard(page, "Segunda");
 		const saturday = dayCard(page, "Sábado");
 		await expect(monday.locator('input[type="time"]').first()).toBeVisible();
+		// Espera o formulário carregar os horários salvos antes de interagir.
+		await expect(saturday.getByRole("switch")).toBeChecked();
 
 		await monday.locator('input[type="time"]').nth(0).fill("09:30");
 		await monday.locator('input[type="time"]').nth(1).fill("17:45");

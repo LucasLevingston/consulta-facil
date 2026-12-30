@@ -105,6 +105,8 @@ test.describe("Agenda semanal do profissional", () => {
 			if (request.method() === "PUT" && request.url().includes("/me/schedule"))
 				sent.push(request.url());
 		});
+		// Espera a agenda salva carregar antes de desmarcar os dias (evita cliques antes da hidratação).
+		await expect(dayCard(page, "Segunda").getByRole("switch")).toBeChecked();
 
 		const days = [
 			"Segunda",

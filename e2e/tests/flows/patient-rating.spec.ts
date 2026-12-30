@@ -119,6 +119,7 @@ test.describe("Paciente avalia consulta concluída", () => {
 			{ stars: 6 },
 			await tokenFor(patient),
 		);
-		expect(response.status).toBe(400);
+		// Bean Validation (@Max) falha com 422 no GlobalExceptionHandler da API.
+		expect(response.status).toBe(422);
 	});
 });
