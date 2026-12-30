@@ -57,7 +57,7 @@ describe("appointmentsCrudApi", () => {
 		const result = await appointmentsCrudApi.getByPatient("p-1", 0, 10);
 
 		expect(mockGet).toHaveBeenCalledWith("/appointments/patient/p-1", {
-			params: { page: 0, size: 10 },
+			params: { page: 0, size: 10, sort: "scheduledAt,desc" },
 		});
 		expect(result.content).toHaveLength(1);
 	});

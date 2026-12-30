@@ -38,7 +38,7 @@ export const appointmentsCrudApi = {
 	): Promise<ApiPage<AppointmentResponse>> => {
 		const response = await api.get<ApiPage<AppointmentResponse>>(
 			`/appointments/patient/${userId}`,
-			{ params: { page, size } },
+			{ params: { page, size, sort: "scheduledAt,desc" } },
 		);
 		return response.data;
 	},
