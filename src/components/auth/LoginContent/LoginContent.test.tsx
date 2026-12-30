@@ -139,6 +139,22 @@ describe("LoginContent", () => {
 		).not.toBeInTheDocument();
 	});
 
+	it("mostra os termos de uso e a política de privacidade junto ao botão do Google", () => {
+		mockUseLogin.mockReturnValue({
+			mutateAsync: mockLogin,
+			isPending: false,
+		});
+
+		render(<LoginContent />);
+		expect(screen.getByRole("link", { name: "Termos de Uso" })).toHaveAttribute(
+			"href",
+			"/terms-of-service",
+		);
+		expect(
+			screen.getByRole("link", { name: "Política de Privacidade" }),
+		).toHaveAttribute("href", "/privacy-policy");
+	});
+
 	it("renderiza link para registrar", () => {
 		mockUseLogin.mockReturnValue({
 			mutateAsync: mockLogin,

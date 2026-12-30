@@ -6,6 +6,7 @@ import { toast } from "sonner";
 
 import LoginForm from "@/components/forms/auth/LoginForm";
 import SocialAuthButtons from "@/components/forms/auth/SocialAuthButtons";
+import { RegisterTermsNotice } from "@/components/legal/RegisterTermsNotice";
 import { env } from "@/env";
 import type { LoginInput } from "@/features/auth";
 import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
@@ -47,11 +48,14 @@ export default function LoginContent() {
 					</p>
 				</div>
 
-				<SocialAuthButtons
-					onGoogleClick={signInWithGoogle}
-					googleDisabled={false}
-					googleLoading={false}
-				/>
+				<div className="space-y-3">
+					<SocialAuthButtons
+						onGoogleClick={signInWithGoogle}
+						googleDisabled={false}
+						googleLoading={false}
+					/>
+					<RegisterTermsNotice />
+				</div>
 
 				<div className="relative">
 					<div className="absolute inset-0 flex items-center">
