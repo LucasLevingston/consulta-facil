@@ -2,7 +2,7 @@
 
 import { CheckCircle, Paperclip } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import type { ExamRequestResponse } from "@/features/exams";
+import { EXAM_STATUS_CONFIG } from "@/lib/constants/exam-status-config";
 import type { ExamListItemProps } from "./ExamListItem.types";
 import { ExamListItemHeader } from "./ExamListItemHeader";
 import { ExamListItemPatientActions } from "./ExamListItemPatientActions";
@@ -10,23 +10,13 @@ import { ExamListItemReviewSection } from "./ExamListItemReviewSection";
 import { ExamListItemSchedulingInfo } from "./ExamListItemSchedulingInfo";
 import { useExamListItem } from "./useExamListItem";
 
-const STATUS_CONFIG: Record<
-	ExamRequestResponse["status"],
-	{ label: string; variant: "default" | "secondary" | "outline" }
-> = {
-	PENDING: { label: "Pendente", variant: "secondary" },
-	SCHEDULED: { label: "Agendado", variant: "default" },
-	UPLOADED: { label: "Enviado", variant: "default" },
-	REVIEWED: { label: "Analisado", variant: "outline" },
-};
-
 export function ExamListItem({
 	exam,
 	isPatient,
 	isProfessional,
 }: ExamListItemProps) {
 	const handlers = useExamListItem(exam);
-	const statusCfg = STATUS_CONFIG[exam.status];
+	const statusCfg = EXAM_STATUS_CONFIG[exam.status];
 
 	return (
 		<Card>
