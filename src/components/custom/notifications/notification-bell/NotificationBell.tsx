@@ -20,7 +20,8 @@ import { useUnreadCount } from "./use-unread-count";
 export function NotificationBell() {
 	const [open, setOpen] = useState(false);
 	const { data: unreadCount = 0 } = useUnreadCount();
-	const { data: notifications = [] } = useNotifications();
+	const { data: notifications = [], isError: notificationsError } =
+		useNotifications();
 	const markAll = useMarkAllAsRead();
 	const hasReadableUnread = useHasReadableUnread();
 	return (
@@ -65,7 +66,13 @@ export function NotificationBell() {
 					)}
 				</div>
 				<Separator />
-				{notifications.length === 0 ? (
+				{notificationsError ? (
+					<div className="flex flex-col items-center gap-2 py-12 text-center">
+						<p className="text-sm font-medium text-destructive">
+							Não foi possível carregar as notificações.
+						</p>
+					</div>
+				) : notifications.length === 0 ? (
 					<div className="flex flex-col items-center gap-3 py-12 text-center">
 						<div className="flex h-14 w-14 items-center justify-center rounded-full bg-muted/50 ring-1 ring-border">
 							<Bell className="h-6 w-6 text-muted-foreground/50" />
