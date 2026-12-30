@@ -151,11 +151,9 @@ describe("RegisterView", () => {
 			isPending: false,
 		});
 		mockUseLogin.mockReturnValue({
-			mutateAsync: vi
-				.fn()
-				.mockRejectedValue({
-					response: { data: { message: "Credenciais inválidas" } },
-				}),
+			mutateAsync: vi.fn().mockRejectedValue({
+				response: { data: { message: "Credenciais inválidas" } },
+			}),
 			isPending: false,
 		});
 		render(<RegisterView />);
@@ -173,11 +171,9 @@ describe("RegisterView", () => {
 		const login = vi.fn();
 		mockUseRouter.mockReturnValue({ push });
 		mockUseRegister.mockReturnValue({
-			mutateAsync: vi
-				.fn()
-				.mockRejectedValue({
-					response: { data: { message: "E-mail já cadastrado" } },
-				}),
+			mutateAsync: vi.fn().mockRejectedValue({
+				response: { data: { message: "E-mail já cadastrado" } },
+			}),
 			isPending: false,
 		});
 		mockUseLogin.mockReturnValue({ mutateAsync: login, isPending: false });
