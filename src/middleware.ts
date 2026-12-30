@@ -25,6 +25,11 @@ export function middleware(request: NextRequest) {
 		return NextResponse.redirect(new URL(DEFAULT_LOGIN_REDIRECT, nextUrl));
 	}
 
+	// /auth has no page of its own; send visitors to the login screen.
+	if (pathname === authRoutes) {
+		return NextResponse.redirect(new URL("/auth/login", nextUrl));
+	}
+
 	if (!isLoggedIn && !isPublicRoute && !isAuthRoute) {
 		const loginUrl = new URL("/auth/login", nextUrl);
 		loginUrl.searchParams.set("redirect", pathname);
