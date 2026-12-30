@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+const flags = vi.hoisted(() => ({ ai: true, video: true }));
+vi.mock("@/config/features", () => ({
+	getFeatureFlags: () => ({ ...flags, whatsapp: false, monitoring: false }),
+}));
+
 vi.mock("lucide-react", () => ({
 	CalendarDays: () => <div data-testid="calendar-icon" />,
 }));

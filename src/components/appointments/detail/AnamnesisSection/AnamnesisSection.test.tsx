@@ -1,6 +1,11 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
+const flags = vi.hoisted(() => ({ ai: true, video: true }));
+vi.mock("@/config/features", () => ({
+	getFeatureFlags: () => ({ ...flags, whatsapp: false, monitoring: false }),
+}));
+
 const {
 	mockAnamnesisSectionHeader,
 	mockAnamnesisEditForm,
@@ -164,5 +169,22 @@ describe("AnamnesisSection", () => {
 			/>,
 		);
 		expect(screen.getByTestId("card")).toBeInTheDocument();
+	});
+
+	it("não mostra o assistente de IA quando a IA está desligada", () => {
+		flags.ai = false;
+		try {
+			render(
+				<AnamnesisSection
+					appointmentId="apt-1"
+					canEdit={true}
+					showAiHelper={true}
+				/>,
+			);
+			const lastCall = mockAnamnesisSectionHeader.mock.calls.at(-1)?.[0];
+			expect(lastCall?.showAiHelper).toBe(false);
+		} finally {
+			flags.ai = true;
+		}
 	});
 });

@@ -2,6 +2,11 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
+const flags = vi.hoisted(() => ({ ai: true, video: true }));
+vi.mock("@/config/features", () => ({
+	getFeatureFlags: () => ({ ...flags, whatsapp: false, monitoring: false }),
+}));
+
 vi.mock("@/components/auth/hooks", () => ({
 	usePermission: vi.fn(),
 }));

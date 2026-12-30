@@ -5,6 +5,7 @@ import { Suspense, useState } from "react";
 import PageHeader from "@/components/custom/page-header";
 import { VoiceBookingButton } from "@/components/custom/voice-booking-button";
 import { AppointmentForm } from "@/components/forms/Appointments/AppointmentForm";
+import { getFeatureFlags } from "@/config/features";
 import type { VoiceBookingResult } from "@/features/appointments";
 
 export default function CreateAppointment() {
@@ -22,7 +23,9 @@ export default function CreateAppointment() {
 
 			<div>
 				<div className="rounded-2xl border border-border bg-card p-6 shadow-lg sm:p-8 space-y-6">
-					<VoiceBookingButton onResult={setVoicePreset} />
+					{getFeatureFlags().ai && (
+						<VoiceBookingButton onResult={setVoicePreset} />
+					)}
 					<Suspense>
 						<AppointmentForm type="create" voicePreset={voicePreset} />
 					</Suspense>
