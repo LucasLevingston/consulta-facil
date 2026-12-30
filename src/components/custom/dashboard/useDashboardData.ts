@@ -4,8 +4,8 @@ import { useMemo } from "react";
 import {
 	useCompleteAppointment,
 	useConfirmAppointment,
-	usePatientAppointments,
-	useProfessionalAppointments,
+	usePatientAppointmentsList,
+	useProfessionalAppointmentsList,
 } from "@/components/appointments/hooks";
 import { useMyProfessionalProfile } from "@/components/professionals/hooks";
 import { useUserStore } from "@/features/auth";
@@ -16,18 +16,18 @@ export function useDashboardData(isProfessional: boolean, isPatient: boolean) {
 		useMyProfessionalProfile(isProfessional);
 	const professionalId = professionalProfile?.id ?? "";
 
-	const patientQuery = usePatientAppointments(
+	const patientQuery = usePatientAppointmentsList(
 		isPatient ? (user?.id ?? "") : "",
 	);
-	const professionalQuery = useProfessionalAppointments(
+	const professionalQuery = useProfessionalAppointmentsList(
 		isProfessional ? professionalId : "",
 	);
 	const { mutate: confirm } = useConfirmAppointment();
 	const { mutate: complete } = useCompleteAppointment();
 
 	const appointments = isProfessional
-		? (professionalQuery.data?.content ?? [])
-		: (patientQuery.data?.content ?? []);
+		? (professionalQuery.data ?? [])
+		: (patientQuery.data ?? []);
 
 	const stats = useMemo(
 		() => ({

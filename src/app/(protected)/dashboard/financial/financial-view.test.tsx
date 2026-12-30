@@ -5,8 +5,8 @@ vi.mock("@/components/auth/hooks", () => ({
 	usePermission: vi.fn(),
 }));
 vi.mock("@/components/appointments/hooks", () => ({
-	useAllAdminAppointments: vi.fn(),
-	useProfessionalAppointments: vi.fn(),
+	useAllAdminAppointmentsList: vi.fn(),
+	useProfessionalAppointmentsList: vi.fn(),
 }));
 vi.mock("@/components/professionals/hooks", () => ({
 	useMyProfessionalProfile: vi.fn(),
@@ -58,16 +58,18 @@ vi.mock("@/providers/query-boundary", () => ({
 }));
 
 import {
-	useAllAdminAppointments,
-	useProfessionalAppointments,
+	useAllAdminAppointmentsList,
+	useProfessionalAppointmentsList,
 } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import { useMyProfessionalProfile } from "@/components/professionals/hooks";
 import { FinancialView } from "./financial-view";
 
 const mockUsePermission = vi.mocked(usePermission);
-const mockUseAllAdminAppointments = vi.mocked(useAllAdminAppointments);
-const mockUseProfessionalAppointments = vi.mocked(useProfessionalAppointments);
+const mockUseAllAdminAppointments = vi.mocked(useAllAdminAppointmentsList);
+const mockUseProfessionalAppointments = vi.mocked(
+	useProfessionalAppointmentsList,
+);
 const mockUseMyProfessionalProfile = vi.mocked(useMyProfessionalProfile);
 
 describe("FinancialView", () => {
@@ -80,12 +82,12 @@ describe("FinancialView", () => {
 			isLoading: false,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
@@ -108,12 +110,12 @@ describe("FinancialView", () => {
 			isLoading: false,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 2 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
@@ -123,11 +125,7 @@ describe("FinancialView", () => {
 		expect(
 			screen.getByText("Receita, ticket médio e evolução dos pagamentos."),
 		).toBeInTheDocument();
-		expect(mockUseProfessionalAppointments).toHaveBeenCalledWith(
-			"prof-123",
-			0,
-			500,
-		);
+		expect(mockUseProfessionalAppointments).toHaveBeenCalledWith("prof-123");
 	});
 
 	it("displays page header with title 'Financeiro'", () => {
@@ -139,12 +137,12 @@ describe("FinancialView", () => {
 			isLoading: false,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
@@ -212,19 +210,16 @@ describe("FinancialView", () => {
 			isLoading: false,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: {
-				content: [
-					{ id: "appt-1", status: "COMPLETED" },
-					{ id: "appt-2", status: "COMPLETED" },
-					{ id: "appt-3", status: "COMPLETED" },
-				],
-				totalElements: 3,
-			},
+			data: [
+				{ id: "appt-1", status: "COMPLETED" },
+				{ id: "appt-2", status: "COMPLETED" },
+				{ id: "appt-3", status: "COMPLETED" },
+			],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
@@ -235,7 +230,7 @@ describe("FinancialView", () => {
 		expect(screen.getByText("3 appointments")).toBeInTheDocument();
 	});
 
-	it("uses correct pagination limits for admin query", () => {
+	it("enables the admin query only for admins", () => {
 		mockUsePermission.mockReturnValue({
 			role: "ADMIN",
 		} as never);
@@ -244,19 +239,19 @@ describe("FinancialView", () => {
 			isLoading: false,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 
 		render(<FinancialView />);
 
-		expect(mockUseAllAdminAppointments).toHaveBeenCalledWith(0, 1000);
+		expect(mockUseAllAdminAppointments).toHaveBeenCalledWith(true);
 	});
 
 	it("renders error boundary wrapper", () => {
@@ -268,12 +263,12 @@ describe("FinancialView", () => {
 			isLoading: false,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);

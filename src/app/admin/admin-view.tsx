@@ -6,7 +6,7 @@ import { Suspense, useEffect } from "react";
 
 import AppointmentsDashboard from "@/components/AppointmentDashboard";
 import { PendingApplications } from "@/components/admin/pending-applications";
-import { useAllAdminAppointments } from "@/components/appointments/hooks";
+import { useAllAdminAppointmentsList } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import PageHeader from "@/components/custom/page-header";
 import { useAuthStore, useUserStore } from "@/features/auth";
@@ -18,8 +18,8 @@ export function AdminView() {
 	const { isLoading } = useUserStore();
 	const router = useRouter();
 
-	const adminQuery = useAllAdminAppointments(0, 1000, can("admin:access"));
-	const appointments = adminQuery.data?.content ?? [];
+	const adminQuery = useAllAdminAppointmentsList(can("admin:access"));
+	const appointments = adminQuery.data ?? [];
 
 	useEffect(() => {
 		if (isLoading) return;

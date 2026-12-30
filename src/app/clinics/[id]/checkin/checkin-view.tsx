@@ -4,7 +4,7 @@ import { format, isToday } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { CalendarCheck, Clock, Loader2 } from "lucide-react";
 import { useParams } from "next/navigation";
-import { usePatientAppointments } from "@/components/appointments/hooks";
+import { usePatientAppointmentsList } from "@/components/appointments/hooks";
 import { AppointmentCheckInCard } from "@/components/clinics/checkin/AppointmentCheckInCard";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -14,13 +14,11 @@ export function CheckInView() {
 	const { id } = useParams<{ id: string }>();
 	const { user } = useUserStore();
 
-	const { data, isLoading, isError } = usePatientAppointments(
+	const { data, isLoading, isError } = usePatientAppointmentsList(
 		user?.id ?? "",
-		0,
-		50,
 	);
 
-	const todayAppointments = (data?.content ?? []).filter(
+	const todayAppointments = (data ?? []).filter(
 		(a) =>
 			(a.status === "CONFIRMED" || a.status === "PENDING") &&
 			isToday(new Date(a.scheduledAt)),
