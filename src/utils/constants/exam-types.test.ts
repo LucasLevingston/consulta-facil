@@ -8,6 +8,12 @@ describe("EXAM_TYPE_LABELS", () => {
 	it("RAIO_X is 'Raio-X'", () => {
 		expect(EXAM_TYPE_LABELS.RAIO_X).toBe("Raio-X");
 	});
+	it("não inclui MAPA_PRESSAO_ARTERIAL, valor que a API não aceita (o exame é MAPA)", () => {
+		expect(Object.keys(EXAM_TYPE_LABELS)).not.toContain(
+			"MAPA_PRESSAO_ARTERIAL",
+		);
+		expect(EXAM_TYPE_LABELS.MAPA).toBeDefined();
+	});
 	it("is non-empty", () => {
 		expect(Object.keys(EXAM_TYPE_LABELS).length).toBeGreaterThan(0);
 	});

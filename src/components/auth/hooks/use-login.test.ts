@@ -36,7 +36,7 @@ const mockLogin = vi.mocked(authRepository.login);
 
 const loginResponse = {
 	token: "jwt-token",
-	expiresIn: 86400,
+	expiresIn: 86_400_000,
 	userId: "u-1",
 	role: "PATIENT",
 };

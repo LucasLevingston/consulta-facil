@@ -99,7 +99,10 @@ describe("useDependentForm", () => {
 		await act(async () => {
 			await result.current.onSubmit(data as never);
 		});
-		expect(mutateAsync).toHaveBeenCalledWith(data);
+		expect(mutateAsync).toHaveBeenCalledWith({
+			...data,
+			cpf: "22222222222",
+		});
 		expect(toast.success).toHaveBeenCalledWith("Dependente adicionado.");
 		expect(onClose).toHaveBeenCalled();
 	});
@@ -118,7 +121,10 @@ describe("useDependentForm", () => {
 		await act(async () => {
 			await result.current.onSubmit(data as never);
 		});
-		expect(mutateAsync).toHaveBeenCalledWith({ id: "d-1", data });
+		expect(mutateAsync).toHaveBeenCalledWith({
+			id: "d-1",
+			data: { ...data, cpf: "11111111111" },
+		});
 		expect(toast.success).toHaveBeenCalledWith("Dependente atualizado.");
 	});
 

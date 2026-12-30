@@ -3,6 +3,7 @@
 import { useMutation } from "@tanstack/react-query";
 import Cookies from "js-cookie";
 import { authRepository } from "@/features/auth";
+import { sessionCookieDays } from "@/lib/utils/session-cookie-days";
 import { setStoredRefreshToken } from "@/lib/utils/set-stored-refresh-token";
 import { useAuthStore } from "@/store/auth.store";
 
@@ -14,7 +15,7 @@ export function useGoogleLogin() {
 			setAuth(data.token);
 			setStoredRefreshToken(data.refreshToken ?? null);
 			Cookies.set("auth_token", data.token, {
-				expires: (data.expiresIn ?? 86400) / 86400,
+				expires: sessionCookieDays(data.expiresIn),
 			});
 		},
 	});

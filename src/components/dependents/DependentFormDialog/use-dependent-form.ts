@@ -16,6 +16,11 @@ interface UseDependentFormProps {
 	onClose: () => void;
 }
 
+/** The form accepts "000.000.000-00" but the API stores the CPF as sent: send only the digits. */
+function withDigitsCpf(data: CreateDependentInput): CreateDependentInput {
+	return { ...data, cpf: data.cpf ? data.cpf.replace(/\D/g, "") : data.cpf };
+}
+
 export function useDependentForm({ editing, onClose }: UseDependentFormProps) {
 	const create = useCreateDependent();
 	const update = useUpdateDependent();
@@ -34,7 +39,8 @@ export function useDependentForm({ editing, onClose }: UseDependentFormProps) {
 		},
 	});
 
-	async function onSubmit(data: CreateDependentInput) {
+	async function onSubmit(input: CreateDependentInput) {
+		const data = withDigitsCpf(input);
 		try {
 			if (editing) {
 				await update.mutateAsync({ id: editing.id, data });

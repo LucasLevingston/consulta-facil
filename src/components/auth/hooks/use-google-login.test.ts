@@ -36,7 +36,7 @@ const mockGoogleLogin = vi.mocked(authRepository.googleLogin);
 
 const loginResponse = {
 	token: "jwt-token",
-	expiresIn: 86400,
+	expiresIn: 86_400_000,
 	userId: "u-1",
 	role: "PATIENT",
 };
