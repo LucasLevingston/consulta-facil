@@ -28,10 +28,11 @@ export function SlotPickerDialog({
 	const [selectedTime, setSelectedTime] = useState<string | null>(null);
 	const { mutateAsync: scheduleExam, isPending } = useScheduleExam();
 	const dateStr = selectedDate ? format(selectedDate, "yyyy-MM-dd") : null;
-	const { data: slots = [], isLoading: slotsLoading } = useAvailableSlots(
-		open ? lab.id : null,
-		open ? dateStr : null,
-	);
+	const {
+		data: slots = [],
+		isLoading: slotsLoading,
+		isError: slotsError,
+	} = useAvailableSlots(open ? lab.id : null, open ? dateStr : null);
 
 	async function handleConfirm() {
 		if (!selectedDate || !selectedTime || !examRequestId) return;
@@ -82,6 +83,7 @@ export function SlotPickerDialog({
 					<SlotTimePicker
 						slots={slots}
 						slotsLoading={slotsLoading}
+						slotsError={slotsError}
 						selectedTime={selectedTime}
 						onSelect={setSelectedTime}
 					/>
