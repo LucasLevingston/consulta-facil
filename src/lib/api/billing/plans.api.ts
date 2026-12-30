@@ -1,5 +1,9 @@
 import { api } from "@/config/api";
-import type { CreatePlanValues, PlanResponse } from "./plans.api.types";
+import type {
+	CreatePlanValues,
+	PlanResponse,
+	UpdatePlanValues,
+} from "./plans.api.types";
 
 export type { CreatePlanValues, PlanResponse } from "./plans.api.types";
 
@@ -26,9 +30,19 @@ export const plansApi = {
 
 	adminUpdate: async (
 		id: string,
-		data: Partial<CreatePlanValues>,
+		data: UpdatePlanValues,
 	): Promise<PlanResponse> => {
-		const response = await api.patch<PlanResponse>(`/admin/plans/${id}`, data);
+		const {
+			slug: _slug,
+			tier: _tier,
+			billingPeriod: _period,
+			...editable
+		} = data as UpdatePlanValues &
+			Pick<CreatePlanValues, "slug" | "tier" | "billingPeriod">;
+		const response = await api.patch<PlanResponse>(
+			`/admin/plans/${id}`,
+			editable,
+		);
 		return response.data;
 	},
 

@@ -2,17 +2,21 @@
 
 import { Stethoscope } from "lucide-react";
 import { useRouter } from "next/navigation";
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { PendingApplicationCard } from "@/components/admin/pending-application-card";
 import { usePermission } from "@/components/auth/hooks";
+import { CustomPagination } from "@/components/custom/custom-pagination";
 import PageHeader from "@/components/custom/page-header";
 import { SuspenseBoundary } from "@/components/custom/suspense-boundary/suspense-boundary";
 import { usePendingApplications } from "@/components/professionals/hooks";
 import { Badge } from "@/components/ui/badge";
 import { useUserStore } from "@/store/useUserStore";
 
+const PAGE_SIZE = 20;
+
 function PendingApplicationsList() {
-	const { data } = usePendingApplications(0, 100);
+	const [page, setPage] = useState(0);
+	const { data } = usePendingApplications(page, PAGE_SIZE);
 	const applications = data.content;
 
 	return (
@@ -21,7 +25,7 @@ function PendingApplicationsList() {
 				title="Solicitações"
 				description="Solicitações pendentes de cadastro como profissional."
 				icon={<Stethoscope className="h-6 w-6" />}
-				count={applications.length}
+				count={data.totalElements}
 				countLabel="solicitação"
 				countLabelPlural="solicitações"
 			/>
@@ -39,7 +43,7 @@ function PendingApplicationsList() {
 							Aguardando aprovação
 						</h2>
 						<Badge variant="destructive" className="text-xs">
-							{applications.length}
+							{data.totalElements}
 						</Badge>
 					</div>
 					{applications.map((professional) => (
@@ -48,6 +52,11 @@ function PendingApplicationsList() {
 							professional={professional}
 						/>
 					))}
+					<CustomPagination
+						currentPage={page}
+						totalPages={data.totalPages}
+						onPageChange={setPage}
+					/>
 				</div>
 			)}
 		</>

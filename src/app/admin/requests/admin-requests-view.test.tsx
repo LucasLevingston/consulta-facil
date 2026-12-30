@@ -1,7 +1,10 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("lucide-react", () => ({
+	ChevronLeft: () => null,
+	ChevronRight: () => null,
+	MoreHorizontal: () => null,
 	Stethoscope: () => null,
 }));
 
@@ -107,7 +110,7 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: [] },
+			data: { content: [], totalElements: 0, totalPages: 0 },
 		} as never);
 
 		mockUseRouter.mockReturnValue({
@@ -129,7 +132,7 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: [] },
+			data: { content: [], totalElements: 0, totalPages: 0 },
 		} as never);
 
 		mockUseRouter.mockReturnValue({
@@ -154,7 +157,7 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: [] },
+			data: { content: [], totalElements: 0, totalPages: 0 },
 		} as never);
 
 		mockUseRouter.mockReturnValue({
@@ -183,7 +186,11 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: applications },
+			data: {
+				content: applications,
+				totalElements: applications.length,
+				totalPages: 1,
+			},
 		} as never);
 
 		mockUseRouter.mockReturnValue({
@@ -214,7 +221,11 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: applications },
+			data: {
+				content: applications,
+				totalElements: applications.length,
+				totalPages: 1,
+			},
 		} as never);
 
 		mockUseRouter.mockReturnValue({
@@ -239,7 +250,11 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: applications },
+			data: {
+				content: applications,
+				totalElements: applications.length,
+				totalPages: 1,
+			},
 		} as never);
 
 		mockUseRouter.mockReturnValue({
@@ -266,7 +281,7 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: [] },
+			data: { content: [], totalElements: 0, totalPages: 0 },
 		} as never);
 
 		render(<AdminRequestsView />);
@@ -289,7 +304,7 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: [] },
+			data: { content: [], totalElements: 0, totalPages: 0 },
 		} as never);
 
 		render(<AdminRequestsView />);
@@ -309,7 +324,11 @@ describe("AdminRequestsView", () => {
 		} as never);
 
 		mockUsePendingApplications.mockReturnValue({
-			data: { content: applications },
+			data: {
+				content: applications,
+				totalElements: applications.length,
+				totalPages: 1,
+			},
 		} as never);
 
 		mockUseRouter.mockReturnValue({
@@ -320,5 +339,36 @@ describe("AdminRequestsView", () => {
 
 		expect(screen.getByTestId("application-single-app")).toBeInTheDocument();
 		expect(screen.getByTestId("badge")).toHaveTextContent("1");
+	});
+
+	it("pages through applications and shows the total count", () => {
+		mockUsePermission.mockReturnValue({
+			can: () => true,
+		} as never);
+
+		mockUseUserStore.mockReturnValue({
+			isLoading: false,
+		} as never);
+
+		mockUsePendingApplications.mockReturnValue({
+			data: {
+				content: [{ id: "p1", name: "Ana" }],
+				totalElements: 45,
+				totalPages: 3,
+			},
+		} as never);
+
+		mockUseRouter.mockReturnValue({
+			push: vi.fn(),
+		} as never);
+
+		render(<AdminRequestsView />);
+
+		expect(screen.getByTestId("app-count")).toHaveTextContent("45");
+		expect(mockUsePendingApplications).toHaveBeenLastCalledWith(0, 20);
+
+		fireEvent.click(screen.getByRole("button", { name: "Próxima página" }));
+
+		expect(mockUsePendingApplications).toHaveBeenLastCalledWith(1, 20);
 	});
 });

@@ -247,4 +247,26 @@ describe("ReceptionistsSection", () => {
 		render(<ReceptionistsSection clinicId={clinicId} />);
 		expect(mockUseClinicReceptionists).toHaveBeenCalledWith(clinicId);
 	});
+
+	it("shows an error message instead of the empty state when loading fails", () => {
+		mockUseClinicReceptionists.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			isError: true,
+		} as never);
+		mockUseInviteReceptionist.mockReturnValue({
+			mutateAsync: vi.fn(),
+		} as never);
+		mockUseRemoveReceptionist.mockReturnValue({
+			mutateAsync: vi.fn(),
+		} as never);
+
+		render(<ReceptionistsSection clinicId={clinicId} />);
+		expect(
+			screen.getByText("Não foi possível carregar os recepcionistas."),
+		).toBeInTheDocument();
+		expect(
+			screen.queryByText("Nenhum recepcionista cadastrado."),
+		).not.toBeInTheDocument();
+	});
 });

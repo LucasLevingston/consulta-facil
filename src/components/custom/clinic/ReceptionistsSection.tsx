@@ -18,8 +18,8 @@ import { useInviteReceptionist } from "./use-invite-receptionist";
 import { useRemoveReceptionist } from "./use-remove-receptionist";
 
 export function ReceptionistsSection({ clinicId }: ReceptionistsSectionProps) {
-	const { data: receptionists = [], isLoading } =
-		useClinicReceptionists(clinicId);
+	const { data, isLoading, isError } = useClinicReceptionists(clinicId);
+	const receptionists = data ?? [];
 	const { mutateAsync: invite } = useInviteReceptionist(clinicId);
 	const { mutateAsync: remove } = useRemoveReceptionist(clinicId);
 	const [open, setOpen] = useState(false);
@@ -82,8 +82,12 @@ export function ReceptionistsSection({ clinicId }: ReceptionistsSectionProps) {
 				/>
 			)}
 			{receptionists.length === 0 ? (
-				<p className="text-sm text-muted-foreground">
-					Nenhum recepcionista cadastrado.
+				<p
+					className={`text-sm ${isError ? "text-destructive" : "text-muted-foreground"}`}
+				>
+					{isError
+						? "Não foi possível carregar os recepcionistas."
+						: "Nenhum recepcionista cadastrado."}
 				</p>
 			) : (
 				<ReceptionistList

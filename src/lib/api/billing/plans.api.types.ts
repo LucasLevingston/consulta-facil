@@ -25,3 +25,8 @@ export interface CreatePlanValues {
 	displayOrder?: number;
 	features?: string[];
 }
+
+// A API ignora slug, tier e billingPeriod na atualização; eles não são editáveis.
+export type UpdatePlanValues = Partial<
+	Omit<CreatePlanValues, "slug" | "tier" | "billingPeriod">
+>;
