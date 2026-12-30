@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -15,6 +16,7 @@ import {
 } from "@/features/patients";
 import type { EmergencyContactDialogProps } from "./EmergencyContactDialog.types";
 import { EmergencyContactDialogForm } from "./EmergencyContactDialogForm";
+import { toFormValues } from "./emergency-contact-form-values";
 import { useAddEmergencyContact } from "./use-add-emergency-contact";
 import { useUpdateEmergencyContact } from "./use-update-emergency-contact";
 
@@ -30,13 +32,14 @@ export function EmergencyContactDialog({
 
 	const form = useForm<EmergencyContactInput>({
 		resolver: zodResolver(emergencyContactSchema),
-		defaultValues: {
-			name: editing?.name ?? "",
-			phone: editing?.phone ?? "",
-			email: editing?.email ?? "",
-			relationship: editing?.relationship,
-		},
+		defaultValues: toFormValues(editing),
 	});
+
+	// O diálogo continua montado entre aberturas: sem este reset, o formulário
+	// manteria os valores da primeira abertura (ou vazios) em vez do contato editado.
+	useEffect(() => {
+		if (open) form.reset(toFormValues(editing));
+	}, [open, editing, form]);
 
 	function onSubmit(data: EmergencyContactInput) {
 		if (editing?.id) {
