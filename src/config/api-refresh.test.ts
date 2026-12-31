@@ -111,6 +111,25 @@ describe("renovação de sessão no cliente HTTP", () => {
 		expect(localStorage.getItem("refreshToken")).toBeNull();
 	});
 
+	it("outra aba já renovou o token: esta aba mantém a sessão", async () => {
+		useServer((_url, auth) =>
+			auth === "Bearer from-other-tab"
+				? { status: 200, data: { ok: true } }
+				: { status: 401 },
+		);
+		vi.spyOn(axios, "post").mockImplementation(async () => {
+			localStorage.setItem("authToken", "from-other-tab");
+			localStorage.setItem("refreshToken", "rt-2");
+			throw new Error("refresh already used");
+		});
+
+		const response = await api.get("/patients");
+
+		expect(response.data).toEqual({ ok: true });
+		expect(localStorage.getItem("authToken")).toBe("from-other-tab");
+		expect(localStorage.getItem("refreshToken")).toBe("rt-2");
+	});
+
 	it("um 401 sem renovação zera o estado de autenticação na memória", async () => {
 		useAuthStore.setState({ token: "old", isAuthenticated: true });
 		useUserStore.setState({ user: { id: "u-1" } as never, token: "old" });

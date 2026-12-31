@@ -20,7 +20,7 @@ test.describe("Login pelo formulário", () => {
 	}) => {
 		const user = await createPatient("Senha Errada");
 		await loginViaForm(page, { email: user.email, password: "senha-errada-1" });
-		await expect(page.getByText(/e-mail ou senha incorretos/i)).toBeVisible();
+		await expect(page.getByText(/use “Entrar com Google”/i)).toBeVisible();
 		await expect(page).toHaveURL(/\/auth\/login/);
 	});
 

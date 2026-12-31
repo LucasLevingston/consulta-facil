@@ -10,9 +10,7 @@ const httpError = (status: number) => ({ response: { status } });
 
 describe("getLoginErrorMessage", () => {
 	it("mantém a mensagem de credenciais para 401", () => {
-		expect(getLoginErrorMessage(httpError(401))).toBe(
-			"E-mail ou senha incorretos.",
-		);
+		expect(getLoginErrorMessage(httpError(401))).toContain("Entrar com Google");
 		expect(getLoginErrorMessage(httpError(401))).toBe(
 			LOGIN_INVALID_CREDENTIALS_MESSAGE,
 		);

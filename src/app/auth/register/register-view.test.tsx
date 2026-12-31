@@ -50,6 +50,7 @@ vi.mock("@/components/forms/auth/registerForm", () => ({
 	),
 }));
 
+import { REGISTERED_LOGIN_FAILED_MESSAGE } from "@/constants/login-messages";
 import { RegisterView } from "./register-view";
 
 describe("RegisterView", () => {
@@ -159,7 +160,8 @@ describe("RegisterView", () => {
 		render(<RegisterView />);
 		fireEvent.submit(screen.getByTestId("register-form"));
 		await waitFor(() => expect(push).toHaveBeenCalledWith("/auth/login"));
-		expect(toast.error).toHaveBeenCalledWith("Credenciais inválidas");
+		expect(toast.error).toHaveBeenCalledWith(REGISTERED_LOGIN_FAILED_MESSAGE);
+		expect(toast.error).not.toHaveBeenCalledWith("Credenciais inválidas");
 		expect(toast.error).not.toHaveBeenCalledWith(
 			"Erro ao criar conta. Tente novamente.",
 		);

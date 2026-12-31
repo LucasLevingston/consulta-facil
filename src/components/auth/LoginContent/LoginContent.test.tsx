@@ -77,6 +77,7 @@ vi.mock("@/components/auth/AuthMobileLogo", () => ({
 	default: () => <div data-testid="mobile-logo">Logo</div>,
 }));
 
+import { LOGIN_INVALID_CREDENTIALS_MESSAGE } from "@/constants/login-messages";
 import LoginContent from "./LoginContent";
 
 describe("LoginContent", () => {
@@ -209,7 +210,9 @@ describe("LoginContent", () => {
 
 		it("mostra senha incorreta apenas para 401", async () => {
 			await submitWith({ response: { status: 401 } });
-			expect(toast.error).toHaveBeenCalledWith("E-mail ou senha incorretos.");
+			expect(toast.error).toHaveBeenCalledWith(
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
+			);
 		});
 
 		it("mostra limite de tentativas para 429", async () => {
@@ -218,7 +221,7 @@ describe("LoginContent", () => {
 				expect.stringContaining("Muitas tentativas"),
 			);
 			expect(toast.error).not.toHaveBeenCalledWith(
-				"E-mail ou senha incorretos.",
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
 			);
 		});
 
@@ -228,14 +231,14 @@ describe("LoginContent", () => {
 				"Não foi possível entrar agora. Tente novamente em instantes.",
 			);
 			expect(toast.error).not.toHaveBeenCalledWith(
-				"E-mail ou senha incorretos.",
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
 			);
 		});
 
 		it("não diz que a senha está errada quando a rede falha", async () => {
 			await submitWith(new Error("Network Error"));
 			expect(toast.error).not.toHaveBeenCalledWith(
-				"E-mail ou senha incorretos.",
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
 			);
 		});
 	});

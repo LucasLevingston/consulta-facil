@@ -2,6 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { LOGIN_INVALID_CREDENTIALS_MESSAGE } from "@/constants/login-messages";
 
 const mockPush = vi.fn();
 const mockReplace = vi.fn();
@@ -131,7 +132,9 @@ describe("LoginContent", () => {
 		await user.click(screen.getByRole("button", { name: "Entrar" }));
 
 		await waitFor(() =>
-			expect(toast.error).toHaveBeenCalledWith("E-mail ou senha incorretos."),
+			expect(toast.error).toHaveBeenCalledWith(
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
+			),
 		);
 		expect(mockPush).not.toHaveBeenCalled();
 	});

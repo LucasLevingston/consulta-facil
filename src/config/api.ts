@@ -1,8 +1,9 @@
 import axios, { type InternalAxiosRequestConfig } from "axios";
 import Cookies from "js-cookie";
 import { env } from "@/env";
+import { getStoredRefreshToken } from "@/lib/utils/get-stored-refresh-token";
 import { resetAuthState } from "@/lib/utils/reset-auth-state";
-import { renewSession } from "./renew-session";
+import { recoverSession } from "./recover-session";
 
 type RetryableConfig = InternalAxiosRequestConfig & { _retry?: boolean };
 
@@ -42,13 +43,15 @@ api.interceptors.response.use(
 			// One renewal and one retry per request; /auth/* calls never renew.
 			if (original && !original._retry && !original.url?.includes("/auth/")) {
 				original._retry = true;
-				try {
-					const token = await renewSession();
+				const token = await recoverSession(
+					getStoredRefreshToken(),
+					clearSession,
+				);
+				if (token) {
 					original.headers.Authorization = `Bearer ${token}`;
 					return api.request(original);
-				} catch {
-					// Renewal failed: fall through to the local sign-out below.
 				}
+				return Promise.reject(error);
 			}
 			clearSession();
 		}

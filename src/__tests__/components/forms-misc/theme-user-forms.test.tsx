@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import type { ControllerProps, FieldValues } from "react-hook-form";
 import { beforeAll, describe, expect, it, vi } from "vitest";
+import { LOGIN_INVALID_CREDENTIALS_MESSAGE } from "@/constants/login-messages";
 
 // jsdom não implementa ResizeObserver, mas o RadioGroup do radix-ui depende
 // dele internamente (via @radix-ui/react-use-size) para medir o indicador.
@@ -252,7 +253,7 @@ describe("UserForm", () => {
 		const user = userEvent.setup();
 		mockUseRouter.mockReturnValue({ push: vi.fn() } as never);
 		mockUseLogin.mockReturnValue({
-			mutateAsync: vi.fn().mockRejectedValue(new Error("fail")),
+			mutateAsync: vi.fn().mockRejectedValue({ response: { status: 401 } }),
 			isPending: false,
 		} as never);
 		mockUseRegister.mockReturnValue({
@@ -263,7 +264,7 @@ describe("UserForm", () => {
 		render(<UserForm />);
 		await user.click(screen.getByText("submit-login"));
 
-		expect(toast.error).toHaveBeenCalledWith("E-mail ou senha incorretos.");
+		expect(toast.error).toHaveBeenCalledWith(LOGIN_INVALID_CREDENTIALS_MESSAGE);
 	});
 
 	it("registra o usuário, faz login em seguida e redireciona para completar o perfil", async () => {

@@ -7,9 +7,9 @@ import { toast } from "sonner";
 import AuthMobileLogo from "@/components/auth/AuthMobileLogo";
 import { useLogin, useRegister } from "@/components/auth/hooks";
 import { RegisterForm } from "@/components/forms/auth/registerForm";
+import { REGISTERED_LOGIN_FAILED_MESSAGE } from "@/constants/login-messages";
 import type { RegisterInput } from "@/features/auth";
 import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
-import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import { savePendingReferral } from "@/lib/utils/save-pending-referral";
 
 export function RegisterView() {
@@ -33,13 +33,9 @@ export function RegisterView() {
 		}
 		try {
 			await login.mutateAsync({ email: data.email, password: data.password });
-		} catch (error) {
-			toast.error(
-				getApiErrorMessage(
-					error,
-					"Conta criada, mas não foi possível entrar. Faça login para continuar.",
-				),
-			);
+		} catch {
+			// The account exists at this point, so the message says so whatever the login error was.
+			toast.error(REGISTERED_LOGIN_FAILED_MESSAGE);
 			router.push("/auth/login");
 			return;
 		}
