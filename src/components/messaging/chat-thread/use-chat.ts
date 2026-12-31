@@ -5,14 +5,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import SockJS from "sockjs-client";
 import { env } from "@/env";
 import type { MessageResponse } from "@/lib/schemas/messaging/message.schema";
-import { getStoredToken } from "@/lib/utils/token-storage";
 import { useAuthStore } from "@/store/auth.store";
+import { resolveStompToken } from "./resolve-stomp-token";
 
 export function useChat(
 	conversationId: string | null,
 	options?: {
 		onReconnect?: () => void;
-		onSendError?: (content: string) => void;
+		onSendError?: (contents: string[]) => void;
 	},
 ) {
 	const [messages, setMessages] = useState<MessageResponse[]>([]);
@@ -37,11 +37,10 @@ export function useChat(
 			webSocketFactory: () =>
 				new SockJS(`${env.NEXT_PUBLIC_API_URL}/ws`) as WebSocket,
 			connectHeaders: { Authorization: `Bearer ${token}` },
-			// Runs before every (re)connect. The token is read again here because
-			// renewSession() only updates localStorage, not the auth store.
-			beforeConnect: (c) => {
+			// Runs before every (re)connect: an expired token is renewed first.
+			beforeConnect: async (c) => {
 				c.connectHeaders = {
-					Authorization: `Bearer ${getStoredToken() ?? token}`,
+					Authorization: `Bearer ${await resolveStompToken(token)}`,
 				};
 			},
 			onConnect: () => {
@@ -61,10 +60,10 @@ export function useChat(
 			},
 			onStompError: (frame) => {
 				console.error("STOMP error", frame);
-				// The server reports a rejected message only as an ERROR frame: hand back the last unsent text.
-				const rejected = pending.current.at(-1);
+				// The server reports a rejected message only as an ERROR frame: hand back every unsent text.
+				const rejected = pending.current;
 				pending.current = [];
-				if (rejected !== undefined) onSendErrorRef.current?.(rejected);
+				if (rejected.length > 0) onSendErrorRef.current?.(rejected);
 			},
 		});
 

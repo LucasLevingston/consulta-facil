@@ -21,6 +21,12 @@ function wrapper() {
 		createElement(QueryClientProvider, { client: qc }, children);
 }
 
+const room = {
+	roomUrl: "https://demo.daily.co/appt-1",
+	token: "tok-123",
+	expiresAt: "2026-12-28T12:00:00Z",
+};
+
 describe("useRoomToken", () => {
 	beforeEach(() => vi.clearAllMocks());
 
@@ -32,13 +38,21 @@ describe("useRoomToken", () => {
 	});
 
 	it("busca o token da sala quando appointmentId informado", async () => {
-		const room = { roomId: "room-1", token: "tok-123" };
-		mockGetToken.mockResolvedValueOnce(room as never);
+		mockGetToken.mockResolvedValueOnce(room);
 		const { result } = renderHook(() => useRoomToken("appt-1"), {
 			wrapper: wrapper(),
 		});
 		await waitFor(() => expect(result.current.isSuccess).toBe(true));
 		expect(mockGetToken).toHaveBeenCalledWith("appt-1");
 		expect(result.current.data).toEqual(room);
+	});
+
+	it("não guarda como sala uma resposta sem endereço, e informa o erro", async () => {
+		mockGetToken.mockResolvedValueOnce({ ...room, roomUrl: "" });
+		const { result } = renderHook(() => useRoomToken("appt-1"), {
+			wrapper: wrapper(),
+		});
+		await waitFor(() => expect(result.current.isError).toBe(true));
+		expect(result.current.data).toBeUndefined();
 	});
 });

@@ -44,6 +44,16 @@ vi.mock("@/store/auth.store", () => ({
 	useAuthStore: vi.fn(),
 }));
 
+const { renewSession } = vi.hoisted(() => ({ renewSession: vi.fn() }));
+vi.mock("@/config/renew-session", () => ({ renewSession }));
+
+function jwtWithExp(exp: number) {
+	return `${btoa('{"alg":"HS512"}')}.${btoa(JSON.stringify({ exp }))}.signature`;
+}
+const nowSeconds = Math.floor(Date.now() / 1000);
+const validToken = jwtWithExp(nowSeconds + 3600);
+const expiredToken = jwtWithExp(nowSeconds - 60);
+
 import { useAuthStore } from "@/store/auth.store";
 import { useChat } from "./use-chat";
 
@@ -167,14 +177,31 @@ describe("useChat", () => {
 		expect(result.current.messages).toEqual([]);
 	});
 
-	it("usa o token renovado do localStorage ao reconectar", () => {
-		localStorage.setItem("authToken", "token-renovado");
+	it("usa o token guardado ao reconectar enquanto ele é válido", async () => {
+		localStorage.setItem("authToken", validToken);
 		renderHook(() => useChat("conv-1"));
 		const config = mockClientCtor.mock.calls[0][0];
 		const fakeClient = { connectHeaders: {} as Record<string, string> };
 
-		config.beforeConnect(fakeClient);
+		await config.beforeConnect(fakeClient);
 
+		expect(fakeClient.connectHeaders).toEqual({
+			Authorization: `Bearer ${validToken}`,
+		});
+		expect(renewSession).not.toHaveBeenCalled();
+		localStorage.removeItem("authToken");
+	});
+
+	it("renova o token expirado antes de reconectar", async () => {
+		localStorage.setItem("authToken", expiredToken);
+		renewSession.mockResolvedValueOnce("token-renovado");
+		renderHook(() => useChat("conv-1"));
+		const config = mockClientCtor.mock.calls[0][0];
+		const fakeClient = { connectHeaders: {} as Record<string, string> };
+
+		await config.beforeConnect(fakeClient);
+
+		expect(renewSession).toHaveBeenCalledTimes(1);
 		expect(fakeClient.connectHeaders).toEqual({
 			Authorization: "Bearer token-renovado",
 		});
@@ -245,7 +272,7 @@ describe("useChat", () => {
 			config.onStompError({ headers: { message: "recusada" } });
 		});
 
-		expect(onSendError).toHaveBeenCalledWith("Oi, tudo bem?");
+		expect(onSendError).toHaveBeenCalledWith(["Oi, tudo bem?"]);
 	});
 
 	it("não devolve o texto quando a mensagem foi ecoada pelo tópico", () => {
@@ -269,5 +296,22 @@ describe("useChat", () => {
 		});
 
 		expect(onSendError).not.toHaveBeenCalled();
+	});
+	it("devolve todas as mensagens pendentes quando o servidor rejeita", () => {
+		clientState.connected = true;
+		const onSendError = vi.fn();
+		const { result } = renderHook(() => useChat("conv-1", { onSendError }));
+		act(() => {
+			result.current.sendMessage("primeira");
+			result.current.sendMessage("segunda");
+		});
+
+		const config = mockClientCtor.mock.calls[0][0];
+		act(() => {
+			config.onStompError({ headers: { message: "recusada" } });
+		});
+
+		expect(onSendError).toHaveBeenCalledTimes(1);
+		expect(onSendError).toHaveBeenCalledWith(["primeira", "segunda"]);
 	});
 });

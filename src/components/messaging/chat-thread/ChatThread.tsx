@@ -27,7 +27,7 @@ export function ChatThread({ conversation }: ChatThreadProps) {
 		resetMessages,
 	} = useChat(conversation.id, {
 		onReconnect: history.refetch,
-		onSendError: (text) => restoreUnsent(text, setInput),
+		onSendError: (texts) => restoreUnsent(texts, setInput),
 	});
 	const bottomRef = useRef<HTMLDivElement>(null);
 	const historicalMessages = flattenHistoryPages(history.data?.pages);

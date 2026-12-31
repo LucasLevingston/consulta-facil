@@ -24,8 +24,12 @@ export function AppointmentDetail({ appointment }: AppointmentDetailProps) {
 	const [videoAppointmentId, setVideoAppointmentId] = useState<string | null>(
 		null,
 	);
-	const { data: videoRoom, isError: videoFailed } =
-		useRoomToken(videoAppointmentId);
+	const {
+		data: videoRoom,
+		isError: videoFailed,
+		isFetching: videoRetrying,
+		refetch: retryVideoRoom,
+	} = useRoomToken(videoAppointmentId);
 
 	const role = user?.role ?? "PATIENT";
 	const isPatient = role === "PATIENT";
@@ -58,6 +62,8 @@ export function AppointmentDetail({ appointment }: AppointmentDetailProps) {
 				<AppointmentVideoPanel
 					room={videoRoom}
 					failed={videoFailed}
+					retrying={videoRetrying}
+					onRetry={() => retryVideoRoom()}
 					isProfessional={isProfessional}
 					onEnd={() => setVideoActive(false)}
 				/>
