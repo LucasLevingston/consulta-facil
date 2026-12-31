@@ -10,6 +10,7 @@ import { AppointmentRatingSection } from "../AppointmentRatingSection";
 import { AppointmentScheduleCard } from "../AppointmentScheduleCard";
 import { PrescriptionSection } from "../PrescriptionSection";
 import { ProntuarioSection } from "../ProntuarioSection";
+import { AppointmentAddressCard } from "./AppointmentAddressCard";
 import { AppointmentCancellationCard } from "./AppointmentCancellationCard";
 import type { AppointmentDetailProps } from "./AppointmentDetail.types";
 import { AppointmentHeader } from "./AppointmentHeader";
@@ -50,6 +51,7 @@ export function AppointmentDetail({ appointment }: AppointmentDetailProps) {
 		<div className="mx-auto max-w-2xl space-y-6">
 			<AppointmentHeader appointment={appointment} />
 			<AppointmentProfessionalCard appointment={appointment} />
+			<AppointmentAddressCard appointment={appointment} />
 			<AppointmentScheduleCard
 				appointment={appointment}
 				isPatient={isPatient}
