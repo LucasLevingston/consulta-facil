@@ -9,7 +9,8 @@ export type WalkInPayload = {
 	patientName: string;
 	patientCpf: string;
 	patientPhone?: string;
-	identityVerified: boolean;
+	/** Birth date the patient presents; the server compares it with the account before linking. */
+	patientBirthDate?: string;
 	professionalId: string;
 	performedAt: string;
 	reason?: string;

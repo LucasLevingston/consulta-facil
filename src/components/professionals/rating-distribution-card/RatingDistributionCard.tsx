@@ -3,12 +3,15 @@
 import { Star } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Progress } from "@/components/ui/progress";
+import { getStarCount } from "./get-star-count";
 import type { RatingDistributionCardProps } from "./RatingDistributionCard.types";
 
 export function RatingDistributionCard({
 	ratings,
 }: RatingDistributionCardProps) {
-	if (ratings.totalRatings === 0) {
+	const totalRatings = ratings?.totalRatings ?? 0;
+
+	if (totalRatings === 0) {
 		return (
 			<Card>
 				<CardHeader>
@@ -58,18 +61,14 @@ export function RatingDistributionCard({
 							))}
 						</div>
 						<p className="mt-1 text-xs text-muted-foreground">
-							{ratings.totalRatings}{" "}
-							{ratings.totalRatings !== 1 ? "avaliações" : "avaliação"}
+							{totalRatings} {totalRatings !== 1 ? "avaliações" : "avaliação"}
 						</p>
 					</div>
 
 					<div className="flex-1 space-y-1.5">
 						{stars.map((star) => {
-							const count = ratings.distribution[String(star)] ?? 0;
-							const pct =
-								ratings.totalRatings > 0
-									? (count / ratings.totalRatings) * 100
-									: 0;
+							const count = getStarCount(ratings.distribution, star);
+							const pct = totalRatings > 0 ? (count / totalRatings) * 100 : 0;
 							return (
 								<div key={star} className="flex items-center gap-2 text-xs">
 									<span className="w-3 text-right text-muted-foreground">

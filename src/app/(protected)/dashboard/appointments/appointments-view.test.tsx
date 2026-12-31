@@ -8,9 +8,9 @@ vi.mock("@/components/auth/hooks", () => ({
 	usePermission: vi.fn(),
 }));
 vi.mock("@/components/appointments/hooks", () => ({
-	useAllAdminAppointments: vi.fn(),
-	usePatientAppointments: vi.fn(),
-	useProfessionalAppointments: vi.fn(),
+	useAllAdminAppointmentsList: vi.fn(),
+	usePatientAppointmentsList: vi.fn(),
+	useProfessionalAppointmentsList: vi.fn(),
 }));
 vi.mock("@/components/professionals/hooks", () => ({
 	useMyProfessionalProfile: vi.fn(),
@@ -52,9 +52,9 @@ vi.mock("@/providers/query-boundary", () => ({
 }));
 
 import {
-	useAllAdminAppointments,
-	usePatientAppointments,
-	useProfessionalAppointments,
+	useAllAdminAppointmentsList,
+	usePatientAppointmentsList,
+	useProfessionalAppointmentsList,
 } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import { useMyProfessionalProfile } from "@/components/professionals/hooks";
@@ -63,9 +63,11 @@ import { AppointmentsView } from "./appointments-view";
 
 const mockUseUserStore = vi.mocked(useUserStore);
 const mockUsePermission = vi.mocked(usePermission);
-const mockUsePatientAppointments = vi.mocked(usePatientAppointments);
-const mockUseProfessionalAppointments = vi.mocked(useProfessionalAppointments);
-const mockUseAllAdminAppointments = vi.mocked(useAllAdminAppointments);
+const mockUsePatientAppointments = vi.mocked(usePatientAppointmentsList);
+const mockUseProfessionalAppointments = vi.mocked(
+	useProfessionalAppointmentsList,
+);
+const mockUseAllAdminAppointments = vi.mocked(useAllAdminAppointmentsList);
 const mockUseMyProfessionalProfile = vi.mocked(useMyProfessionalProfile);
 
 describe("AppointmentsView", () => {
@@ -75,17 +77,17 @@ describe("AppointmentsView", () => {
 			can: () => false,
 		} as never);
 		mockUsePatientAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
@@ -108,17 +110,17 @@ describe("AppointmentsView", () => {
 			can: (permission) => permission === "admin:access",
 		} as never);
 		mockUsePatientAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [], totalElements: 5 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
@@ -133,6 +135,25 @@ describe("AppointmentsView", () => {
 		expect(
 			screen.getByText("Todas as consultas do sistema."),
 		).toBeInTheDocument();
+	});
+
+	it("mostra o total da lista completa no cabeçalho", () => {
+		mockUseUserStore.mockReturnValue({ user: { id: "patient-123" } } as never);
+		mockUsePermission.mockReturnValue({ can: () => false } as never);
+		mockUsePatientAppointments.mockReturnValue({
+			data: [{ id: "a-1" }, { id: "a-2" }],
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseMyProfessionalProfile.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+		} as never);
+
+		render(<AppointmentsView />);
+
+		expect(screen.getByText("2 appointments")).toBeInTheDocument();
+		expect(screen.getByText("2")).toBeInTheDocument();
 	});
 
 	it("displays loading state", () => {
@@ -201,17 +222,17 @@ describe("AppointmentsView", () => {
 			can: (permission) => permission === "professional:manage",
 		} as never);
 		mockUsePatientAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseProfessionalAppointments.mockReturnValue({
-			data: { content: [], totalElements: 3 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
 		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [], totalElements: 0 },
+			data: [],
 			isLoading: false,
 			error: null,
 		} as never);
@@ -225,8 +246,73 @@ describe("AppointmentsView", () => {
 		expect(screen.getByText("Minhas Consultas")).toBeInTheDocument();
 		expect(mockUseProfessionalAppointments).toHaveBeenCalledWith(
 			"prof-profile-123",
-			0,
-			100,
 		);
+	});
+
+	it("admin com perfil profissional inexistente vê a lista, sem erro", () => {
+		// Real admin permissions include professional:manage; /professionals/me answers 404 for them.
+		mockUseUserStore.mockReturnValue({ user: { id: "admin-123" } } as never);
+		mockUsePermission.mockReturnValue({
+			can: (permission) =>
+				permission === "admin:access" || permission === "professional:manage",
+		} as never);
+		mockUsePatientAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseProfessionalAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseAllAdminAppointments.mockReturnValue({
+			data: [],
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseMyProfessionalProfile.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: new Error("404"),
+		} as never);
+
+		render(<AppointmentsView />);
+
+		expect(
+			screen.getByText("Todas as consultas do sistema."),
+		).toBeInTheDocument();
+		expect(screen.queryByText("Error")).not.toBeInTheDocument();
+	});
+
+	it("mostra erro quando o perfil profissional falha, em vez de lista vazia", () => {
+		mockUseUserStore.mockReturnValue({ user: { id: "prof-123" } } as never);
+		mockUsePermission.mockReturnValue({
+			can: (permission) => permission === "professional:manage",
+		} as never);
+		mockUsePatientAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseProfessionalAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseAllAdminAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as never);
+		mockUseMyProfessionalProfile.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: new Error("perfil indisponível"),
+		} as never);
+
+		render(<AppointmentsView />);
+
+		expect(screen.getByText("Error")).toBeInTheDocument();
 	});
 });

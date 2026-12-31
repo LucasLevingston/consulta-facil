@@ -157,3 +157,19 @@ describe("NotificationBell interaction", () => {
 		expect(screen.getByText("Recusar")).toBeInTheDocument();
 	});
 });
+
+describe("NotificationBell erro de carregamento", () => {
+	it("mostra erro de carregamento em vez de 'Tudo em dia!' quando a API falha", async () => {
+		setup({ count: 0, notifications: [] });
+		vi.mocked(useNotifications).mockReturnValue({
+			data: undefined,
+			isError: true,
+		} as never);
+		render(<NotificationBell />);
+		await userEvent.click(screen.getByRole("button"));
+		expect(
+			screen.getByText("Não foi possível carregar as notificações."),
+		).toBeInTheDocument();
+		expect(screen.queryByText("Tudo em dia!")).not.toBeInTheDocument();
+	});
+});

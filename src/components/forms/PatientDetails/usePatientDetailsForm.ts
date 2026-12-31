@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { z } from "zod";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import { useUserStore } from "@/store/useUserStore";
 import { PatientFormValidation } from "./FormValidation";
 import type { PatientDetailsProps } from "./PatientDetailsForm.types";
@@ -46,9 +47,7 @@ export function usePatientDetailsForm({
 			}
 			if (type === "create") router.push("/");
 		} catch (error: unknown) {
-			toast.error(
-				error instanceof Error ? error.message : "Erro ao salvar os dados",
-			);
+			toast.error(getApiErrorMessage(error, "Erro ao salvar os dados"));
 		}
 	}
 

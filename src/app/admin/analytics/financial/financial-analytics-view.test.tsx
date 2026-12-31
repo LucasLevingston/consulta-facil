@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/analytics/breakdown-labels.constants", () => ({
 	BILLING_STATUS_LABELS: { PENDING: "Pendente", PAID: "Pago" },
-	PAYMENT_METHOD_LABELS: { PIX: "PIX", CARD: "Cartão" },
+	PAYMENT_TYPE_LABELS: { CONSULTATION: "Consulta", EXAM: "Exame" },
 	translateBreakdown: vi.fn((data) => data),
 }));
 
@@ -98,8 +98,8 @@ vi.mock("./use-financial-analytics", () => ({
 				{ key: "PAID", value: 4500 },
 			],
 			paymentTypeBreakdown: [
-				{ key: "PIX", value: 3000 },
-				{ key: "CARD", value: 2000 },
+				{ key: "CONSULTATION", value: 3000 },
+				{ key: "EXAM", value: 2000 },
 			],
 		},
 	})),

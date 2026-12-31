@@ -45,6 +45,7 @@ export function CertificateListItem({
 				<Button
 					size="icon"
 					variant="ghost"
+					aria-label="Editar certificado"
 					className="h-7 w-7"
 					onClick={() => onEdit(cert)}
 				>
@@ -53,6 +54,7 @@ export function CertificateListItem({
 				<Button
 					size="icon"
 					variant="ghost"
+					aria-label="Excluir certificado"
 					className="h-7 w-7 text-destructive hover:text-destructive"
 					onClick={() => cert.id && onDelete(cert.id)}
 					disabled={deleting}

@@ -1,6 +1,6 @@
 "use client";
 
-import type { FormEventHandler } from "react";
+import { type FormEventHandler, useEffect } from "react";
 import type { UseFormReturn } from "react-hook-form";
 import CustomFormField, {
 	FormFieldType,
@@ -17,6 +17,11 @@ interface Props {
 }
 
 export function ReceptionistInviteForm({ form, onSubmit, onCancel }: Props) {
+	// Mounted only while the panel is open, so each open (after Cancel) starts empty.
+	useEffect(() => {
+		form.reset();
+	}, [form]);
+
 	return (
 		<Form {...form}>
 			<div className="space-y-2">

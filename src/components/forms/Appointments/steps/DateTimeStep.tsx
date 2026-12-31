@@ -2,7 +2,7 @@
 
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
-import { Check, Users } from "lucide-react";
+import { AlertTriangle, Check, Users } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { DatePickerField } from "./DatePickerField";
 import type { DateTimeStepProps } from "./DateTimeStep.types";
@@ -18,11 +18,14 @@ export function DateTimeStep({ hook, step = 3 }: DateTimeStepProps) {
 		availableSlots,
 		bookedTimesForDate,
 		isQueueMode,
+		scheduleError,
 		isDayDisabled,
 		selectedDate,
 		selectedTime,
 		handleTimeSelect,
 		setSelectedTime,
+		busySlotsLoading,
+		busySlotsError,
 	} = hook;
 
 	return (
@@ -41,7 +44,15 @@ export function DateTimeStep({ hook, step = 3 }: DateTimeStepProps) {
 				onDateChange={() => setSelectedTime("")}
 			/>
 
-			{isQueueMode ? (
+			{scheduleError ? (
+				<Alert variant="destructive" className="rounded-xl">
+					<AlertTriangle className="h-4 w-4" />
+					<AlertDescription className="text-xs">
+						Não foi possível carregar a agenda deste profissional. Tente
+						novamente mais tarde.
+					</AlertDescription>
+				</Alert>
+			) : isQueueMode ? (
 				<>
 					<Alert className="rounded-xl border-blue-500/20 bg-blue-500/5">
 						<Users className="h-4 w-4 text-blue-500" />
@@ -69,6 +80,8 @@ export function DateTimeStep({ hook, step = 3 }: DateTimeStepProps) {
 					selectedDate={selectedDate}
 					selectedTime={selectedTime}
 					onTimeSelect={handleTimeSelect}
+					busySlotsLoading={busySlotsLoading}
+					busySlotsError={busySlotsError}
 				/>
 			)}
 		</div>

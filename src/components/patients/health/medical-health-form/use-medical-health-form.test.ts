@@ -155,6 +155,105 @@ describe("useMedicalHealthForm", () => {
 		expect(toast.error).toHaveBeenCalledWith("Erro ao salvar.");
 	});
 
+	it("envia null explícito para tipo sanguíneo, altura e peso limpos com valor salvo", () => {
+		mockUseMyProfile.mockReturnValue({
+			data: {
+				bloodType: "O_POSITIVE",
+				height: 1.8,
+				weight: 80,
+				allergies: "",
+				currentMedication: "",
+				familyMedicalHistory: "",
+				pastMedicalHistory: "",
+			},
+		} as never);
+		const mutate = vi.fn();
+		mockUseUpdate.mockReturnValue({ mutate, isPending: false } as never);
+		const { result } = renderHook(() => useMedicalHealthForm("u-1"), {
+			wrapper: wrapper(),
+		});
+		act(() => {
+			result.current.onSubmit({
+				bloodType: null,
+				height: null,
+				weight: null,
+				allergies: "",
+				currentMedication: "",
+				familyMedicalHistory: "",
+				pastMedicalHistory: "",
+			} as never);
+		});
+		expect(mutate).toHaveBeenCalledWith(
+			{ bloodType: null, height: null, weight: null },
+			expect.any(Object),
+		);
+	});
+
+	it("envia null para texto limpo que tinha valor salvo", () => {
+		mockUseMyProfile.mockReturnValue({
+			data: {
+				bloodType: null,
+				height: null,
+				weight: null,
+				allergies: "Poeira",
+				currentMedication: "Losartana",
+				familyMedicalHistory: "",
+				pastMedicalHistory: "  ",
+			},
+		} as never);
+		const mutate = vi.fn();
+		mockUseUpdate.mockReturnValue({ mutate, isPending: false } as never);
+		const { result } = renderHook(() => useMedicalHealthForm("u-1"), {
+			wrapper: wrapper(),
+		});
+		act(() => {
+			result.current.onSubmit({
+				bloodType: null,
+				height: null,
+				weight: null,
+				allergies: "   ",
+				currentMedication: "",
+				familyMedicalHistory: "",
+				pastMedicalHistory: "",
+			} as never);
+		});
+		expect(mutate).toHaveBeenCalledWith(
+			{ allergies: null, currentMedication: null },
+			expect.any(Object),
+		);
+	});
+
+	it("não envia null para texto vazio sem valor salvo", () => {
+		mockUseMyProfile.mockReturnValue({
+			data: {
+				bloodType: null,
+				height: null,
+				weight: null,
+				allergies: "",
+				currentMedication: "",
+				familyMedicalHistory: "",
+				pastMedicalHistory: "",
+			},
+		} as never);
+		const mutate = vi.fn();
+		mockUseUpdate.mockReturnValue({ mutate, isPending: false } as never);
+		const { result } = renderHook(() => useMedicalHealthForm("u-1"), {
+			wrapper: wrapper(),
+		});
+		act(() => {
+			result.current.onSubmit({
+				bloodType: null,
+				height: null,
+				weight: null,
+				allergies: "",
+				currentMedication: "",
+				familyMedicalHistory: "",
+				pastMedicalHistory: "",
+			} as never);
+		});
+		expect(mutate).toHaveBeenCalledWith({}, expect.any(Object));
+	});
+
 	it("isPending reflete o estado da mutation", () => {
 		mockUseUpdate.mockReturnValue({
 			mutate: vi.fn(),

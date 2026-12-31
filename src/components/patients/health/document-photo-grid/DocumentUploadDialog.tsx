@@ -25,6 +25,12 @@ export function DocumentUploadDialog({
 	const [docType, setDocType] = useState<DocumentType>("OTHER");
 	const [label, setLabel] = useState("");
 
+	const handleClose = () => {
+		setDocType("OTHER");
+		setLabel("");
+		onClose();
+	};
+
 	function handleSubmit() {
 		if (!file) return;
 		upload.mutate(
@@ -32,9 +38,7 @@ export function DocumentUploadDialog({
 			{
 				onSuccess: () => {
 					toast.success("Documento enviado!");
-					setDocType("OTHER");
-					setLabel("");
-					onClose();
+					handleClose();
 				},
 				onError: () => toast.error("Erro ao enviar documento."),
 			},
@@ -42,7 +46,7 @@ export function DocumentUploadDialog({
 	}
 
 	return (
-		<Dialog open={open} onOpenChange={(o) => !o && onClose()}>
+		<Dialog open={open} onOpenChange={(o) => !o && handleClose()}>
 			<DialogContent>
 				<DialogHeader>
 					<DialogTitle>Enviar documento</DialogTitle>
@@ -66,7 +70,7 @@ export function DocumentUploadDialog({
 						/>
 					</div>
 					<div className="flex justify-end gap-2">
-						<Button variant="outline" onClick={onClose}>
+						<Button variant="outline" onClick={handleClose}>
 							Cancelar
 						</Button>
 						<Button onClick={handleSubmit} disabled={upload.isPending}>

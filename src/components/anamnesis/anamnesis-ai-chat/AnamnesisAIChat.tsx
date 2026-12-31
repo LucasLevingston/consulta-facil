@@ -38,7 +38,7 @@ export function AnamnesisAIChat({ onSave, onClose }: AnamnesisAIChatProps) {
 				</AlertDescription>
 			</Alert>
 			<ScrollArea className="h-72 rounded-xl border border-border bg-muted/20 p-3">
-				<div className="space-y-3 pr-2">
+				<div className="space-y-3 pr-2" role="log" aria-live="polite">
 					{messages.map((msg, i) => (
 						<AnamnesisMessageBubble
 							key={msg.id}
@@ -60,6 +60,7 @@ export function AnamnesisAIChat({ onSave, onClose }: AnamnesisAIChatProps) {
 							handleSend();
 						}
 					}}
+					aria-label="Sua resposta"
 					placeholder="Digite sua resposta..."
 					rows={2}
 					className="resize-none rounded-xl border-border text-sm"
@@ -68,6 +69,7 @@ export function AnamnesisAIChat({ onSave, onClose }: AnamnesisAIChatProps) {
 				<Button
 					type="button"
 					size="icon"
+					aria-label="Enviar mensagem"
 					className="h-auto shrink-0 rounded-xl"
 					onClick={handleSend}
 					disabled={isLoading || !input.trim()}

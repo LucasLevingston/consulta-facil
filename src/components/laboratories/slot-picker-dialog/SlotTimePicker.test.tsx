@@ -44,6 +44,26 @@ describe("SlotTimePicker", () => {
 		).toBeInTheDocument();
 	});
 
+	it("mostra erro, e não 'laboratório fechado', quando a busca de horários falha", () => {
+		render(
+			<SlotTimePicker
+				slots={[]}
+				slotsLoading={false}
+				slotsError={true}
+				selectedTime={null}
+				onSelect={vi.fn()}
+			/>,
+		);
+		expect(
+			screen.getByText(
+				"Não foi possível carregar os horários. Tente novamente.",
+			),
+		).toBeInTheDocument();
+		expect(
+			screen.queryByText("Laboratório fechado nesta data."),
+		).not.toBeInTheDocument();
+	});
+
 	it("renderiza mensagem quando todos os horários estão ocupados", () => {
 		render(
 			<SlotTimePicker

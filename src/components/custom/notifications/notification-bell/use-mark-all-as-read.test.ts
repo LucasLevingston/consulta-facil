@@ -12,8 +12,13 @@ vi.mock("@/lib/api/notifications/notifications.api", () => ({
 	},
 }));
 
+import { toast } from "sonner";
 import { notificationsApi } from "@/lib/api/notifications/notifications.api";
 import { useMarkAllAsRead } from "./use-mark-all-as-read";
+
+vi.mock("sonner", () => ({
+	toast: { success: vi.fn(), error: vi.fn() },
+}));
 
 const mockMarkAllAsRead = vi.mocked(notificationsApi.markAllAsRead);
 
@@ -36,5 +41,19 @@ describe("useMarkAllAsRead", () => {
 		});
 		await waitFor(() => expect(result.current.isSuccess).toBe(true));
 		expect(mockMarkAllAsRead).toHaveBeenCalled();
+	});
+
+	it("mostra erro quando marcar todas como lidas falha", async () => {
+		mockMarkAllAsRead.mockRejectedValueOnce(new Error("falhou"));
+		const { result } = renderHook(() => useMarkAllAsRead(), {
+			wrapper: wrapper(),
+		});
+		await act(async () => {
+			result.current.mutate();
+		});
+		await waitFor(() => expect(result.current.isError).toBe(true));
+		expect(toast.error).toHaveBeenCalledWith(
+			"Erro ao marcar notificações como lidas.",
+		);
 	});
 });

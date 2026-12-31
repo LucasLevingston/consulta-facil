@@ -1,3 +1,4 @@
+import { parseBrlAmount } from "./parse-brl-amount";
 import type { WalkInFormValues } from "./walk-in-appointment.schema";
 import type { WalkInPayload } from "./walk-in-payload.types";
 import { withSeconds } from "./with-seconds";
@@ -10,7 +11,7 @@ export function toWalkInPayload(values: WalkInFormValues): WalkInPayload {
 		patientName: values.patientName,
 		patientCpf: values.patientCpf.replace(/\D/g, ""),
 		patientPhone: phone || undefined,
-		identityVerified: values.identityVerified,
+		patientBirthDate: values.patientBirthDate || undefined,
 		professionalId: values.professionalId,
 		// datetime-local gives minutes only; the API expects a full LocalDateTime.
 		performedAt: withSeconds(values.performedAt),
@@ -18,7 +19,7 @@ export function toWalkInPayload(values: WalkInFormValues): WalkInPayload {
 		paymentStatus: values.paymentStatus,
 		paymentAmount: free
 			? undefined
-			: Number(values.paymentAmount?.replace(",", ".")),
+			: parseBrlAmount(values.paymentAmount ?? ""),
 		paymentMethod: free ? undefined : values.paymentMethod || undefined,
 	};
 }

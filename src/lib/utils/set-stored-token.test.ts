@@ -29,9 +29,18 @@ describe("setStoredToken", () => {
 		expect(localStorage.getItem("authToken")).toBe("my-token");
 	});
 
-	it("sets token cookie via js-cookie", () => {
+	it("sets token cookie with the default session expiry", () => {
 		setStoredToken("my-token");
-		expect(Cookies.set).toHaveBeenCalledWith("token", "my-token");
+		expect(Cookies.set).toHaveBeenCalledWith("token", "my-token", {
+			expires: 1,
+		});
+	});
+
+	it("sets token cookie expiry from the API expiresIn (ms)", () => {
+		setStoredToken("my-token", 7 * 86_400_000);
+		expect(Cookies.set).toHaveBeenCalledWith("token", "my-token", {
+			expires: 7,
+		});
 	});
 
 	it("sets Authorization header on api instance", () => {

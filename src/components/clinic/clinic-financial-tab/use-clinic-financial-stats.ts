@@ -6,6 +6,7 @@ import type { z } from "zod";
 import { appointmentKeys } from "@/components/appointments/hooks";
 import { appointmentsRepository } from "@/features/appointments";
 import type { clinicMemberSchema } from "@/lib/schemas/clinic/clinic-member.schema";
+import { fetchAllPages } from "@/lib/utils/fetch-all-pages";
 import { FREE_CONSULTS_PER_PROFESSIONAL } from "@/utils/constants/free-consults-per-professional";
 import { FREE_PROFESSIONALS } from "@/utils/constants/free-professionals";
 
@@ -16,10 +17,12 @@ export function useClinicFinancialStats(members: ClinicMember[]) {
 		queries: members.map((m) => ({
 			queryKey: appointmentKeys.byProfessional(m.professionalProfileId),
 			queryFn: () =>
-				appointmentsRepository.getByProfessional(
-					m.professionalProfileId,
-					0,
-					100,
+				fetchAllPages((page) =>
+					appointmentsRepository.getByProfessional(
+						m.professionalProfileId,
+						page,
+						100,
+					),
 				),
 		})),
 	});
@@ -30,7 +33,7 @@ export function useClinicFinancialStats(members: ClinicMember[]) {
 	const memberStats = useMemo(
 		() =>
 			members.map((member, i) => {
-				const appts = results[i]?.data?.content ?? [];
+				const appts = results[i]?.data ?? [];
 				const completed = appts.filter((a) => a.status === "COMPLETED").length;
 				const freeUsed = Math.min(completed, FREE_CONSULTS_PER_PROFESSIONAL);
 				const paidCount = Math.max(

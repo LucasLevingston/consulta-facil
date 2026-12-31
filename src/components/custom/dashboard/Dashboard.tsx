@@ -9,14 +9,25 @@ import { PatientCtaCard } from "./PatientCtaCard";
 import { patientCards } from "./patient-cards";
 import { professionalCards } from "./professional-cards";
 import { QuickAccessCard } from "./QuickAccessCard";
+import { StatsSkeleton } from "./StatsSkeleton";
 import { useDashboardData } from "./useDashboardData";
 
 export function Dashboard({ firstName, userRole }: DashboardProps) {
 	const isProfessional = userRole === "PROFESSIONAL";
 	const isAdmin = userRole === "ADMIN";
 	const isPatient = userRole === "PATIENT";
-	const { stats, upcoming, confirm, complete, isError, refetch } =
-		useDashboardData(isProfessional, isPatient);
+	const {
+		stats,
+		upcoming,
+		confirm,
+		complete,
+		isError,
+		isLoading,
+		profileFailed,
+		refetch,
+		refetchProfile,
+	} = useDashboardData(isProfessional, isPatient);
+	const showStats = isProfessional || isPatient;
 
 	const cards = isAdmin
 		? adminCards
@@ -38,13 +49,22 @@ export function Dashboard({ firstName, userRole }: DashboardProps) {
 				isPatient={isPatient}
 				isAdmin={isAdmin}
 			/>
-			{(isProfessional || isPatient) && isError && (
+			{showStats && profileFailed && (
+				<ErrorState
+					message="Não foi possível carregar seu perfil profissional."
+					onRetry={() => refetchProfile()}
+				/>
+			)}
+			{showStats && !profileFailed && isError && (
 				<ErrorState
 					message="Não foi possível carregar suas consultas."
 					onRetry={() => refetch()}
 				/>
 			)}
-			{(isProfessional || isPatient) && !isError && (
+			{showStats && !profileFailed && !isError && isLoading && (
+				<StatsSkeleton />
+			)}
+			{showStats && !profileFailed && !isError && !isLoading && (
 				<DashboardStatsSection
 					stats={stats}
 					upcoming={upcoming}

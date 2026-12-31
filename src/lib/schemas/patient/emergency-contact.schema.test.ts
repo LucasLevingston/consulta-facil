@@ -42,6 +42,46 @@ describe("emergencyContactSchema", () => {
 		).toBe(false);
 	});
 
+	it("aceita name com 150 caracteres", () => {
+		const name = "a".repeat(150);
+		expect(emergencyContactSchema.safeParse({ ...valid, name }).success).toBe(
+			true,
+		);
+	});
+
+	it("rejeita name com mais de 150 caracteres, em pt-BR", () => {
+		const result = emergencyContactSchema.safeParse({
+			...valid,
+			name: "a".repeat(151),
+		});
+		expect(result.success).toBe(false);
+		if (!result.success) {
+			expect(result.error.issues[0]?.message).toBe(
+				"Nome deve ter no máximo 150 caracteres",
+			);
+		}
+	});
+
+	it("aceita phone com 20 caracteres", () => {
+		expect(
+			emergencyContactSchema.safeParse({ ...valid, phone: "1".repeat(20) })
+				.success,
+		).toBe(true);
+	});
+
+	it("rejeita phone com mais de 20 caracteres, em pt-BR", () => {
+		const result = emergencyContactSchema.safeParse({
+			...valid,
+			phone: "1".repeat(21),
+		});
+		expect(result.success).toBe(false);
+		if (!result.success) {
+			expect(result.error.issues[0]?.message).toBe(
+				"Telefone deve ter no máximo 20 caracteres",
+			);
+		}
+	});
+
 	it("rejeita relationship inválido", () => {
 		expect(
 			emergencyContactSchema.safeParse({ ...valid, relationship: "UNCLE" })

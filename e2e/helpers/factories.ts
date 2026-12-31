@@ -18,6 +18,8 @@ export interface Appointment {
 	patientName: string;
 	professionalName: string;
 	cancellationReason?: string;
+	rating?: number | null;
+	ratingComment?: string | null;
 }
 
 const PASSWORD = "SenhaE2e!123";
@@ -121,14 +123,26 @@ export function localDateTime(
 	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(hour)}:${pad(minute)}:00`;
 }
 
-/** A time still ahead of now but on today's date, whatever time CI runs. */
+/**
+ * Last start time today that still fits a 30-minute consultation before the all-day agenda
+ * closes at 23:59. Built on each call so it always follows the clock.
+ */
+function lastStartToday(): Date {
+	const d = new Date();
+	d.setHours(23, 25, 0, 0);
+	return d;
+}
+
+/** False once the last same-day start has passed (23:25 onwards): nothing "later today" can be booked. */
+export function canBookLaterToday(): boolean {
+	return Date.now() < lastStartToday().getTime();
+}
+
+/** A time still ahead of now but on today's date, whatever time CI runs. Check canBookLaterToday first. */
 export function laterToday(minutesAhead = 15): string {
 	const now = new Date();
-	const endOfDay = new Date(now);
-	// Leaves room for a 30-minute consultation before the agenda closes.
-	endOfDay.setHours(23, 25, 0, 0);
 	const d = new Date(
-		Math.min(now.getTime() + minutesAhead * 60_000, endOfDay.getTime()),
+		Math.min(now.getTime() + minutesAhead * 60_000, lastStartToday().getTime()),
 	);
 	return localDateTime(0, d.getHours(), d.getMinutes());
 }
@@ -195,4 +209,50 @@ export async function createReceptionist(
 	);
 	forgetToken(user.email);
 	return user;
+}
+
+/** Local calendar date (YYYY-MM-DD), the format the API stores as LocalDate. */
+export function localDate(daysAhead: number): string {
+	const d = new Date(Date.now() + daysAhead * 86_400_000);
+	return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+}
+
+export interface TestExamLab {
+	id: string;
+	name: string;
+}
+
+const EVERY_DAY = [
+	"MONDAY",
+	"TUESDAY",
+	"WEDNESDAY",
+	"THURSDAY",
+	"FRIDAY",
+	"SATURDAY",
+	"SUNDAY",
+];
+
+/** Exam lab created by the admin, open all week in 30-minute slots from 00:00. */
+export async function createExamLab(): Promise<TestExamLab> {
+	const name = `Laboratorio E2E ${uniqueSuffix()}`;
+	const adminToken = await tokenFor("admin");
+	const lab = await apiJson<TestExamLab>(
+		"POST",
+		"/exam-labs",
+		{ name, city: "Fortaleza", state: "CE", address: "Rua E2E, 1" },
+		adminToken,
+	);
+	await apiJson(
+		"PUT",
+		`/exam-labs/${lab.id}/hours`,
+		EVERY_DAY.map((dayOfWeek) => ({
+			dayOfWeek,
+			openTime: "00:00",
+			closeTime: "23:59",
+			slotDurationMinutes: 30,
+			isOpen: true,
+		})),
+		adminToken,
+	);
+	return { id: lab.id, name };
 }

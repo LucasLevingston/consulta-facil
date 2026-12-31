@@ -48,7 +48,7 @@ vi.mock("@/components/ui/card", () => ({
 import { render, screen } from "@testing-library/react";
 import { format, isToday } from "date-fns";
 import { useParams } from "next/navigation";
-import { usePatientAppointments } from "@/components/appointments/hooks";
+import { usePatientAppointmentsList } from "@/components/appointments/hooks";
 import { useUserStore } from "@/features/auth";
 import { CheckInView } from "./checkin-view";
 
@@ -62,8 +62,8 @@ describe("CheckInView", () => {
 	it("renders without crashing", () => {
 		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
 		vi.mocked(useUserStore).mockReturnValue({ user: null });
-		vi.mocked(usePatientAppointments).mockReturnValue({
-			data: { content: [] },
+		vi.mocked(usePatientAppointmentsList).mockReturnValue({
+			data: [],
 			isLoading: false,
 			isError: false,
 		});
@@ -76,8 +76,8 @@ describe("CheckInView", () => {
 	it("displays login message when user is not authenticated", () => {
 		vi.mocked(useParams).mockReturnValue({ id: "clinic-456" });
 		vi.mocked(useUserStore).mockReturnValue({ user: null });
-		vi.mocked(usePatientAppointments).mockReturnValue({
-			data: { content: [] },
+		vi.mocked(usePatientAppointmentsList).mockReturnValue({
+			data: [],
 			isLoading: false,
 			isError: false,
 		});
@@ -93,8 +93,8 @@ describe("CheckInView", () => {
 	it("displays loading state", () => {
 		vi.mocked(useParams).mockReturnValue({ id: "clinic-789" });
 		vi.mocked(useUserStore).mockReturnValue({ user: { id: "user-1" } });
-		vi.mocked(usePatientAppointments).mockReturnValue({
-			data: { content: [] },
+		vi.mocked(usePatientAppointmentsList).mockReturnValue({
+			data: [],
 			isLoading: true,
 			isError: false,
 		});
@@ -107,8 +107,8 @@ describe("CheckInView", () => {
 	it("displays error message on load failure", () => {
 		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
 		vi.mocked(useUserStore).mockReturnValue({ user: { id: "user-1" } });
-		vi.mocked(usePatientAppointments).mockReturnValue({
-			data: { content: [] },
+		vi.mocked(usePatientAppointmentsList).mockReturnValue({
+			data: [],
 			isLoading: false,
 			isError: true,
 		});
@@ -123,8 +123,8 @@ describe("CheckInView", () => {
 	it("displays no appointments message when list is empty", () => {
 		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
 		vi.mocked(useUserStore).mockReturnValue({ user: { id: "user-1" } });
-		vi.mocked(usePatientAppointments).mockReturnValue({
-			data: { content: [] },
+		vi.mocked(usePatientAppointmentsList).mockReturnValue({
+			data: [],
 			isLoading: false,
 			isError: false,
 		});
@@ -139,21 +139,19 @@ describe("CheckInView", () => {
 
 		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
 		vi.mocked(useUserStore).mockReturnValue({ user: { id: "user-1" } });
-		vi.mocked(usePatientAppointments).mockReturnValue({
-			data: {
-				content: [
-					{
-						id: "appt-1",
-						status: "CONFIRMED",
-						scheduledAt: new Date().toISOString(),
-					},
-					{
-						id: "appt-2",
-						status: "PENDING",
-						scheduledAt: new Date().toISOString(),
-					},
-				],
-			},
+		vi.mocked(usePatientAppointmentsList).mockReturnValue({
+			data: [
+				{
+					id: "appt-1",
+					status: "CONFIRMED",
+					scheduledAt: new Date().toISOString(),
+				},
+				{
+					id: "appt-2",
+					status: "PENDING",
+					scheduledAt: new Date().toISOString(),
+				},
+			],
 			isLoading: false,
 			isError: false,
 		});
@@ -167,8 +165,8 @@ describe("CheckInView", () => {
 	it("renders calendar check icon", () => {
 		vi.mocked(useParams).mockReturnValue({ id: "clinic-123" });
 		vi.mocked(useUserStore).mockReturnValue({ user: null });
-		vi.mocked(usePatientAppointments).mockReturnValue({
-			data: { content: [] },
+		vi.mocked(usePatientAppointmentsList).mockReturnValue({
+			data: [],
 			isLoading: false,
 			isError: false,
 		});

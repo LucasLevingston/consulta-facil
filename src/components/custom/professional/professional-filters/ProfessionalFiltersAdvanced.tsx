@@ -9,10 +9,9 @@ import {
 	SelectTrigger,
 	SelectValue,
 } from "@/components/ui/select";
-import { cn } from "@/lib/utils/cn";
 import { BRAZILIAN_STATES } from "@/utils/constants/brazilian-states";
-import { DAYS } from "@/utils/constants/days-of-week";
 import { ALL } from "@/utils/constants/filter-sentinels";
+import { ProfessionalFiltersDays } from "./ProfessionalFiltersDays";
 import type { useProfessionalFilters } from "./useProfessionalFilters";
 
 interface Props {
@@ -42,7 +41,7 @@ export function ProfessionalFiltersAdvanced({ filters }: Props) {
 						/>
 					</div>
 				</div>
-				<div className="w-[155px] space-y-1.5">
+				<div className="w-[155px] max-w-full min-w-0 space-y-1.5">
 					<label
 						htmlFor="filter-state-trigger"
 						className="text-xs font-medium text-muted-foreground flex items-center gap-1.5"
@@ -56,9 +55,12 @@ export function ProfessionalFiltersAdvanced({ filters }: Props) {
 					>
 						<SelectTrigger
 							id="filter-state-trigger"
-							className="h-9 rounded-xl text-sm"
+							className="h-9 w-full max-w-full min-w-0 overflow-hidden rounded-xl text-sm"
 						>
-							<SelectValue placeholder="Todos" />
+							<SelectValue
+								placeholder="Todos"
+								className="block min-w-0 truncate"
+							/>
 						</SelectTrigger>
 						<SelectContent className="rounded-xl">
 							<SelectItem value={ALL}>Todos os estados</SelectItem>
@@ -71,28 +73,7 @@ export function ProfessionalFiltersAdvanced({ filters }: Props) {
 					</Select>
 				</div>
 			</div>
-			<div className="space-y-1.5">
-				<span className="text-xs font-medium text-muted-foreground">
-					Disponível nos dias
-				</span>
-				<div className="flex flex-wrap gap-1.5">
-					{DAYS.map(({ key, label }) => (
-						<button
-							key={key}
-							type="button"
-							onClick={() => filters.toggleDay(key)}
-							className={cn(
-								"px-3 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer",
-								filters.selectedDays.includes(key)
-									? "bg-primary text-primary-foreground border-primary"
-									: "bg-background text-muted-foreground border-border hover:border-primary/50 hover:text-foreground",
-							)}
-						>
-							{label}
-						</button>
-					))}
-				</div>
-			</div>
+			<ProfessionalFiltersDays filters={filters} />
 		</div>
 	);
 }

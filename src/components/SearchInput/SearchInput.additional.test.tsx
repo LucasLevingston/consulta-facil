@@ -18,13 +18,13 @@ describe("SearchInput - Additional Coverage", () => {
 
 	it("renders search input component", () => {
 		render(<SearchInput />);
-		const input = screen.getByPlaceholderText(/search for anything/i);
+		const input = screen.getByPlaceholderText(/pesquisar/i);
 		expect(input).toBeInTheDocument();
 	});
 
 	it("renders input with search type", () => {
 		render(<SearchInput />);
-		const input = screen.getByPlaceholderText(/search for anything/i);
+		const input = screen.getByPlaceholderText(/pesquisar/i);
 		expect(input).toHaveAttribute("type", "search");
 	});
 
@@ -38,13 +38,13 @@ describe("SearchInput - Additional Coverage", () => {
 
 	it("renders submit button with arrow icon", () => {
 		render(<SearchInput />);
-		const submitBtn = screen.getByLabelText(/submit search/i);
+		const submitBtn = screen.getByLabelText(/enviar pesquisa/i);
 		expect(submitBtn).toBeInTheDocument();
 	});
 
 	it("renders button with submit type", () => {
 		render(<SearchInput />);
-		const submitBtn = screen.getByLabelText(/submit search/i);
+		const submitBtn = screen.getByLabelText(/enviar pesquisa/i);
 		expect(submitBtn).toHaveAttribute("type", "submit");
 	});
 

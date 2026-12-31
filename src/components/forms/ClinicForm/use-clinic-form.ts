@@ -4,6 +4,7 @@ import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import type { ClinicResponse } from "@/features/clinics";
 import { type CreateClinicInput, createClinicSchema } from "@/features/clinics";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import { useCreateClinic } from "./use-create-clinic";
 import { useUpdateClinic } from "./use-update-clinic";
 
@@ -62,8 +63,8 @@ export function useClinicForm(clinic?: ClinicResponse) {
 				await createClinic(values);
 				toast.success("Clínica criada com sucesso!");
 			}
-		} catch {
-			toast.error("Erro ao salvar clínica.");
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, "Erro ao salvar clínica."));
 		}
 	});
 

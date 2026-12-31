@@ -99,9 +99,53 @@ describe("useDependentForm", () => {
 		await act(async () => {
 			await result.current.onSubmit(data as never);
 		});
-		expect(mutateAsync).toHaveBeenCalledWith(data);
+		expect(mutateAsync).toHaveBeenCalledWith({
+			...data,
+			cpf: "22222222222",
+		});
 		expect(toast.success).toHaveBeenCalledWith("Dependente adicionado.");
 		expect(onClose).toHaveBeenCalled();
+	});
+
+	it("onSubmit omite o CPF vazio ao criar", async () => {
+		const mutateAsync = vi.fn().mockResolvedValue(undefined);
+		mockCreateDependent.mockReturnValue({
+			mutateAsync,
+			isPending: false,
+		} as never);
+		const { result } = renderHook(
+			() => useDependentForm({ editing: null, onClose }),
+			{ wrapper: wrapper() },
+		);
+		await act(async () => {
+			await result.current.onSubmit({
+				name: "Maria",
+				cpf: "",
+				relationship: "SPOUSE",
+			} as never);
+		});
+		const sent = mutateAsync.mock.calls[0]?.[0] as Record<string, unknown>;
+		expect(Object.keys(sent)).not.toContain("cpf");
+		expect(sent).toEqual({ name: "Maria", relationship: "SPOUSE" });
+	});
+
+	it("onSubmit envia CPF vazio na edição para limpar o valor salvo", async () => {
+		const mutateAsync = vi.fn().mockResolvedValue(undefined);
+		mockUpdateDependent.mockReturnValue({
+			mutateAsync,
+			isPending: false,
+		} as never);
+		const { result } = renderHook(
+			() => useDependentForm({ editing: editing as never, onClose }),
+			{ wrapper: wrapper() },
+		);
+		await act(async () => {
+			await result.current.onSubmit({ ...editing, cpf: "" } as never);
+		});
+		expect(mutateAsync).toHaveBeenCalledWith({
+			id: "d-1",
+			data: expect.objectContaining({ cpf: "" }),
+		});
 	});
 
 	it("onSubmit chama useUpdateDependent com id e mostra toast de sucesso quando é edição", async () => {
@@ -118,7 +162,10 @@ describe("useDependentForm", () => {
 		await act(async () => {
 			await result.current.onSubmit(data as never);
 		});
-		expect(mutateAsync).toHaveBeenCalledWith({ id: "d-1", data });
+		expect(mutateAsync).toHaveBeenCalledWith({
+			id: "d-1",
+			data: { ...data, cpf: "11111111111" },
+		});
 		expect(toast.success).toHaveBeenCalledWith("Dependente atualizado.");
 	});
 
@@ -142,6 +189,31 @@ describe("useDependentForm", () => {
 			} as never);
 		});
 		expect(toast.error).toHaveBeenCalledWith("Erro ao salvar dependente.");
+		expect(onClose).not.toHaveBeenCalled();
+	});
+
+	it("onSubmit mostra a mensagem da API quando ela existe", async () => {
+		const mutateAsync = vi.fn().mockRejectedValue({
+			response: { data: { message: "CPF já cadastrado" } },
+		});
+		mockCreateDependent.mockReturnValue({
+			mutateAsync,
+			isPending: false,
+		} as never);
+		const { result } = renderHook(
+			() => useDependentForm({ editing: null, onClose }),
+			{ wrapper: wrapper() },
+		);
+		await act(async () => {
+			await result.current.onSubmit({
+				name: "X",
+				cpf: "1",
+				birthDate: "2000-01-01",
+				gender: "MALE",
+				relationship: "CHILD",
+			} as never);
+		});
+		expect(toast.error).toHaveBeenCalledWith("CPF já cadastrado");
 		expect(onClose).not.toHaveBeenCalled();
 	});
 

@@ -30,6 +30,7 @@ export function QueuePanel() {
 					<Button
 						size="icon"
 						variant="ghost"
+						aria-label="Atualizar fila de espera"
 						className="h-7 w-7"
 						onClick={() => refetch()}
 						disabled={isFetching}

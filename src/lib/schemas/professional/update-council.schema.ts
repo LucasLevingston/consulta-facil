@@ -16,7 +16,11 @@ export const councilTypeOptions = [
 
 export const updateCouncilSchema = z.object({
 	councilType: z.string().nullable().optional(),
-	councilState: z.string().max(2).nullable().optional(),
+	councilState: z
+		.string()
+		.max(2, "UF deve ter no máximo 2 caracteres")
+		.nullable()
+		.optional(),
 });
 
 export type UpdateCouncilInput = z.infer<typeof updateCouncilSchema>;

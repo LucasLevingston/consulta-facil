@@ -3,8 +3,6 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("lucide-react", () => ({
 	FileCheck: () => null,
-	Mail: () => null,
-	Phone: () => null,
 }));
 
 vi.mock("@/components/ui/card", () => ({
@@ -59,17 +57,15 @@ describe("ProfessionalContactCard", () => {
 
 	it("renders contact information card header", () => {
 		render(<ProfessionalContactCard professional={baseProfessional} />);
-		expect(screen.getByText("Informações de contato")).toBeInTheDocument();
+		expect(screen.getByText("Informações profissionais")).toBeInTheDocument();
 	});
 
-	it("renders email when present", () => {
+	it("does not render e-mail or phone", () => {
 		render(<ProfessionalContactCard professional={baseProfessional} />);
-		expect(screen.getByText(/E-mail.*joao@example.com/)).toBeInTheDocument();
-	});
-
-	it("renders phone when present", () => {
-		render(<ProfessionalContactCard professional={baseProfessional} />);
-		expect(screen.getByText(/Telefone.*\(11\) 98765-4321/)).toBeInTheDocument();
+		expect(screen.queryByText(/E-mail/)).not.toBeInTheDocument();
+		expect(screen.queryByText(/Telefone/)).not.toBeInTheDocument();
+		expect(screen.queryByText(/joao@example.com/)).not.toBeInTheDocument();
+		expect(screen.queryByText(/98765-4321/)).not.toBeInTheDocument();
 	});
 
 	it("renders license number when present", () => {

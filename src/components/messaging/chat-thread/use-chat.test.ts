@@ -44,6 +44,16 @@ vi.mock("@/store/auth.store", () => ({
 	useAuthStore: vi.fn(),
 }));
 
+const { renewSession } = vi.hoisted(() => ({ renewSession: vi.fn() }));
+vi.mock("@/config/renew-session", () => ({ renewSession }));
+
+function jwtWithExp(exp: number) {
+	return `${btoa('{"alg":"HS512"}')}.${btoa(JSON.stringify({ exp }))}.signature`;
+}
+const nowSeconds = Math.floor(Date.now() / 1000);
+const validToken = jwtWithExp(nowSeconds + 3600);
+const expiredToken = jwtWithExp(nowSeconds - 60);
+
 import { useAuthStore } from "@/store/auth.store";
 import { useChat } from "./use-chat";
 
@@ -167,9 +177,141 @@ describe("useChat", () => {
 		expect(result.current.messages).toEqual([]);
 	});
 
+	it("usa o token guardado ao reconectar enquanto ele é válido", async () => {
+		localStorage.setItem("authToken", validToken);
+		renderHook(() => useChat("conv-1"));
+		const config = mockClientCtor.mock.calls[0][0];
+		const fakeClient = { connectHeaders: {} as Record<string, string> };
+
+		await config.beforeConnect(fakeClient);
+
+		expect(fakeClient.connectHeaders).toEqual({
+			Authorization: `Bearer ${validToken}`,
+		});
+		expect(renewSession).not.toHaveBeenCalled();
+		localStorage.removeItem("authToken");
+	});
+
+	it("renova o token expirado antes de reconectar", async () => {
+		localStorage.setItem("authToken", expiredToken);
+		renewSession.mockResolvedValueOnce("token-renovado");
+		renderHook(() => useChat("conv-1"));
+		const config = mockClientCtor.mock.calls[0][0];
+		const fakeClient = { connectHeaders: {} as Record<string, string> };
+
+		await config.beforeConnect(fakeClient);
+
+		expect(renewSession).toHaveBeenCalledTimes(1);
+		expect(fakeClient.connectHeaders).toEqual({
+			Authorization: "Bearer token-renovado",
+		});
+		localStorage.removeItem("authToken");
+	});
+
 	it("desativa o cliente STOMP ao desmontar", () => {
 		const { unmount } = renderHook(() => useChat("conv-1"));
 		unmount();
 		expect(mockDeactivate).toHaveBeenCalledTimes(1);
+	});
+
+	it("não chama onReconnect na primeira conexão", () => {
+		const onReconnect = vi.fn();
+		renderHook(() => useChat("conv-1", { onReconnect }));
+		const config = mockClientCtor.mock.calls[0][0];
+
+		act(() => {
+			config.onConnect();
+		});
+
+		expect(onReconnect).not.toHaveBeenCalled();
+	});
+
+	it("chama onReconnect e reassina o tópico ao reconectar", () => {
+		const onReconnect = vi.fn();
+		renderHook(() => useChat("conv-1", { onReconnect }));
+		const config = mockClientCtor.mock.calls[0][0];
+
+		act(() => {
+			config.onConnect();
+			config.onConnect();
+		});
+
+		expect(onReconnect).toHaveBeenCalledTimes(1);
+		expect(mockSubscribe).toHaveBeenCalledTimes(2);
+	});
+
+	it("usa a versão mais recente do onReconnect sem reconectar o socket", () => {
+		const first = vi.fn();
+		const second = vi.fn();
+		const { rerender } = renderHook(
+			({ cb }: { cb: () => void }) => useChat("conv-1", { onReconnect: cb }),
+			{ initialProps: { cb: first } },
+		);
+		rerender({ cb: second });
+		const config = mockClientCtor.mock.calls[0][0];
+
+		act(() => {
+			config.onConnect();
+			config.onConnect();
+		});
+
+		expect(mockActivate).toHaveBeenCalledTimes(1);
+		expect(first).not.toHaveBeenCalled();
+		expect(second).toHaveBeenCalledTimes(1);
+	});
+	it("devolve o texto ao chamar onSendError quando o servidor rejeita a mensagem", () => {
+		clientState.connected = true;
+		const onSendError = vi.fn();
+		const { result } = renderHook(() => useChat("conv-1", { onSendError }));
+		act(() => {
+			result.current.sendMessage("Oi, tudo bem?");
+		});
+
+		const config = mockClientCtor.mock.calls[0][0];
+		act(() => {
+			config.onStompError({ headers: { message: "recusada" } });
+		});
+
+		expect(onSendError).toHaveBeenCalledWith(["Oi, tudo bem?"]);
+	});
+
+	it("não devolve o texto quando a mensagem foi ecoada pelo tópico", () => {
+		clientState.connected = true;
+		const onSendError = vi.fn();
+		const { result } = renderHook(() => useChat("conv-1", { onSendError }));
+		const config = mockClientCtor.mock.calls[0][0];
+		act(() => {
+			config.onConnect();
+			result.current.sendMessage("Oi");
+		});
+		const subscribeCallback = mockSubscribe.mock.calls[0][1];
+		act(() => {
+			subscribeCallback({
+				body: JSON.stringify({ ...message, content: "Oi" }),
+			});
+		});
+
+		act(() => {
+			config.onStompError({ headers: { message: "outro erro" } });
+		});
+
+		expect(onSendError).not.toHaveBeenCalled();
+	});
+	it("devolve todas as mensagens pendentes quando o servidor rejeita", () => {
+		clientState.connected = true;
+		const onSendError = vi.fn();
+		const { result } = renderHook(() => useChat("conv-1", { onSendError }));
+		act(() => {
+			result.current.sendMessage("primeira");
+			result.current.sendMessage("segunda");
+		});
+
+		const config = mockClientCtor.mock.calls[0][0];
+		act(() => {
+			config.onStompError({ headers: { message: "recusada" } });
+		});
+
+		expect(onSendError).toHaveBeenCalledTimes(1);
+		expect(onSendError).toHaveBeenCalledWith(["primeira", "segunda"]);
 	});
 });

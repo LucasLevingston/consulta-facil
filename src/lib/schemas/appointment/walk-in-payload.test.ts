@@ -5,7 +5,7 @@ import { toWalkInPayload } from "./walk-in-payload";
 const base = {
 	patientName: "Paciente Fictício",
 	patientCpf: "529.982.247-25",
-	identityVerified: false,
+	patientBirthDate: "1990-05-20",
 	professionalId: "pro-1",
 	performedAt: "2020-01-02T10:30",
 	paymentStatus: "PAID",
@@ -20,7 +20,7 @@ describe("toWalkInPayload", () => {
 			patientName: "Paciente Fictício",
 			patientCpf: "52998224725",
 			patientPhone: undefined,
-			identityVerified: false,
+			patientBirthDate: "1990-05-20",
 			professionalId: "pro-1",
 			performedAt: "2020-01-02T10:30:00",
 			reason: undefined,
@@ -39,5 +39,10 @@ describe("toWalkInPayload", () => {
 		const payload = toWalkInPayload(values);
 		expect(payload.paymentAmount).toBeUndefined();
 		expect(payload.paymentMethod).toBeUndefined();
+	});
+
+	it("lê o valor em formato pt-BR com separador de milhar", () => {
+		const values = walkInFormSchema.parse({ ...base, paymentAmount: "1.500" });
+		expect(toWalkInPayload(values).paymentAmount).toBe(1500);
 	});
 });

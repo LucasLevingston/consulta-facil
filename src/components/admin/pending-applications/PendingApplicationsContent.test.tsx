@@ -6,7 +6,7 @@ vi.mock("sonner", () => ({
 	toast: { success: vi.fn(), error: vi.fn() },
 }));
 vi.mock("@/components/professionals/hooks", () => ({
-	usePendingApplications: vi.fn(),
+	usePendingApplicationsList: vi.fn(),
 }));
 vi.mock(
 	"@/components/admin/pending-application-card/use-approve-application",
@@ -27,10 +27,10 @@ vi.mock(
 	}),
 );
 
-import { usePendingApplications } from "@/components/professionals/hooks";
+import { usePendingApplicationsList } from "@/components/professionals/hooks";
 import { PendingApplicationsContent } from "./PendingApplicationsContent";
 
-const mockUsePendingApplications = vi.mocked(usePendingApplications);
+const mockUsePendingApplicationsList = vi.mocked(usePendingApplicationsList);
 
 function makeProfessional(
 	overrides: Partial<ProfessionalResponse> = {},
@@ -51,8 +51,8 @@ describe("PendingApplicationsContent", () => {
 	});
 
 	it("mostra mensagem de lista vazia quando não há solicitações pendentes", () => {
-		mockUsePendingApplications.mockReturnValue({
-			data: { content: [] },
+		mockUsePendingApplicationsList.mockReturnValue({
+			data: [],
 		} as never);
 
 		render(<PendingApplicationsContent />);
@@ -63,13 +63,11 @@ describe("PendingApplicationsContent", () => {
 	});
 
 	it("renderiza um card por solicitação pendente", () => {
-		mockUsePendingApplications.mockReturnValue({
-			data: {
-				content: [
-					makeProfessional({ id: "p1", name: "Dra. Ana" }),
-					makeProfessional({ id: "p2", name: "Dr. Bruno" }),
-				],
-			},
+		mockUsePendingApplicationsList.mockReturnValue({
+			data: [
+				makeProfessional({ id: "p1", name: "Dra. Ana" }),
+				makeProfessional({ id: "p2", name: "Dr. Bruno" }),
+			],
 		} as never);
 
 		render(<PendingApplicationsContent />);
@@ -78,13 +76,13 @@ describe("PendingApplicationsContent", () => {
 		expect(screen.getByText("Dr. Bruno")).toBeInTheDocument();
 	});
 
-	it("chama usePendingApplications com paginação (0, 50)", () => {
-		mockUsePendingApplications.mockReturnValue({
-			data: { content: [] },
+	it("busca todas as solicitações pendentes, sem limite de 50", () => {
+		mockUsePendingApplicationsList.mockReturnValue({
+			data: [],
 		} as never);
 
 		render(<PendingApplicationsContent />);
 
-		expect(mockUsePendingApplications).toHaveBeenCalledWith(0, 50);
+		expect(mockUsePendingApplicationsList).toHaveBeenCalledWith();
 	});
 });

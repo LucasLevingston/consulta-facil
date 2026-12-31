@@ -79,6 +79,7 @@ export function VaccineList() {
 									<Button
 										size="icon"
 										variant="ghost"
+										aria-label="Excluir vacina"
 										className="h-7 w-7 text-destructive hover:text-destructive shrink-0"
 										onClick={() => v.id && handleDelete(v.id)}
 										disabled={deleteVaccine.isPending}

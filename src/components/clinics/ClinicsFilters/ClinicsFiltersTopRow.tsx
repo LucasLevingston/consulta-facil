@@ -42,10 +42,13 @@ export function ClinicsFiltersTopRow({ hook }: ClinicsFiltersProps) {
 				value={fs.filterState || ALL}
 				onValueChange={(v) => actions.setFilterState(v === ALL ? "" : v)}
 			>
-				<SelectTrigger className="w-[130px] rounded-xl">
-					<div className="flex items-center gap-2">
+				<SelectTrigger className="w-[130px] max-w-full min-w-0 overflow-hidden rounded-xl">
+					<div className="flex min-w-0 items-center gap-2">
 						<MapPin className="h-4 w-4 text-muted-foreground shrink-0" />
-						<SelectValue placeholder="Estado" />
+						<SelectValue
+							placeholder="Estado"
+							className="block min-w-0 truncate"
+						/>
 					</div>
 				</SelectTrigger>
 				<SelectContent className="rounded-xl">

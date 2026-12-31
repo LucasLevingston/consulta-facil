@@ -32,20 +32,10 @@ describe("ProfessionalCardInfo", () => {
 		expect(screen.queryByText("4.5")).not.toBeInTheDocument();
 	});
 
-	it("renders phone when provided", () => {
+	it("does not render phone or e-mail, even when the data is present", () => {
 		render(<ProfessionalCardInfo professional={baseProfessional as never} />);
-		expect(screen.getByText("+55 11 99999-9999")).toBeInTheDocument();
-	});
-
-	it("does not render phone when absent", () => {
-		const doc = { ...baseProfessional, phone: null };
-		render(<ProfessionalCardInfo professional={doc as never} />);
 		expect(screen.queryByText("+55 11 99999-9999")).not.toBeInTheDocument();
-	});
-
-	it("renders email when provided", () => {
-		render(<ProfessionalCardInfo professional={baseProfessional as never} />);
-		expect(screen.getByText("doc@test.com")).toBeInTheDocument();
+		expect(screen.queryByText("doc@test.com")).not.toBeInTheDocument();
 	});
 
 	it("renders license number with prefix", () => {

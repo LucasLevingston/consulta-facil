@@ -39,6 +39,7 @@ export function FeaturesTable({
 							<Button
 								size="icon"
 								variant="ghost"
+								aria-label="Excluir recurso"
 								onClick={() => handleDelete(f.id)}
 								disabled={deleting}
 							>

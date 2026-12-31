@@ -4,8 +4,8 @@ import { QueryErrorResetBoundary } from "@tanstack/react-query";
 import { TrendingUp } from "lucide-react";
 import { Suspense } from "react";
 import {
-	useAllAdminAppointments,
-	useProfessionalAppointments,
+	useAllAdminAppointmentsList,
+	useProfessionalAppointmentsList,
 } from "@/components/appointments/hooks";
 import { usePermission } from "@/components/auth/hooks";
 import { ErrorBoundary } from "@/components/custom/error-boundary/error-boundary";
@@ -23,15 +23,13 @@ export function FinancialView() {
 	const { data: profile } = useMyProfessionalProfile(isProfessional);
 	const professionalId = profile?.id ?? "";
 
-	const adminQuery = useAllAdminAppointments(0, 1000);
-	const professionalQuery = useProfessionalAppointments(
+	const adminQuery = useAllAdminAppointmentsList(isAdmin);
+	const professionalQuery = useProfessionalAppointmentsList(
 		isProfessional ? professionalId : "",
-		0,
-		500,
 	);
 
 	const { data, isLoading, error } = isAdmin ? adminQuery : professionalQuery;
-	const appointments = data?.content ?? [];
+	const appointments = data ?? [];
 
 	return (
 		<div className="space-y-6">

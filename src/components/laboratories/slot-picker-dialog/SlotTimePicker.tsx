@@ -8,6 +8,7 @@ type Slot = { time: string; available: boolean };
 interface Props {
 	slots: Slot[];
 	slotsLoading: boolean;
+	slotsError?: boolean;
 	selectedTime: string | null;
 	onSelect: (time: string) => void;
 }
@@ -15,6 +16,7 @@ interface Props {
 export function SlotTimePicker({
 	slots,
 	slotsLoading,
+	slotsError = false,
 	selectedTime,
 	onSelect,
 }: Props) {
@@ -32,17 +34,25 @@ export function SlotTimePicker({
 					<Loader2 className="h-3.5 w-3.5 animate-spin ml-1 text-muted-foreground" />
 				)}
 			</p>
-			{!slotsLoading && slots.length === 0 && (
+			{!slotsLoading && slotsError && (
+				<p className="text-sm text-destructive text-center py-6 rounded-xl bg-muted/40">
+					Não foi possível carregar os horários. Tente novamente.
+				</p>
+			)}
+			{!slotsLoading && !slotsError && slots.length === 0 && (
 				<p className="text-sm text-muted-foreground text-center py-6 rounded-xl bg-muted/40">
 					Laboratório fechado nesta data.
 				</p>
 			)}
-			{!slotsLoading && slots.length > 0 && availableSlots.length === 0 && (
-				<p className="text-sm text-muted-foreground text-center py-6 rounded-xl bg-muted/40">
-					Todos os horários estão ocupados nesta data.
-				</p>
-			)}
-			{!slotsLoading && slots.length > 0 && (
+			{!slotsLoading &&
+				!slotsError &&
+				slots.length > 0 &&
+				availableSlots.length === 0 && (
+					<p className="text-sm text-muted-foreground text-center py-6 rounded-xl bg-muted/40">
+						Todos os horários estão ocupados nesta data.
+					</p>
+				)}
+			{!slotsLoading && !slotsError && slots.length > 0 && (
 				<div className="flex flex-wrap gap-2">
 					{slots.map((slot) => (
 						<button

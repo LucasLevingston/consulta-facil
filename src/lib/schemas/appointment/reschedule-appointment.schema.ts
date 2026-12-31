@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const rescheduleAppointmentSchema = z.object({
 	scheduledAt: z
-		.date()
+		.date("Informe uma data válida")
 		.refine(
 			(date) => date >= new Date(new Date().setHours(0, 0, 0, 0)),
 			"Data da consulta não pode ser no passado",

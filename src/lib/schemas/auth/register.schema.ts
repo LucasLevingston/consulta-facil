@@ -7,16 +7,16 @@ export const registerSchema = z
 			.string()
 			.trim()
 			.min(3, "Nome deve ter pelo menos 3 caracteres")
-			.max(150),
+			.max(150, "Nome deve ter no máximo 150 caracteres"),
 		email: z.string().email("E-mail inválido"),
 		password: z
 			.string()
 			.min(8, "Senha deve ter pelo menos 8 caracteres")
-			.max(256),
+			.max(256, "Senha deve ter no máximo 256 caracteres"),
 		confirmPassword: z
 			.string()
 			.min(8, "Senha deve ter pelo menos 8 caracteres")
-			.max(256),
+			.max(256, "Senha deve ter no máximo 256 caracteres"),
 		cpf: z
 			.string()
 			.transform((val) => val.replace(/\D/g, ""))
@@ -35,7 +35,12 @@ export const registerSchema = z
 			.optional()
 			.nullable(),
 		birthDate: z.string().optional().nullable(),
-		gender: z.enum(["MALE", "FEMALE", "OTHER"]).optional().nullable(),
+		gender: z
+			.enum(["MALE", "FEMALE", "OTHER"], {
+				error: "Selecione um gênero válido",
+			})
+			.optional()
+			.nullable(),
 	})
 	.refine((data) => data.password === data.confirmPassword, {
 		message: "As senhas não conferem",

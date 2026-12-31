@@ -22,6 +22,7 @@ import {
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
 import { type UpdateBioInput, updateBioSchema } from "@/features/professionals";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import type { BioFormProps } from "./BioForm.types";
 import { useUpdateBio } from "./use-update-bio";
 
@@ -44,7 +45,8 @@ export function BioForm({ professional }: BioFormProps) {
 			{ bio: data.bio || null },
 			{
 				onSuccess: () => toast.success("Bio atualizada!"),
-				onError: () => toast.error("Erro ao salvar bio."),
+				onError: (error) =>
+					toast.error(getApiErrorMessage(error, "Erro ao salvar bio.")),
 			},
 		);
 	}

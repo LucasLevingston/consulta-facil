@@ -20,7 +20,7 @@ test.describe("Login pelo formulário", () => {
 	}) => {
 		const user = await createPatient("Senha Errada");
 		await loginViaForm(page, { email: user.email, password: "senha-errada-1" });
-		await expect(page.getByText(/e-mail ou senha incorretos/i)).toBeVisible();
+		await expect(page.getByText(/use “Entrar com Google”/i)).toBeVisible();
 		await expect(page).toHaveURL(/\/auth\/login/);
 	});
 
@@ -29,7 +29,7 @@ test.describe("Login pelo formulário", () => {
 		await expect(page.getByText(/e-mail inválido/i)).toBeVisible();
 	});
 
-	test("conta é bloqueada após tentativas erradas seguidas", async ({
+	test("conta bloqueada recusa até a senha correta com a mesma mensagem genérica", async ({
 		page,
 	}) => {
 		const user = await createPatient("Bloqueio");
@@ -39,8 +39,11 @@ test.describe("Login pelo formulário", () => {
 				password: "senha-errada-1",
 			});
 		}
+		// A senha correta também é recusada: o bloqueio não revela que a conta existe.
 		await loginViaForm(page, user);
-		await expect(page.getByText(/incorretos|bloquead/i)).toBeVisible();
+		await expect(
+			page.getByText(/não foi possível entrar com este e-mail e senha/i),
+		).toBeVisible();
 		await expect(page).toHaveURL(/\/auth\/login/);
 	});
 

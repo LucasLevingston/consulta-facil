@@ -19,6 +19,20 @@ describe("cancelAppointmentSchema", () => {
 		).toBeDefined();
 	});
 
+	it("rejeita motivo só com espaços", () => {
+		const result = cancelAppointmentSchema.safeParse({
+			cancellationReason: "   ",
+		});
+		expect(result.success).toBe(false);
+	});
+
+	it("remove espaços das pontas do motivo", () => {
+		const result = cancelAppointmentSchema.parse({
+			cancellationReason: "  Compromisso  ",
+		});
+		expect(result.cancellationReason).toBe("Compromisso");
+	});
+
 	it("rejeita objeto sem o campo obrigatório", () => {
 		expect(cancelAppointmentSchema.safeParse({}).success).toBe(false);
 	});

@@ -45,9 +45,13 @@ vi.mock("./patient-medical-section", () => ({
 	),
 }));
 vi.mock("@/providers/query-boundary", () => ({
-	QueryBoundary: ({ children }: { children: React.ReactNode }) => (
-		<div>{children}</div>
-	),
+	QueryBoundary: ({
+		children,
+		error,
+	}: {
+		children: React.ReactNode;
+		error?: unknown;
+	}) => <div>{error ? <p>Error</p> : children}</div>,
 }));
 
 const mockUsePatientAppointments = vi.mocked(usePatientAppointments);
@@ -338,5 +342,32 @@ describe("ProfileView", () => {
 			"prof-profile-9",
 		);
 		expect(mockUseProfessionalAppointments).not.toHaveBeenCalledWith("user-9");
+	});
+
+	it("mostra erro quando o perfil profissional falha, em vez de exibir a página vazia", () => {
+		mockUseUserStore.mockReturnValue({
+			user: { id: "prof-1", role: "PROFESSIONAL", name: "Dr. Silva" },
+			setUser: vi.fn(),
+		} as unknown as ReturnType<typeof useUserStore>);
+		mockUsePatientAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as unknown as ReturnType<typeof usePatientAppointments>);
+		mockUseProfessionalAppointments.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: null,
+		} as unknown as ReturnType<typeof useProfessionalAppointments>);
+		mockUseMyProfessionalProfile.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			error: new Error("perfil indisponível"),
+		} as unknown as ReturnType<typeof useMyProfessionalProfile>);
+
+		render(<ProfileView />);
+
+		expect(screen.getByText("Error")).toBeInTheDocument();
+		expect(screen.queryByTestId("profile-hero")).not.toBeInTheDocument();
 	});
 });

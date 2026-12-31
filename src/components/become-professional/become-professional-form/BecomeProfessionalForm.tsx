@@ -7,6 +7,7 @@ import { useForm, useWatch } from "react-hook-form";
 import { toast } from "sonner";
 import { useCreateProfessional } from "@/components/professionals/hooks";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import {
 	DEFAULT_LICENSE_HINT,
 	LICENSE_HINTS,
@@ -48,8 +49,8 @@ export function BecomeProfessionalForm() {
 			toast.success("Solicitação enviada com sucesso!", {
 				description: "Sua candidatura está em análise. Aguarde a aprovação.",
 			});
-		} catch {
-			toast.error("Erro ao enviar solicitação", {
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, "Erro ao enviar solicitação"), {
 				description: "Verifique os dados e tente novamente.",
 			});
 		}

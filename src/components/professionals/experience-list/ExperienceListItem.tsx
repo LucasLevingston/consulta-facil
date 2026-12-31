@@ -33,6 +33,7 @@ export function ExperienceListItem({ exp, onEdit, onDelete, deleting }: Props) {
 				<Button
 					size="icon"
 					variant="ghost"
+					aria-label="Editar experiência"
 					className="h-7 w-7"
 					onClick={() => onEdit(exp)}
 				>
@@ -41,6 +42,7 @@ export function ExperienceListItem({ exp, onEdit, onDelete, deleting }: Props) {
 				<Button
 					size="icon"
 					variant="ghost"
+					aria-label="Excluir experiência"
 					className="h-7 w-7 text-destructive hover:text-destructive"
 					onClick={() => exp.id && onDelete(exp.id)}
 					disabled={deleting}

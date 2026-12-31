@@ -17,15 +17,17 @@ export function PricingPlans() {
 					</p>
 				</div>
 				<PublicPlanCards />
-				<p className="mt-8 text-center text-sm text-muted-foreground">
-					Precisa de mais?{" "}
-					<a
-						href={`mailto:${CONTACT_EMAIL}`}
-						className="text-primary underline-offset-4 hover:underline"
-					>
-						Fale conosco
-					</a>
-				</p>
+				{CONTACT_EMAIL && (
+					<p className="mt-8 text-center text-sm text-muted-foreground">
+						Precisa de mais?{" "}
+						<a
+							href={`mailto:${CONTACT_EMAIL}`}
+							className="text-primary underline-offset-4 hover:underline"
+						>
+							Fale conosco
+						</a>
+					</p>
+				)}
 			</div>
 		</section>
 	);

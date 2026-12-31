@@ -7,7 +7,7 @@ export const appointmentFormSchema = z.object({
 	professionalId: z.string().min(1, "Selecione o profissional"),
 	userId: z.string().optional(),
 	scheduledAt: z
-		.date()
+		.date("Informe uma data válida")
 		.refine(
 			(date) => date >= new Date(new Date().setHours(0, 0, 0, 0)),
 			"Data da consulta não pode ser no passado",

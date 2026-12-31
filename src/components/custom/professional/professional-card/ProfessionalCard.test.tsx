@@ -73,8 +73,9 @@ describe("ProfessionalCard", () => {
 		expect(screen.getByText("DA")).toBeInTheDocument();
 	});
 
-	it("renders email when provided", () => {
+	it("does not render e-mail or phone", () => {
 		render(<ProfessionalCard professional={professional} />);
-		expect(screen.getByText("ana@email.com")).toBeInTheDocument();
+		expect(screen.queryByText("ana@email.com")).not.toBeInTheDocument();
+		expect(screen.queryByText("+5511999999999")).not.toBeInTheDocument();
 	});
 });

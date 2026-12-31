@@ -13,6 +13,7 @@ import {
 	DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useAuthStore } from "@/features/auth";
+import { getQueryClient } from "@/lib/query/get-query-client";
 import { HeaderDropdownLinks } from "./HeaderDropdownLinks";
 import type { HeaderDropdownProps } from "./header-dropdown.types";
 
@@ -24,6 +25,7 @@ export function HeaderDropdown({ user }: HeaderDropdownProps) {
 
 	const handleLogout = () => {
 		logout();
+		getQueryClient().clear();
 		// biome-ignore lint/suspicious/noDocumentCookie: clearing auth cookie on logout
 		document.cookie = "auth_token=; Max-Age=0; path=/";
 		router.push("/");

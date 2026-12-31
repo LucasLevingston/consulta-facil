@@ -1,6 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -28,6 +29,18 @@ export function VaccineDialog({ open, onClose }: VaccineDialogProps) {
 			notes: "",
 		},
 	});
+
+	// Cancel keeps typed values in the mounted form; start each open clean.
+	useEffect(() => {
+		if (open) {
+			form.reset({
+				vaccineName: "",
+				doseNumber: "",
+				administeredAt: "",
+				notes: "",
+			});
+		}
+	}, [open, form]);
 
 	function onSubmit(data: PatientVaccineInput) {
 		add.mutate(data, {

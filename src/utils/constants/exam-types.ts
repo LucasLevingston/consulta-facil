@@ -48,7 +48,6 @@ export const EXAM_TYPE_LABELS: Record<string, string> = {
 	ESPIROMETRIA: "Espirometria",
 	AUDIOMETRIA: "Audiometria",
 	BIOPSIA: "Biópsia",
-	MAPA_PRESSAO_ARTERIAL: "Mapa de Pressão Arterial",
 };
 
 export const EXAM_TYPE_OPTIONS = Object.entries(EXAM_TYPE_LABELS).map(

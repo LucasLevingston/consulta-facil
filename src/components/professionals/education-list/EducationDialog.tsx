@@ -1,6 +1,7 @@
 ﻿"use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import { toast } from "sonner";
 import {
@@ -35,6 +36,18 @@ export function EducationDialog({
 			graduationYear: editing?.graduationYear ?? undefined,
 		},
 	});
+
+	// The dialog stays mounted, so defaultValues only apply once. Refill on open.
+	useEffect(() => {
+		if (open) {
+			form.reset({
+				degree: editing?.degree ?? "",
+				institution: editing?.institution ?? "",
+				fieldOfStudy: editing?.fieldOfStudy ?? "",
+				graduationYear: editing?.graduationYear ?? undefined,
+			});
+		}
+	}, [open, editing, form]);
 
 	function onSubmit(data: ProfessionalEducationInput) {
 		if (editing?.id) {

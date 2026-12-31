@@ -6,9 +6,13 @@ import { toast } from "sonner";
 
 import LoginForm from "@/components/forms/auth/LoginForm";
 import SocialAuthButtons from "@/components/forms/auth/SocialAuthButtons";
+import { RegisterTermsNotice } from "@/components/legal/RegisterTermsNotice";
 import { env } from "@/env";
 import type { LoginInput } from "@/features/auth";
+import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
+import { getLoginErrorMessage } from "@/lib/utils/get-login-error-message";
 import { getSafeRedirect } from "@/lib/utils/get-safe-redirect";
+import { savePostLoginRedirect } from "@/lib/utils/save-post-login-redirect";
 import AuthMobileLogo from "../AuthMobileLogo";
 import { useLogin } from "../hooks";
 
@@ -18,16 +22,18 @@ export default function LoginContent() {
 	const login = useLogin();
 
 	function signInWithGoogle() {
+		savePostLoginRedirect(searchParams.get("redirect"));
 		window.location.href = `${env.NEXT_PUBLIC_API_URL}/auth/google/redirect`;
 	}
 
 	async function handleLoginSubmit(values: LoginInput) {
 		try {
 			await login.mutateAsync(values);
+			void claimPendingReferral();
 			toast.success("Login feito com sucesso!");
 			router.push(getSafeRedirect(searchParams.get("redirect"), "/dashboard"));
-		} catch {
-			toast.error("E-mail ou senha incorretos.");
+		} catch (error) {
+			toast.error(getLoginErrorMessage(error));
 		}
 	}
 
@@ -44,11 +50,14 @@ export default function LoginContent() {
 					</p>
 				</div>
 
-				<SocialAuthButtons
-					onGoogleClick={signInWithGoogle}
-					googleDisabled={false}
-					googleLoading={false}
-				/>
+				<div className="space-y-3">
+					<SocialAuthButtons
+						onGoogleClick={signInWithGoogle}
+						googleDisabled={false}
+						googleLoading={false}
+					/>
+					<RegisterTermsNotice />
+				</div>
 
 				<div className="relative">
 					<div className="absolute inset-0 flex items-center">

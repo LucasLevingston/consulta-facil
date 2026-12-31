@@ -62,8 +62,11 @@ export function CancelSubscription() {
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel>Manter assinatura</AlertDialogCancel>
-					<AlertDialogAction onClick={() => cancel.mutate()}>
-						Confirmar cancelamento
+					<AlertDialogAction
+						disabled={cancel.isPending}
+						onClick={() => cancel.mutate()}
+					>
+						{cancel.isPending ? "Cancelando..." : "Confirmar cancelamento"}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>

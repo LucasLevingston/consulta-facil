@@ -12,8 +12,12 @@ export const createDependentSchema = z.object({
 		.optional()
 		.or(z.literal("")),
 	birthDate: z.string().optional(),
-	gender: z.enum(["MALE", "FEMALE", "OTHER"]).optional(),
-	relationship: z.enum(["CHILD", "SPOUSE", "SIBLING", "PARENT", "OTHER"]),
+	gender: z
+		.enum(["MALE", "FEMALE", "OTHER"], { error: "Selecione um gênero válido" })
+		.optional(),
+	relationship: z.enum(["CHILD", "SPOUSE", "SIBLING", "PARENT", "OTHER"], {
+		error: "Selecione o parentesco",
+	}),
 });
 
 export type CreateDependentInput = z.infer<typeof createDependentSchema>;

@@ -3,6 +3,7 @@ import { describe, expect, it, vi } from "vitest";
 
 vi.mock("lucide-react", () => ({
 	Check: () => <div data-testid="check-icon">Check</div>,
+	AlertTriangle: () => <div data-testid="alert-icon">Alert</div>,
 	Users: () => <div data-testid="users-icon">Users</div>,
 }));
 
@@ -55,6 +56,7 @@ describe("DateTimeStep", () => {
 		} as unknown,
 		selectedProfessional: undefined,
 		scheduleLoading: false,
+		scheduleError: false,
 		availableSlots: [],
 		bookedTimesForDate: [],
 		isQueueMode: false,
@@ -142,5 +144,19 @@ describe("DateTimeStep", () => {
 		};
 		render(<DateTimeStep hook={queueHook} />);
 		expect(screen.queryByText(/entrada na fila/)).not.toBeInTheDocument();
+	});
+
+	it("mostra erro em vez de horários quando a agenda falha ao carregar", () => {
+		const errorHook = {
+			...mockHook,
+			isQueueMode: false,
+			scheduleError: true,
+		};
+		render(<DateTimeStep hook={errorHook} />);
+		expect(
+			screen.getByText(/Não foi possível carregar a agenda/),
+		).toBeInTheDocument();
+		expect(screen.queryByTestId("time-slot-picker")).not.toBeInTheDocument();
+		expect(screen.queryByText(/sistema de fila/)).not.toBeInTheDocument();
 	});
 });

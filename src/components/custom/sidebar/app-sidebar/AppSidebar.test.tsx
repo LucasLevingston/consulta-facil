@@ -169,7 +169,7 @@ describe("AppSidebar", () => {
 		const logoutButton = screen.getByRole("button", { name: "Logout" });
 		await user.click(logoutButton);
 
-		expect(mockPush).toHaveBeenCalledWith("/auth");
+		expect(mockPush).toHaveBeenCalledWith("/auth/login");
 	});
 
 	it("generates initials from user name when available", () => {

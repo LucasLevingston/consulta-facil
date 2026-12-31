@@ -1,6 +1,7 @@
 "use client";
 
 import Cookies from "js-cookie";
+import { getQueryClient } from "@/lib/query/get-query-client";
 import { useAuthStore } from "@/store/auth.store";
 import { useUserStore } from "@/store/useUserStore";
 
@@ -10,6 +11,7 @@ export function useLogout() {
 	return () => {
 		logout();
 		clearUser();
+		getQueryClient().clear();
 		Cookies.remove("auth_token");
 	};
 }

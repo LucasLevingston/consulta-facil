@@ -31,4 +31,19 @@ describe("patientVaccineSchema", () => {
 			}).success,
 		).toBe(false);
 	});
+
+	it("aceita doseNumber de até 20 caracteres e rejeita mais", () => {
+		expect(
+			patientVaccineSchema.safeParse({
+				vaccineName: "Gripe",
+				doseNumber: "a".repeat(20),
+			}).success,
+		).toBe(true);
+		expect(
+			patientVaccineSchema.safeParse({
+				vaccineName: "Gripe",
+				doseNumber: "a".repeat(21),
+			}).success,
+		).toBe(false);
+	});
 });

@@ -1,5 +1,7 @@
 import axios, { AxiosError, type InternalAxiosRequestConfig } from "axios";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { useAuthStore } from "@/store/auth.store";
+import { useUserStore } from "@/store/useUserStore";
 import { api } from "./api";
 
 type Reply = { status: number; data?: unknown };
@@ -107,6 +109,40 @@ describe("renovação de sessão no cliente HTTP", () => {
 
 		expect(localStorage.getItem("authToken")).toBeNull();
 		expect(localStorage.getItem("refreshToken")).toBeNull();
+	});
+
+	it("outra aba já renovou o token: esta aba mantém a sessão", async () => {
+		useServer((_url, auth) =>
+			auth === "Bearer from-other-tab"
+				? { status: 200, data: { ok: true } }
+				: { status: 401 },
+		);
+		vi.spyOn(axios, "post").mockImplementation(async () => {
+			localStorage.setItem("authToken", "from-other-tab");
+			localStorage.setItem("refreshToken", "rt-2");
+			throw new Error("refresh already used");
+		});
+
+		const response = await api.get("/patients");
+
+		expect(response.data).toEqual({ ok: true });
+		expect(localStorage.getItem("authToken")).toBe("from-other-tab");
+		expect(localStorage.getItem("refreshToken")).toBe("rt-2");
+	});
+
+	it("um 401 sem renovação zera o estado de autenticação na memória", async () => {
+		useAuthStore.setState({ token: "old", isAuthenticated: true });
+		useUserStore.setState({ user: { id: "u-1" } as never, token: "old" });
+		localStorage.removeItem("refreshToken");
+		useServer(() => ({ status: 401 }));
+
+		await expect(api.get("/patients")).rejects.toMatchObject({
+			response: { status: 401 },
+		});
+
+		expect(useAuthStore.getState().isAuthenticated).toBe(false);
+		expect(useAuthStore.getState().token).toBeNull();
+		expect(useUserStore.getState().user).toBeNull();
 	});
 
 	it("não entra em laço: um 401 após a renovação é repassado sem nova renovação", async () => {

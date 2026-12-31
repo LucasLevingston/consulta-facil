@@ -29,7 +29,7 @@ describe("Spinner", () => {
 	it("has aria-label for accessibility", () => {
 		render(<Spinner />);
 		const icon = screen.getByTestId("loader-icon");
-		expect(icon).toHaveAttribute("aria-label", "Loading");
+		expect(icon).toHaveAttribute("aria-label", "Carregando");
 	});
 
 	it("applies default size and animation classes", () => {

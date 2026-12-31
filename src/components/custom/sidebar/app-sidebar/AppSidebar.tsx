@@ -10,6 +10,7 @@ import {
 	SidebarMenuItem,
 	SidebarRail,
 } from "@/components/ui/sidebar";
+import { loginRoute } from "@/constants/routes";
 import "@/lib/nav/load-nav";
 import { useEffect, useState } from "react";
 import { useAuthStore, useUserStore } from "@/features/auth";
@@ -50,7 +51,7 @@ export default function AppSidebar() {
 	const handleLogout = () => {
 		logout();
 		Cookies.remove("auth_token");
-		router.push("/auth");
+		router.push(loginRoute);
 	};
 
 	const isActive = (url: string) =>

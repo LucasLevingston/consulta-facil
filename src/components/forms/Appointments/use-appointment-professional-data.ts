@@ -1,6 +1,9 @@
 "use client";
 
-import { useProfessionals } from "@/components/professionals/hooks";
+import {
+	useProfessionalById,
+	useProfessionals,
+} from "@/components/professionals/hooks";
 import { useProfessionalSchedule } from "@/components/schedule/hooks";
 import { useGetProfessionalServices } from "@/components/services/services-card/use-get-professional-services";
 
@@ -17,13 +20,22 @@ export function useAppointmentProfessionalData({
 		useProfessionals(0, 100);
 	const professionals = professionalsPage?.content ?? [];
 
-	const selectedProfessional = professionals.find(
-		(d) =>
-			d.id === selectedProfessionalId || d.userId === selectedProfessionalId,
+	// The list holds only the first page, so the selected professional is loaded by id.
+	const { data: professionalById } = useProfessionalById(
+		selectedProfessionalId,
 	);
+	const selectedProfessional =
+		professionalById ??
+		professionals.find(
+			(d) =>
+				d.id === selectedProfessionalId || d.userId === selectedProfessionalId,
+		);
 
-	const { data: scheduleList = [], isLoading: scheduleLoading } =
-		useProfessionalSchedule(selectedProfessional?.id ?? "");
+	const {
+		data: scheduleList = [],
+		isLoading: scheduleLoading,
+		isError: scheduleError,
+	} = useProfessionalSchedule(selectedProfessional?.id ?? "");
 
 	const { data: professionalServices = [] } = useGetProfessionalServices(
 		selectedProfessional?.id ?? "",
@@ -39,6 +51,7 @@ export function useAppointmentProfessionalData({
 		selectedProfessional,
 		scheduleList,
 		scheduleLoading,
+		scheduleError,
 		selectedService,
 	};
 }

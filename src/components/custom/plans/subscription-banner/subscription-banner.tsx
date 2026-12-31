@@ -3,10 +3,11 @@
 import { differenceInDays, parseISO } from "date-fns";
 import { AlertTriangle, CheckCircle2, Clock, XCircle } from "lucide-react";
 import { cn } from "@/lib/utils/cn";
-import { PLAN_LABELS } from "@/utils/constants/plan-labels";
+import { PLAN_LABELS, TRIAL_PLAN_LABEL } from "@/utils/constants/plan-labels";
 import { SubscriptionBannerInfo } from "./SubscriptionBannerInfo";
 import { SubscriptionProgressBar } from "./SubscriptionProgressBar";
 import { SubscriptionStatusBadges } from "./SubscriptionStatusBadges";
+import { SubscriptionTrialNotice } from "./SubscriptionTrialNotice";
 import type { SubscriptionBannerProps } from "./subscription-banner.types";
 
 export function SubscriptionBanner({
@@ -18,8 +19,11 @@ export function SubscriptionBanner({
 		return differenceInDays(parseISO(expiresAt), new Date());
 	}
 
+	const trialDays = subscription.trialDaysRemaining ?? null;
 	const label =
-		planName ?? PLAN_LABELS[subscription.planId] ?? subscription.planId;
+		trialDays !== null
+			? TRIAL_PLAN_LABEL
+			: (planName ?? PLAN_LABELS[subscription.planId] ?? subscription.planId);
 	const daysRemaining = getDaysRemaining(subscription.expiresAt);
 	const isActive = subscription.status === "ACTIVE";
 	const isExpiringSoon =
@@ -70,6 +74,9 @@ export function SubscriptionBanner({
 					daysRemaining={daysRemaining}
 				/>
 			</div>
+			{trialDays !== null && (
+				<SubscriptionTrialNotice daysRemaining={trialDays} />
+			)}
 			{isActive && progressPercent !== null && (
 				<SubscriptionProgressBar
 					progressPercent={progressPercent}

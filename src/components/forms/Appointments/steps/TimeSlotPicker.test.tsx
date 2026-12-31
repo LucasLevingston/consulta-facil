@@ -34,6 +34,8 @@ describe("TimeSlotPicker", () => {
 		selectedDate: new Date("2026-01-15"),
 		selectedTime: "",
 		onTimeSelect: vi.fn(),
+		busySlotsLoading: false,
+		busySlotsError: false,
 	};
 
 	it("renders the time slot picker header", () => {
@@ -78,5 +80,25 @@ describe("TimeSlotPicker", () => {
 		};
 		render(<TimeSlotPicker {...props} />);
 		expect(screen.getByText(/às 09:00/)).toBeInTheDocument();
+	});
+
+	it("desabilita todos os horários enquanto a disponibilidade carrega", () => {
+		render(<TimeSlotPicker {...baseProps} busySlotsLoading />);
+		expect(screen.getByRole("button", { name: "09:00" })).toBeDisabled();
+	});
+
+	it("mostra erro e desabilita os horários quando a disponibilidade falha", () => {
+		const onTimeSelect = vi.fn();
+		render(
+			<TimeSlotPicker
+				{...baseProps}
+				busySlotsError
+				onTimeSelect={onTimeSelect}
+			/>,
+		);
+		expect(screen.getByRole("alert")).toHaveTextContent(
+			"Não foi possível carregar a disponibilidade",
+		);
+		expect(screen.getByRole("button", { name: "09:00" })).toBeDisabled();
 	});
 });

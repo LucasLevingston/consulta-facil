@@ -1,7 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
-import { FlaskConical, MapPin } from "lucide-react";
+import { FlaskConical } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import {
@@ -13,6 +13,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { SlotConfirmation } from "./SlotConfirmation";
 import { SlotDatePicker } from "./SlotDatePicker";
+import { SlotLabAddress } from "./SlotLabAddress";
 import type { SlotPickerDialogProps } from "./SlotPickerDialog.types";
 import { SlotTimePicker } from "./SlotTimePicker";
 import { useAvailableSlots } from "./use-available-slots";
@@ -28,10 +29,11 @@ export function SlotPickerDialog({
 	const [selectedTime, setSelectedTime] = useState<string | null>(null);
 	const { mutateAsync: scheduleExam, isPending } = useScheduleExam();
 	const dateStr = selectedDate ? format(selectedDate, "yyyy-MM-dd") : null;
-	const { data: slots = [], isLoading: slotsLoading } = useAvailableSlots(
-		open ? lab.id : null,
-		open ? dateStr : null,
-	);
+	const {
+		data: slots = [],
+		isLoading: slotsLoading,
+		isError: slotsError,
+	} = useAvailableSlots(open ? lab.id : null, open ? dateStr : null);
 
 	async function handleConfirm() {
 		if (!selectedDate || !selectedTime || !examRequestId) return;
@@ -43,6 +45,8 @@ export function SlotPickerDialog({
 				scheduledTime: selectedTime,
 			});
 			toast.success("Exame agendado com sucesso!");
+			setSelectedDate(undefined);
+			setSelectedTime(null);
 			onClose();
 		} catch {
 			toast.error("Erro ao agendar exame. Tente novamente.");
@@ -63,12 +67,7 @@ export function SlotPickerDialog({
 						<FlaskConical className="h-5 w-5 text-primary shrink-0" />
 						{lab.name}
 					</DialogTitle>
-					{(lab.address || lab.city) && (
-						<p className="text-sm text-muted-foreground flex items-center gap-1.5 mt-0.5">
-							<MapPin className="h-3.5 w-3.5 shrink-0" />
-							{[lab.address, lab.city].filter(Boolean).join(", ")}
-						</p>
-					)}
+					<SlotLabAddress lab={lab} />
 				</DialogHeader>
 				<Separator />
 				<SlotDatePicker
@@ -82,6 +81,7 @@ export function SlotPickerDialog({
 					<SlotTimePicker
 						slots={slots}
 						slotsLoading={slotsLoading}
+						slotsError={slotsError}
 						selectedTime={selectedTime}
 						onSelect={setSelectedTime}
 					/>

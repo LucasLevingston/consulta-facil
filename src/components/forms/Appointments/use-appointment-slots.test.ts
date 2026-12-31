@@ -344,4 +344,25 @@ describe("useAppointmentSlots", () => {
 		expect(settledDate.getHours()).toBe(14);
 		expect(settledDate.getMinutes()).toBe(15);
 	});
+
+	it("expõe loading e erro da busca de ocupados", () => {
+		mockUseProfessionalBusySlots.mockReturnValue({
+			data: undefined,
+			isLoading: true,
+			isError: false,
+		} as never);
+		const { result } = renderHook(() =>
+			useAppointmentSlots({
+				professionalId: "prof-1",
+				selectedDate: MONDAY,
+				selectedService: undefined,
+				scheduleList: [activeMondaySchedule],
+				scheduleLoading: false,
+				form: makeForm(),
+				setSelectedTime: vi.fn(),
+			}),
+		);
+		expect(result.current.busySlotsLoading).toBe(true);
+		expect(result.current.busySlotsError).toBe(false);
+	});
 });

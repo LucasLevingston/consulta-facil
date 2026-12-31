@@ -3,6 +3,7 @@ import { apiJson, apiRequest, tokenFor } from "../../helpers/api";
 import {
 	ALL_DAY,
 	book,
+	canBookLaterToday,
 	createClinic,
 	createPatient,
 	createProfessional,
@@ -156,6 +157,10 @@ test.describe("Recepção, fila e check-in", () => {
 		const clinic = await createClinic(owner);
 		const receptionist = await createReceptionist(owner, clinic.id);
 		const patient = await createPatient("Fila");
+		test.skip(
+			!canBookLaterToday(),
+			"Depois das 23:25 não há horário para hoje",
+		);
 		const appointment = await book(patient, owner, laterToday(30));
 
 		const desk = await as(receptionist);
@@ -186,6 +191,10 @@ test.describe("Recepção, fila e check-in", () => {
 		const owner = await createProfessional("Dona", ALL_DAY);
 		const clinic = await createClinic(owner);
 		const patient = await createPatient("CheckIn");
+		test.skip(
+			!canBookLaterToday(),
+			"Depois das 23:25 não há horário para hoje",
+		);
 		const appointment = await book(patient, owner, laterToday(20));
 		await apiJson(
 			"PUT",
@@ -209,6 +218,10 @@ test.describe("Recepção, fila e check-in", () => {
 		const clinic = await createClinic(owner);
 		const receptionist = await createReceptionist(owner, clinic.id);
 		const patient = await createPatient("QR");
+		test.skip(
+			!canBookLaterToday(),
+			"Depois das 23:25 não há horário para hoje",
+		);
 		const appointment = await book(patient, owner, laterToday());
 		await apiJson(
 			"PUT",

@@ -1,5 +1,5 @@
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { renderHook } from "@testing-library/react";
+import { renderHook, waitFor } from "@testing-library/react";
 import { createElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -36,5 +36,24 @@ describe("useConversationHistory", () => {
 			wrapper: wrapper(),
 		});
 		expect(result.current.fetchStatus).toBe("idle");
+	});
+});
+
+describe("useConversationHistory paging", () => {
+	it("sinaliza próxima página enquanto houver páginas mais antigas", async () => {
+		const { conversationsApi } = await import(
+			"@/lib/api/conversations/conversations.api"
+		);
+		vi.mocked(conversationsApi.getHistory).mockResolvedValueOnce({
+			content: [],
+			number: 0,
+			totalPages: 3,
+			totalElements: 90,
+		});
+		const { result } = renderHook(() => useConversationHistory("conv-2"), {
+			wrapper: wrapper(),
+		});
+		await waitFor(() => expect(result.current.isSuccess).toBe(true));
+		expect(result.current.hasNextPage).toBe(true);
 	});
 });

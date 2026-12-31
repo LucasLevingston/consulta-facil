@@ -12,5 +12,6 @@ export interface SubscriptionResponseDTO {
 	planId?: string;
 	status?: SubscriptionResponseDTOStatus;
 	expiresAt?: string;
+	trialDaysRemaining?: number;
 	createdAt?: string;
 }

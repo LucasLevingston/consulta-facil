@@ -53,6 +53,7 @@ export function ClinicPriceCalculator({
 						<Button
 							variant="outline"
 							size="icon"
+							aria-label="Diminuir quantidade de profissionais"
 							className="h-8 w-8 rounded-lg"
 							onClick={() => setCalcProfessionals((n) => Math.max(1, n - 1))}
 						>
@@ -64,6 +65,7 @@ export function ClinicPriceCalculator({
 						<Button
 							variant="outline"
 							size="icon"
+							aria-label="Aumentar quantidade de profissionais"
 							className="h-8 w-8 rounded-lg"
 							onClick={() => setCalcProfessionals((n) => Math.min(50, n + 1))}
 						>

@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { useLogin, useRegister } from "@/components/auth/hooks";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import type { LoginInput, RegisterInput } from "@/features/auth";
+import { getLoginErrorMessage } from "@/lib/utils/get-login-error-message";
 
 import LoginForm from "../auth/LoginForm";
 import { RegisterForm } from "../auth/registerForm";
@@ -19,8 +20,8 @@ export const UserForm = () => {
 		try {
 			await login.mutateAsync(values);
 			router.push("/dashboard");
-		} catch {
-			toast.error("E-mail ou senha incorretos.");
+		} catch (error) {
+			toast.error(getLoginErrorMessage(error));
 		}
 	}
 

@@ -4,8 +4,8 @@ import { createElement } from "react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/appointments/hooks", () => ({
-	usePatientAppointments: vi.fn(() => ({ data: undefined })),
-	useProfessionalAppointments: vi.fn(() => ({ data: undefined })),
+	usePatientAppointmentsList: vi.fn(() => ({ data: undefined })),
+	useProfessionalAppointmentsList: vi.fn(() => ({ data: undefined })),
 	useConfirmAppointment: vi.fn(() => ({ mutate: vi.fn() })),
 	useCompleteAppointment: vi.fn(() => ({ mutate: vi.fn() })),
 }));
@@ -17,13 +17,13 @@ vi.mock("@/components/professionals/hooks", () => ({
 }));
 
 import {
-	usePatientAppointments,
-	useProfessionalAppointments,
+	usePatientAppointmentsList,
+	useProfessionalAppointmentsList,
 } from "@/components/appointments/hooks";
 import { useDashboardData } from "./useDashboardData";
 
-const mockPatient = vi.mocked(usePatientAppointments);
-const mockProfessional = vi.mocked(useProfessionalAppointments);
+const mockPatient = vi.mocked(usePatientAppointmentsList);
+const mockProfessional = vi.mocked(useProfessionalAppointmentsList);
 
 function wrapper() {
 	const qc = new QueryClient({
@@ -60,7 +60,7 @@ describe("useDashboardData basics", () => {
 
 	it("uses patient appointments when isPatient=true", () => {
 		const content = mkAppts(["CONFIRMED", "PENDING", "COMPLETED"]);
-		mockPatient.mockReturnValue({ data: { content } } as never);
+		mockPatient.mockReturnValue({ data: content } as never);
 		const { result } = renderHook(() => useDashboardData(false, true), {
 			wrapper: wrapper(),
 		});
@@ -72,7 +72,7 @@ describe("useDashboardData basics", () => {
 
 	it("uses professional appointments when isProfessional=true", () => {
 		const content = mkAppts(["CONFIRMED", "CANCELED"]);
-		mockProfessional.mockReturnValue({ data: { content } } as never);
+		mockProfessional.mockReturnValue({ data: content } as never);
 		const { result } = renderHook(() => useDashboardData(true, false), {
 			wrapper: wrapper(),
 		});
@@ -89,7 +89,7 @@ describe("useDashboardData upcoming/stats", () => {
 			"CONFIRMED",
 			"CONFIRMED",
 		]);
-		mockPatient.mockReturnValue({ data: { content } } as never);
+		mockPatient.mockReturnValue({ data: content } as never);
 		const { result } = renderHook(() => useDashboardData(false, true), {
 			wrapper: wrapper(),
 		});
@@ -105,7 +105,7 @@ describe("useDashboardData upcoming/stats", () => {
 			"CONFIRMED",
 			"CONFIRMED",
 		]);
-		mockProfessional.mockReturnValue({ data: { content } } as never);
+		mockProfessional.mockReturnValue({ data: content } as never);
 		const { result } = renderHook(() => useDashboardData(true, false), {
 			wrapper: wrapper(),
 		});

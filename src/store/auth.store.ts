@@ -1,6 +1,7 @@
 import { create } from "zustand";
 
 import { api } from "@/config/api";
+import { getQueryClient } from "@/lib/query/get-query-client";
 import { getStoredToken, setStoredToken } from "@/lib/utils/token-storage";
 import { revokeSession } from "./revoke-session";
 import { useUserStore } from "./useUserStore";
@@ -11,7 +12,7 @@ interface AuthState {
 	isAuthenticated: boolean;
 	error: string | null;
 	getToken: () => string | null;
-	setAuth: (token: string) => void;
+	setAuth: (token: string, expiresIn?: number | null) => void;
 	login: (email: string, password: string) => Promise<void>;
 	register: (
 		name: string,
@@ -32,9 +33,9 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 
 	getToken: () => get().token,
 
-	setAuth: (token: string) => {
+	setAuth: (token: string, expiresIn?: number | null) => {
 		set({ token, isAuthenticated: true });
-		setStoredToken(token);
+		setStoredToken(token, expiresIn);
 		useUserStore.getState().loadUser();
 	},
 
@@ -44,7 +45,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 			const { data } = await api.post("/auth/login", { email, password });
 			const token = data?.token ?? null;
 			set({ token, isAuthenticated: !!token });
-			setStoredToken(token);
+			setStoredToken(token, data?.expiresIn);
 			if (token) await useUserStore.getState().loadUser();
 		} catch (e: unknown) {
 			set({ error: e instanceof Error ? e.message : "Erro inesperado" });
@@ -65,7 +66,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 			});
 			const token = data?.token ?? null;
 			set({ token, isAuthenticated: !!token });
-			setStoredToken(token);
+			setStoredToken(token, data?.expiresIn);
 			if (token) await useUserStore.getState().loadUser();
 		} catch (e: unknown) {
 			set({ error: e instanceof Error ? e.message : "Erro inesperado" });
@@ -88,12 +89,12 @@ export const useAuthStore = create<AuthState>((set, get) => ({
 	},
 
 	logout: () => {
-		const { clearUser } = useUserStore.getState();
 		const token = get().token;
 		if (token) void revokeSession(token);
 		set({ token: null, isAuthenticated: false });
-		clearUser();
+		useUserStore.getState().clearUser();
 		setStoredToken(null);
+		getQueryClient().clear();
 	},
 	clearError: () => set({ error: null }),
 }));

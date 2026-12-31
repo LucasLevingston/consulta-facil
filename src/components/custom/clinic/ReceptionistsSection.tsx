@@ -10,6 +10,7 @@ import {
 	type InviteReceptionistInput,
 	inviteReceptionistSchema,
 } from "@/features/clinics";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import { ReceptionistInviteForm } from "./ReceptionistInviteForm";
 import { ReceptionistList } from "./ReceptionistList";
 import type { ReceptionistsSectionProps } from "./ReceptionistsSection.types";
@@ -35,8 +36,8 @@ export function ReceptionistsSection({ clinicId }: ReceptionistsSectionProps) {
 			toast.success("Convite enviado! Fica pendente até o usuário aceitar.");
 			form.reset();
 			setOpen(false);
-		} catch {
-			toast.error("Erro ao adicionar recepcionista.");
+		} catch (e) {
+			toast.error(getApiErrorMessage(e, "Erro ao adicionar recepcionista."));
 		}
 	}
 
@@ -48,7 +49,6 @@ export function ReceptionistsSection({ clinicId }: ReceptionistsSectionProps) {
 			toast.error("Erro ao remover recepcionista.");
 		}
 	}
-
 	if (isLoading) return null;
 
 	return (

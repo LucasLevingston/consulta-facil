@@ -47,7 +47,7 @@ describe("useAllUsers", () => {
 		});
 
 		await waitFor(() => expect(result.current).not.toBeNull());
-		expect(mockGetAll).toHaveBeenCalledWith(0, 20, undefined);
+		expect(mockGetAll).toHaveBeenCalledWith(0, 20, undefined, undefined);
 		expect(result.current.data.content).toHaveLength(1);
 	});
 
@@ -59,7 +59,18 @@ describe("useAllUsers", () => {
 		});
 
 		await waitFor(() => expect(result.current).not.toBeNull());
-		expect(mockGetAll).toHaveBeenCalledWith(0, 20, "PROFESSIONAL");
+		expect(mockGetAll).toHaveBeenCalledWith(0, 20, "PROFESSIONAL", undefined);
+	});
+
+	it("busca com texto (q) repassado à API", async () => {
+		mockGetAll.mockResolvedValueOnce(page as never);
+
+		const { result } = renderHook(() => useAllUsers(0, 20, undefined, "ana"), {
+			wrapper: wrapper(),
+		});
+
+		await waitFor(() => expect(result.current).not.toBeNull());
+		expect(mockGetAll).toHaveBeenCalledWith(0, 20, undefined, "ana");
 	});
 
 	it("sem role filter passa undefined", async () => {
@@ -68,7 +79,7 @@ describe("useAllUsers", () => {
 		renderHook(() => useAllUsers(0, 20, undefined), { wrapper: wrapper() });
 
 		await waitFor(() => expect(mockGetAll).toHaveBeenCalled());
-		expect(mockGetAll).toHaveBeenCalledWith(0, 20, undefined);
+		expect(mockGetAll).toHaveBeenCalledWith(0, 20, undefined, undefined);
 	});
 
 	it("expõe totalElements corretamente", async () => {

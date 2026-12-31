@@ -82,7 +82,12 @@ describe("UsersListBody", () => {
 	it("loads the page for the current role filter and lists the users", () => {
 		renderBody({ page: 1, roleFilter: "ADMIN" });
 
-		expect(useAllUsers).toHaveBeenCalledWith(1, expect.any(Number), "ADMIN");
+		expect(useAllUsers).toHaveBeenCalledWith(
+			1,
+			expect.any(Number),
+			"ADMIN",
+			undefined,
+		);
 		expect(screen.getByText("card Ana Souza")).toBeInTheDocument();
 		expect(screen.getByText("card Bruno Lima")).toBeInTheDocument();
 	});
@@ -90,17 +95,29 @@ describe("UsersListBody", () => {
 	it("requests every role when no filter is set", () => {
 		renderBody();
 
-		expect(useAllUsers).toHaveBeenCalledWith(0, expect.any(Number), undefined);
+		expect(useAllUsers).toHaveBeenCalledWith(
+			0,
+			expect.any(Number),
+			undefined,
+			undefined,
+		);
 	});
 
-	it("filters the page by name or email (case-insensitive)", () => {
+	it("sends the search text to the API so it covers every page", () => {
 		renderBody({ debouncedSearch: "CLINICA" });
 
-		expect(screen.getByText("card Bruno Lima")).toBeInTheDocument();
-		expect(screen.queryByText("card Ana Souza")).not.toBeInTheDocument();
+		expect(useAllUsers).toHaveBeenCalledWith(
+			0,
+			expect.any(Number),
+			undefined,
+			"CLINICA",
+		);
 	});
 
-	it("shows an empty state when nothing matches", () => {
+	it("shows an empty state when the API finds nothing", () => {
+		vi.mocked(useAllUsers).mockReturnValue({
+			data: { content: [], totalElements: 0, totalPages: 0 },
+		} as never);
 		renderBody({ debouncedSearch: "zzz" });
 
 		expect(screen.getByText("Nenhum usuário encontrado.")).toBeInTheDocument();

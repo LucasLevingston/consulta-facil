@@ -148,7 +148,7 @@ describe("AppSidebar", () => {
 		);
 	});
 
-	it("chama logout, remove o cookie de autenticação e redireciona para /auth ao sair", async () => {
+	it("chama logout, remove o cookie de autenticação e redireciona para /auth/login ao sair", async () => {
 		setupAppSidebar();
 		render(<AppSidebar />);
 		await waitFor(() =>
@@ -157,7 +157,7 @@ describe("AppSidebar", () => {
 		screen.getByText("Sair").click();
 		expect(mockLogout).toHaveBeenCalledTimes(1);
 		expect(mockCookiesRemove).toHaveBeenCalledWith("auth_token");
-		expect(mockPush).toHaveBeenCalledWith("/auth");
+		expect(mockPush).toHaveBeenCalledWith("/auth/login");
 	});
 
 	it("isActive considera exatamente '/dashboard' como raiz e prefixo para as demais rotas", async () => {

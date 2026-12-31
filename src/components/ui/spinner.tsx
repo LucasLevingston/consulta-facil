@@ -5,7 +5,7 @@ function Spinner({ className }: { className?: string }) {
 	return (
 		<RiLoaderLine
 			role="status"
-			aria-label="Loading"
+			aria-label="Carregando"
 			className={cn("size-4 animate-spin", className)}
 		/>
 	);

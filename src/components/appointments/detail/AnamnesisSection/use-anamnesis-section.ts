@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { toast } from "sonner";
 import type { AnamnesisInput } from "@/features/appointments";
+import { mergeAnamnesis } from "./merge-anamnesis";
 import { useAnamnesis } from "./use-anamnesis";
 import { useSaveAnamnesis } from "./use-save-anamnesis";
 
@@ -48,7 +49,7 @@ export function useAnamnesisSection(appointmentId: string) {
 	}
 
 	async function handleAiSave(data: AnamnesisInput) {
-		await save(data);
+		await save(mergeAnamnesis(anamnesis, data));
 		toast.success("Anamnese salva com sucesso!");
 	}
 

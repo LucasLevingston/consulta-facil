@@ -19,7 +19,9 @@ export function AppointmentPaymentSection({
 			<Card className="border-green-200 bg-green-50 dark:bg-green-950/20">
 				<CardContent className="py-3 flex items-center gap-2 text-sm text-green-700 dark:text-green-400">
 					<CreditCard className="h-4 w-4" />
-					Pagamento confirmado
+					{appointment.status === "CANCELED"
+						? "Consulta cancelada"
+						: "Pagamento confirmado"}
 					{appointment.paymentAmount && (
 						<span className="ml-auto font-medium">
 							{new Intl.NumberFormat("pt-BR", {

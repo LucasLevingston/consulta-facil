@@ -12,8 +12,8 @@ vi.mock("next/link", () => ({
 }));
 vi.mock("@/features/auth", () => ({ useUserStore: vi.fn() }));
 vi.mock("@/components/appointments/hooks", () => ({
-	usePatientAppointments: vi.fn(),
-	useProfessionalAppointments: vi.fn(),
+	usePatientAppointmentsList: vi.fn(),
+	useProfessionalAppointmentsList: vi.fn(),
 	useConfirmAppointment: vi.fn(),
 	useCompleteAppointment: vi.fn(),
 }));
@@ -38,21 +38,23 @@ vi.mock("@/components/custom/dashboard/stat-card", () => ({
 import {
 	useCompleteAppointment,
 	useConfirmAppointment,
-	usePatientAppointments,
-	useProfessionalAppointments,
+	usePatientAppointmentsList,
+	useProfessionalAppointmentsList,
 } from "@/components/appointments/hooks";
 import { useMyProfessionalProfile } from "@/components/professionals/hooks";
 import { useUserStore } from "@/features/auth";
 import { Dashboard } from "./Dashboard";
 
-const emptyPage = { data: { content: [], totalPages: 0, totalElements: 0 } };
+const emptyPage = { data: [] };
 
 function setup(role: string) {
 	vi.mocked(useUserStore).mockReturnValue({
 		user: { id: "u-1", role },
 	} as never);
-	vi.mocked(usePatientAppointments).mockReturnValue(emptyPage as never);
-	vi.mocked(useProfessionalAppointments).mockReturnValue(emptyPage as never);
+	vi.mocked(usePatientAppointmentsList).mockReturnValue(emptyPage as never);
+	vi.mocked(useProfessionalAppointmentsList).mockReturnValue(
+		emptyPage as never,
+	);
 	vi.mocked(useConfirmAppointment).mockReturnValue({
 		mutateAsync: vi.fn(),
 	} as never);

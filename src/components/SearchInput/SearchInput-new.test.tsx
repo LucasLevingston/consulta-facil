@@ -27,7 +27,7 @@ describe("SearchInput", () => {
 	it("renders search input field", () => {
 		render(<SearchInput />);
 
-		const input = screen.getByPlaceholderText("Search for anything...");
+		const input = screen.getByPlaceholderText("Pesquisar...");
 		expect(input).toBeInTheDocument();
 	});
 
@@ -35,7 +35,7 @@ describe("SearchInput", () => {
 		render(<SearchInput />);
 
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		expect(input.type).toBe("search");
 	});
@@ -58,7 +58,7 @@ describe("SearchInput", () => {
 	it("submit button has accessible aria label", () => {
 		render(<SearchInput />);
 
-		const button = screen.getByLabelText("Submit search");
+		const button = screen.getByLabelText("Enviar pesquisa");
 		expect(button).toBeInTheDocument();
 	});
 
@@ -93,7 +93,7 @@ describe("SearchInput", () => {
 	it("applies correct input padding classes", () => {
 		const { container } = render(<SearchInput />);
 
-		const input = screen.getByPlaceholderText("Search for anything...");
+		const input = screen.getByPlaceholderText("Pesquisar...");
 		expect(input).toHaveClass("pl-9");
 		expect(input).toHaveClass("pr-9");
 	});
@@ -115,7 +115,7 @@ describe("SearchInput", () => {
 	it("renders input with full width", () => {
 		const { container } = render(<SearchInput />);
 
-		const input = screen.getByPlaceholderText("Search for anything...");
+		const input = screen.getByPlaceholderText("Pesquisar...");
 		expect(input).toHaveClass("w-full");
 	});
 

@@ -20,23 +20,47 @@ export const couponResponseSchema = z.object({
 export type CouponResponse = z.infer<typeof couponResponseSchema>;
 
 export const createCouponSchema = z.object({
-	code: z.string().min(2).max(50),
+	code: z
+		.string()
+		.min(2, "Código deve ter pelo menos 2 caracteres")
+		.max(50, "Código deve ter no máximo 50 caracteres"),
 	description: z.string().optional(),
-	type: z.enum(["PERCENT", "FIXED"]),
-	value: z.number().min(0.01),
-	maxUses: z.number().int().min(1).optional(),
-	maxUsesPerUser: z.number().int().min(1).optional(),
+	type: z.enum(["PERCENT", "FIXED"], { error: "Selecione o tipo de desconto" }),
+	value: z.number().min(0.01, "Valor mínimo é 0,01"),
+	maxUses: z
+		.number()
+		.int("Informe um número inteiro")
+		.min(1, "Mínimo de 1 uso")
+		.optional(),
+	maxUsesPerUser: z
+		.number()
+		.int("Informe um número inteiro")
+		.min(1, "Mínimo de 1 uso por usuário")
+		.optional(),
 	expiresAt: z.string().optional(),
 });
 export type CreateCouponData = z.infer<typeof createCouponSchema>;
 
 export const updateCouponSchema = z.object({
 	description: z.string().optional(),
-	status: z.enum(["ACTIVE", "INACTIVE", "EXPIRED"]).optional(),
+	status: z
+		.enum(["ACTIVE", "INACTIVE", "EXPIRED"], {
+			error: "Selecione um status válido",
+		})
+		.optional(),
 	expiresAt: z.string().optional(),
-	maxUses: z.number().int().min(1).optional(),
+	maxUses: z
+		.number()
+		.int("Informe um número inteiro")
+		.min(1, "Mínimo de 1 uso")
+		.optional(),
 });
 export type UpdateCouponData = z.infer<typeof updateCouponSchema>;
+
+// Payload da API: expiresAt null limpa a data de expiração.
+export type UpdateCouponPayload = Omit<UpdateCouponData, "expiresAt"> & {
+	expiresAt?: string | null;
+};
 
 export const couponValidationResultSchema = z.object({
 	valid: z.boolean(),

@@ -2,11 +2,13 @@ import axios from "axios";
 import Cookies from "js-cookie";
 import { env } from "@/env";
 import { getStoredRefreshToken } from "@/lib/utils/get-stored-refresh-token";
+import { sessionCookieOptions } from "@/lib/utils/session-cookie-options";
 import { setStoredRefreshToken } from "@/lib/utils/set-stored-refresh-token";
 
 interface RotatedTokens {
 	token: string;
 	refreshToken: string;
+	expiresIn: number;
 }
 
 /**
@@ -23,8 +25,9 @@ export async function exchangeRefreshToken(): Promise<string> {
 	});
 
 	localStorage.setItem("authToken", data.token);
-	Cookies.set("token", data.token);
-	Cookies.set("auth_token", data.token, { expires: 1 });
+	const cookieOptions = sessionCookieOptions(data.expiresIn);
+	Cookies.set("token", data.token, cookieOptions);
+	Cookies.set("auth_token", data.token, cookieOptions);
 	setStoredRefreshToken(data.refreshToken);
 	return data.token;
 }

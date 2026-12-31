@@ -5,7 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
 import { useAuthStore } from "@/features/auth";
+import { claimPendingReferral } from "@/lib/utils/claim-pending-referral";
 import { setStoredRefreshToken } from "@/lib/utils/set-stored-refresh-token";
+import { takePostLoginRedirect } from "@/lib/utils/take-post-login-redirect";
 
 export default function GoogleCallbackContent() {
 	const router = useRouter();
@@ -33,9 +35,10 @@ export default function GoogleCallbackContent() {
 		setAuth(token);
 		setStoredRefreshToken(refreshToken);
 		Cookies.set("auth_token", token, { expires: 1 });
+		void claimPendingReferral();
 
 		toast.success("Login com Google feito com sucesso!");
-		router.replace("/dashboard");
+		router.replace(takePostLoginRedirect());
 	}, [params, router, setAuth]);
 
 	return (

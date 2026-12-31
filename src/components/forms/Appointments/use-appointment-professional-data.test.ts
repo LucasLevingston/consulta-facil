@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 
 vi.mock("@/components/professionals/hooks", () => ({
 	useProfessionals: vi.fn(),
+	useProfessionalById: vi.fn(),
 }));
 vi.mock("@/components/schedule/hooks", () => ({
 	useProfessionalSchedule: vi.fn(),
@@ -14,12 +15,16 @@ vi.mock(
 	}),
 );
 
-import { useProfessionals } from "@/components/professionals/hooks";
+import {
+	useProfessionalById,
+	useProfessionals,
+} from "@/components/professionals/hooks";
 import { useProfessionalSchedule } from "@/components/schedule/hooks";
 import { useGetProfessionalServices } from "@/components/services/services-card/use-get-professional-services";
 import { useAppointmentProfessionalData } from "./use-appointment-professional-data";
 
 const mockUseProfessionals = vi.mocked(useProfessionals);
+const mockUseProfessionalById = vi.mocked(useProfessionalById);
 const mockUseProfessionalSchedule = vi.mocked(useProfessionalSchedule);
 const mockUseGetProfessionalServices = vi.mocked(useGetProfessionalServices);
 
@@ -36,6 +41,7 @@ beforeEach(() => {
 		data: [],
 		isLoading: false,
 	} as never);
+	mockUseProfessionalById.mockReturnValue({ data: undefined } as never);
 	mockUseGetProfessionalServices.mockReturnValue({ data: [] } as never);
 });
 
@@ -176,5 +182,46 @@ describe("useAppointmentProfessionalData", () => {
 		);
 
 		expect(result.current.selectedService).toBeUndefined();
+	});
+
+	it("expõe scheduleError quando a agenda do profissional falha ao carregar", () => {
+		mockUseProfessionalSchedule.mockReturnValue({
+			data: undefined,
+			isLoading: false,
+			isError: true,
+		} as never);
+
+		const { result } = renderHook(() =>
+			useAppointmentProfessionalData({
+				selectedProfessionalId: "prof-1",
+				selectedServiceId: null,
+			}),
+		);
+
+		expect(result.current.scheduleError).toBe(true);
+		expect(result.current.scheduleList).toEqual([]);
+	});
+
+	it("carrega o profissional pelo id quando ele está fora da primeira página", () => {
+		const outside = { id: "prof-9", userId: "user-9", name: "Dra. Clara" };
+		mockUseProfessionalById.mockReturnValue({ data: outside } as never);
+		mockUseGetProfessionalServices.mockReturnValue({
+			data: [{ id: "svc-1", durationMinutes: 30 }],
+		} as never);
+
+		const { result } = renderHook(() =>
+			useAppointmentProfessionalData({
+				selectedProfessionalId: "prof-9",
+				selectedServiceId: "svc-1",
+			}),
+		);
+
+		expect(mockUseProfessionalById).toHaveBeenCalledWith("prof-9");
+		expect(result.current.selectedProfessional).toEqual(outside);
+		expect(mockUseGetProfessionalServices).toHaveBeenLastCalledWith("prof-9");
+		expect(result.current.selectedService).toEqual({
+			id: "svc-1",
+			durationMinutes: 30,
+		});
 	});
 });

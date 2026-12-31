@@ -2,11 +2,11 @@
 
 import { useState } from "react";
 import { toast } from "sonner";
-import { api } from "@/config/api";
 import { env } from "@/env";
 import type { AnamnesisInput } from "@/lib/schemas/anamnesis/anamnesis.schema";
 import type { AnamnesisMessage } from "@/lib/types/ai";
 import { INITIAL_ANAMNESIS_MESSAGE } from "@/utils/constants/anamnesis-initial-message";
+import { submitAnamnesisExtraction } from "./submit-anamnesis-extraction";
 import { toApiMessages } from "./to-api-messages";
 
 type ChatMessage = AnamnesisMessage & { id: string };
@@ -86,11 +86,7 @@ export function useAnamnesisChat() {
 	) {
 		setIsSaving(true);
 		try {
-			const { data } = await api.post<AnamnesisInput>("/ai/anamnesis/extract", {
-				messages: toApiMessages(messages),
-			});
-			await onSave(data);
-			onClose();
+			await submitAnamnesisExtraction(messages, onSave, onClose);
 		} finally {
 			setIsSaving(false);
 		}

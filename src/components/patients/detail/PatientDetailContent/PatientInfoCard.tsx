@@ -11,6 +11,7 @@ import {
 
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { parseDateOnly } from "@/lib/utils/parse-date-only";
 import { PatientDetailInfoRow } from "./PatientDetailInfoRow";
 import type { PatientInfoCardProps } from "./PatientInfoCard.types";
 
@@ -50,7 +51,7 @@ export function PatientInfoCard({ patient }: PatientInfoCardProps) {
 					label="Data de nascimento"
 					value={
 						patient.birthDate
-							? format(new Date(patient.birthDate), "dd/MM/yyyy", {
+							? format(parseDateOnly(patient.birthDate), "dd/MM/yyyy", {
 									locale: ptBR,
 								})
 							: null

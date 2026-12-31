@@ -20,7 +20,7 @@ describe("layout em 360px", () => {
 			"src/components/forms/PatientDetails/PatientPersonalTopColumns.tsx",
 			"flex-col",
 		],
-		["src/app/dashboard/exams/exams-view.tsx", "overflow-x-auto"],
+		["src/app/dashboard/exams/exams-view.tsx", "flex-wrap"],
 		["src/components/custom/bottom-nav/bottom-nav.tsx", "max-w-full truncate"],
 	])("%s usa %s", (path, className) => {
 		expect(source(path)).toContain(className);

@@ -8,12 +8,12 @@ const load = async () => {
 describe("site", () => {
 	afterEach(() => vi.unstubAllEnvs());
 
-	it("usa placeholders e localhost sem variáveis", async () => {
+	it("usa localhost sem variáveis e não inventa e-mail de contato", async () => {
 		vi.stubEnv("NEXT_PUBLIC_SITE_URL", "");
 		vi.stubEnv("VERCEL_PROJECT_PRODUCTION_URL", "");
 		const site = await load();
 		expect(site.SITE_URL).toBe("http://localhost:3000");
-		expect(site.CONTACT_EMAIL).toBe("contato@example.com");
+		expect(site.CONTACT_EMAIL).toBeUndefined();
 	});
 
 	it("usa o domínio de produção da Vercel", async () => {

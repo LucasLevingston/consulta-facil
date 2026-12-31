@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect } from "react";
+import { ErrorState } from "@/components/custom/error-state/error-state";
 import { Loading } from "@/components/custom/loading";
 import PatientDetailsForm from "@/components/forms/PatientDetails/PatientDetailsForm";
 import { Logo } from "@/components/logo";
@@ -10,13 +11,23 @@ import { useAuthStore, useUserStore } from "@/features/auth";
 export default function CompleteProfilePage() {
 	const router = useRouter();
 	const { isAuthenticated } = useAuthStore();
-	const { user } = useUserStore();
+	const { user, isLoading, loadUser } = useUserStore();
 
 	useEffect(() => {
 		if (!isAuthenticated) router.push("/auth/login");
 	}, [isAuthenticated, router]);
 
-	if (!user) return <Loading />;
+	// Never render the form for a signed-out visitor, even with a stale user in the store.
+	if (!isAuthenticated) return <Loading />;
+	if (!user) {
+		if (isLoading) return <Loading />;
+		return (
+			<ErrorState
+				message="Não foi possível carregar seu cadastro."
+				onRetry={() => void loadUser()}
+			/>
+		);
+	}
 
 	return (
 		<div className="flex min-h-screen flex-col items-center px-4 py-10">

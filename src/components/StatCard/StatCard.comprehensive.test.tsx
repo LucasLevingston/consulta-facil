@@ -56,7 +56,7 @@ describe("StatCard - Comprehensive", () => {
 			const { container } = render(
 				<StatCard {...baseProps} type="CONFIRMED" />,
 			);
-			const coloredSpan = container.querySelector(".text-green-400");
+			const coloredSpan = container.querySelector(".text-green-700");
 			expect(coloredSpan).toBeInTheDocument();
 		});
 	});

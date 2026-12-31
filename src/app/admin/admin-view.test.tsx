@@ -5,7 +5,7 @@ const mockUseRouter = vi.hoisted(() => vi.fn());
 const mockUsePermission = vi.hoisted(() => vi.fn());
 const mockUseAuthStore = vi.hoisted(() => vi.fn());
 const mockUseUserStore = vi.hoisted(() => vi.fn());
-const mockUseAllAdminAppointments = vi.hoisted(() => vi.fn());
+const mockUseAllAdminAppointmentsList = vi.hoisted(() => vi.fn());
 
 vi.mock("next/navigation", () => ({
 	useRouter: mockUseRouter,
@@ -21,7 +21,7 @@ vi.mock("@/features/auth", () => ({
 }));
 
 vi.mock("@/components/appointments/hooks", () => ({
-	useAllAdminAppointments: mockUseAllAdminAppointments,
+	useAllAdminAppointmentsList: mockUseAllAdminAppointmentsList,
 }));
 
 vi.mock("@/components/AppointmentDashboard", () => ({
@@ -53,8 +53,8 @@ describe("AdminView", () => {
 		mockUsePermission.mockReturnValue({ can: vi.fn(() => true) });
 		mockUseAuthStore.mockReturnValue({ isAuthenticated: true });
 		mockUseUserStore.mockReturnValue({ isLoading: false });
-		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: [] },
+		mockUseAllAdminAppointmentsList.mockReturnValue({
+			data: [],
 		});
 	});
 
@@ -80,7 +80,7 @@ describe("AdminView", () => {
 
 		render(<AdminView />);
 
-		expect(mockPush).toHaveBeenCalledWith("/auth");
+		expect(mockPush).toHaveBeenCalledWith("/auth/login");
 	});
 
 	it("redirects to auth when no admin access permission", () => {
@@ -90,7 +90,7 @@ describe("AdminView", () => {
 
 		render(<AdminView />);
 
-		expect(mockPush).toHaveBeenCalledWith("/auth");
+		expect(mockPush).toHaveBeenCalledWith("/auth/login");
 	});
 
 	it("passes appointments to dashboard", () => {
@@ -98,8 +98,8 @@ describe("AdminView", () => {
 			{ id: "1", patientName: "John" },
 			{ id: "2", patientName: "Jane" },
 		];
-		mockUseAllAdminAppointments.mockReturnValue({
-			data: { content: mockAppointments },
+		mockUseAllAdminAppointmentsList.mockReturnValue({
+			data: mockAppointments,
 		});
 
 		render(<AdminView />);

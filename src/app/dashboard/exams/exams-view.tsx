@@ -75,7 +75,7 @@ export function ExamsView() {
 			/>
 
 			<Tabs value={statusFilter} onValueChange={setStatusFilter}>
-				<TabsList className="max-w-full justify-start overflow-x-auto">
+				<TabsList className="h-auto max-w-full flex-wrap justify-start">
 					{TABS.map((t) => (
 						<TabsTrigger key={t.value} value={t.value}>
 							{t.label}

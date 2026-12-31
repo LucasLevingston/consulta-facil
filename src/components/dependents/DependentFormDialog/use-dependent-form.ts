@@ -8,8 +8,10 @@ import {
 	createDependentSchema,
 } from "@/lib/schemas/dependent/create-dependent.schema";
 import type { DependentResponse } from "@/lib/schemas/dependent/dependent-response.schema";
+import { getApiErrorMessage } from "@/lib/utils/get-api-error-message";
 import { useCreateDependent } from "./use-create-dependent";
 import { useUpdateDependent } from "./use-update-dependent";
+import { withDigitsCpf } from "./with-digits-cpf";
 
 interface UseDependentFormProps {
 	editing?: DependentResponse | null;
@@ -34,19 +36,22 @@ export function useDependentForm({ editing, onClose }: UseDependentFormProps) {
 		},
 	});
 
-	async function onSubmit(data: CreateDependentInput) {
+	async function onSubmit(input: CreateDependentInput) {
+		const data = withDigitsCpf(input);
 		try {
 			if (editing) {
 				await update.mutateAsync({ id: editing.id, data });
 				toast.success("Dependente atualizado.");
 			} else {
-				await create.mutateAsync(data);
+				// An empty CPF means "not informed": leave the key out instead of sending "".
+				const { cpf, ...rest } = data;
+				await create.mutateAsync(cpf ? data : rest);
 				toast.success("Dependente adicionado.");
 			}
 			form.reset();
 			onClose();
-		} catch {
-			toast.error("Erro ao salvar dependente.");
+		} catch (error) {
+			toast.error(getApiErrorMessage(error, "Erro ao salvar dependente."));
 		}
 	}
 

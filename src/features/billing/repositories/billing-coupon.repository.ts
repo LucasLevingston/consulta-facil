@@ -3,7 +3,7 @@ import type {
 	CouponResponse,
 	CouponUsageResponse,
 	CouponValidationResult,
-	UpdateCouponData,
+	UpdateCouponPayload,
 } from "@/lib/schemas/billing/coupon.schema";
 
 export const billingCouponRepository = {
@@ -31,6 +31,6 @@ export const billingCouponRepository = {
 	): Promise<CouponResponse> => couponApi.adminCreateCoupon(data),
 	adminUpdateCoupon: async (
 		id: string,
-		data: UpdateCouponData,
+		data: UpdateCouponPayload,
 	): Promise<CouponResponse> => couponApi.adminUpdateCoupon(id, data),
 };

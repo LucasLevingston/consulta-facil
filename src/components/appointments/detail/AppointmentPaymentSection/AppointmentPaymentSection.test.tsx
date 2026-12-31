@@ -107,4 +107,15 @@ describe("AppointmentPaymentSection", () => {
 		render(<AppointmentPaymentSection appointment={paidAppointment} />);
 		expect(screen.getByText(/R\$/)).toBeInTheDocument();
 	});
+
+	it("mostra consulta cancelada, não pagamento confirmado, quando a consulta foi cancelada", () => {
+		const canceled: AppointmentResponse = {
+			...baseAppointment,
+			status: "CANCELED",
+			paymentStatus: "PAID",
+		};
+		render(<AppointmentPaymentSection appointment={canceled} />);
+		expect(screen.getByText("Consulta cancelada")).toBeInTheDocument();
+		expect(screen.queryByText("Pagamento confirmado")).not.toBeInTheDocument();
+	});
 });

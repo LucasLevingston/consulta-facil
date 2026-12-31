@@ -22,10 +22,17 @@ export function CreateCouponDialog() {
 	const [open, setOpen] = useState(false);
 	const create = useAdminCreateCoupon();
 
+	const defaults = { type: "PERCENT" as const, maxUsesPerUser: 1 };
 	const form = useForm<CreateCouponData>({
 		resolver: zodResolver(createCouponSchema),
-		defaultValues: { type: "PERCENT", maxUsesPerUser: 1 },
+		defaultValues: defaults,
 	});
+
+	// Cancel or Escape keeps typed values in this mounted form; start each open clean.
+	function handleOpenChange(next: boolean) {
+		if (next) form.reset(defaults);
+		setOpen(next);
+	}
 
 	function onSubmit(data: CreateCouponData) {
 		create.mutate(data, {
@@ -37,7 +44,7 @@ export function CreateCouponDialog() {
 	}
 
 	return (
-		<Dialog open={open} onOpenChange={setOpen}>
+		<Dialog open={open} onOpenChange={handleOpenChange}>
 			<DialogTrigger asChild>
 				<Button size="sm" className="gap-2">
 					<Plus className="h-4 w-4" />

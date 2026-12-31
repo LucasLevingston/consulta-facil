@@ -27,6 +27,7 @@ export function VaccineOptionalFields({ form }: Props) {
 							<FormControl>
 								<Input
 									placeholder="1ª dose, reforço..."
+									maxLength={20}
 									{...field}
 									value={field.value ?? ""}
 								/>

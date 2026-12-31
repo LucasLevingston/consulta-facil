@@ -156,9 +156,8 @@ describe("useAnamnesisChat", () => {
 
 	it("salva a anamnese extraída e chama onSave e onClose", async () => {
 		const extracted = {
-			appointmentId: "a-1",
-			symptoms: "Dor de cabeça",
-			startDate: "2026-01-01",
+			chiefComplaint: "Dor de cabeça",
+			allergies: "Nenhuma",
 		};
 		mockApiPost.mockResolvedValueOnce({ data: extracted } as never);
 		const onSave = vi.fn().mockResolvedValue(undefined);
@@ -180,19 +179,20 @@ describe("useAnamnesisChat", () => {
 	});
 
 	it("liga isSaving durante saveAnamnesis e desliga mesmo se onSave falhar", async () => {
-		mockApiPost.mockResolvedValueOnce({ data: {} } as never);
+		mockApiPost.mockResolvedValueOnce({
+			data: { chiefComplaint: "Tosse" },
+		} as never);
 		const onSave = vi.fn().mockRejectedValue(new Error("falhou"));
 		const onClose = vi.fn();
 
 		const { result } = renderHook(() => useAnamnesisChat());
 
 		await act(async () => {
-			await expect(
-				result.current.saveAnamnesis(onSave, onClose),
-			).rejects.toThrow("falhou");
+			await result.current.saveAnamnesis(onSave, onClose);
 		});
 
 		await waitFor(() => expect(result.current.isSaving).toBe(false));
+		expect(toast.error).toHaveBeenCalledWith("Erro ao salvar anamnese.");
 		expect(onClose).not.toHaveBeenCalled();
 	});
 });

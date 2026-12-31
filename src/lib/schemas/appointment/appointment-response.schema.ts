@@ -4,6 +4,7 @@ import { paymentTimingSchema } from "../professional/payment-timing.schema";
 import { appointmentModalitySchema } from "./appointment-modality.schema";
 import { appointmentPaymentStatusSchema } from "./appointment-payment-status.schema";
 import { appointmentStatusSchema } from "./appointment-status.schema";
+import { professionalAddressSchema } from "./professional-address.schema";
 
 export const appointmentResponseSchema = z.object({
 	id: z.string(),
@@ -31,6 +32,7 @@ export const appointmentResponseSchema = z.object({
 	ratingComment: z.string().nullable().optional(),
 	serviceId: z.string().nullable().optional(),
 	serviceName: z.string().nullable().optional(),
+	professionalAddress: professionalAddressSchema.nullable().optional(),
 	createdAt: z.string().nullable().optional(),
 	updatedAt: z.string().nullable().optional(),
 });

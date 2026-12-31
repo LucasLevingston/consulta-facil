@@ -47,6 +47,7 @@ vi.mock("react-hook-form", () => ({
 	useForm: vi.fn(() => ({
 		register: vi.fn(),
 		handleSubmit: vi.fn((cb) => cb),
+		reset: vi.fn(),
 		formState: { errors: {} },
 	})),
 }));

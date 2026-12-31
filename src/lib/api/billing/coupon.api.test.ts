@@ -364,6 +364,17 @@ describe("couponApi", () => {
 	});
 
 	describe("adminUpdateCoupon", () => {
+		it("sends expiresAt null to clear the expiry", async () => {
+			mockApi.patch.mockResolvedValueOnce({ data: { id: "coupon-1" } });
+
+			await couponApi.adminUpdateCoupon("coupon-1", { expiresAt: null });
+
+			expect(mockApi.patch).toHaveBeenCalledWith(
+				"/admin/billing/coupons/codes/coupon-1",
+				{ expiresAt: null },
+			);
+		});
+
 		it("appends T23:59:59 to expiresAt date in update", async () => {
 			const mockResponse = {
 				data: {

@@ -25,7 +25,7 @@ export function AnamnesisMessageBubble({ msg, isLoading, isLast }: Props) {
 				)}
 			</div>
 			<div
-				className={`max-w-[80%] rounded-xl px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap ${msg.role === "assistant" ? "bg-card border border-border" : "bg-primary text-primary-foreground"}`}
+				className={`max-w-[80%] rounded-xl px-3 py-2 text-sm leading-relaxed whitespace-pre-wrap break-words ${msg.role === "assistant" ? "bg-card border border-border" : "bg-primary text-primary-foreground"}`}
 			>
 				{msg.content}
 				{isLoading &&

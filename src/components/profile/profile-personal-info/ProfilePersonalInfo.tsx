@@ -9,6 +9,7 @@ import { ProfileInfoRow } from "@/components/profile/profile-info-row";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { parseDateOnly } from "@/lib/utils/parse-date-only";
 import { GENDER_LABELS } from "@/utils/constants/gender-labels";
 import type { ProfilePersonalInfoProps } from "./ProfilePersonalInfo.types";
 
@@ -33,9 +34,13 @@ export function ProfilePersonalInfo({ user }: ProfilePersonalInfoProps) {
 					label="Data de nascimento"
 					value={
 						user.birthDate
-							? format(new Date(user.birthDate), "dd 'de' MMMM 'de' yyyy", {
-									locale: ptBR,
-								})
+							? format(
+									parseDateOnly(user.birthDate),
+									"dd 'de' MMMM 'de' yyyy",
+									{
+										locale: ptBR,
+									},
+								)
 							: undefined
 					}
 				/>

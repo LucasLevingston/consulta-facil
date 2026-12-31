@@ -1,5 +1,6 @@
 "use client";
 
+import "@/lib/zod/pt-br";
 import { useEffect } from "react";
 
 import { BottomNav } from "@/components/custom/bottom-nav";

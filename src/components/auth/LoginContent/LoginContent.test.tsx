@@ -1,4 +1,5 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { toast } from "sonner";
 import { describe, expect, it, vi } from "vitest";
 
 const mockPush = vi.fn();
@@ -76,6 +77,7 @@ vi.mock("@/components/auth/AuthMobileLogo", () => ({
 	default: () => <div data-testid="mobile-logo">Logo</div>,
 }));
 
+import { LOGIN_INVALID_CREDENTIALS_MESSAGE } from "@/constants/login-messages";
 import LoginContent from "./LoginContent";
 
 describe("LoginContent", () => {
@@ -138,6 +140,22 @@ describe("LoginContent", () => {
 		).not.toBeInTheDocument();
 	});
 
+	it("mostra os termos de uso e a política de privacidade junto ao botão do Google", () => {
+		mockUseLogin.mockReturnValue({
+			mutateAsync: mockLogin,
+			isPending: false,
+		});
+
+		render(<LoginContent />);
+		expect(screen.getByRole("link", { name: "Termos de Uso" })).toHaveAttribute(
+			"href",
+			"/terms-of-service",
+		);
+		expect(
+			screen.getByRole("link", { name: "Política de Privacidade" }),
+		).toHaveAttribute("href", "/privacy-policy");
+	});
+
 	it("renderiza link para registrar", () => {
 		mockUseLogin.mockReturnValue({
 			mutateAsync: mockLogin,
@@ -169,6 +187,60 @@ describe("LoginContent", () => {
 
 		render(<LoginContent />);
 		expect(screen.getByTestId("mobile-logo")).toBeInTheDocument();
+	});
+
+	describe("erro ao entrar", () => {
+		beforeEach(() => {
+			mockGet.mockReturnValue(null);
+		});
+
+		async function submitWith(error: unknown) {
+			mockUseLogin.mockReturnValue({
+				mutateAsync: vi.fn().mockRejectedValue(error),
+				isPending: false,
+			});
+			render(<LoginContent />);
+			fireEvent.submit(
+				screen
+					.getByRole("button", { name: /Entrar/i })
+					.closest("form") as HTMLFormElement,
+			);
+			await waitFor(() => expect(toast.error).toHaveBeenCalled());
+		}
+
+		it("mostra senha incorreta apenas para 401", async () => {
+			await submitWith({ response: { status: 401 } });
+			expect(toast.error).toHaveBeenCalledWith(
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
+			);
+		});
+
+		it("mostra limite de tentativas para 429", async () => {
+			await submitWith({ response: { status: 429 } });
+			expect(toast.error).toHaveBeenCalledWith(
+				expect.stringContaining("Muitas tentativas"),
+			);
+			expect(toast.error).not.toHaveBeenCalledWith(
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
+			);
+		});
+
+		it("não diz que a senha está errada em erro 500", async () => {
+			await submitWith({ response: { status: 500 } });
+			expect(toast.error).toHaveBeenCalledWith(
+				"Não foi possível entrar agora. Tente novamente em instantes.",
+			);
+			expect(toast.error).not.toHaveBeenCalledWith(
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
+			);
+		});
+
+		it("não diz que a senha está errada quando a rede falha", async () => {
+			await submitWith(new Error("Network Error"));
+			expect(toast.error).not.toHaveBeenCalledWith(
+				LOGIN_INVALID_CREDENTIALS_MESSAGE,
+			);
+		});
 	});
 
 	it("renderiza contêiner com classes flex", () => {

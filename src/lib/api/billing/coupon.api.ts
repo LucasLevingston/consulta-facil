@@ -4,7 +4,7 @@ import type {
 	CouponUsageResponse,
 	CouponValidationResult,
 	CreateCouponData,
-	UpdateCouponData,
+	UpdateCouponPayload,
 } from "@/lib/schemas/billing/coupon.schema";
 
 export const couponApi = {
@@ -79,11 +79,14 @@ export const couponApi = {
 
 	adminUpdateCoupon: async (
 		id: string,
-		data: UpdateCouponData,
+		data: UpdateCouponPayload,
 	): Promise<CouponResponse> => {
 		const payload = {
 			...data,
-			expiresAt: data.expiresAt ? `${data.expiresAt}T23:59:59` : undefined,
+			expiresAt:
+				data.expiresAt === undefined || data.expiresAt === null
+					? data.expiresAt
+					: `${data.expiresAt}T23:59:59`,
 		};
 		const res = await api.patch<CouponResponse>(
 			`/admin/billing/coupons/codes/${id}`,
