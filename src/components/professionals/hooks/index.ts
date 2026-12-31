@@ -6,5 +6,6 @@ export { useDeleteProfessional } from "./use-delete-professional";
 export { useMyProfessionalProfile } from "./use-my-professional-profile";
 export { usePendingApplications } from "./use-pending-applications";
 export { usePendingApplicationsList } from "./use-pending-applications-list";
+export { useProfessionalById } from "./use-professional-by-id";
 export { useProfessionals } from "./use-professionals";
 export { useSearchProfessionals } from "./use-search-professionals";

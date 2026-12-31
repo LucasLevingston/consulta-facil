@@ -100,4 +100,15 @@ describe("BillingSuccessContent", () => {
 			await screen.findByText("Não foi possível verificar o pagamento"),
 		).toBeInTheDocument();
 	});
+
+	it("mostra consulta cancelada, sem confirmar pagamento, mesmo se estiver paga", async () => {
+		getById.mockResolvedValue({
+			id: "a-1",
+			status: "CANCELED",
+			paymentStatus: "PAID",
+		});
+		renderWith({ appointmentId: "a-1" });
+		expect(await screen.findByText("Consulta cancelada")).toBeInTheDocument();
+		expect(screen.queryByText("Pagamento confirmado!")).not.toBeInTheDocument();
+	});
 });

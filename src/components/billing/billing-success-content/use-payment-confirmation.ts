@@ -8,6 +8,8 @@ import { subscriptionsRepository } from "@/features/subscriptions";
 const POLL_INTERVAL_MS = 3000;
 const MAX_CHECKS = 10;
 
+export type PaymentConfirmationState = "confirmed" | "canceled" | "pending";
+
 /**
  * The gateway redirect is not proof of payment: the URL can be opened by anyone and the
  * webhook may arrive later, so the screen only confirms what the API reports.
@@ -26,11 +28,15 @@ export function usePaymentConfirmation(
 			}
 			return subscriptionsRepository.getMy();
 		},
-		select: (data) => {
-			if (!data) return false;
-			if ("paymentStatus" in data) return data.paymentStatus === "PAID";
-			if (!("planId" in data) || data.status !== "ACTIVE") return false;
-			return planId ? data.planId === planId : data.planId !== "free";
+		select: (data): PaymentConfirmationState => {
+			if (!data) return "pending";
+			if ("paymentStatus" in data) {
+				if (data.status === "CANCELED") return "canceled";
+				return data.paymentStatus === "PAID" ? "confirmed" : "pending";
+			}
+			if (!("planId" in data) || data.status !== "ACTIVE") return "pending";
+			const active = planId ? data.planId === planId : data.planId !== "free";
+			return active ? "confirmed" : "pending";
 		},
 		retry: false,
 		staleTime: 0,

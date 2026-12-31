@@ -10,13 +10,30 @@ export function BillingSuccessContent() {
 	const params = useSearchParams();
 	const appointmentId = params.get("appointmentId");
 	const {
-		data: confirmed,
+		data: state,
 		isPending,
 		isError,
 	} = usePaymentConfirmation(appointmentId, params.get("planId"));
 	const target = getReturnTarget(appointmentId);
 
-	if (confirmed) {
+	if (state === "canceled") {
+		return (
+			<PaymentResult
+				icon={
+					<div className="flex h-20 w-20 items-center justify-center rounded-full bg-red-500/10">
+						<AlertCircle className="h-10 w-10 text-red-500" />
+					</div>
+				}
+				title="Consulta cancelada"
+				description="Esta consulta foi cancelada."
+				buttonLabel={target.label}
+				buttonHref={target.href}
+				buttonVariant="outline"
+			/>
+		);
+	}
+
+	if (state === "confirmed") {
 		return (
 			<PaymentResult
 				icon={
@@ -36,7 +53,7 @@ export function BillingSuccessContent() {
 		);
 	}
 
-	const failedToCheck = isError && confirmed === undefined;
+	const failedToCheck = isError && state === undefined;
 	const Icon = failedToCheck ? AlertCircle : Clock;
 
 	return (

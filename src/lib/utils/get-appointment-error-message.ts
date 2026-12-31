@@ -7,6 +7,8 @@ const MESSAGES: Record<string, string> = {
 		"Horário fora do atendimento do profissional.",
 	"Professional already has an appointment scheduled at this time":
 		"Este horário já foi reservado. Escolha outro.",
+	"Patient already has an appointment scheduled at this time":
+		"Este paciente já tem uma consulta marcada neste horário. Escolha outro.",
 	"Professional is not accepting appointments":
 		"Este profissional não está aceitando agendamentos.",
 	"This service is no longer available":

@@ -18,6 +18,17 @@ describe("getAppointmentErrorMessage", () => {
 		).toBe("Este horário já foi reservado. Escolha outro.");
 	});
 
+	it("traduz o conflito de horário do paciente", () => {
+		expect(
+			getAppointmentErrorMessage(
+				apiError("Patient already has an appointment scheduled at this time"),
+				"Erro",
+			),
+		).toBe(
+			"Este paciente já tem uma consulta marcada neste horário. Escolha outro.",
+		);
+	});
+
 	it("mostra o limite mensal do plano, que a API já envia em português", () => {
 		const message =
 			"Limite de 20 consultas por mês do plano atingido. Novas consultas poderão ser criadas no próximo mês ou com upgrade de plano.";
