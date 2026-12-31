@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { getFortalezaClock } from "@/lib/utils/get-fortaleza-clock";
 import { prescriptionSchema } from "./prescription.schema";
 
 describe("prescriptionSchema", () => {
@@ -24,6 +25,27 @@ describe("prescriptionSchema", () => {
 		const result = prescriptionSchema.safeParse({
 			medications: "   ",
 			validUntil: "",
+		});
+		expect(result.success).toBe(false);
+	});
+
+	it("aceita validade no dia da emissão", () => {
+		const today = getFortalezaClock().ymd;
+		expect(
+			prescriptionSchema.safeParse({
+				medications: "Dipirona",
+				validUntil: today,
+			}).success,
+		).toBe(true);
+	});
+
+	it("rejeita validade anterior à data de emissão", () => {
+		const yesterday = getFortalezaClock(
+			new Date(Date.now() - 2 * 24 * 60 * 60 * 1000),
+		).ymd;
+		const result = prescriptionSchema.safeParse({
+			medications: "Dipirona",
+			validUntil: yesterday,
 		});
 		expect(result.success).toBe(false);
 	});
