@@ -8,7 +8,10 @@ export const createExamRequestSchema = z.object({
 	examName: z.enum(examTypeValues, {
 		error: "Selecione um exame",
 	}),
-	instructions: z.string().max(1000).optional(),
+	instructions: z
+		.string()
+		.max(1000, "Instruções devem ter no máximo 1000 caracteres")
+		.optional(),
 });
 
 export type CreateExamRequestInput = z.infer<typeof createExamRequestSchema>;

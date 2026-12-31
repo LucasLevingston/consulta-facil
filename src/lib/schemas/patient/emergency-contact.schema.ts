@@ -2,15 +2,10 @@ import { z } from "zod";
 
 export { RELATIONSHIP_LABELS } from "./constants";
 
-export const emergencyContactRelationshipSchema = z.enum([
-	"MOTHER",
-	"FATHER",
-	"SPOUSE",
-	"SIBLING",
-	"CHILD",
-	"FRIEND",
-	"OTHER",
-]);
+export const emergencyContactRelationshipSchema = z.enum(
+	["MOTHER", "FATHER", "SPOUSE", "SIBLING", "CHILD", "FRIEND", "OTHER"],
+	{ error: "Selecione um parentesco válido" },
+);
 
 export const emergencyContactSchema = z.object({
 	id: z.string().optional(),

@@ -14,16 +14,22 @@ export type PaymentType =
 export type OwnerType = "DOCTOR" | "CLINIC" | "LABORATORY";
 
 export const createBillingPaymentSchema = z.object({
-	paymentType: z.enum(["CONSULTATION", "PROCEDURE", "EXAM", "SUBSCRIPTION"]),
+	paymentType: z.enum(["CONSULTATION", "PROCEDURE", "EXAM", "SUBSCRIPTION"], {
+		error: "Selecione o tipo de pagamento",
+	}),
 	referenceId: z.string().optional(),
-	ownerType: z.enum(["DOCTOR", "CLINIC", "LABORATORY"]).optional(),
+	ownerType: z
+		.enum(["DOCTOR", "CLINIC", "LABORATORY"], {
+			error: "Selecione o tipo de titular",
+		})
+		.optional(),
 	ownerId: z.string().optional(),
-	amount: z.number().positive("amount deve ser maior que zero"),
+	amount: z.number().positive("Valor deve ser maior que zero"),
 	paymentMethod: z.string().optional(),
 	gateway: z.string().optional(),
-	payerId: z.string().min(1, "payerId é obrigatório"),
+	payerId: z.string().min(1, "Pagador é obrigatório"),
 	payerName: z.string().optional(),
-	payerEmail: z.string().email().optional(),
+	payerEmail: z.string().email("E-mail inválido").optional(),
 	description: z.string().optional(),
 });
 

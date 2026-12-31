@@ -2,14 +2,10 @@ import { z } from "zod";
 
 export { DOCUMENT_TYPE_LABELS } from "./constants";
 
-export const documentTypeSchema = z.enum([
-	"CPF",
-	"RG",
-	"CNH",
-	"HEALTH_CARD",
-	"INSURANCE_CARD",
-	"OTHER",
-]);
+export const documentTypeSchema = z.enum(
+	["CPF", "RG", "CNH", "HEALTH_CARD", "INSURANCE_CARD", "OTHER"],
+	{ error: "Selecione um tipo de documento válido" },
+);
 
 export type DocumentType = z.infer<typeof documentTypeSchema>;
 

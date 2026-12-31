@@ -1,15 +1,18 @@
 import { z } from "zod";
 
-export const bloodTypeSchema = z.enum([
-	"A_POSITIVE",
-	"A_NEGATIVE",
-	"B_POSITIVE",
-	"B_NEGATIVE",
-	"AB_POSITIVE",
-	"AB_NEGATIVE",
-	"O_POSITIVE",
-	"O_NEGATIVE",
-]);
+export const bloodTypeSchema = z.enum(
+	[
+		"A_POSITIVE",
+		"A_NEGATIVE",
+		"B_POSITIVE",
+		"B_NEGATIVE",
+		"AB_POSITIVE",
+		"AB_NEGATIVE",
+		"O_POSITIVE",
+		"O_NEGATIVE",
+	],
+	{ error: "Selecione um tipo sanguíneo válido" },
+);
 
 export const medicalRecordSchema = z.object({
 	id: z.string().optional(),

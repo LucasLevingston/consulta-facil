@@ -12,7 +12,12 @@ export const professionalEducationSchema = z.object({
 	degree: z.string().min(1, "Grau obrigatório"),
 	institution: z.string().min(1, "Instituição obrigatória"),
 	fieldOfStudy: z.string().nullable().optional(),
-	graduationYear: z.number().min(1900).max(2100).nullable().optional(),
+	graduationYear: z
+		.number()
+		.min(1900, "Ano inválido: informe entre 1900 e 2100")
+		.max(2100, "Ano inválido: informe entre 1900 e 2100")
+		.nullable()
+		.optional(),
 });
 
 export type ProfessionalEducationInput = z.infer<
