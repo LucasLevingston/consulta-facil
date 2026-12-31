@@ -10,25 +10,25 @@ const statusStyles: Record<
 	CONFIRMED: {
 		bg: "bg-green-500/10",
 		border: "border-green-500/30",
-		text: "text-green-400",
+		text: "text-green-700 dark:text-green-400",
 		dot: "bg-green-500",
 	},
 	PENDING: {
 		bg: "bg-yellow-500/10",
 		border: "border-yellow-500/30",
-		text: "text-yellow-400",
+		text: "text-yellow-700 dark:text-yellow-400",
 		dot: "bg-yellow-500",
 	},
 	CANCELED: {
 		bg: "bg-red-500/10",
 		border: "border-red-500/30",
-		text: "text-red-400",
+		text: "text-red-700 dark:text-red-400",
 		dot: "bg-red-500",
 	},
 	COMPLETED: {
 		bg: "bg-blue-500/10",
 		border: "border-blue-500/30",
-		text: "text-blue-400",
+		text: "text-blue-700 dark:text-blue-400",
 		dot: "bg-blue-500",
 	},
 	ALL: {

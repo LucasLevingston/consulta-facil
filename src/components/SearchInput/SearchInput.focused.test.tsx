@@ -6,14 +6,14 @@ import SearchInput from "./SearchInput";
 describe("SearchInput Component", () => {
 	it("renders search input field", () => {
 		render(<SearchInput />);
-		const input = screen.getByPlaceholderText("Search for anything...");
+		const input = screen.getByPlaceholderText("Pesquisar...");
 		expect(input).toBeInTheDocument();
 	});
 
 	it("renders input with correct type", () => {
 		render(<SearchInput />);
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		expect(input.type).toBe("search");
 	});
@@ -26,14 +26,14 @@ describe("SearchInput Component", () => {
 
 	it("renders submit button", () => {
 		render(<SearchInput />);
-		const button = screen.getByRole("button", { name: "Submit search" });
+		const button = screen.getByRole("button", { name: "Enviar pesquisa" });
 		expect(button).toBeInTheDocument();
 	});
 
 	it("renders button with correct type", () => {
 		render(<SearchInput />);
 		const button = screen.getByRole("button", {
-			name: "Submit search",
+			name: "Enviar pesquisa",
 		}) as HTMLButtonElement;
 		expect(button.type).toBe("submit");
 	});
@@ -41,7 +41,7 @@ describe("SearchInput Component", () => {
 	it("accepts user input in search field", async () => {
 		render(<SearchInput />);
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		await userEvent.type(input, "test search");
 		expect(input.value).toBe("test search");
@@ -54,7 +54,7 @@ describe("SearchInput Component", () => {
 
 	it("renders input with padding classes for icons", () => {
 		render(<SearchInput />);
-		const input = screen.getByPlaceholderText("Search for anything...");
+		const input = screen.getByPlaceholderText("Pesquisar...");
 		expect(input).toHaveClass("pl-9");
 		expect(input).toHaveClass("pr-9");
 	});
@@ -67,7 +67,7 @@ describe("SearchInput Component", () => {
 
 	it("renders button with correct styling", () => {
 		render(<SearchInput />);
-		const button = screen.getByRole("button", { name: "Submit search" });
+		const button = screen.getByRole("button", { name: "Enviar pesquisa" });
 		expect(button).toHaveClass("flex");
 		expect(button).toHaveClass("items-center");
 		expect(button).toHaveClass("justify-center");
@@ -75,14 +75,14 @@ describe("SearchInput Component", () => {
 
 	it("displays input with correct width class", () => {
 		render(<SearchInput />);
-		const input = screen.getByPlaceholderText("Search for anything...");
+		const input = screen.getByPlaceholderText("Pesquisar...");
 		expect(input).toHaveClass("w-full");
 	});
 
 	it("renders button with aria-label for accessibility", () => {
 		render(<SearchInput />);
-		const button = screen.getByRole("button", { name: "Submit search" });
-		expect(button).toHaveAttribute("aria-label", "Submit search");
+		const button = screen.getByRole("button", { name: "Enviar pesquisa" });
+		expect(button).toHaveAttribute("aria-label", "Enviar pesquisa");
 	});
 
 	it("applies flex layout to container", () => {
@@ -93,7 +93,7 @@ describe("SearchInput Component", () => {
 
 	it("renders with rounded corners on button", () => {
 		render(<SearchInput />);
-		const button = screen.getByRole("button", { name: "Submit search" });
+		const button = screen.getByRole("button", { name: "Enviar pesquisa" });
 		expect(button).toHaveClass("rounded-r-lg");
 	});
 
@@ -105,7 +105,7 @@ describe("SearchInput Component", () => {
 	it("accepts and displays typed search text", async () => {
 		render(<SearchInput />);
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		await userEvent.type(input, "medical professional");
 		expect(input.value).toBe("medical professional");

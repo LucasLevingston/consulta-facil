@@ -7,21 +7,19 @@ describe("SearchInput - Comprehensive", () => {
 	describe("Rendering", () => {
 		it("renders search input component", () => {
 			render(<SearchInput />);
-			const input = screen.getByPlaceholderText("Search for anything...");
+			const input = screen.getByPlaceholderText("Pesquisar...");
 			expect(input).toBeInTheDocument();
 		});
 
 		it("renders input field with correct type", () => {
 			render(<SearchInput />);
-			const input = screen.getByPlaceholderText("Search for anything...");
+			const input = screen.getByPlaceholderText("Pesquisar...");
 			expect(input).toHaveAttribute("type", "search");
 		});
 
 		it("renders with correct placeholder text", () => {
 			render(<SearchInput />);
-			expect(
-				screen.getByPlaceholderText("Search for anything..."),
-			).toBeInTheDocument();
+			expect(screen.getByPlaceholderText("Pesquisar...")).toBeInTheDocument();
 		});
 
 		it("renders container with space-y-2 spacing", () => {
@@ -92,14 +90,14 @@ describe("SearchInput - Comprehensive", () => {
 
 		it("button has submit label", () => {
 			render(<SearchInput />);
-			const button = screen.getByLabelText("Submit search");
+			const button = screen.getByLabelText("Enviar pesquisa");
 			expect(button).toBeInTheDocument();
 		});
 
 		it("button has correct aria-label", () => {
 			render(<SearchInput />);
 			const button = screen.getByRole("button");
-			expect(button).toHaveAttribute("aria-label", "Submit search");
+			expect(button).toHaveAttribute("aria-label", "Enviar pesquisa");
 		});
 
 		it("button is positioned absolutely on right", () => {
@@ -283,7 +281,7 @@ describe("SearchInput - Comprehensive", () => {
 			const user = userEvent.setup();
 			render(<SearchInput />);
 			const input = screen.getByPlaceholderText(
-				"Search for anything...",
+				"Pesquisar...",
 			) as HTMLInputElement;
 
 			await user.type(input, "test search");
@@ -293,7 +291,7 @@ describe("SearchInput - Comprehensive", () => {
 		it("input can be focused", async () => {
 			const user = userEvent.setup();
 			render(<SearchInput />);
-			const input = screen.getByPlaceholderText("Search for anything...");
+			const input = screen.getByPlaceholderText("Pesquisar...");
 
 			await user.click(input);
 			expect(input).toHaveFocus();
@@ -311,7 +309,7 @@ describe("SearchInput - Comprehensive", () => {
 			const user = userEvent.setup();
 			render(<SearchInput />);
 			const input = screen.getByPlaceholderText(
-				"Search for anything...",
+				"Pesquisar...",
 			) as HTMLInputElement;
 
 			await user.type(input, "hello");
@@ -336,7 +334,7 @@ describe("SearchInput - Comprehensive", () => {
 	describe("Accessibility Features", () => {
 		it("search input is semantically correct", () => {
 			render(<SearchInput />);
-			const input = screen.getByPlaceholderText("Search for anything...");
+			const input = screen.getByPlaceholderText("Pesquisar...");
 			expect(input.tagName).toBe("INPUT");
 		});
 
@@ -348,7 +346,7 @@ describe("SearchInput - Comprehensive", () => {
 
 		it("button has accessible label", () => {
 			render(<SearchInput />);
-			const button = screen.getByLabelText("Submit search");
+			const button = screen.getByLabelText("Enviar pesquisa");
 			expect(button).toBeInTheDocument();
 		});
 

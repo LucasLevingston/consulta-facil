@@ -43,6 +43,7 @@ export function CheckInPanel() {
 						ref={inputRef}
 						value={token}
 						onChange={(e) => setToken(e.target.value)}
+						aria-label="Token do QR Code"
 						placeholder="Token do QR Code..."
 						className="flex-1 font-mono text-xs"
 						onKeyDown={(e) => e.key === "Enter" && handleCheckIn()}

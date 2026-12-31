@@ -16,14 +16,14 @@ export function ProfileStatsBanner({ appointments }: ProfileStatsBannerProps) {
 			label: "Confirmadas",
 			value: appointments.filter((a) => a.status === "CONFIRMED").length,
 			icon: BadgeCheck,
-			color: "text-green-500",
+			color: "text-green-700 dark:text-green-400",
 			bg: "bg-green-500/10",
 		},
 		{
 			label: "Concluídas",
 			value: appointments.filter((a) => a.status === "COMPLETED").length,
 			icon: FileText,
-			color: "text-blue-500",
+			color: "text-blue-700 dark:text-blue-400",
 			bg: "bg-blue-500/10",
 		},
 	];

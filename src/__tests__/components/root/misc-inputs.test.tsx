@@ -72,15 +72,13 @@ describe("FileUploader", () => {
 describe("SearchInput", () => {
 	it("renderiza o input de busca com o placeholder esperado", () => {
 		render(<SearchInput />);
-		expect(
-			screen.getByPlaceholderText("Search for anything..."),
-		).toBeInTheDocument();
+		expect(screen.getByPlaceholderText("Pesquisar...")).toBeInTheDocument();
 	});
 
 	it("permite digitar um termo de busca no input", () => {
 		render(<SearchInput />);
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		fireEvent.change(input, { target: { value: "cardiologista" } });
 		expect(input.value).toBe("cardiologista");
@@ -89,7 +87,7 @@ describe("SearchInput", () => {
 	it("renderiza o botão de submissão da busca", () => {
 		render(<SearchInput />);
 		expect(
-			screen.getByRole("button", { name: "Submit search" }),
+			screen.getByRole("button", { name: "Enviar pesquisa" }),
 		).toBeInTheDocument();
 	});
 });

@@ -10,15 +10,16 @@ interface Props {
 
 export function ClinicsFiltersDayPicker({ selectedDays, onToggle }: Props) {
 	return (
-		<div className="space-y-1.5">
-			<span className="text-xs font-medium text-muted-foreground">
+		<fieldset className="space-y-1.5">
+			<legend className="text-xs font-medium text-muted-foreground">
 				Horário de funcionamento
-			</span>
+			</legend>
 			<div className="flex flex-wrap gap-1.5">
 				{DAYS.map(({ key, label }) => (
 					<button
 						key={key}
 						type="button"
+						aria-pressed={selectedDays.includes(key)}
 						onClick={() => onToggle(key)}
 						className={cn(
 							"px-3 py-1 rounded-full text-xs font-medium border transition-colors cursor-pointer",
@@ -31,6 +32,6 @@ export function ClinicsFiltersDayPicker({ selectedDays, onToggle }: Props) {
 					</button>
 				))}
 			</div>
-		</div>
+		</fieldset>
 	);
 }

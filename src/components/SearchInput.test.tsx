@@ -7,7 +7,7 @@ describe("SearchInput", () => {
 	it("renders search input field", () => {
 		render(<SearchInput />);
 
-		const input = screen.getByPlaceholderText("Search for anything...");
+		const input = screen.getByPlaceholderText("Pesquisar...");
 		expect(input).toBeInTheDocument();
 		expect(input).toHaveAttribute("type", "search");
 	});
@@ -23,7 +23,7 @@ describe("SearchInput", () => {
 		render(<SearchInput />);
 
 		const submitButton = screen.getByRole("button", {
-			name: /submit search/i,
+			name: /enviar pesquisa/i,
 		});
 		expect(submitButton).toHaveAttribute("type", "submit");
 	});
@@ -33,7 +33,7 @@ describe("SearchInput", () => {
 		render(<SearchInput />);
 
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		await user.type(input, "test query");
 
@@ -45,7 +45,7 @@ describe("SearchInput", () => {
 		render(<SearchInput />);
 
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		await user.type(input, "hello world 123");
 
@@ -62,7 +62,7 @@ describe("SearchInput", () => {
 	it("renders input with correct classes for styling", () => {
 		render(<SearchInput />);
 
-		const input = screen.getByPlaceholderText("Search for anything...");
+		const input = screen.getByPlaceholderText("Pesquisar...");
 		expect(input).toHaveClass("peer");
 		expect(input).toHaveClass("w-full");
 		expect(input).toHaveClass("pl-9");
@@ -72,7 +72,7 @@ describe("SearchInput", () => {
 	it("renders button with correct accessibility label", () => {
 		render(<SearchInput />);
 
-		const button = screen.getByLabelText("Submit search");
+		const button = screen.getByLabelText("Enviar pesquisa");
 		expect(button).toBeInTheDocument();
 	});
 
@@ -81,7 +81,7 @@ describe("SearchInput", () => {
 		render(<SearchInput />);
 
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		await user.type(input, "test");
 		expect(input.value).toBe("test");
@@ -95,7 +95,7 @@ describe("SearchInput", () => {
 		render(<SearchInput />);
 
 		const input = screen.getByPlaceholderText(
-			"Search for anything...",
+			"Pesquisar...",
 		) as HTMLInputElement;
 		await user.type(input, "@#$%^&*()");
 
@@ -113,7 +113,7 @@ describe("SearchInput", () => {
 		render(<SearchInput />);
 
 		const button = screen.getByRole("button", {
-			name: /submit search/i,
+			name: /enviar pesquisa/i,
 		});
 		expect(button).toHaveAttribute("type", "submit");
 		expect(button).toHaveClass("focus-visible:outline-none");
