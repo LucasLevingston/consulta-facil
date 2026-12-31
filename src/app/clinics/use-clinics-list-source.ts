@@ -7,17 +7,17 @@ export function useClinicsListSource(
 ) {
 	const isNearbyMode = loc.userLocation !== null;
 	const { data: allClinics = [] } = useClinics();
-	const { data: nearbyClinics = [] } = useClinicsNearby(
-		loc.userLocation?.lat ?? 0,
-		loc.userLocation?.lng ?? 0,
+	const nearby = useClinicsNearby(
+		loc.userLocation?.lat ?? null,
+		loc.userLocation?.lng ?? null,
 		loc.radiusKm,
 	);
 
 	return {
 		isNearbyMode,
 		allClinics,
-		baseList: isNearbyMode ? nearbyClinics : allClinics,
-		isLoading: false,
-		error: null,
+		baseList: isNearbyMode ? (nearby.data ?? []) : allClinics,
+		isLoading: isNearbyMode && nearby.isLoading,
+		error: isNearbyMode && nearby.isError ? nearby.error : null,
 	};
 }
