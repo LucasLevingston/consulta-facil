@@ -8,9 +8,15 @@ export const usersApi = {
 		page = 0,
 		size = 20,
 		role?: string,
+		q?: string,
 	): Promise<ApiPage<UserResponse>> => {
 		const response = await api.get<ApiPage<UserResponse>>("/users", {
-			params: { page, size, role: role || undefined },
+			params: {
+				page,
+				size,
+				role: role || undefined,
+				q: q?.trim() || undefined,
+			},
 		});
 		return response.data;
 	},

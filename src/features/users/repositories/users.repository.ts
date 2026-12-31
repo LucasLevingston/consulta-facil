@@ -8,7 +8,8 @@ export const usersRepository = {
 		page = 0,
 		size = 20,
 		role?: string,
-	): Promise<ApiPage<UserResponse>> => usersApi.getAll(page, size, role),
+		q?: string,
+	): Promise<ApiPage<UserResponse>> => usersApi.getAll(page, size, role, q),
 	updateNotificationPreferences: (
 		preferences: UpdateNotificationPreferences,
 	): Promise<UserResponse> =>

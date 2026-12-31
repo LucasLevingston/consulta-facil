@@ -21,14 +21,13 @@ export function UsersListBody({
 	debouncedSearch,
 	updateParams,
 }: UsersPageBodyProps) {
-	const { data } = useAllUsers(page, PAGE_SIZE, roleFilter || undefined);
-
-	const users = data.content.filter(
-		(u) =>
-			!debouncedSearch ||
-			u.name?.toLowerCase().includes(debouncedSearch.toLowerCase()) ||
-			u.email?.toLowerCase().includes(debouncedSearch.toLowerCase()),
+	const { data } = useAllUsers(
+		page,
+		PAGE_SIZE,
+		roleFilter || undefined,
+		debouncedSearch || undefined,
 	);
+	const users = data.content;
 
 	return (
 		<div className="space-y-6">

@@ -15,7 +15,15 @@ describe("usersRepository", () => {
 
 		await usersRepository.getAll(2, 10, "ADMIN");
 
-		expect(usersApi.getAll).toHaveBeenCalledWith(2, 10, "ADMIN");
+		expect(usersApi.getAll).toHaveBeenCalledWith(2, 10, "ADMIN", undefined);
+	});
+
+	it("getAll forwards the name/e-mail search text", async () => {
+		vi.mocked(usersApi.getAll).mockResolvedValueOnce({ content: [] } as never);
+
+		await usersRepository.getAll(0, 20, undefined, "ana");
+
+		expect(usersApi.getAll).toHaveBeenCalledWith(0, 20, undefined, "ana");
 	});
 
 	it("updateNotificationPreferences forwards the preferences", async () => {

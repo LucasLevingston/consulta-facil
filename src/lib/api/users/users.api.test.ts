@@ -150,3 +150,28 @@ describe("usersApi — updateNotificationPreferences", () => {
 		).rejects.toThrow("401");
 	});
 });
+
+describe("usersApi — getAll busca por nome ou e-mail (q)", () => {
+	beforeEach(() => vi.clearAllMocks());
+
+	it("envia o texto de busca sem espaços como q", async () => {
+		mockGet.mockResolvedValueOnce({ data: page });
+
+		await usersApi.getAll(1, 20, "PATIENT", "  ana@x.com ");
+
+		expect(mockGet).toHaveBeenCalledWith("/users", {
+			params: { page: 1, size: 20, role: "PATIENT", q: "ana@x.com" },
+		});
+	});
+
+	it("omite q quando o texto é vazio ou só espaços", async () => {
+		mockGet.mockResolvedValueOnce({ data: page });
+
+		await usersApi.getAll(0, 20, undefined, "   ");
+
+		const call = mockGet.mock.calls[0][1] as {
+			params: Record<string, unknown>;
+		};
+		expect(call.params.q).toBeUndefined();
+	});
+});
