@@ -9,12 +9,12 @@ import {
 } from "@/components/appointments/hooks";
 import { useMyProfessionalProfile } from "@/components/professionals/hooks";
 import { useUserStore } from "@/features/auth";
+import { isNotFoundError } from "./is-not-found-error";
 
 export function useDashboardData(isProfessional: boolean, isPatient: boolean) {
 	const { user } = useUserStore();
-	const { data: professionalProfile } =
-		useMyProfessionalProfile(isProfessional);
-	const professionalId = professionalProfile?.id ?? "";
+	const profileQuery = useMyProfessionalProfile(isProfessional);
+	const professionalId = profileQuery.data?.id ?? "";
 
 	const patientQuery = usePatientAppointmentsList(
 		isPatient ? (user?.id ?? "") : "",
@@ -55,9 +55,29 @@ export function useDashboardData(isProfessional: boolean, isPatient: boolean) {
 			.slice(0, isProfessional ? 5 : 3);
 	}, [appointments, isProfessional]);
 
-	const { isError, refetch } = isProfessional
+	const { isError, isLoading, refetch } = isProfessional
 		? professionalQuery
 		: patientQuery;
 
-	return { user, stats, upcoming, confirm, complete, isError, refetch };
+	// A missing profile (404) is valid; any other failure must be shown, not hidden as empty stats.
+	const profileFailed =
+		isProfessional &&
+		profileQuery.isError &&
+		!isNotFoundError(profileQuery.error);
+	const isDataLoading = isProfessional
+		? !!profileQuery.isLoading || isLoading
+		: isLoading;
+
+	return {
+		user,
+		stats,
+		upcoming,
+		confirm,
+		complete,
+		isError,
+		isLoading: isDataLoading,
+		profileFailed,
+		refetch,
+		refetchProfile: profileQuery.refetch,
+	};
 }

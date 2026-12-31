@@ -3,6 +3,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useLogout } from "@/components/auth/hooks/use-logout";
 import { usersRepository } from "@/features/users";
+import { getQueryClient } from "@/lib/query/get-query-client";
 
 export function useDeleteMyAccount() {
 	const logout = useLogout();
@@ -12,6 +13,7 @@ export function useDeleteMyAccount() {
 		mutationFn: () => usersRepository.deleteMyAccount(),
 		onSuccess: () => {
 			logout();
+			getQueryClient().clear();
 			toast.success("Sua conta foi encerrada.");
 			router.push("/");
 		},

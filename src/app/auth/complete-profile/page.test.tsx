@@ -10,6 +10,7 @@ const mockUser = vi.hoisted(() => ({
 		name?: string;
 		cpf?: string;
 	},
+	isLoading: false,
 }));
 
 vi.mock("next/navigation", () => ({
@@ -44,6 +45,7 @@ describe("CompleteProfilePage", () => {
 		vi.clearAllMocks();
 		mockAuth.isAuthenticated = true;
 		mockUser.user = null;
+		mockUser.isLoading = false;
 	});
 
 	it("manda para o login quando não está autenticado", async () => {
@@ -57,6 +59,7 @@ describe("CompleteProfilePage", () => {
 	});
 
 	it("mostra carregamento enquanto o usuário ainda não chegou", () => {
+		mockUser.isLoading = true;
 		render(<CompleteProfilePage />);
 
 		expect(screen.getByTestId("loading")).toBeInTheDocument();
