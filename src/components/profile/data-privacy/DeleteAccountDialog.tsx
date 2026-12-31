@@ -38,8 +38,8 @@ export function DeleteAccountDialog() {
 				</AlertDialogHeader>
 				<AlertDialogFooter>
 					<AlertDialogCancel>Cancelar</AlertDialogCancel>
-					<AlertDialogAction onClick={() => mutate()}>
-						Confirmar encerramento
+					<AlertDialogAction disabled={isPending} onClick={() => mutate()}>
+						{isPending ? "Encerrando..." : "Confirmar encerramento"}
 					</AlertDialogAction>
 				</AlertDialogFooter>
 			</AlertDialogContent>
