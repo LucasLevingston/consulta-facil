@@ -1376,6 +1376,10 @@
             "type": "string",
             "format": "date-time"
           },
+          "trialDaysRemaining": {
+            "type": "integer",
+            "format": "int64"
+          },
           "createdAt": {
             "type": "string",
             "format": "date-time"

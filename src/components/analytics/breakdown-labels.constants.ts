@@ -40,9 +40,11 @@ export const SUBSCRIPTION_STATUS_LABELS: Record<string, string> = {
 	EXPIRED: "Expirado",
 };
 
+/** Keyed by the live plan slug, which is what subscriptions group by. */
 export const SUBSCRIPTION_PLAN_LABELS: Record<string, string> = {
-	free: "Free",
-	professional: "Profissional",
+	free: "Gratuito",
+	starter: "Starter",
+	pro: "Pro",
 	clinic: "Clínica",
 };
 

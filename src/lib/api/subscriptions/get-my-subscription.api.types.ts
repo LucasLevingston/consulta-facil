@@ -6,6 +6,8 @@ export interface SubscriptionResponse {
 	planId: string;
 	status: SubscriptionStatus;
 	expiresAt: string | null;
+	/** Days left in the free trial; null when there is no trial. */
+	trialDaysRemaining?: number | null;
 	cancelAtPeriodEnd?: boolean;
 	createdAt: string;
 }

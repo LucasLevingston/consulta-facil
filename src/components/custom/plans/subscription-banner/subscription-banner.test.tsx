@@ -4,7 +4,7 @@ import { SubscriptionBanner } from "./subscription-banner";
 
 function makeSubscription(overrides = {}) {
 	return {
-		planId: "monthly",
+		planId: "pro",
 		status: "ACTIVE",
 		expiresAt: null,
 		...overrides,
@@ -12,18 +12,18 @@ function makeSubscription(overrides = {}) {
 }
 
 describe("SubscriptionBanner", () => {
-	it("renders plan label for monthly", () => {
+	it("renders plan label for pro", () => {
 		render(<SubscriptionBanner subscription={makeSubscription() as never} />);
-		expect(screen.getByText("Pro Mensal")).toBeInTheDocument();
+		expect(screen.getByText("Pro")).toBeInTheDocument();
 	});
 
-	it("renders plan label for yearly", () => {
+	it("renders plan label for clinic", () => {
 		render(
 			<SubscriptionBanner
-				subscription={makeSubscription({ planId: "yearly" }) as never}
+				subscription={makeSubscription({ planId: "clinic" }) as never}
 			/>,
 		);
-		expect(screen.getByText("Pro Anual")).toBeInTheDocument();
+		expect(screen.getByText("Clínica")).toBeInTheDocument();
 	});
 
 	it("renders ACTIVE status badge", () => {
